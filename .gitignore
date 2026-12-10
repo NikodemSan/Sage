@@ -1,0 +1,15 @@
+# claude-refined: keep generated/large artefacts out of git
+training/data/
+training/checkpoints/
+training/*.log
+testing/fastchess-src/
+testing/fastchess
+testing/books/
+testing/results/*.pgn
+engine/sage
+engine/*.o
+engine/build/
+__pycache__/
+*.nbi
+*.nbc
+.DS_Store
