@@ -102,6 +102,7 @@ BP, BN, BB, BR, BQ, BK = 7, 8, 9, 10, 11, 12
 WHITE, BLACK = 0, 1
 
 ST_SIDE, ST_EP, ST_CASTLE, ST_HALF, ST_KSQ_W, ST_KSQ_B, ST_PLY, ST_HISTLEN = 0, 1, 2, 3, 4, 5, 6, 7
+ST_REP_START = 8  # First eligible position after a null move, or 0 without a null.
 MAX_PLY = 128
 HIST = 1024
 
@@ -190,6 +191,7 @@ def set_fen(bd: np.ndarray, st: np.ndarray, fen: str) -> None:
         st[ST_EP] = SQ120[(ord(parts[3][0]) - 97) + 8 * (int(parts[3][1]) - 1)]
     st[ST_HALF] = int(parts[4]) if len(parts) > 4 else 0
     st[ST_PLY] = 0
+    st[ST_REP_START] = 0
 
 
 def move_to_uci(m: int) -> str:
@@ -531,6 +533,7 @@ def make_move(bd, st, undo, hs, m):
 @fixed((int8[::1], int32[::1], int32[:, ::1], int64[::1]))
 def make_null(bd, st, undo, hs):
     ply = st[ST_PLY]
+    undo[ply, 0] = st[ST_REP_START]  # A null move has no captured piece.
     undo[ply, 2] = st[ST_EP]
     undo[ply, 3] = st[ST_HALF]
     h = hs[st[ST_HISTLEN] + ply]
@@ -545,6 +548,7 @@ def make_null(bd, st, undo, hs):
     st[ST_EP] = 0
     st[ST_SIDE] ^= 1
     st[ST_PLY] = ply + 1
+    st[ST_REP_START] = ply + 2
     hs[st[ST_HISTLEN] + ply + 1] = h ^ Z_SIDE
 
 
@@ -554,6 +558,7 @@ def unmake_null(st, undo):
     st[ST_PLY] = ply
     st[ST_EP] = undo[ply, 2]
     st[ST_HALF] = undo[ply, 3]
+    st[ST_REP_START] = undo[ply, 0]
     st[ST_SIDE] ^= 1
 
 

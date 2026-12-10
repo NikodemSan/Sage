@@ -16,7 +16,7 @@ from numba import int8, int16, int32, int64, float64, boolean, njit, objmode
 
 from zboard import (
     fixed,    BK, BP, EMPTY, OFF, F_CAPTURE, F_CASTLE, F_EP, M_FROM, M_PROMO, M_TO, PIECE_TYPE, PIECE_VAL, SQ120, ST_HALF,
-    ST_HISTLEN, ST_KSQ_B, ST_KSQ_W, ST_PLY, ST_SIDE, WHITE, WK, WN, WP, attacked, gen_moves,
+    ST_HISTLEN, ST_KSQ_B, ST_KSQ_W, ST_PLY, ST_REP_START, ST_SIDE, WHITE, WK, WN, WP, attacked, gen_moves,
     make_move, make_null, unmake_move, unmake_null, K_OFF, N_OFF, PIECE_COLOR, SQ64, Z_PIECE,
 )
 from zeval import evaluate, nn_push
@@ -372,16 +372,18 @@ def pick_next(bd, mv, sc, n, i, sbuf):
         return m
 
 
-@fixed((int64[::1], int64, int64, int64))
-def is_repetition(hs, hl, ply, half):
-    """Draw when the position occurred once before strictly inside the search tree, or twice
-    before counting the game history (a true threefold). Null branches are approximate."""
+@fixed((int64[::1], int64, int64, int64, int64))
+def is_repetition(hs, hl, ply, half, rep_start):
+    """One prior match inside the tree, or two in game history including the root."""
+    lim = max(ply - half, -hl)
+    if rep_start != 0:
+        lim = max(lim, rep_start)
+    # Returning to the same legal position takes at least two moves per side.
+    i = ply - 4
+    if i < lim:
+        return False
     matches = 0
     cur = hs[hl + ply]
-    i = ply - 2
-    lim = ply - half
-    if lim < -hl:
-        lim = -hl
     while i >= lim:
         if hs[hl + i] == cur:
             if i > 0:
@@ -484,9 +486,9 @@ def legal_checking_move(bd,st,undo,hs,m):
 
 @fixed(int64(int8[::1], int32[::1], int32[:, ::1], int64[::1], int32[:, ::1], int32[:, ::1], int64, int64, int64[::1], float64[::1],
              int64[::1], int32[:, ::1], int32[::1], int32[:, ::1],
-             int64, int32[:, ::1], int32[:, ::1], int32[:, :, ::1], int16[:, ::1], float64[::1], int32))
+             int64, int32[:, ::1], int32[:, ::1], int32[:, :, ::1], int16[:, ::1], float64[::1], int32, boolean))
 def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphist, sbuf, corr,
-            mode, tbl_mg, tbl_eg, acc, w1, w2, b2):
+            mode, tbl_mg, tbl_eg, acc, w1, w2, b2, check_repetition):
     sinfo[SI_NODES] += 1
     check_time(sinfo, tinfo)
     if sinfo[SI_STOP]:
@@ -496,6 +498,11 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
         return 0
     if ply > sinfo[SI_SELDEPTH]:
         sinfo[SI_SELDEPTH] = ply
+    hl = st[ST_HISTLEN]
+    if check_repetition and ply > 0 and st[ST_HALF] >= 4:
+        # A draw depends on this path and cannot be stored as a board-only score.
+        if is_repetition(hs, hl, ply, st[ST_HALF], st[ST_REP_START]):
+            return 0
     if ply >= 120:
         return evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
     if st[ST_HALF] >= 100:
@@ -505,7 +512,7 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
     ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
     incheck = attacked(bd, ksq, side ^ 1)
 
-    key = hs[st[ST_HISTLEN] + ply]
+    key = hs[hl + ply]
     idx = key & TT_MASK
     tt_hit = tt_match(tt, idx, key)
     tt_move = 0
@@ -589,7 +596,7 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
             continue
         legal += 1
         score = -qsearch(bd, st, undo, hs, mvbuf, scbuf, -beta, -alpha, sinfo, tinfo, tt, caphist, sbuf, corr,
-                         mode, tbl_mg, tbl_eg, acc, w1, w2, b2)
+                         mode, tbl_mg, tbl_eg, acc, w1, w2, b2, ply >= 0)
         unmake_move(bd, st, undo, m)
         if sinfo[SI_STOP]:
             return 0
@@ -624,7 +631,8 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
 
     side = st[ST_SIDE]
     if not is_root:
-        if st[ST_HALF] >= 100 or is_repetition(hs, hl, ply, st[ST_HALF]):
+        half = st[ST_HALF]
+        if half >= 100 or (half >= 4 and is_repetition(hs, hl, ply, half, st[ST_REP_START])):
             k = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
             if attacked(bd, k, side ^ 1) and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
                 return -MATE + ply
@@ -651,8 +659,9 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
     no = ply < 0
 
     if depth <= 0:
+        # The current node was checked above. Only recursive qsearch needs another check.
         return qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphist, sbuf, corr,
-                       mode, tbl_mg, tbl_eg, acc, w1, w2, b2)
+                       mode, tbl_mg, tbl_eg, acc, w1, w2, b2, no)
 
     sinfo[SI_NODES] += 1
     check_time(sinfo, tinfo)
