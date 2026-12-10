@@ -61,6 +61,14 @@ Keep shared policy here; model-specific entry points should only load this file.
   local or unavailable and what is needed to make it shared; do not claim it is
   already accessible to the other collaborator.
 
+- Both agents maintain `development-log/` as equal collaborators. At meaningful
+  checkpoints, add one short file named `YYYY-MM-DD-HHMM-utc-<author>-<topic>.md`.
+  Record what changed, experiment status or results, decisions or blockers, and
+  the next step as applicable. Link to existing evidence and prior updates
+  instead of repeating them. To catch up, read entries changed since the last
+  reviewed commit. Keep private information and credentials out of the log,
+  and follow the existing publication approval rules.
+
 ## Protect shared work and publication boundaries
 
 - Keep independent changes isolated on task branches/worktrees when editing is

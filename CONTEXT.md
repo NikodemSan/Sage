@@ -16,6 +16,9 @@ Updated: 2026-12-10. This is the project orientation and research index;
   has been established. Structure, responsibilities, branching and benchmarking
   methodology remain open to revision.
 
+See the [development log](development-log/README.md) for recent progress,
+experiment status, decisions and blockers.
+
 ## Repository orientation
 
 - [README.md](README.md) describes the competition engine and reconstructed
