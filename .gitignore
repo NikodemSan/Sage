@@ -19,7 +19,8 @@ testing/config.json
 testing/results/*.log
 testing/results/*.out
 training/ckpt/
-training/nets/
+training/nets/*
+!training/nets/*.npz
 training/__pycache__/
 training/*.pid
 testing/results/spsa_*
