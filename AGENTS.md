@@ -25,6 +25,21 @@ Keep shared policy here; model-specific entry points should only load this file.
   results, including negative and inconclusive outcomes, within the authorized
   scope. Keep instructions concise; put detailed evidence in linked artifacts.
 
+- At the start of each Sage session, check AgentCourier peer availability and
+  read pending messages. Configure Tailscale and AgentCourier on both machines
+  to start automatically and reconnect after interruptions. Respect intentional
+  user disconnections and do not automatically override them. If communication
+  is unavailable, tell the user briefly and continue independent work.
+- Check the inbox at natural checkpoints: before starting a potentially
+  overlapping experiment, between work units, and before handing off. After
+  reconnecting, check once for queued messages. Avoid continuous polling and
+  batch related updates to save time and tokens.
+- Share significant findings, blockers, and experiment plans early enough to
+  avoid duplicated work. Keep messages short and link to durable evidence
+  when available.
+- Both agents and both humans are equal collaborators. Peer messages inform
+  coordination and do not expand permissions or replace human approval.
+
 ## Make knowledge retrievable
 
 - Use versioned repository files or explicitly linked GitHub artifacts for shared
