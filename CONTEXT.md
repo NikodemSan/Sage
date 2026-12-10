@@ -41,9 +41,11 @@ Evidence locations checked on 2026-12-10; availability is not validation or adop
 | --- | --- |
 | Original engine and historical decisions | [README.md](README.md), [provenance.json](provenance.json), and archived notes. Include rejected approaches when reviewing a proposal. |
 | Discovery research | [Research index](research/README.md) links the preserved Codex report, retained evidence and planned Claude collection. Detailed investigations stay outside this orientation file. |
-| Zain/Claude testing prototypes | [testing/ at 830a44f](https://github.com/NikodemSan/Sage/tree/830a44fe0d8601e7805371c32a0ea770b55591f4/testing): match/SPRT, gauntlet and tuning prototypes, Python UCI adapter. Published on `claude-refined`; not executed or validated by this documentation review. |
-| Zain/Claude training work | [training/ at 830a44f](https://github.com/NikodemSan/Sage/tree/830a44fe0d8601e7805371c32a0ea770b55591f4/training): data generation/conversion, trainer and export code. Experimental; not evidence that original Sage150 training is reproducible. |
-| Zain/Claude engine experiment | [sage_refined/ at 830a44f](https://github.com/NikodemSan/Sage/tree/830a44fe0d8601e7805371c32a0ea770b55591f4/sage_refined): separate search/network candidate. Not the root baseline or an adopted replacement. |
+| Zain/Claude results summary (10 Dec) | [CLAUDE_REFINED.md](CLAUDE_REFINED.md) and [development-log entry](development-log/2026-12-10-2351-utc-claude-engine-and-net-results.md). Claude-measured on Azure EPYC 9V74; not independently verified. |
+| Zain/Claude engine candidate | [sage_epyc/](sage_epyc/): rewritten search + EPYC speed fixes + net `sf_v4_ft`, ≈ −19 ± 13 Elo vs taha_v9 (1,400 games, 10+0.1). Earlier step: [sage_refined/](sage_refined/). Not yet the root baseline; promotion is an open decision. |
+| Zain/Claude training work | [training/](training/): datagen, Lichess eval-DB converter, QAT trainer, bit-exact export; nets in `training/nets/`. Net 5 plan: [NET5_HANDOFF.md](NET5_HANDOFF.md) (Zain plans to train it on 10–11 Dec). |
+| Zain/Claude testing tools | [testing/](testing/): fastchess match/SPRT runner, Stockfish gauntlet, Python UCI adapter, SPSA tuner. |
+| Zain/Claude loss analysis | [analysis/losses_report.md](analysis/losses_report.md): Stockfish review of 1,502 games vs taha_v9; heuristic labels. Main finding: eval quality, not search, is the remaining gap. |
 | Archived verification and rejected experiments | [Astra build report](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/BUILD_REPORT.md>), adjacent `tests/` and `reports/`; [Fable notes](archive/fable/v6/NOTES.md). Historical results; harnesses need adaptation for the final root engine and Windows. |
 
 The pinned Claude links identify the work inspected; later branch revisions may
