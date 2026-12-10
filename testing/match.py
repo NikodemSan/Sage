@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run a fastchess match; print score, Elo diff +/- 95% error, and failure counts.
-Engines: 'sage' (python Sage), 'sf:<UCI_Elo>' (Stockfish limited), 'sf' (full strength), 'sage:<agent_dir>' (e.g. sage:/Users/zainsykes/Sage/sage_refined),
+Engines: 'sage' (python Sage), 'sf:<UCI_Elo>' (Stockfish limited), 'sf' (full strength), 'sage:<agent_dir>' (e.g. sage:/path/to/Sage/sage_refined),
 or any 'path/to/uci/binary' (optionally 'name=path').
 Example: python3 testing/match.py sage sf:1800 --tc 10+0.1 --games 60 -c 4
 """

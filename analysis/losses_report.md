@@ -13,7 +13,7 @@ Sage variants analysed (all four share byte-identical search/eval code; only `we
 
 Totals: 682 Sage losses (all analysed), 533 draws, 287 Sage wins. Every loss is by checkmate; 397 draws are 3-fold, 71 are 50-move, 51 insufficient material.
 
-Files in `/Users/zainsykes/Sage/analysis/`:
+Files in `analysis/`:
 - `mistakes.csv` (2,570 rows): per-mistake data. `kind` = `decisive` (682, one per lost game; 1 `biggest_drop_no_single_decisive`), `biggest_drop` (538, extra rows when the biggest drop is a different move), `draw_blown_advantage` (338), `taha_mistake_in_sage_win` / `_draw` (1,012). Columns: FEN, Sage move, SF best, pre/post eval (cp, Sage POV, depth 20), loss, phase, type, clock, time spent, SF PVs.
 - `decisive_phase_type_counts.csv`, `games_summary.csv`, `sage_replay_scores.csv` (Sage's own re-search scores vs Stockfish), `data_intermediate/` (raw SF evals per game, deep.json, replay jsons, log stats), `scripts/` (everything needed to reproduce).
 
