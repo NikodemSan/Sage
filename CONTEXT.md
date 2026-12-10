@@ -37,10 +37,10 @@ Evidence locations checked on 2026-12-10; availability is not validation or adop
 | Work | Location and status |
 | --- | --- |
 | Original engine and historical decisions | [README.md](README.md), [provenance.json](provenance.json), and archived notes. Include rejected approaches when reviewing a proposal. |
-| Codex discovery | [Discovery report and retained evidence](DISCOVERY-2026-12-10.md), for baseline `89ec7e2826f5118538d043fef1d7c825709c1f48`. Includes confirmed findings, hypotheses, the original report, probe commands/output excerpts and evidence gaps. |
-| Zain/Claude testing prototypes | [testing/ at 31c9273](https://github.com/NikodemSan/Sage/tree/31c9273453210dcb4ef21f235e13ca4d896cf92e/testing): match/SPRT and gauntlet tools, Python UCI adapter. Exists on `claude-refined`; not executed or validated by this documentation review. |
-| Zain/Claude training work | [training/ at 31c9273](https://github.com/NikodemSan/Sage/tree/31c9273453210dcb4ef21f235e13ca4d896cf92e/training): data generation/conversion, trainer and export code. Experimental; not evidence that original Sage150 training is reproducible. |
-| Zain/Claude engine experiment | [sage_refined/ at 31c9273](https://github.com/NikodemSan/Sage/tree/31c9273453210dcb4ef21f235e13ca4d896cf92e/sage_refined): separate search/network candidate. Not the root baseline or an adopted replacement. |
+| Discovery research | [Research index](research/README.md) links the preserved Codex report, retained evidence and planned Claude collection. Detailed investigations stay outside this orientation file. |
+| Zain/Claude testing prototypes | [testing/ at 830a44f](https://github.com/NikodemSan/Sage/tree/830a44fe0d8601e7805371c32a0ea770b55591f4/testing): match/SPRT, gauntlet and tuning prototypes, Python UCI adapter. Published on `claude-refined`; not executed or validated by this documentation review. |
+| Zain/Claude training work | [training/ at 830a44f](https://github.com/NikodemSan/Sage/tree/830a44fe0d8601e7805371c32a0ea770b55591f4/training): data generation/conversion, trainer and export code. Experimental; not evidence that original Sage150 training is reproducible. |
+| Zain/Claude engine experiment | [sage_refined/ at 830a44f](https://github.com/NikodemSan/Sage/tree/830a44fe0d8601e7805371c32a0ea770b55591f4/sage_refined): separate search/network candidate. Not the root baseline or an adopted replacement. |
 | Archived verification and rejected experiments | [Astra build report](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/BUILD_REPORT.md>), adjacent `tests/` and `reports/`; [Fable notes](archive/fable/v6/NOTES.md). Historical results; harnesses need adaptation for the final root engine and Windows. |
 
 The pinned Claude links identify the work inspected; later branch revisions may

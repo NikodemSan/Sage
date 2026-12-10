@@ -13,10 +13,11 @@ supporting evidence from that session. Heading levels, typography and file links
 have been normalized for repository use; the substantive report is retained.
 Statements about missing infrastructure describe the audited
 baseline at the time, not all later branches. The later GitHub inspection found
-Zain/Claude work on `claude-refined`; [CONTEXT.md](CONTEXT.md) indexes it separately.
+Zain/Claude work on `claude-refined`; [CONTEXT.md](../../../CONTEXT.md) indexes it separately.
 No new engine tests were run to prepare this preservation document. Roadmap items,
 workflow suggestions and thresholds below remain proposals, not adopted policy.
-This root-level document does not establish a permanent research directory layout.
+This historical report is organized by discovery activity and author; its location
+does not establish a permanent research or experiment layout.
 
 ## Original consolidated report
 
@@ -30,12 +31,12 @@ The reviewed baseline is commit `89ec7e2826f5118538d043fef1d7c825709c1f48`.
 
 | Component | Responsibility |
 |---|---|
-| [agent.py](agent.py) | Competition entry point: `get_move(fen, time_left_ms) -> UCI move`; fallback selection, legality checking and telemetry |
-| [zengine.py](zengine.py) | Persistent engine state, iterative deepening, aspiration windows, time allocation, game history and anti-repeat rescue |
-| [zboard.py](zboard.py) | 10x12 mailbox board, packed moves, pseudo-legal generation, make/unmake, attack detection and Zobrist hashing |
-| [zsearch.py](zsearch.py) | Numba PVS/negamax, quiescence, TT, pruning and move ordering |
-| [zeval.py](zeval.py) | Quantized residual NNUE, tapered material/PST baseline, material/rule-50 scaling and endgame mop-up |
-| [sl_spec.py](sl_spec.py) | Feature orientation, network dimensions and numerical contract |
+| [agent.py](../../../agent.py) | Competition entry point: `get_move(fen, time_left_ms) -> UCI move`; fallback selection, legality checking and telemetry |
+| [zengine.py](../../../zengine.py) | Persistent engine state, iterative deepening, aspiration windows, time allocation, game history and anti-repeat rescue |
+| [zboard.py](../../../zboard.py) | 10x12 mailbox board, packed moves, pseudo-legal generation, make/unmake, attack detection and Zobrist hashing |
+| [zsearch.py](../../../zsearch.py) | Numba PVS/negamax, quiescence, TT, pruning and move ordering |
+| [zeval.py](../../../zeval.py) | Quantized residual NNUE, tapered material/PST baseline, material/rule-50 scaling and endgame mop-up |
+| [sl_spec.py](../../../sl_spec.py) | Feature orientation, network dimensions and numerical contract |
 
 Search includes null-move pruning, reverse futility, futility and late-move pruning, late-move reductions with re-search, check extensions, internal iterative reduction, killers and history ordering. Quiescence searches captures/promotions and legal check evasions, with explicit terminal-position checks.
 
@@ -70,7 +71,7 @@ The repository records the following constraints:
 | Endgame tablebases permitted | Archived participant-spec summary |
 | **30-second final initialization limit**, reduced from 90 seconds | README and active compilation comments |
 
-Sources: [archived competition notes](archive/fable/v6/NOTES.md) and [final initialization account](README.md).
+Sources: [archived competition notes](../../../archive/fable/v6/NOTES.md) and [final initialization account](../../../README.md).
 
 These are repository records. The official rules and referee implementation are absent. Before implementation, recover the exact dependency whitelist, lifecycle, clock accounting, draw adjudication, and resource enforcement.
 
@@ -108,7 +109,7 @@ These establish useful local readiness, **not certification on the competition h
 
 #### A. TT scores cross incompatible rule-50 contexts
 
-The hash excludes the halfmove clock, while evaluation depends on it. TT cutoffs do not validate that context. See [evaluation scaling](zeval.py) and [TT cutoffs](zsearch.py).
+The hash excludes the halfmove clock, while evaluation depends on it. TT cutoffs do not validate that context. See [evaluation scaling](../../../zeval.py) and [TT cutoffs](../../../zsearch.py).
 
 I reproduced this using compiled search:
 
@@ -126,7 +127,7 @@ This demonstrates incorrect score reuse. Repetition-dependent descendant scores 
 
 #### B. Illegal en-passant changes repetition identity
 
-[Hashing](zboard.py) includes an EP square when an adjacent pawn exists, without checking whether the capture is legal.
+[Hashing](../../../zboard.py) includes an EP square when an adjacent pawn exists, without checking whether the capture is legal.
 
 Reproducer:
 
@@ -140,7 +141,7 @@ k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
 
 #### C. Low-clock fallback omits history
 
-At `<100 ms`, [the wrapper](agent.py) returns without recording the current position or selected child position.
+At `<100 ms`, [the wrapper](../../../agent.py) returns without recording the current position or selected child position.
 
 A compiled API call at 99 ms left an initially empty `game_hashes` empty. With the increment, a later turn can resume normal search using incomplete history.
 
@@ -156,7 +157,7 @@ Reproducer:
 
 `Bxh7` is legal and nonchecking. The apparent defender, `Nf6`, cannot recapture because it is pinned to `Kf8` by `Rf1`.
 
-Compiled [SEE](zsearch.py) returns **-230 cp**, causing the quiescence filter to discard this capture when reached.
+Compiled [SEE](../../../zsearch.py) returns **-230 cp**, causing the quiescence filter to discard this capture when reached.
 
 This is a confirmed limitation of intentional selective search. Its overall strength cost remains unmeasured; a full legal SEE may cost more than it gains.
 
@@ -188,13 +189,13 @@ This is a confirmed limitation of intentional selective search. Its overall stre
 | Singular/multicut extensions | Recorded 41%, plus ~7 seconds compilation | Startup belongs in promotion gates |
 | Larger TT in Fable | Reverted after target-EPYC tests | Available RAM does not imply useful TT growth |
 
-The [final provenance](provenance.json) and [Astra build report](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/BUILD_REPORT.md>) preserve valuable negative results. However, many trials contain only 8-40 games. They justify caution, not precise Elo conclusions.
+The [final provenance](../../../provenance.json) and [Astra build report](<../../../archive/Sage (outdated)/v3 astra/astra is NOT tuff/BUILD_REPORT.md>) preserve valuable negative results. However, many trials contain only 8-40 games. They justify caution, not precise Elo conclusions.
 
 Fable's legal EP hashing, exchange handling and capture history, plus Astra's tablebase policy, are useful experiment references. None is an established upgrade for final Sage without fresh testing.
 
 ### 6. Required testing and benchmarking infrastructure
 
-The archived [verification suite](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/tests/verify.py>) is a useful starting design, but cannot be run unchanged against the root engine:
+The archived [verification suite](<../../../archive/Sage (outdated)/v3 astra/astra is NOT tuff/tests/verify.py>) is a useful starting design, but cannot be run unchanged against the root engine:
 
 - It expects old model paths and wrapper internals.
 - Its evaluator reference omits final scaling and mop-up.
@@ -472,9 +473,9 @@ match failure. No tests here establish the bugs' Elo impact.
   treated as runtime bug evidence. The compiled probes above checked metadata too.
 - Infrastructure reported all 70 archived Astra tablebase files matched their
   local manifest sizes and SHA-256, totaling 4,346,080 bytes. The manifest and data
-  remain under [tablebases/](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/tablebases/>).
+  remain under [tablebases/](<../../../archive/Sage (outdated)/v3 astra/astra is NOT tuff/tablebases/>).
   The standalone validation command/output was not retained in this document.
-- Archived match data remain in [match_summary.json](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/reports/match_summary.json>):
+- Archived match data remain in [match_summary.json](<../../../archive/Sage (outdated)/v3 astra/astra is NOT tuff/reports/match_summary.json>):
   three rejected candidates scored +1 =4 -3, +0 =5 -3 and +0 =3 -5; retained
   search +1 =7 -0; final-clock API +1 =1 -0. These are historical small samples.
 - Baseline source locations: `zboard.compute_hash` line 229; `agent.get_move`

@@ -29,8 +29,10 @@ Keep shared policy here; model-specific entry points should only load this file.
 
 - Use versioned repository files or explicitly linked GitHub artifacts for shared
   knowledge. Add a short entry to CONTEXT.md with the topic, status and location;
-  use commit-pinned links for evidence on other branches. No fixed research
-  directory or experiment workflow is required yet.
+  use commit-pinned links for evidence on other branches. [research/README.md](research/README.md)
+  indexes discovery records. Retrieve relevant sections and supporting artifacts
+  selectively rather than loading the whole collection. The layout may evolve;
+  no permanent experiment workflow is established.
 - A useful record identifies its author/agent and date, question, source commit,
   model/data hashes where relevant, environment, exact commands and inputs,
   expected/observed results, raw evidence location and limitations. Record missing
