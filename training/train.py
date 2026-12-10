@@ -23,6 +23,9 @@ ap.add_argument('--qat_frac', type=float, default=0.0, help='fraction of final s
 ap.add_argument('--ckpt', default='ckpt/last.pt')
 ap.add_argument('--shard_glob', default='', help='only shards whose name contains this substring')
 ap.add_argument('--no_lichess', action='store_true')
+ap.add_argument('--max_lichess_shards', type=int, default=0, help='cap the number of lichess TRAIN shards (memory)')
+ap.add_argument('--lichess_offset', type=int, default=0, help='with --max_lichess_shards: skip this many lichess train shards first')
+ap.add_argument('--sf_repeat', type=int, default=1, help='oversample own self-play (src 0) positions this many times per epoch')
 a = ap.parse_args()
 dev = 'mps'
 torch.manual_seed(0); np.random.seed(0)
@@ -33,17 +36,26 @@ if a.no_lichess: files = [f for f in files if 'lichess' not in f]
 if a.max_shards: files = files[:a.max_shards]
 tfiles, vsf, vli = split_files(files)
 vfiles = vsf + vli
+if a.max_lichess_shards:
+    li = [f for f in tfiles if 'lichess' in f]
+    tfiles = [f for f in tfiles if 'lichess' not in f] + li[a.lichess_offset:a.lichess_offset + a.max_lichess_shards]
 print('train shards', len(tfiles), 'val shards sf/lichess', len(vsf), len(vli), flush=True)
 t0 = time.time()
 TD = np_to_t(load_shards(tfiles), dev); VD = np_to_t(load_shards(vfiles), dev)
 N = len(TD['score']); NV = len(VD['score'])
+EPI = torch.arange(N, device=dev)                       # epoch index pool (self-play optionally repeated)
+if a.sf_repeat > 1:
+    sfi = torch.nonzero(TD['src'] == 0).flatten()
+    EPI = torch.cat([EPI] + [sfi] * (a.sf_repeat - 1))
+    print('sf_repeat %d: epoch size %d (self-play %d)' % (a.sf_repeat, len(EPI), len(sfi)), flush=True)
+NE = len(EPI)
 print('loaded N=%d val=%d in %.0fs' % (N, NV, time.time() - t0), flush=True)
 T = Tables(dev, a.kb)
 model = SageNet(a.kb, a.hidden).to(dev)
 if a.init: model.load_state_dict(torch.load(a.init, map_location=dev))
 if a.init_npz: load_npz_into(model, a.init_npz)
 opt = torch.optim.Adam(model.parameters(), lr=a.lr)
-spe = N // a.batch; total = a.epochs * spe
+spe = NE // a.batch; total = a.epochs * spe
 if a.max_steps: total = min(total, a.max_steps)
 sched = lambda s: a.lr_end + 0.5 * (a.lr - a.lr_end) * (1 + math.cos(math.pi * min(1, s / total)))
 
@@ -67,7 +79,7 @@ step = 0; t0 = time.time(); os.makedirs('ckpt', exist_ok=True)
 print('val loss (init) %.5f' % validate(), flush=True)
 done = False
 for ep in range(a.epochs):
-    perm = torch.randperm(N, device=dev); run = 0.0; cnt = 0
+    perm = EPI[torch.randperm(NE, device=dev)]; run = 0.0; cnt = 0
     for bi in range(spe):
         for g in opt.param_groups: g['lr'] = sched(step)
         idx = perm[bi * a.batch:(bi + 1) * a.batch]
@@ -87,6 +99,6 @@ for ep in range(a.epochs):
     print('=== epoch %d val loss %.5f  [selfplay %.5f lichess %.5f] (%.0fs)' % (ep, v, last_val_sf, last_val_li, time.time() - t0), flush=True)
     torch.save(model.state_dict(), a.ckpt)
     if done: break
-meta = dict(kb=a.kb, hidden=a.hidden, qat_frac=a.qat_frac, epochs=a.epochs, steps=step, positions_train=int(N), lam=a.lam, K=a.K, batch=a.batch, val_loss=v, val_loss_selfplay=last_val_sf, val_loss_lichess=last_val_li)
+meta = dict(sf_repeat=a.sf_repeat, init_npz=os.path.basename(a.init_npz), lr=a.lr, kb=a.kb, hidden=a.hidden, qat_frac=a.qat_frac, epochs=a.epochs, steps=step, positions_train=int(N), lam=a.lam, K=a.K, batch=a.batch, val_loss=v, val_loss_selfplay=last_val_sf, val_loss_lichess=last_val_li)
 bound = export_npz(model, a.out, meta)
 print('exported', a.out, 'acc bound', bound, flush=True)
