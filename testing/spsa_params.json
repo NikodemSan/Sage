@@ -1,0 +1,144 @@
+{
+ "_doc": "SPSA config. c_end/r_end: Fishtest meaning (step size and learning rate at the final iteration). Integer-ness is taken from the engine's PARAMS defaults. games/tc/workers/pairs_per_iter can be overridden on the command line.",
+ "engine_dir": "/Users/zainsykes/Sage/sage_refined",
+ "tc": "5+0.05",
+ "games": 20000,
+ "workers": 4,
+ "pairs_per_iter": 2,
+ "save_every": 1,
+ "params": {
+  "RFP_MARGIN": {
+   "start": 75,
+   "min": 30,
+   "max": 150,
+   "c_end": 8,
+   "r_end": 0.002
+  },
+  "RFP_IMPROVING": {
+   "start": 60,
+   "min": 0,
+   "max": 120,
+   "c_end": 8,
+   "r_end": 0.002
+  },
+  "NMP_EVAL_DIV": {
+   "start": 200,
+   "min": 100,
+   "max": 400,
+   "c_end": 20,
+   "r_end": 0.002
+  },
+  "NMP_VERIFY_DEPTH": {
+   "start": 12,
+   "min": 8,
+   "max": 20,
+   "c_end": 1,
+   "r_end": 0.002
+  },
+  "SE_MARGIN": {
+   "start": 2,
+   "min": 1,
+   "max": 6,
+   "c_end": 1,
+   "r_end": 0.002
+  },
+  "SE_DOUBLE_MARGIN": {
+   "start": 25,
+   "min": 5,
+   "max": 60,
+   "c_end": 5,
+   "r_end": 0.002
+  },
+  "LMR_BASE": {
+   "start": 0.8,
+   "min": 0.2,
+   "max": 1.6,
+   "c_end": 0.08,
+   "r_end": 0.002
+  },
+  "LMR_DIV": {
+   "start": 2.2,
+   "min": 1.4,
+   "max": 3.5,
+   "c_end": 0.12,
+   "r_end": 0.002
+  },
+  "LMR_HIST_DIV": {
+   "start": 8000,
+   "min": 3000,
+   "max": 16000,
+   "c_end": 800,
+   "r_end": 0.002
+  },
+  "LMP_BASE": {
+   "start": 3,
+   "min": 1,
+   "max": 8,
+   "c_end": 1,
+   "r_end": 0.002
+  },
+  "FUT_BASE": {
+   "start": 100,
+   "min": 30,
+   "max": 220,
+   "c_end": 12,
+   "r_end": 0.002
+  },
+  "FUT_MULT": {
+   "start": 100,
+   "min": 40,
+   "max": 200,
+   "c_end": 10,
+   "r_end": 0.002
+  },
+  "HIST_PRUNE": {
+   "start": 3000,
+   "min": 1000,
+   "max": 6000,
+   "c_end": 300,
+   "r_end": 0.002
+  },
+  "SEE_QUIET": {
+   "start": 25,
+   "min": 8,
+   "max": 60,
+   "c_end": 3,
+   "r_end": 0.002
+  },
+  "SEE_CAPTURE": {
+   "start": 90,
+   "min": 40,
+   "max": 160,
+   "c_end": 8,
+   "r_end": 0.002
+  },
+  "QS_FUTILITY": {
+   "start": 150,
+   "min": 60,
+   "max": 300,
+   "c_end": 15,
+   "r_end": 0.002
+  },
+  "HIST_BONUS_MULT": {
+   "start": 250,
+   "min": 100,
+   "max": 450,
+   "c_end": 25,
+   "r_end": 0.002
+  },
+  "HIST_BONUS_MAX": {
+   "start": 2000,
+   "min": 800,
+   "max": 3500,
+   "c_end": 150,
+   "r_end": 0.002
+  },
+  "ASP_WINDOW": {
+   "start": 25,
+   "min": 8,
+   "max": 50,
+   "c_end": 3,
+   "r_end": 0.002
+  }
+ }
+}
