@@ -1,0 +1,15 @@
+{"baseline": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38", "chess": "1.11.2", "cpu": 0, "initialization_seconds": 13.566298800000368, "llvmlite": "0.46.0", "mode": "regression", "numba": "0.64.0", "numpy": "2.4.3", "platform": "Windows", "python": "3.14.2", "source_sha256": "46dcb6d93d6cb5c42d6a6bf787246ecb45f7a4cf98d8a4c86f53737a794c0b57", "weights_sha256": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6"}
+{"actual": -443, "case": "qsearch_stalemate_cold", "expected": 0, "passed": false}
+{"actual": -443, "case": "qsearch_stalemate_warm", "expected": 0, "passed": false}
+{"actual": -443, "case": "qsearch_stalemate_stand_pat_cutoff", "expected": 0, "passed": false}
+{"actual": -443, "case": "negamax_stalemate_reverse_futility", "expected": 0, "passed": false}
+{"actual": -850, "case": "negamax_stalemate_null_move", "expected": 0, "passed": false}
+{"actual": -29999, "case": "qsearch_mate", "expected": -29999, "passed": true}
+{"actual": 0, "case": "qsearch_mate_at_rule50", "expected": -29999, "passed": false}
+{"actual": -29999, "case": "negamax_mate_at_rule50", "expected": -29999, "passed": true}
+{"actual": -443, "case": "qsearch_stalemate_at_ply_cap", "expected": 0, "passed": false}
+{"actual": -464, "case": "negamax_mate_at_ply_cap", "expected": -29880, "passed": false}
+{"actual": 0, "case": "qsearch_legal_evasion", "expected": "outside mate range", "passed": true}
+{"actual": 0, "case": "qsearch_rule50_with_legal_evasion", "expected": 0, "passed": true}
+{"actual": -704, "case": "qsearch_quiet_nonterminal", "expected": "negative, outside mate range", "passed": true}
+{"actual": ["g6g7", 29999], "case": "parent_prefers_mate_to_stalemate_at_rule50", "expected": ["g6g7", 29999], "passed": true}

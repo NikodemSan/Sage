@@ -1,0 +1,24 @@
+--- a/sage_epyc/zsearch.py
++++ b/sage_epyc/zsearch.py
+@@ -441 +441,6 @@
+-        fr=st[ST_KSQ_W] if side==WHITE else st[ST_KSQ_B]
++        fr = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
++        king = bd[fr]
++        # For a king step, attack detection reads outward from the destination.
++        # Vacate the old square to expose x-rays. Its target piece never enters
++        # that scan, so there is no need to update history or Zobrist state.
++        bd[fr] = EMPTY
+@@ -443,5 +448,6 @@
+-            to=fr+K_OFF[k]; victim=bd[to]
+-            if victim<0 or PIECE_COLOR[victim]==side or victim==WK or victim==BK: continue
+-            m=fr|(to<<7)|(F_CAPTURE if victim else 0)
+-            if make_move(bd,st,undo,hs,m):
+-                unmake_move(bd,st,undo,m)
++            to = fr + K_OFF[k]
++            victim = bd[to]
++            if victim < 0 or PIECE_COLOR[victim] == side or victim == WK or victim == BK:
++                continue
++            if not attacked(bd, to, side ^ 1):
++                bd[fr] = king
+@@ -448,0 +455 @@
++        bd[fr] = king

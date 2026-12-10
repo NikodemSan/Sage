@@ -454,6 +454,34 @@ def has_legal_move(bd, st, undo, hs, buf):
             return True
     return False
 
+# A square off every king ray cannot be shielding the king from a slider.
+# Some deltas also represent unaligned squares; those use the full legality check.
+KING_RAY_DELTAS = np.zeros(78, dtype=np.bool_)
+for _step in (1, 9, 10, 11):
+    for _distance in range(1, 8):
+        KING_RAY_DELTAS[_step * _distance] = True
+
+
+@fixed((int8[::1], int32[::1], int32[:, ::1], int64[::1], int32[::1]))
+def quiet_has_legal_move(bd, st, undo, hs, buf):
+    # Prove a legal move cheaply when the king is not in check.
+    if FAST_LEGAL:
+        side = st[ST_SIDE]
+        king = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
+        pawn = WP if side == WHITE else BP
+        step = 10 if side == WHITE else -10
+        rank = 31 if side == WHITE else 81
+        # Try ordinary pawn pushes on the first two pawn ranks. A push from
+        # off a king ray cannot expose check. Unproved cases use the full test.
+        for i in range(2):
+            for j in range(8):
+                fr = rank + j
+                if bd[fr] == pawn and bd[fr + step] == EMPTY and not KING_RAY_DELTAS[abs(fr - king)]:
+                    return True
+            rank += step
+    return has_legal_move(bd, st, undo, hs, buf)
+
+
 @fixed((int8[::1], int32[:, :, ::1], int64, int16[:, ::1]))
 def common_dead_material(bd,acc,ply,w1):
     # Cheap gate from the unchanged evaluator's incremental piece count.
@@ -496,14 +524,18 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
         return 0
     if ply > sinfo[SI_SELDEPTH]:
         sinfo[SI_SELDEPTH] = ply
-    if ply >= 120:
-        return evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
-    if st[ST_HALF] >= 100:
-        return 0
     pv_node = beta - alpha > 1
     side = st[ST_SIDE]
     ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
     incheck = attacked(bd, ksq, side ^ 1)
+    if st[ST_HALF] >= 100:
+        if incheck and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
+            return -MATE + ply
+        return 0
+    if ply >= 120:
+        if not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
+            return -MATE + ply if incheck else 0
+        return evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
 
     key = hs[st[ST_HISTLEN] + ply]
     idx = key & TT_MASK
@@ -539,6 +571,10 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
         if tt_hit and ((tt_flag == TT_LOWER and tt_score > stand) or (tt_flag == TT_UPPER and tt_score < stand) or tt_flag == TT_EXACT):
             stand = tt_score
         if stand >= beta:
+            # Real TT entries already proved a legal move. With no entry, stand pat
+            # must not score or cache a stalemate as if it were a quiet position.
+            if tt_flag == 0 and not quiet_has_legal_move(bd, st, undo, hs, mv):
+                return 0
             if not tt_hit:
                 tt_store(tt, key, 0, stand, 0, TT_LOWER, ply, sinfo[SI_GEN], raw)
             return stand
@@ -600,8 +636,13 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
                 alpha = score
                 if alpha >= beta:
                     break
-    if incheck and legal == 0:
-        return -MATE + ply
+    if legal == 0:
+        if incheck:
+            return -MATE + ply
+        # Captures may all be pruned or illegal. Only check quiet legality
+        # here if the tactical loop and the TT have not already proved it.
+        if tt_flag == 0 and not quiet_has_legal_move(bd, st, undo, hs, mv):
+            return 0
     flag = TT_LOWER if best >= beta else TT_UPPER
     tt_store(tt, key, best_move, best, 0, flag, ply, sinfo[SI_GEN], raw)
     return best
@@ -623,13 +664,16 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
     excluded = ss[row, SS_EXCL]
 
     side = st[ST_SIDE]
+    ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
+    incheck = attacked(bd, ksq, side ^ 1)
     if not is_root:
         if st[ST_HALF] >= 100 or is_repetition(hs, hl, ply, st[ST_HALF]):
-            k = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
-            if attacked(bd, k, side ^ 1) and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
+            if incheck and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
                 return -MATE + ply
             return 0
         if ply >= 120:
+            if not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
+                return -MATE + ply if incheck else 0
             return evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
         # mate distance pruning
         a = -MATE + ply
@@ -641,8 +685,6 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
         if alpha >= beta:
             return alpha
 
-    ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
-    incheck = attacked(bd, ksq, side ^ 1)
     if incheck:
         depth += 1
     # Runtime booleans (not literals): numba would otherwise specialise the recursive call
@@ -717,10 +759,14 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
     do_null = False
     if not pv_node and not incheck and excluded == 0:
         # reverse futility pruning
-        if depth <= RFP_DEPTH and static_eval - (RFP_MARGIN * depth - (RFP_IMPROVING if improving else 0)) >= beta and static_eval < MATE_BOUND:
+        reverse_futility = (depth <= RFP_DEPTH and static_eval < MATE_BOUND
+                            and static_eval - (RFP_MARGIN * depth - (RFP_IMPROVING if improving else 0)) >= beta)
+        do_null = (not reverse_futility and can_null and depth >= 3 and static_eval >= beta
+                   and ss[row, SS_EVAL] >= beta - 20 * depth + 180 and has_non_pawn(bd, side))
+        if (reverse_futility or do_null) and tt_flag == 0 and not quiet_has_legal_move(bd, st, undo, hs, mvbuf[ply]):
+            return -sinfo[SI_CONTEMPT] if side == sinfo[SI_ROOT_SIDE] else sinfo[SI_CONTEMPT]
+        if reverse_futility:
             return static_eval
-        do_null = (can_null and depth >= 3 and static_eval >= beta and ss[row, SS_EVAL] >= beta - 20 * depth + 180
-                   and has_non_pawn(bd, side))
     null_depth = depth
 
     # internal iterative reduction: no hash move on a deep node -> reduce

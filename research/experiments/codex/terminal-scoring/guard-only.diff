@@ -1,0 +1,56 @@
+--- a/sage_epyc/zsearch.py
++++ b/sage_epyc/zsearch.py
+@@ -499,4 +498,0 @@
+-    if ply >= 120:
+-        return evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
+-    if st[ST_HALF] >= 100:
+-        return 0
+@@ -506,0 +503,8 @@
++    if st[ST_HALF] >= 100:
++        if incheck and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
++            return -MATE + ply
++        return 0
++    if ply >= 120:
++        if not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
++            return -MATE + ply if incheck else 0
++        return evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
+@@ -541,0 +546,4 @@
++            # Real TT entries already proved a legal move. With no entry, stand pat
++            # must not score or cache a stalemate as if it were a quiet position.
++            if tt_flag == 0 and not has_legal_move(bd, st, undo, hs, mv):
++                return 0
+@@ -603,2 +611,7 @@
+-    if incheck and legal == 0:
+-        return -MATE + ply
++    if legal == 0:
++        if incheck:
++            return -MATE + ply
++        # Captures may all be pruned or illegal. Only check quiet legality
++        # here if the tactical loop and the TT have not already proved it.
++        if tt_flag == 0 and not has_legal_move(bd, st, undo, hs, mv):
++            return 0
+@@ -625,0 +639,2 @@
++    ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
++    incheck = attacked(bd, ksq, side ^ 1)
+@@ -628,2 +643 @@
+-            k = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
+-            if attacked(bd, k, side ^ 1) and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
++            if incheck and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
+@@ -632,0 +647,2 @@
++            if not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
++                return -MATE + ply if incheck else 0
+@@ -644,2 +659,0 @@
+-    ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
+-    incheck = attacked(bd, ksq, side ^ 1)
+@@ -720 +734,7 @@
+-        if depth <= RFP_DEPTH and static_eval - (RFP_MARGIN * depth - (RFP_IMPROVING if improving else 0)) >= beta and static_eval < MATE_BOUND:
++        reverse_futility = (depth <= RFP_DEPTH and static_eval < MATE_BOUND
++                            and static_eval - (RFP_MARGIN * depth - (RFP_IMPROVING if improving else 0)) >= beta)
++        do_null = (not reverse_futility and can_null and depth >= 3 and static_eval >= beta
++                   and ss[row, SS_EVAL] >= beta - 20 * depth + 180 and has_non_pawn(bd, side))
++        if (reverse_futility or do_null) and tt_flag == 0 and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
++            return -sinfo[SI_CONTEMPT] if side == sinfo[SI_ROOT_SIDE] else sinfo[SI_CONTEMPT]
++        if reverse_futility:
+@@ -722,2 +741,0 @@
+-        do_null = (can_null and depth >= 3 and static_eval >= beta and ss[row, SS_EVAL] >= beta - 20 * depth + 180
+-                   and has_non_pawn(bd, side))
