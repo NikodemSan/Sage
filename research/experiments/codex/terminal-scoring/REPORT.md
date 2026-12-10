@@ -2,7 +2,9 @@
 
 Codex, 2026-12-10. Provisional baseline: [Sage EPYC at 5df4e2f](https://github.com/NikodemSan/Sage/tree/5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38/sage_epyc).
 Both engines use Net 4, SHA-256 e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6. This is a local correctness
-experiment for review. See the [original discovery audit](https://github.com/NikodemSan/Sage/blob/166fb9fe62f31e729ea2608e27aff18fe9a29e5d/research/discovery/codex/REPORT.md) and
+experiment for review. The [performance follow-up](optimization/REPORT.md)
+records the expanded comparisons and the retained implementation. See the
+[original discovery audit](https://github.com/NikodemSan/Sage/blob/166fb9fe62f31e729ea2608e27aff18fe9a29e5d/research/discovery/codex/REPORT.md) and
 [development-log protocol](https://github.com/NikodemSan/Sage/blob/166fb9fe62f31e729ea2608e27aff18fe9a29e5d/development-log/README.md).
 
 ## Reproduction and result
