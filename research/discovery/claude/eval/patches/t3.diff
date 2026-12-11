@@ -1,0 +1,57 @@
+--- a/zeval.py
++++ b/zeval.py
+@@ -95,12 +95,19 @@
+     # Called before make: only record O(1) metadata, no H-wide neural update.
+     h=w1.shape[1]; child=ply+1; nb=(w1.shape[0]-1)//768
+     fr=m&M_FROM; to=(m&M_TO)>>7; p=bd[fr]; promo=(m&M_PROMO)>>14
++    if m&F_EP: st[8]+=1
++    if m&F_CASTLE: st[9]+=1
++    if promo: st[10]+=1
++    if promo and bd[to]!=0: st[11]+=1
++    if promo and promo!=5: st[12]+=1
+     for side in range(2):
+         acc[child,side,h]=0; acc[child,side,h+2]=0; acc[child,side,h+3]=0
+         bucket=acc[ply,side,h+1]
+         if (p==6 and side==0) or (p==12 and side==1):
+             sq=SQ64[to] if side==0 else SQ64[to]^56
+-            newbucket=region(sq,nb); acc[child,side,h+2]=int(newbucket!=bucket); bucket=newbucket
++            newbucket=region(sq,nb); acc[child,side,h+2]=int(newbucket!=bucket)
++            if newbucket!=bucket: st[13]+=1
++            bucket=newbucket
+         acc[child,side,h+1]=bucket
+     for k in range(12,16): acc[child,0,h+k]=acc[ply,0,h+k]
+     acc[child,1,h+12]=acc[ply,1,h+12]; acc[child,1,h+13]=acc[ply,1,h+13]
+@@ -197,6 +204,19 @@
+ def evaluate(bd,st,mode,tbl_mg,tbl_eg,acc,ply,w1,w2,b2):
+     h=w1.shape[1]
+     ensure(bd,acc,ply,0,w1); ensure(bd,acc,ply,1,w1)
++    fresh=np.zeros((1,2,h+16),np.int32)
++    nn_refresh(bd,fresh,0,w1,w1[0])
++    st[14]+=1
++    bad=0
++    for sd in range(2):
++        for k in range(h):
++            if fresh[0,sd,k]!=acc[ply,sd,k]: bad|=1
++        if fresh[0,sd,h+1]!=acc[ply,sd,h+1]: bad|=2
++    for k in range(12,16):
++        if fresh[0,0,h+k]!=acc[ply,0,h+k]: bad|=4
++    for k in range(12,14):
++        if fresh[0,1,h+k]!=acc[ply,1,h+k]: bad|=8
++    if bad: st[15]+=1
+     count=acc[ply,0,h+15]; phase=min(24,acc[ply,0,h+14])
+     base=(acc[ply,0,h+12]*phase+acc[ply,0,h+13]*(24-phase))//24
+     side=st[ST_SIDE]
+--- a/zsearch.py
++++ b/zsearch.py
+@@ -229,6 +229,11 @@
+     # Cheap gate from the unchanged evaluator's incremental piece count.
+     # Recognize K/K, K+minor/K and same-colour bishop-only four-man positions.
+     count=acc[ply,0,w1.shape[1]+15]
++    tc=0
++    for i in range(64):
++        if bd[SQ120[i]]>0: tc+=1
++    if tc!=count:
++        raise ValueError('piece count metadata mismatch')
+     if count>4: return False
+     minors=0; knights=0; colour=-1
+     for i in range(64):

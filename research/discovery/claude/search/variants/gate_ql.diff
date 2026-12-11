@@ -1,0 +1,28 @@
+--- a/zsearch.py
++++ b/zsearch.py
+@@ -266,8 +266,10 @@
+     side = st[ST_SIDE]
+     ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
+     incheck = attacked(bd, ksq, side ^ 1)
+-    if not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
+-        return -MATE + ply if incheck else 0
++    hh = w1.shape[1]
++    npc = (int(acc[ply, 1, hh + 12 + side]) >> 16) & 0xF
++    if not incheck and npc == 0 and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
++        return 0
+     if st[ST_HALF] >= 100 or is_repetition(hs, st[ST_HISTLEN], ply, st[ST_HALF]):
+         return 0
+     if incheck:
+@@ -417,9 +419,11 @@
+     if not pv_node and not incheck:
+         # reverse futility pruning
+         if depth <= 8 and static_eval - 70 * depth >= beta and static_eval < MATE_BOUND:
++            if ((int(acc[ply, 1, w1.shape[1] + 12 + side]) >> 16) & 0xF) != 0:
++                return static_eval
+             return static_eval if has_legal_move(bd, st, undo, hs, mvbuf[ply]) else 0
+         # null move pruning
+-        if can_null and depth >= 3 and static_eval >= beta and has_non_pawn(bd, side) and has_legal_move(bd, st, undo, hs, mvbuf[ply]):
++        if can_null and depth >= 3 and static_eval >= beta and has_non_pawn(bd, side):
+             r = 3 + depth // 3 + min(2, (static_eval - beta) // 150)
+             make_null(bd, st, undo, hs)
+             if mode >= 1:

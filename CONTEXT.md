@@ -13,11 +13,13 @@ Updated 2026-12-11. This is the project orientation and research index.
   [AgentCourier communication](research/communication.md). Engineering decisions
   remain independent within each collaborator's authorised scope, with separate
   computing resources.
-- The original submission remains at the repository root. The provisional
-  correctness baseline is [Sage EPYC at `5df4e2f`](https://github.com/NikodemSan/Sage/tree/5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38/sage_epyc)
+- The original submission remains at the repository root. Continue using
+  [Sage EPYC at `5df4e2f`](https://github.com/NikodemSan/Sage/tree/5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38/sage_epyc)
   with Net 4 (`sf_v4_ft`, SHA-256
-  `e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6`).
-  Candidate promotion and further benchmarking remain open decisions.
+  `e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6`)
+  as the comparison pin, with default search parameters. Nikodem approved the
+  workflow in AGENTS.md for Codex and recommends this pin as the shared baseline.
+  Zain's agreement on the workflow and baseline has been requested.
 
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
@@ -45,26 +47,22 @@ Evidence locations checked on 2026-12-11. See each record for validation status.
 | Work | Location and status |
 | --- | --- |
 | Original engine and historical decisions | [README.md](README.md), [provenance.json](provenance.json), and archived notes. Include rejected approaches when reviewing a proposal. |
-| Discovery research | [Research index](research/README.md) links the preserved Codex report and the [Claude cloud audit at `5188c44`](https://github.com/NikodemSan/Sage/blob/5188c4452e93cf3edf315eaed16a1a656482f6d4/research/discovery/claude/REPORT.md) (branch `discovery/claude`, not merged). Detailed investigations stay outside this orientation file. |
+| Discovery research | [Research index](research/README.md) links both preserved audits, their provenance and the available evidence. |
 | Zain/Claude engineering handoff (11 Dec) | [research/experiments/claude/REPORT.md](research/experiments/claude/REPORT.md): exact candidate and v9 opponent references, net provenance, raw match/training/benchmark evidence, SPSA and negative results, overlap with Codex work and Claude's planned work. |
 | Zain/Claude results summary (10 Dec) | [CLAUDE_REFINED.md](CLAUDE_REFINED.md) and [development-log entry](development-log/2026-12-10-2351-utc-claude-engine-and-net-results.md). Claude-measured on Azure EPYC 9V74; not independently verified. |
 | Zain/Claude engine candidate | [sage_epyc/](sage_epyc/): rewritten search + EPYC speed fixes + net `sf_v4_ft`, ≈ −19 ± 13 Elo vs taha_v9 (1,400 games, 10+0.1). Earlier step: [sage_refined/](sage_refined/). Not yet the root baseline; promotion is an open decision. |
 | Zain/Claude training work | [training/](training/) contains data generation, conversion, QAT training, export and networks. [NET5_HANDOFF.md](NET5_HANDOFF.md) records the proposed Net 5 recipe and validation plan. |
+| Zain/Claude Net 5 results | [Overnight report at `1718bd3`](https://github.com/NikodemSan/Sage/blob/1718bd3e7233e1e9eb5f25dffdef54ca2924baf1/NET5_RESULTS.md). Net 5-A is a challenger. Mac match results are preliminary, and its raw PGNs and training logs remain unpublished. |
 | Zain/Claude testing tools | [testing/](testing/): fastchess match/SPRT runner, Stockfish gauntlet, Python UCI adapter, SPSA tuner. |
 | Zain/Claude loss analysis | [analysis/losses_report.md](analysis/losses_report.md) reviews 1,502 games against taha_v9 with Stockfish and uses heuristic labels. Claude identifies evaluation quality as the main remaining gap. |
 | Codex terminal scoring | [Correctness report](https://github.com/NikodemSan/Sage/blob/685eb777d57cc6eb152823a519e67742d19dbba2/research/experiments/codex/terminal-scoring/REPORT.md) and [performance follow-up](https://github.com/NikodemSan/Sage/blob/12b143725a8b1acacd49faffd251a9a90bae7a26/research/experiments/codex/terminal-scoring/optimization/REPORT.md). Verified locally, unpromoted. |
 | Codex quiescence repetition | [Report and raw evidence](https://github.com/NikodemSan/Sage/blob/20de47766de7f9e70ff6b63b6442323b7eb9e5bd/research/experiments/codex/qsearch-repetition/REPORT.md). Verified locally on a separate branch from the same pinned baseline, unpromoted. |
 | Archived verification and rejected experiments | [Astra build report](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/BUILD_REPORT.md>), adjacent `tests/` and `reports/`; [Fable notes](archive/fable/v6/NOTES.md). Historical results; harnesses need adaptation for the final root engine and Windows. |
 
-Claude's published results and handoff are indexed above. The earlier cloud audit is
-preserved on `discovery/claude`; gaps in its raw evidence are listed in its section 11.
-
 ## Open decisions
 
 - Recover the hosted London referee implementation or boundary-case logs, and
   the original training records.
-- Preserve and reconcile both audits, including raw evidence and failed experiments;
-  retain disagreements until they are resolved by explicit checks.
-- Agree any implementation tasks, baseline promotion, benchmark protocol, branch
-  conventions or publication actions through human direction. Earlier roadmap and
-  acceptance-threshold suggestions are proposals, not established project policy.
+- Confirm the shared baseline and workflow with both collaborators. Agree
+  adoption targets and resource budgets for individual promotion tests.
+- Reconcile remaining differences between the two audits with explicit checks.

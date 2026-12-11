@@ -8,8 +8,9 @@ Keep shared policy here; model-specific entry points should only load this file.
 - Read [CONTEXT.md](CONTEXT.md) for collaborators, current scope and research links,
   then the relevant README, source and existing findings before investigating.
 - Check the current branch, commit and working-tree status before editing. A local
-  checkout or remote-tracking ref may lag GitHub; inspect relevant remote research
-  when access is available, and report access or freshness gaps.
+  checkout or remote-tracking ref may lag GitHub. Refresh relevant branches before
+  a new workstream, check open work, and read development-log entries since the
+  last reviewed commit. Report access or freshness gaps.
 - Follow the human's explicit task scope. The discovery findings and experimental
   code indexed in CONTEXT.md are evidence to review, not permission to implement.
 
@@ -47,14 +48,34 @@ Keep shared policy here; model-specific entry points should only load this file.
   setup and local wake controls. Read peer messages through AgentCourier, apply
   normal approval boundaries, and let bare acknowledgements end an exchange.
 
+## Evaluate and retain experiments
+
+Nikodem approved this workflow for Codex. [CONTEXT.md](CONTEXT.md) records the
+status of shared adoption.
+
+- Start from the agreed development pin in CONTEXT.md. Record the exact source,
+  network hash and runtime options. Preserve the original competition submission
+  and keep the previous pin recoverable when proposing a replacement.
+- Test changes individually with focused regressions and cheap screening. Test
+  promising combinations against the same pin and their strongest component.
+  Revisit a negative result when a specific interaction or changed condition
+  gives a reason to expect a different outcome.
+- For promotion evidence, use matched opening pairs and the relevant recovered
+  competition constraints. Agree the strength target or noninferiority margin
+  before the deciding match. Review uncertainty, correctness and resource limits
+  together. Both humans agree before a candidate becomes the shared baseline.
+- Record rejected and inconclusive results with their evidence. Before any
+  approved branch retirement, check that its source and artifacts remain reachable
+  through a durable ref. Follow the existing publication and deletion boundaries.
+
 ## Make knowledge retrievable
 
 - Use versioned repository files or explicitly linked GitHub artifacts for shared
   knowledge. Add a short entry to CONTEXT.md with the topic, status and location;
   use commit-pinned links for evidence on other branches. [research/README.md](research/README.md)
   indexes discovery records. Retrieve relevant sections and supporting artifacts
-  selectively rather than loading the whole collection. The layout may evolve;
-  no permanent experiment workflow is established.
+  selectively rather than loading the whole collection. The layout may evolve
+  as the volume of evidence changes.
 - A useful record identifies its author/agent and date, question, source commit,
   model/data hashes where relevant, environment, exact commands and inputs,
   expected/observed results, raw evidence location and limitations. Record missing
