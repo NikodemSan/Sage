@@ -1,0 +1,1160 @@
+{
+  "d12": {
+    "comparisons": {
+      "exact_tag_over_untagged": {
+        "cpu_ns": {
+          "geometric_mean": 0.9781489863806075,
+          "maximum": 1.032,
+          "minimum": 0.9508196721311475,
+          "ratios_by_cpu": {
+            "0": 0.9682539682539683,
+            "2": 0.9508196721311475,
+            "4": 0.9689922480620154,
+            "6": 0.9833333333333333,
+            "8": 0.967479674796748,
+            "10": 1.032
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 0.9856915096116388,
+          "maximum": 1.0193407949475655,
+          "minimum": 0.9638555324519554,
+          "ratios_by_cpu": {
+            "0": 0.9942492916225364,
+            "2": 0.970106138867808,
+            "4": 0.9638555324519554,
+            "6": 0.9899411555382753,
+            "8": 0.9776666962978013,
+            "10": 1.0193407949475655
+          }
+        },
+        "nodes": {
+          "geometric_mean": 0.9701421297866828,
+          "maximum": 0.9701421297866828,
+          "minimum": 0.9701421297866828,
+          "ratios_by_cpu": {
+            "0": 0.9701421297866828,
+            "2": 0.9701421297866828,
+            "4": 0.9701421297866828,
+            "6": 0.9701421297866828,
+            "8": 0.9701421297866828,
+            "10": 0.9701421297866828
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/cold": 1.0713425855282153,
+          "benko-gambit/drop/81/warm": 0.5834781528540289,
+          "benko-gambit/opening/19/cold": 0.7131172805455952,
+          "caro-kann-classical/drop/95/cold": 0.9604556379765071,
+          "caro-kann-classical/drop/95/warm": 0.9054492415284732,
+          "caro-kann-classical/opening/21/cold": 0.896185425462561,
+          "italian-evans/drop/25/cold": 0.890251321101369,
+          "italian-evans/drop/25/warm": 1.2551364427735687,
+          "italian-evans/opening/19/cold": 1.2019574491689395,
+          "kings-indian-fianchetto/drop/83/cold": 0.8155838183872369,
+          "kings-indian-fianchetto/drop/83/warm": 2.7538255475095843,
+          "kings-indian-fianchetto/opening/19/cold": 1.0927357088051233,
+          "petroff/drop/63/cold": 0.8877265806011765,
+          "petroff/drop/63/warm": 1.4603221852904604,
+          "petroff/opening/21/cold": 0.6929112691770645,
+          "qga/drop/65/cold": 0.9435833073876125,
+          "qga/drop/65/warm": 1.0155676971425673,
+          "qga/opening/19/cold": 0.8360262616632557,
+          "qgd-orthodox/drop/59/cold": 1.6087448902068864,
+          "qgd-orthodox/drop/59/warm": 0.4783494688922621,
+          "qgd-orthodox/opening/19/cold": 0.6736614468105966,
+          "scandinavian/drop/191/cold": 0.5935963117786209,
+          "scandinavian/drop/191/warm": 1.1419866884101828,
+          "scandinavian/opening/19/cold": 0.9917680640326159,
+          "sicilian-dragon/drop/53/cold": 0.7297699266842966,
+          "sicilian-dragon/drop/53/warm": 1.5593084329270623,
+          "sicilian-dragon/opening/21/cold": 1.4194206725697698,
+          "sicilian-taimanov/drop/59/cold": 0.8642432545843064,
+          "sicilian-taimanov/drop/59/warm": 1.6898390660854994,
+          "sicilian-taimanov/opening/19/cold": 1.1870188116417477
+        }
+      },
+      "pre_fade_over_exact_tag": {
+        "cpu_ns": {
+          "geometric_mean": 1.0522778513832969,
+          "maximum": 1.1092436974789917,
+          "minimum": 0.9767441860465116,
+          "ratios_by_cpu": {
+            "0": 1.0,
+            "2": 1.0775862068965518,
+            "4": 1.072,
+            "6": 1.0847457627118644,
+            "8": 1.1092436974789917,
+            "10": 0.9767441860465116
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 1.040181040838045,
+          "maximum": 1.0706925196901957,
+          "minimum": 0.995204294932538,
+          "ratios_by_cpu": {
+            "0": 1.009235510432908,
+            "2": 1.0630862336947067,
+            "4": 1.064082620992284,
+            "6": 1.0412145412070875,
+            "8": 1.0706925196901957,
+            "10": 0.995204294932538
+          }
+        },
+        "nodes": {
+          "geometric_mean": 1.0,
+          "maximum": 1.0,
+          "minimum": 1.0,
+          "ratios_by_cpu": {
+            "0": 1.0,
+            "2": 1.0,
+            "4": 1.0,
+            "6": 1.0,
+            "8": 1.0,
+            "10": 1.0
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/cold": 1.0070504973533247,
+          "benko-gambit/drop/81/warm": 1.0570793944975292,
+          "benko-gambit/opening/19/cold": 1.0030169380027831,
+          "caro-kann-classical/drop/95/cold": 1.0638403069349438,
+          "caro-kann-classical/drop/95/warm": 1.0640294076149681,
+          "caro-kann-classical/opening/21/cold": 1.0445273314209014,
+          "italian-evans/drop/25/cold": 1.0271900568383143,
+          "italian-evans/drop/25/warm": 1.0905108399841974,
+          "italian-evans/opening/19/cold": 1.034088297675709,
+          "kings-indian-fianchetto/drop/83/cold": 1.030637988304345,
+          "kings-indian-fianchetto/drop/83/warm": 1.0486732570914166,
+          "kings-indian-fianchetto/opening/19/cold": 1.0240626349050175,
+          "petroff/drop/63/cold": 1.119799293454642,
+          "petroff/drop/63/warm": 1.023586237603849,
+          "petroff/opening/21/cold": 1.0329590829005812,
+          "qga/drop/65/cold": 1.0597244848869254,
+          "qga/drop/65/warm": 1.062471931815784,
+          "qga/opening/19/cold": 1.055827727704246,
+          "qgd-orthodox/drop/59/cold": 1.0776225082139128,
+          "qgd-orthodox/drop/59/warm": 1.0320374705984425,
+          "qgd-orthodox/opening/19/cold": 1.0250450499247337,
+          "scandinavian/drop/191/cold": 1.0847058441005615,
+          "scandinavian/drop/191/warm": 1.0998983800584936,
+          "scandinavian/opening/19/cold": 1.0468313452565048,
+          "sicilian-dragon/drop/53/cold": 1.0731220403873025,
+          "sicilian-dragon/drop/53/warm": 1.0487112225293362,
+          "sicilian-dragon/opening/21/cold": 1.031992746194636,
+          "sicilian-taimanov/drop/59/cold": 1.0206293965788282,
+          "sicilian-taimanov/drop/59/warm": 1.0113040981826207,
+          "sicilian-taimanov/opening/19/cold": 1.039848048145827
+        }
+      },
+      "pre_fade_over_untagged": {
+        "cpu_ns": {
+          "geometric_mean": 1.0292845137213356,
+          "maximum": 1.0731707317073171,
+          "minimum": 0.9682539682539683,
+          "ratios_by_cpu": {
+            "0": 0.9682539682539683,
+            "2": 1.0245901639344261,
+            "4": 1.0387596899224807,
+            "6": 1.0666666666666667,
+            "8": 1.0731707317073171,
+            "10": 1.008
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 1.0252976204130582,
+          "maximum": 1.0467804184762823,
+          "minimum": 1.0034316913282277,
+          "ratios_by_cpu": {
+            "0": 1.0034316913282277,
+            "2": 1.0313064814530921,
+            "4": 1.0256219212293902,
+            "6": 1.0307411260857993,
+            "8": 1.0467804184762823,
+            "10": 1.0144523371317646
+          }
+        },
+        "nodes": {
+          "geometric_mean": 0.9701421297866828,
+          "maximum": 0.9701421297866828,
+          "minimum": 0.9701421297866828,
+          "ratios_by_cpu": {
+            "0": 0.9701421297866828,
+            "2": 0.9701421297866828,
+            "4": 0.9701421297866828,
+            "6": 0.9701421297866828,
+            "8": 0.9701421297866828,
+            "10": 0.9701421297866828
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/cold": 1.0897036884506153,
+          "benko-gambit/drop/81/warm": 0.6059062231771952,
+          "benko-gambit/opening/19/cold": 0.7109702223022704,
+          "caro-kann-classical/drop/95/cold": 0.9810858216931134,
+          "caro-kann-classical/drop/95/warm": 0.9469384589606068,
+          "caro-kann-classical/opening/21/cold": 0.9178516062416959,
+          "italian-evans/drop/25/cold": 0.8791478576271545,
+          "italian-evans/drop/25/warm": 1.378790950858813,
+          "italian-evans/opening/19/cold": 1.267507035245837,
+          "kings-indian-fianchetto/drop/83/cold": 0.8743818100757133,
+          "kings-indian-fianchetto/drop/83/warm": 2.94911012977619,
+          "kings-indian-fianchetto/opening/19/cold": 1.0798448349989556,
+          "petroff/drop/63/cold": 0.9601616719506132,
+          "petroff/drop/63/warm": 1.5081512159380965,
+          "petroff/opening/21/cold": 0.7043790442755493,
+          "qga/drop/65/cold": 0.9845882547799929,
+          "qga/drop/65/warm": 1.0773423218622762,
+          "qga/opening/19/cold": 0.8911516171542624,
+          "qgd-orthodox/drop/59/cold": 1.693920629642141,
+          "qgd-orthodox/drop/59/warm": 0.48422442814108124,
+          "qgd-orthodox/opening/19/cold": 0.7071600415078803,
+          "scandinavian/drop/191/cold": 0.7069823235049362,
+          "scandinavian/drop/191/warm": 1.2291327054865588,
+          "scandinavian/opening/19/cold": 1.0602317522071751,
+          "sicilian-dragon/drop/53/cold": 0.7827149410676164,
+          "sicilian-dragon/drop/53/warm": 1.5948551642582132,
+          "sicilian-dragon/opening/21/cold": 1.4737764973424707,
+          "sicilian-taimanov/drop/59/cold": 0.9069361656790229,
+          "sicilian-taimanov/drop/59/warm": 1.7090452706269126,
+          "sicilian-taimanov/opening/19/cold": 1.2477027043388265
+        }
+      }
+    },
+    "median_target_seconds": {
+      "exact_tag": 1.9189658,
+      "pre_fade": 1.98096895,
+      "untagged": 1.9475114
+    },
+    "totals_by_cpu": {
+      "exact_tag": {
+        "0": {
+          "cpu_ns": 1906250000,
+          "elapsed_ns": 1962631100,
+          "nodes": 1306926
+        },
+        "2": {
+          "cpu_ns": 1812500000,
+          "elapsed_ns": 1863612600,
+          "nodes": 1306926
+        },
+        "4": {
+          "cpu_ns": 1953125000,
+          "elapsed_ns": 1939555500,
+          "nodes": 1306926
+        },
+        "6": {
+          "cpu_ns": 1843750000,
+          "elapsed_ns": 1898376100,
+          "nodes": 1306926
+        },
+        "8": {
+          "cpu_ns": 1859375000,
+          "elapsed_ns": 1847696200,
+          "nodes": 1306926
+        },
+        "10": {
+          "cpu_ns": 2015625000,
+          "elapsed_ns": 2015845400,
+          "nodes": 1306926
+        }
+      },
+      "pre_fade": {
+        "0": {
+          "cpu_ns": 1906250000,
+          "elapsed_ns": 1980757000,
+          "nodes": 1306926
+        },
+        "2": {
+          "cpu_ns": 1953125000,
+          "elapsed_ns": 1981180900,
+          "nodes": 1306926
+        },
+        "4": {
+          "cpu_ns": 2093750000,
+          "elapsed_ns": 2063847300,
+          "nodes": 1306926
+        },
+        "6": {
+          "cpu_ns": 2000000000,
+          "elapsed_ns": 1976616800,
+          "nodes": 1306926
+        },
+        "8": {
+          "cpu_ns": 2062500000,
+          "elapsed_ns": 1978314500,
+          "nodes": 1306926
+        },
+        "10": {
+          "cpu_ns": 1968750000,
+          "elapsed_ns": 2006178000,
+          "nodes": 1306926
+        }
+      },
+      "untagged": {
+        "0": {
+          "cpu_ns": 1968750000,
+          "elapsed_ns": 1973982900,
+          "nodes": 1347149
+        },
+        "2": {
+          "cpu_ns": 1906250000,
+          "elapsed_ns": 1921039900,
+          "nodes": 1347149
+        },
+        "4": {
+          "cpu_ns": 2015625000,
+          "elapsed_ns": 2012288600,
+          "nodes": 1347149
+        },
+        "6": {
+          "cpu_ns": 1875000000,
+          "elapsed_ns": 1917665600,
+          "nodes": 1347149
+        },
+        "8": {
+          "cpu_ns": 1921875000,
+          "elapsed_ns": 1889904000,
+          "nodes": 1347149
+        },
+        "10": {
+          "cpu_ns": 1953125000,
+          "elapsed_ns": 1977597100,
+          "nodes": 1347149
+        }
+      }
+    }
+  },
+  "d12_cold": {
+    "comparisons": {
+      "exact_tag_over_untagged": {
+        "cpu_ns": {
+          "geometric_mean": 0.9327576410237615,
+          "maximum": 1.0,
+          "minimum": 0.9042553191489362,
+          "ratios_by_cpu": {
+            "0": 0.9230769230769231,
+            "2": 0.9204545454545454,
+            "4": 0.9042553191489362,
+            "6": 0.9418604651162791,
+            "8": 0.9101123595505618,
+            "10": 1.0
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 0.9461592485868277,
+          "maximum": 0.978103318640643,
+          "minimum": 0.918487851531358,
+          "ratios_by_cpu": {
+            "0": 0.9726333754523988,
+            "2": 0.9282958178990397,
+            "4": 0.918487851531358,
+            "6": 0.9435799831660132,
+            "8": 0.9373742156190837,
+            "10": 0.978103318640643
+          }
+        },
+        "nodes": {
+          "geometric_mean": 0.9285790142223518,
+          "maximum": 0.9285790142223518,
+          "minimum": 0.9285790142223518,
+          "ratios_by_cpu": {
+            "0": 0.9285790142223518,
+            "2": 0.9285790142223518,
+            "4": 0.9285790142223518,
+            "6": 0.9285790142223518,
+            "8": 0.9285790142223518,
+            "10": 0.9285790142223518
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/cold": 1.0713425855282153,
+          "benko-gambit/opening/19/cold": 0.7131172805455952,
+          "caro-kann-classical/drop/95/cold": 0.9604556379765071,
+          "caro-kann-classical/opening/21/cold": 0.896185425462561,
+          "italian-evans/drop/25/cold": 0.890251321101369,
+          "italian-evans/opening/19/cold": 1.2019574491689395,
+          "kings-indian-fianchetto/drop/83/cold": 0.8155838183872369,
+          "kings-indian-fianchetto/opening/19/cold": 1.0927357088051233,
+          "petroff/drop/63/cold": 0.8877265806011765,
+          "petroff/opening/21/cold": 0.6929112691770645,
+          "qga/drop/65/cold": 0.9435833073876125,
+          "qga/opening/19/cold": 0.8360262616632557,
+          "qgd-orthodox/drop/59/cold": 1.6087448902068864,
+          "qgd-orthodox/opening/19/cold": 0.6736614468105966,
+          "scandinavian/drop/191/cold": 0.5935963117786209,
+          "scandinavian/opening/19/cold": 0.9917680640326159,
+          "sicilian-dragon/drop/53/cold": 0.7297699266842966,
+          "sicilian-dragon/opening/21/cold": 1.4194206725697698,
+          "sicilian-taimanov/drop/59/cold": 0.8642432545843064,
+          "sicilian-taimanov/opening/19/cold": 1.1870188116417477
+        }
+      },
+      "pre_fade_over_exact_tag": {
+        "cpu_ns": {
+          "geometric_mean": 1.045931732268449,
+          "maximum": 1.1358024691358024,
+          "minimum": 0.9555555555555556,
+          "ratios_by_cpu": {
+            "0": 0.9880952380952381,
+            "2": 1.0493827160493827,
+            "4": 1.0588235294117647,
+            "6": 1.0987654320987654,
+            "8": 1.1358024691358024,
+            "10": 0.9555555555555556
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 1.0371073579241323,
+          "maximum": 1.0744681967364182,
+          "minimum": 0.987831499661869,
+          "ratios_by_cpu": {
+            "0": 1.0053703519187511,
+            "2": 1.0517234267311029,
+            "4": 1.0613406735228395,
+            "6": 1.044680352976805,
+            "8": 1.0744681967364182,
+            "10": 0.987831499661869
+          }
+        },
+        "nodes": {
+          "geometric_mean": 1.0,
+          "maximum": 1.0,
+          "minimum": 1.0,
+          "ratios_by_cpu": {
+            "0": 1.0,
+            "2": 1.0,
+            "4": 1.0,
+            "6": 1.0,
+            "8": 1.0,
+            "10": 1.0
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/cold": 1.0070504973533247,
+          "benko-gambit/opening/19/cold": 1.0030169380027831,
+          "caro-kann-classical/drop/95/cold": 1.0638403069349438,
+          "caro-kann-classical/opening/21/cold": 1.0445273314209014,
+          "italian-evans/drop/25/cold": 1.0271900568383143,
+          "italian-evans/opening/19/cold": 1.034088297675709,
+          "kings-indian-fianchetto/drop/83/cold": 1.030637988304345,
+          "kings-indian-fianchetto/opening/19/cold": 1.0240626349050175,
+          "petroff/drop/63/cold": 1.119799293454642,
+          "petroff/opening/21/cold": 1.0329590829005812,
+          "qga/drop/65/cold": 1.0597244848869254,
+          "qga/opening/19/cold": 1.055827727704246,
+          "qgd-orthodox/drop/59/cold": 1.0776225082139128,
+          "qgd-orthodox/opening/19/cold": 1.0250450499247337,
+          "scandinavian/drop/191/cold": 1.0847058441005615,
+          "scandinavian/opening/19/cold": 1.0468313452565048,
+          "sicilian-dragon/drop/53/cold": 1.0731220403873025,
+          "sicilian-dragon/opening/21/cold": 1.031992746194636,
+          "sicilian-taimanov/drop/59/cold": 1.0206293965788282,
+          "sicilian-taimanov/opening/19/cold": 1.039848048145827
+        }
+      },
+      "pre_fade_over_untagged": {
+        "cpu_ns": {
+          "geometric_mean": 0.9756008152626149,
+          "maximum": 1.0348837209302326,
+          "minimum": 0.9120879120879121,
+          "ratios_by_cpu": {
+            "0": 0.9120879120879121,
+            "2": 0.9659090909090909,
+            "4": 0.9574468085106383,
+            "6": 1.0348837209302326,
+            "8": 1.0337078651685394,
+            "10": 0.9555555555555556
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 0.9812687184773673,
+          "maximum": 1.0071787831234513,
+          "minimum": 0.9662012680770373,
+          "ratios_by_cpu": {
+            "0": 0.977856758966501,
+            "2": 0.9763104586209299,
+            "4": 0.9748285149668373,
+            "6": 0.9857394698757184,
+            "8": 1.0071787831234513,
+            "10": 0.9662012680770373
+          }
+        },
+        "nodes": {
+          "geometric_mean": 0.9285790142223518,
+          "maximum": 0.9285790142223518,
+          "minimum": 0.9285790142223518,
+          "ratios_by_cpu": {
+            "0": 0.9285790142223518,
+            "2": 0.9285790142223518,
+            "4": 0.9285790142223518,
+            "6": 0.9285790142223518,
+            "8": 0.9285790142223518,
+            "10": 0.9285790142223518
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/cold": 1.0897036884506153,
+          "benko-gambit/opening/19/cold": 0.7109702223022704,
+          "caro-kann-classical/drop/95/cold": 0.9810858216931134,
+          "caro-kann-classical/opening/21/cold": 0.9178516062416959,
+          "italian-evans/drop/25/cold": 0.8791478576271545,
+          "italian-evans/opening/19/cold": 1.267507035245837,
+          "kings-indian-fianchetto/drop/83/cold": 0.8743818100757133,
+          "kings-indian-fianchetto/opening/19/cold": 1.0798448349989556,
+          "petroff/drop/63/cold": 0.9601616719506132,
+          "petroff/opening/21/cold": 0.7043790442755493,
+          "qga/drop/65/cold": 0.9845882547799929,
+          "qga/opening/19/cold": 0.8911516171542624,
+          "qgd-orthodox/drop/59/cold": 1.693920629642141,
+          "qgd-orthodox/opening/19/cold": 0.7071600415078803,
+          "scandinavian/drop/191/cold": 0.7069823235049362,
+          "scandinavian/opening/19/cold": 1.0602317522071751,
+          "sicilian-dragon/drop/53/cold": 0.7827149410676164,
+          "sicilian-dragon/opening/21/cold": 1.4737764973424707,
+          "sicilian-taimanov/drop/59/cold": 0.9069361656790229,
+          "sicilian-taimanov/opening/19/cold": 1.2477027043388265
+        }
+      }
+    },
+    "median_target_seconds": {
+      "exact_tag": 1.32347965,
+      "pre_fade": 1.36799395,
+      "untagged": 1.3942692
+    },
+    "totals_by_cpu": {
+      "exact_tag": {
+        "0": {
+          "cpu_ns": 1312500000,
+          "elapsed_ns": 1360916400,
+          "nodes": 891863
+        },
+        "2": {
+          "cpu_ns": 1265625000,
+          "elapsed_ns": 1289709600,
+          "nodes": 891863
+        },
+        "4": {
+          "cpu_ns": 1328125000,
+          "elapsed_ns": 1337694800,
+          "nodes": 891863
+        },
+        "6": {
+          "cpu_ns": 1265625000,
+          "elapsed_ns": 1309264500,
+          "nodes": 891863
+        },
+        "8": {
+          "cpu_ns": 1265625000,
+          "elapsed_ns": 1267484700,
+          "nodes": 891863
+        },
+        "10": {
+          "cpu_ns": 1406250000,
+          "elapsed_ns": 1399605500,
+          "nodes": 891863
+        }
+      },
+      "pre_fade": {
+        "0": {
+          "cpu_ns": 1296875000,
+          "elapsed_ns": 1368225000,
+          "nodes": 891863
+        },
+        "2": {
+          "cpu_ns": 1328125000,
+          "elapsed_ns": 1356417800,
+          "nodes": 891863
+        },
+        "4": {
+          "cpu_ns": 1406250000,
+          "elapsed_ns": 1419749900,
+          "nodes": 891863
+        },
+        "6": {
+          "cpu_ns": 1390625000,
+          "elapsed_ns": 1367762900,
+          "nodes": 891863
+        },
+        "8": {
+          "cpu_ns": 1437500000,
+          "elapsed_ns": 1361872000,
+          "nodes": 891863
+        },
+        "10": {
+          "cpu_ns": 1343750000,
+          "elapsed_ns": 1382574400,
+          "nodes": 891863
+        }
+      },
+      "untagged": {
+        "0": {
+          "cpu_ns": 1421875000,
+          "elapsed_ns": 1399208000,
+          "nodes": 960460
+        },
+        "2": {
+          "cpu_ns": 1375000000,
+          "elapsed_ns": 1389330400,
+          "nodes": 960460
+        },
+        "4": {
+          "cpu_ns": 1468750000,
+          "elapsed_ns": 1456409900,
+          "nodes": 960460
+        },
+        "6": {
+          "cpu_ns": 1343750000,
+          "elapsed_ns": 1387550100,
+          "nodes": 960460
+        },
+        "8": {
+          "cpu_ns": 1390625000,
+          "elapsed_ns": 1352165100,
+          "nodes": 960460
+        },
+        "10": {
+          "cpu_ns": 1406250000,
+          "elapsed_ns": 1430938300,
+          "nodes": 960460
+        }
+      }
+    }
+  },
+  "d12_warm": {
+    "comparisons": {
+      "exact_tag_over_untagged": {
+        "cpu_ns": {
+          "geometric_mean": 1.0957717825600033,
+          "maximum": 1.1428571428571428,
+          "minimum": 1.0294117647058822,
+          "ratios_by_cpu": {
+            "0": 1.0857142857142856,
+            "2": 1.0294117647058822,
+            "4": 1.1428571428571428,
+            "6": 1.088235294117647,
+            "8": 1.1176470588235294,
+            "10": 1.1142857142857143
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 1.0874468656770155,
+          "maximum": 1.1272843316525774,
+          "minimum": 1.046870174741451,
+          "ratios_by_cpu": {
+            "0": 1.046870174741451,
+            "2": 1.0793544219164788,
+            "4": 1.0827194853841315,
+            "6": 1.1112891435922927,
+            "8": 1.0789836852048458,
+            "10": 1.1272843316525774
+          }
+        },
+        "nodes": {
+          "geometric_mean": 1.0733767963402114,
+          "maximum": 1.0733767963402114,
+          "minimum": 1.0733767963402114,
+          "ratios_by_cpu": {
+            "0": 1.0733767963402114,
+            "2": 1.0733767963402114,
+            "4": 1.0733767963402114,
+            "6": 1.0733767963402114,
+            "8": 1.0733767963402114,
+            "10": 1.0733767963402114
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/warm": 0.5834781528540289,
+          "caro-kann-classical/drop/95/warm": 0.9054492415284732,
+          "italian-evans/drop/25/warm": 1.2551364427735687,
+          "kings-indian-fianchetto/drop/83/warm": 2.7538255475095843,
+          "petroff/drop/63/warm": 1.4603221852904604,
+          "qga/drop/65/warm": 1.0155676971425673,
+          "qgd-orthodox/drop/59/warm": 0.4783494688922621,
+          "scandinavian/drop/191/warm": 1.1419866884101828,
+          "sicilian-dragon/drop/53/warm": 1.5593084329270623,
+          "sicilian-taimanov/drop/59/warm": 1.6898390660854994
+        }
+      },
+      "pre_fade_over_exact_tag": {
+        "cpu_ns": {
+          "geometric_mean": 1.0661051732350146,
+          "maximum": 1.1428571428571428,
+          "minimum": 1.0256410256410255,
+          "ratios_by_cpu": {
+            "0": 1.0263157894736843,
+            "2": 1.1428571428571428,
+            "4": 1.1,
+            "6": 1.054054054054054,
+            "8": 1.0526315789473684,
+            "10": 1.0256410256410255
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 1.0470687362318263,
+          "maximum": 1.0886214220870076,
+          "minimum": 1.011949404769149,
+          "ratios_by_cpu": {
+            "0": 1.0179774567581612,
+            "2": 1.0886214220870076,
+            "4": 1.0701768698305105,
+            "6": 1.0335119865234363,
+            "8": 1.0624444706800882,
+            "10": 1.011949404769149
+          }
+        },
+        "nodes": {
+          "geometric_mean": 1.0,
+          "maximum": 1.0,
+          "minimum": 1.0,
+          "ratios_by_cpu": {
+            "0": 1.0,
+            "2": 1.0,
+            "4": 1.0,
+            "6": 1.0,
+            "8": 1.0,
+            "10": 1.0
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/warm": 1.0570793944975292,
+          "caro-kann-classical/drop/95/warm": 1.0640294076149681,
+          "italian-evans/drop/25/warm": 1.0905108399841974,
+          "kings-indian-fianchetto/drop/83/warm": 1.0486732570914166,
+          "petroff/drop/63/warm": 1.023586237603849,
+          "qga/drop/65/warm": 1.062471931815784,
+          "qgd-orthodox/drop/59/warm": 1.0320374705984425,
+          "scandinavian/drop/191/warm": 1.0998983800584936,
+          "sicilian-dragon/drop/53/warm": 1.0487112225293362,
+          "sicilian-taimanov/drop/59/warm": 1.0113040981826207
+        }
+      },
+      "pre_fade_over_untagged": {
+        "cpu_ns": {
+          "geometric_mean": 1.1682079660721734,
+          "maximum": 1.2571428571428571,
+          "minimum": 1.1142857142857143,
+          "ratios_by_cpu": {
+            "0": 1.1142857142857143,
+            "2": 1.1764705882352942,
+            "4": 1.2571428571428571,
+            "6": 1.1470588235294117,
+            "8": 1.1764705882352942,
+            "10": 1.1428571428571428
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 1.138631615363693,
+          "maximum": 1.1750083457226173,
+          "minimum": 1.065690238039274,
+          "ratios_by_cpu": {
+            "0": 1.065690238039274,
+            "2": 1.1750083457226173,
+            "4": 1.158701349772891,
+            "6": 1.1485306503959987,
+            "8": 1.1463602502999133,
+            "10": 1.1407547084214138
+          }
+        },
+        "nodes": {
+          "geometric_mean": 1.0733767963402114,
+          "maximum": 1.0733767963402114,
+          "minimum": 1.0733767963402114,
+          "ratios_by_cpu": {
+            "0": 1.0733767963402114,
+            "2": 1.0733767963402114,
+            "4": 1.0733767963402114,
+            "6": 1.0733767963402114,
+            "8": 1.0733767963402114,
+            "10": 1.0733767963402114
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/warm": 0.6059062231771952,
+          "caro-kann-classical/drop/95/warm": 0.9469384589606068,
+          "italian-evans/drop/25/warm": 1.378790950858813,
+          "kings-indian-fianchetto/drop/83/warm": 2.94911012977619,
+          "petroff/drop/63/warm": 1.5081512159380965,
+          "qga/drop/65/warm": 1.0773423218622762,
+          "qgd-orthodox/drop/59/warm": 0.48422442814108124,
+          "scandinavian/drop/191/warm": 1.2291327054865588,
+          "sicilian-dragon/drop/53/warm": 1.5948551642582132,
+          "sicilian-taimanov/drop/59/warm": 1.7090452706269126
+        }
+      }
+    },
+    "median_target_seconds": {
+      "exact_tag": 0.59541315,
+      "pre_fade": 0.62002305,
+      "untagged": 0.54219885
+    },
+    "totals_by_cpu": {
+      "exact_tag": {
+        "0": {
+          "cpu_ns": 593750000,
+          "elapsed_ns": 601714700,
+          "nodes": 415063
+        },
+        "2": {
+          "cpu_ns": 546875000,
+          "elapsed_ns": 573903000,
+          "nodes": 415063
+        },
+        "4": {
+          "cpu_ns": 625000000,
+          "elapsed_ns": 601860700,
+          "nodes": 415063
+        },
+        "6": {
+          "cpu_ns": 578125000,
+          "elapsed_ns": 589111600,
+          "nodes": 415063
+        },
+        "8": {
+          "cpu_ns": 593750000,
+          "elapsed_ns": 580211500,
+          "nodes": 415063
+        },
+        "10": {
+          "cpu_ns": 609375000,
+          "elapsed_ns": 616239900,
+          "nodes": 415063
+        }
+      },
+      "pre_fade": {
+        "0": {
+          "cpu_ns": 609375000,
+          "elapsed_ns": 612532000,
+          "nodes": 415063
+        },
+        "2": {
+          "cpu_ns": 625000000,
+          "elapsed_ns": 624763100,
+          "nodes": 415063
+        },
+        "4": {
+          "cpu_ns": 687500000,
+          "elapsed_ns": 644097400,
+          "nodes": 415063
+        },
+        "6": {
+          "cpu_ns": 609375000,
+          "elapsed_ns": 608853900,
+          "nodes": 415063
+        },
+        "8": {
+          "cpu_ns": 625000000,
+          "elapsed_ns": 616442500,
+          "nodes": 415063
+        },
+        "10": {
+          "cpu_ns": 625000000,
+          "elapsed_ns": 623603600,
+          "nodes": 415063
+        }
+      },
+      "untagged": {
+        "0": {
+          "cpu_ns": 546875000,
+          "elapsed_ns": 574774900,
+          "nodes": 386689
+        },
+        "2": {
+          "cpu_ns": 531250000,
+          "elapsed_ns": 531709500,
+          "nodes": 386689
+        },
+        "4": {
+          "cpu_ns": 546875000,
+          "elapsed_ns": 555878700,
+          "nodes": 386689
+        },
+        "6": {
+          "cpu_ns": 531250000,
+          "elapsed_ns": 530115500,
+          "nodes": 386689
+        },
+        "8": {
+          "cpu_ns": 531250000,
+          "elapsed_ns": 537738900,
+          "nodes": 386689
+        },
+        "10": {
+          "cpu_ns": 546875000,
+          "elapsed_ns": 546658800,
+          "nodes": 386689
+        }
+      }
+    }
+  },
+  "d18": {
+    "comparisons": {
+      "exact_tag_over_untagged": {
+        "cpu_ns": {
+          "geometric_mean": 0.9929752712157482,
+          "maximum": 1.0215311004784688,
+          "minimum": 0.9751861042183623,
+          "ratios_by_cpu": {
+            "0": 0.9751861042183623,
+            "2": 0.9805825242718447,
+            "4": 0.988558352402746,
+            "6": 0.9975845410628019,
+            "8": 0.9950738916256158,
+            "10": 1.0215311004784688
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 0.9896909158619155,
+          "maximum": 1.0225410673103073,
+          "minimum": 0.9696441219092014,
+          "ratios_by_cpu": {
+            "0": 0.9696441219092014,
+            "2": 0.9719020402353579,
+            "4": 0.9889801116282719,
+            "6": 0.9888527602391456,
+            "8": 0.9971550516780942,
+            "10": 1.0225410673103073
+          }
+        },
+        "nodes": {
+          "geometric_mean": 0.9665239811024358,
+          "maximum": 0.9665239811024358,
+          "minimum": 0.9665239811024358,
+          "ratios_by_cpu": {
+            "0": 0.9665239811024358,
+            "2": 0.9665239811024358,
+            "4": 0.9665239811024358,
+            "6": 0.9665239811024358,
+            "8": 0.9665239811024358,
+            "10": 0.9665239811024358
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/warm": 0.3760931983310153,
+          "caro-kann-classical/drop/95/warm": 0.7277782274013862,
+          "italian-evans/drop/25/warm": 1.3417647449480006,
+          "kings-indian-fianchetto/drop/83/warm": 1.2312254190437066,
+          "petroff/drop/63/warm": 1.1785870437474968,
+          "qga/drop/65/warm": 1.2114505232897455,
+          "qgd-orthodox/drop/59/warm": 0.9548640399995428,
+          "scandinavian/drop/191/warm": 0.32254786985007666,
+          "sicilian-dragon/drop/53/warm": 1.2894156479543062,
+          "sicilian-taimanov/drop/59/warm": 1.5947284499442862
+        }
+      },
+      "pre_fade_over_exact_tag": {
+        "cpu_ns": {
+          "geometric_mean": 1.0500694649389157,
+          "maximum": 1.0891089108910892,
+          "minimum": 1.0115740740740742,
+          "ratios_by_cpu": {
+            "0": 1.0585241730279897,
+            "2": 1.0891089108910892,
+            "4": 1.0115740740740742,
+            "6": 1.0290556900726393,
+            "8": 1.0792079207920793,
+            "10": 1.035128805620609
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 1.0519699166334395,
+          "maximum": 1.0909237702451418,
+          "minimum": 1.007321805011175,
+          "ratios_by_cpu": {
+            "0": 1.059039885332982,
+            "2": 1.0909237702451418,
+            "4": 1.007321805011175,
+            "6": 1.0401331416250201,
+            "8": 1.0829419724787877,
+            "10": 1.0338340815861207
+          }
+        },
+        "nodes": {
+          "geometric_mean": 1.0,
+          "maximum": 1.0,
+          "minimum": 1.0,
+          "ratios_by_cpu": {
+            "0": 1.0,
+            "2": 1.0,
+            "4": 1.0,
+            "6": 1.0,
+            "8": 1.0,
+            "10": 1.0
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/warm": 1.0496300174794018,
+          "caro-kann-classical/drop/95/warm": 1.068569778498895,
+          "italian-evans/drop/25/warm": 1.0477292993896579,
+          "kings-indian-fianchetto/drop/83/warm": 1.052216878386067,
+          "petroff/drop/63/warm": 1.0326689398931808,
+          "qga/drop/65/warm": 1.0565706954089809,
+          "qgd-orthodox/drop/59/warm": 1.0642398006553941,
+          "scandinavian/drop/191/warm": 1.0573825078241348,
+          "sicilian-dragon/drop/53/warm": 1.0607176476088285,
+          "sicilian-taimanov/drop/59/warm": 1.0587177354484925
+        }
+      },
+      "pre_fade_over_untagged": {
+        "cpu_ns": {
+          "geometric_mean": 1.0426930117430953,
+          "maximum": 1.0738916256157636,
+          "minimum": 1.0,
+          "ratios_by_cpu": {
+            "0": 1.032258064516129,
+            "2": 1.0679611650485437,
+            "4": 1.0,
+            "6": 1.0265700483091786,
+            "8": 1.0738916256157636,
+            "10": 1.0574162679425838
+          }
+        },
+        "elapsed_ns": {
+          "geometric_mean": 1.0411250702521317,
+          "maximum": 1.0798610585314627,
+          "minimum": 0.9962212311655442,
+          "ratios_by_cpu": {
+            "0": 1.026891799680521,
+            "2": 1.060271038042502,
+            "4": 0.9962212311655442,
+            "6": 1.0285385281121153,
+            "8": 1.0798610585314627,
+            "10": 1.057137805206843
+          }
+        },
+        "nodes": {
+          "geometric_mean": 0.9665239811024358,
+          "maximum": 0.9665239811024358,
+          "minimum": 0.9665239811024358,
+          "ratios_by_cpu": {
+            "0": 0.9665239811024358,
+            "2": 0.9665239811024358,
+            "4": 0.9665239811024358,
+            "6": 0.9665239811024358,
+            "8": 0.9665239811024358,
+            "10": 0.9665239811024358
+          }
+        },
+        "position_median_elapsed_ratios": {
+          "benko-gambit/drop/81/warm": 0.39580105238248803,
+          "caro-kann-classical/drop/95/warm": 0.7816795061956834,
+          "italian-evans/drop/25/warm": 1.4118294756484526,
+          "kings-indian-fianchetto/drop/83/warm": 1.2989984293422319,
+          "petroff/drop/63/warm": 1.2258155449751327,
+          "qga/drop/65/warm": 1.2825306601246167,
+          "qgd-orthodox/drop/59/warm": 1.0103898238114009,
+          "scandinavian/drop/191/warm": 0.3411495483241667,
+          "sicilian-dragon/drop/53/warm": 1.3622936217341368,
+          "sicilian-taimanov/drop/59/warm": 1.675562341343924
+        }
+      }
+    },
+    "median_target_seconds": {
+      "exact_tag": 6.4742023,
+      "pre_fade": 6.8922719,
+      "untagged": 6.5482492
+    },
+    "totals_by_cpu": {
+      "exact_tag": {
+        "0": {
+          "cpu_ns": 6140625000,
+          "elapsed_ns": 6497980100,
+          "nodes": 4965198
+        },
+        "2": {
+          "cpu_ns": 6312500000,
+          "elapsed_ns": 6344725900,
+          "nodes": 4965198
+        },
+        "4": {
+          "cpu_ns": 6750000000,
+          "elapsed_ns": 6806818800,
+          "nodes": 4965198
+        },
+        "6": {
+          "cpu_ns": 6453125000,
+          "elapsed_ns": 6450424500,
+          "nodes": 4965198
+        },
+        "8": {
+          "cpu_ns": 6312500000,
+          "elapsed_ns": 6374232300,
+          "nodes": 4965198
+        },
+        "10": {
+          "cpu_ns": 6671875000,
+          "elapsed_ns": 6716402200,
+          "nodes": 4965198
+        }
+      },
+      "pre_fade": {
+        "0": {
+          "cpu_ns": 6500000000,
+          "elapsed_ns": 6881620100,
+          "nodes": 4965198
+        },
+        "2": {
+          "cpu_ns": 6875000000,
+          "elapsed_ns": 6921612300,
+          "nodes": 4965198
+        },
+        "4": {
+          "cpu_ns": 6828125000,
+          "elapsed_ns": 6856657000,
+          "nodes": 4965198
+        },
+        "6": {
+          "cpu_ns": 6640625000,
+          "elapsed_ns": 6709300300,
+          "nodes": 4965198
+        },
+        "8": {
+          "cpu_ns": 6812500000,
+          "elapsed_ns": 6902923700,
+          "nodes": 4965198
+        },
+        "10": {
+          "cpu_ns": 6906250000,
+          "elapsed_ns": 6943645500,
+          "nodes": 4965198
+        }
+      },
+      "untagged": {
+        "0": {
+          "cpu_ns": 6296875000,
+          "elapsed_ns": 6701407200,
+          "nodes": 5137170
+        },
+        "2": {
+          "cpu_ns": 6437500000,
+          "elapsed_ns": 6528153700,
+          "nodes": 5137170
+        },
+        "4": {
+          "cpu_ns": 6828125000,
+          "elapsed_ns": 6882665000,
+          "nodes": 5137170
+        },
+        "6": {
+          "cpu_ns": 6468750000,
+          "elapsed_ns": 6523139500,
+          "nodes": 5137170
+        },
+        "8": {
+          "cpu_ns": 6343750000,
+          "elapsed_ns": 6392418400,
+          "nodes": 5137170
+        },
+        "10": {
+          "cpu_ns": 6531250000,
+          "elapsed_ns": 6568344700,
+          "nodes": 5137170
+        }
+      }
+    }
+  },
+  "min_sampled_available_physical_bytes": 6086995968,
+  "plan_sha256": "bd9f7c0b27c38e8447003bb18369f3b3550c8695c713ff88a490d7789231989d",
+  "verified_targets": 720,
+  "verified_warmups": 720
+}

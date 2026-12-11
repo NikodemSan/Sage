@@ -1,0 +1,80 @@
+{
+  "arms": [
+    "exact_tag",
+    "pre_fade",
+    "untagged"
+  ],
+  "cases_sha256": "e615cf2c65ee177d464fd5d35635295a4b7ebcf047ba8f23e697231e7ba93077",
+  "clock_ns": "perf_counter_ns",
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "depths": [
+    18,
+    12
+  ],
+  "secondary_clock_ns": "process_time_ns",
+  "seed": 403,
+  "sources": {
+    "exact_tag": {
+      "agent.py": "21721a2102efa5882da932469c06b09572ed97e55f81f92bcb65b00a89c1ac28",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "62a6a94c0b39d8cb58ab47abfaf7c4153557e12d8c7ccab153814e0835385fb8",
+      "zengine.py": "8b1ad1e196b0f098f249fa36543f341117ffc7713bf316a1b1f36ea039f74255",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "feba9b3cabd80f15dbcd8567cbb5dfe9606d1717f62b2e1f007aa8894853db57"
+    },
+    "pre_fade": {
+      "agent.py": "21721a2102efa5882da932469c06b09572ed97e55f81f92bcb65b00a89c1ac28",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "62a6a94c0b39d8cb58ab47abfaf7c4153557e12d8c7ccab153814e0835385fb8",
+      "zengine.py": "8b1ad1e196b0f098f249fa36543f341117ffc7713bf316a1b1f36ea039f74255",
+      "zeval.py": "7bf3f16370d55dcdc3c3b1a4edaccf9171c74aba981265caaeb2d3d782ac2808",
+      "zsearch.py": "f8cfccde8174045d206436377eba090b1fdb11b179b7d426432b376de4cff82a"
+    },
+    "untagged": {
+      "agent.py": "21721a2102efa5882da932469c06b09572ed97e55f81f92bcb65b00a89c1ac28",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "62a6a94c0b39d8cb58ab47abfaf7c4153557e12d8c7ccab153814e0835385fb8",
+      "zengine.py": "8b1ad1e196b0f098f249fa36543f341117ffc7713bf316a1b1f36ea039f74255",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "80ca28632048a27c88c1c10a4a3f5be6a2a730ad0d74dd1944d335fb2fe3d1b5"
+    }
+  },
+  "timeout_ms": 60000,
+  "warmup_depth": 8,
+  "waves": [
+    {
+      "0": "exact_tag",
+      "2": "exact_tag",
+      "4": "pre_fade",
+      "6": "pre_fade",
+      "8": "untagged",
+      "10": "untagged"
+    },
+    {
+      "0": "pre_fade",
+      "2": "untagged",
+      "4": "exact_tag",
+      "6": "untagged",
+      "8": "exact_tag",
+      "10": "pre_fade"
+    },
+    {
+      "0": "untagged",
+      "2": "pre_fade",
+      "4": "untagged",
+      "6": "exact_tag",
+      "8": "pre_fade",
+      "10": "exact_tag"
+    }
+  ]
+}

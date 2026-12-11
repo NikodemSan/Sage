@@ -1,0 +1,609 @@
+{
+  "fixtures": {
+    "split_cross_clock": {
+      "rows": 46,
+      "same_clock_repetition_mismatches": 4
+    },
+    "split_same_clock": {
+      "rows": 46,
+      "same_clock_repetition_mismatches": 4
+    }
+  },
+  "parity": {
+    "case": "evaluation_parity",
+    "compared_scores": 58118,
+    "examples": {
+      "bishop_knight_dark": {
+        "mop_up": -216,
+        "values": [
+          -334,
+          -333,
+          -316,
+          -278,
+          -278,
+          -216
+        ]
+      },
+      "bishop_knight_light": {
+        "mop_up": -48,
+        "values": [
+          -140,
+          -139,
+          -126,
+          -97,
+          -96,
+          -48
+        ]
+      },
+      "black_queen_mopup": {
+        "mop_up": 48,
+        "values": [
+          481,
+          479,
+          416,
+          279,
+          277,
+          48
+        ]
+      },
+      "castle": {
+        "mop_up": -48,
+        "values": [
+          -763,
+          -759,
+          -655,
+          -429,
+          -425,
+          -48
+        ]
+      },
+      "en_passant": {
+        "mop_up": 0,
+        "values": [
+          -139,
+          -138,
+          -118,
+          -74,
+          -73,
+          0
+        ]
+      },
+      "promotion": {
+        "mop_up": -48,
+        "values": [
+          -522,
+          -519,
+          -450,
+          -300,
+          -298,
+          -48
+        ]
+      },
+      "queen_mopup": {
+        "mop_up": -48,
+        "values": [
+          -509,
+          -506,
+          -439,
+          -293,
+          -291,
+          -48
+        ]
+      },
+      "rook_mopup_capture": {
+        "mop_up": -48,
+        "values": [
+          -326,
+          -324,
+          -284,
+          -196,
+          -194,
+          -48
+        ]
+      }
+    },
+    "history_boards": 574,
+    "history_evaluations": 57974,
+    "pre_fade_max": 450,
+    "pre_fade_min": -716,
+    "synthetic_clamp_checks": 6
+  },
+  "search": {
+    "12": {
+      "counters": {
+        "split_cross_clock": {
+          "cross_clock_hits": 38141,
+          "out_of_range": 0,
+          "pre_fade_calls": 878996,
+          "static_hits": 262949
+        },
+        "split_same_clock": {
+          "cross_clock_hits": 0,
+          "out_of_range": 0,
+          "pre_fade_calls": 917137,
+          "static_hits": 224808
+        }
+      },
+      "nodes": 1306926,
+      "pre_fade_calls_avoided": 38141,
+      "pre_fade_percent_avoided": 4.1587025711534915,
+      "roots": [
+        {
+          "avoided_pre_fade_calls": 2083,
+          "candidate_move": "b7b5",
+          "nodes": 73193,
+          "opening": "sicilian-taimanov",
+          "ply": 19,
+          "regime": "cold",
+          "role": "opening",
+          "untagged_move": "b7b5",
+          "untagged_nodes": 61142
+        },
+        {
+          "avoided_pre_fade_calls": 639,
+          "candidate_move": "d6c5",
+          "nodes": 43567,
+          "opening": "sicilian-taimanov",
+          "ply": 59,
+          "regime": "cold",
+          "role": "drop",
+          "untagged_move": "d6c5",
+          "untagged_nodes": 51111
+        },
+        {
+          "avoided_pre_fade_calls": 1107,
+          "candidate_move": "d6c5",
+          "nodes": 59544,
+          "opening": "sicilian-taimanov",
+          "ply": 59,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "d6c5",
+          "untagged_nodes": 37778
+        },
+        {
+          "avoided_pre_fade_calls": 1070,
+          "candidate_move": "d8e7",
+          "nodes": 32681,
+          "opening": "qgd-orthodox",
+          "ply": 19,
+          "regime": "cold",
+          "role": "opening",
+          "untagged_move": "d8e7",
+          "untagged_nodes": 48625
+        },
+        {
+          "avoided_pre_fade_calls": 1442,
+          "candidate_move": "g7f6",
+          "nodes": 53426,
+          "opening": "qgd-orthodox",
+          "ply": 59,
+          "regime": "cold",
+          "role": "drop",
+          "untagged_move": "g7f6",
+          "untagged_nodes": 33192
+        },
+        {
+          "avoided_pre_fade_calls": 1051,
+          "candidate_move": "a6c6",
+          "nodes": 33609,
+          "opening": "qgd-orthodox",
+          "ply": 59,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "a6c6",
+          "untagged_nodes": 65535
+        },
+        {
+          "avoided_pre_fade_calls": 725,
+          "candidate_move": "d6e5",
+          "nodes": 45194,
+          "opening": "italian-evans",
+          "ply": 19,
+          "regime": "cold",
+          "role": "opening",
+          "untagged_move": "d6e5",
+          "untagged_nodes": 37507
+        },
+        {
+          "avoided_pre_fade_calls": 1593,
+          "candidate_move": "c7c6",
+          "nodes": 44859,
+          "opening": "italian-evans",
+          "ply": 25,
+          "regime": "cold",
+          "role": "drop",
+          "untagged_move": "c7c6",
+          "untagged_nodes": 49932
+        },
+        {
+          "avoided_pre_fade_calls": 1035,
+          "candidate_move": "c7c6",
+          "nodes": 56566,
+          "opening": "italian-evans",
+          "ply": 25,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "c7c6",
+          "untagged_nodes": 43774
+        },
+        {
+          "avoided_pre_fade_calls": 1629,
+          "candidate_move": "a7a6",
+          "nodes": 83362,
+          "opening": "sicilian-dragon",
+          "ply": 21,
+          "regime": "cold",
+          "role": "opening",
+          "untagged_move": "b7b5",
+          "untagged_nodes": 60464
+        },
+        {
+          "avoided_pre_fade_calls": 735,
+          "candidate_move": "f6g5",
+          "nodes": 30257,
+          "opening": "sicilian-dragon",
+          "ply": 53,
+          "regime": "cold",
+          "role": "drop",
+          "untagged_move": "f6g5",
+          "untagged_nodes": 41153
+        },
+        {
+          "avoided_pre_fade_calls": 1426,
+          "candidate_move": "f6g5",
+          "nodes": 38627,
+          "opening": "sicilian-dragon",
+          "ply": 53,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "f6g5",
+          "untagged_nodes": 25369
+        },
+        {
+          "avoided_pre_fade_calls": 1938,
+          "candidate_move": "d8a5",
+          "nodes": 68046,
+          "opening": "caro-kann-classical",
+          "ply": 21,
+          "regime": "cold",
+          "role": "opening",
+          "untagged_move": "g8f6",
+          "untagged_nodes": 78364
+        },
+        {
+          "avoided_pre_fade_calls": 2472,
+          "candidate_move": "c8c7",
+          "nodes": 31680,
+          "opening": "caro-kann-classical",
+          "ply": 95,
+          "regime": "cold",
+          "role": "drop",
+          "untagged_move": "c8c7",
+          "untagged_nodes": 33701
+        },
+        {
+          "avoided_pre_fade_calls": 3013,
+          "candidate_move": "e6f5",
+          "nodes": 39319,
+          "opening": "caro-kann-classical",
+          "ply": 95,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "c8c7",
+          "untagged_nodes": 45176
+        },
+        {
+          "avoided_pre_fade_calls": 1404,
+          "candidate_move": "c5d4",
+          "nodes": 62050,
+          "opening": "qga",
+          "ply": 19,
+          "regime": "cold",
+          "role": "opening",
+          "untagged_move": "c5d4",
+          "untagged_nodes": 73400
+        },
+        {
+          "avoided_pre_fade_calls": 584,
+          "candidate_move": "e8e7",
+          "nodes": 46293,
+          "opening": "qga",
+          "ply": 65,
+          "regime": "cold",
+          "role": "drop",
+          "untagged_move": "e8e7",
+          "untagged_nodes": 50350
+        },
+        {
+          "avoided_pre_fade_calls": 511,
+          "candidate_move": "e8e7",
+          "nodes": 33827,
+          "opening": "qga",
+          "ply": 65,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "e8e7",
+          "untagged_nodes": 33636
+        },
+        {
+          "avoided_pre_fade_calls": 322,
+          "candidate_move": "d6c5",
+          "nodes": 31096,
+          "opening": "kings-indian-fianchetto",
+          "ply": 19,
+          "regime": "cold",
+          "role": "opening",
+          "untagged_move": "d6c5",
+          "untagged_nodes": 31168
+        },
+        {
+          "avoided_pre_fade_calls": 650,
+          "candidate_move": "g6h5",
+          "nodes": 17684,
+          "opening": "kings-indian-fianchetto",
+          "ply": 83,
+          "regime": "cold",
+          "role": "drop",
+          "untagged_move": "g6h5",
+          "untagged_nodes": 20106
+        },
+        {
+          "avoided_pre_fade_calls": 1413,
+          "candidate_move": "g6h5",
+          "nodes": 40021,
+          "opening": "kings-indian-fianchetto",
+          "ply": 83,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "g6h5",
+          "untagged_nodes": 14265
+        },
+        {
+          "avoided_pre_fade_calls": 1400,
+          "candidate_move": "c8f5",
+          "nodes": 58743,
+          "opening": "petroff",
+          "ply": 21,
+          "regime": "cold",
+          "role": "opening",
+          "untagged_move": "h7h6",
+          "untagged_nodes": 89952
+        },
+        {
+          "avoided_pre_fade_calls": 361,
+          "candidate_move": "c7d6",
+          "nodes": 40657,
+          "opening": "petroff",
+          "ply": 63,
+          "regime": "cold",
+          "role": "drop",
+          "untagged_move": "f7f5",
+          "untagged_nodes": 46066
+        },
+        {
+          "avoided_pre_fade_calls": 1084,
+          "candidate_move": "c7d6",
+          "nodes": 54232,
+          "opening": "petroff",
+          "ply": 63,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "c7d6",
+          "untagged_nodes": 39226
+        },
+        {
+          "avoided_pre_fade_calls": 300,
+          "candidate_move": "e8d7",
+          "nodes": 38569,
+          "opening": "scandinavian",
+          "ply": 19,
+          "regime": "cold",
+          "role": "opening",
+          "untagged_move": "f6d7",
+          "untagged_nodes": 41042
+        },
+        {
+          "avoided_pre_fade_calls": 1212,
+          "candidate_move": "c6d7",
+          "nodes": 17164,
+          "opening": "scandinavian",
+          "ply": 191,
+          "regime": "cold",
+          "role": "drop",
+          "untagged_move": "c6c7",
+          "untagged_nodes": 27703
+        },
+        {
+          "avoided_pre_fade_calls": 2587,
+          "candidate_move": "c6d6",
+          "nodes": 24328,
+          "opening": "scandinavian",
+          "ply": 191,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "c6d6",
+          "untagged_nodes": 23361
+        },
+        {
+          "avoided_pre_fade_calls": 3241,
+          "candidate_move": "d8c8",
+          "nodes": 32293,
+          "opening": "benko-gambit",
+          "ply": 19,
+          "regime": "cold",
+          "role": "opening",
+          "untagged_move": "e8g8",
+          "untagged_nodes": 45619
+        },
+        {
+          "avoided_pre_fade_calls": 561,
+          "candidate_move": "c8g4",
+          "nodes": 41049,
+          "opening": "benko-gambit",
+          "ply": 81,
+          "regime": "cold",
+          "role": "drop",
+          "untagged_move": "c8g4",
+          "untagged_nodes": 39863
+        },
+        {
+          "avoided_pre_fade_calls": 553,
+          "candidate_move": "c8g4",
+          "nodes": 34990,
+          "opening": "benko-gambit",
+          "ply": 81,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "c8g4",
+          "untagged_nodes": 58569
+        }
+      ],
+      "targets": 30,
+      "untagged_nodes": 1347149,
+      "warm_median_nodes_percent_vs_untagged": 16.681101965202352,
+      "warm_move_differences_vs_untagged": [
+        "caro-kann-classical"
+      ],
+      "warmups": 20
+    },
+    "18": {
+      "counters": {
+        "split_cross_clock": {
+          "cross_clock_hits": 212726,
+          "out_of_range": 0,
+          "pre_fade_calls": 3276626,
+          "static_hits": 915993
+        },
+        "split_same_clock": {
+          "cross_clock_hits": 0,
+          "out_of_range": 0,
+          "pre_fade_calls": 3489352,
+          "static_hits": 703267
+        }
+      },
+      "nodes": 4965198,
+      "pre_fade_calls_avoided": 212726,
+      "pre_fade_percent_avoided": 6.096432804715604,
+      "roots": [
+        {
+          "avoided_pre_fade_calls": 15617,
+          "candidate_move": "d6c5",
+          "nodes": 425967,
+          "opening": "sicilian-taimanov",
+          "ply": 59,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "d6c5",
+          "untagged_nodes": 278696
+        },
+        {
+          "avoided_pre_fade_calls": 21916,
+          "candidate_move": "a6c6",
+          "nodes": 509123,
+          "opening": "qgd-orthodox",
+          "ply": 59,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "a6c6",
+          "untagged_nodes": 519618
+        },
+        {
+          "avoided_pre_fade_calls": 25169,
+          "candidate_move": "c7c6",
+          "nodes": 1362454,
+          "opening": "italian-evans",
+          "ply": 25,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "c7c6",
+          "untagged_nodes": 1045199
+        },
+        {
+          "avoided_pre_fade_calls": 25240,
+          "candidate_move": "f6g5",
+          "nodes": 451216,
+          "opening": "sicilian-dragon",
+          "ply": 53,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "f6g5",
+          "untagged_nodes": 356491
+        },
+        {
+          "avoided_pre_fade_calls": 34901,
+          "candidate_move": "c8c7",
+          "nodes": 289354,
+          "opening": "caro-kann-classical",
+          "ply": 95,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "c8c7",
+          "untagged_nodes": 401054
+        },
+        {
+          "avoided_pre_fade_calls": 17358,
+          "candidate_move": "e8e7",
+          "nodes": 353706,
+          "opening": "qga",
+          "ply": 65,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "e8e7",
+          "untagged_nodes": 297616
+        },
+        {
+          "avoided_pre_fade_calls": 35892,
+          "candidate_move": "g6h5",
+          "nodes": 682737,
+          "opening": "kings-indian-fianchetto",
+          "ply": 83,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "g6h5",
+          "untagged_nodes": 595741
+        },
+        {
+          "avoided_pre_fade_calls": 12777,
+          "candidate_move": "c7d6",
+          "nodes": 444168,
+          "opening": "petroff",
+          "ply": 63,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "c7d6",
+          "untagged_nodes": 389801
+        },
+        {
+          "avoided_pre_fade_calls": 14101,
+          "candidate_move": "c6d7",
+          "nodes": 78631,
+          "opening": "scandinavian",
+          "ply": 191,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "c6d7",
+          "untagged_nodes": 247717
+        },
+        {
+          "avoided_pre_fade_calls": 9755,
+          "candidate_move": "c8g4",
+          "nodes": 367842,
+          "opening": "benko-gambit",
+          "ply": 81,
+          "regime": "warm",
+          "role": "drop",
+          "untagged_move": "a6a4",
+          "untagged_nodes": 1005237
+        }
+      ],
+      "targets": 10,
+      "untagged_nodes": 5137170,
+      "warm_median_nodes_percent_vs_untagged": 14.275181686214488,
+      "warm_move_differences_vs_untagged": [
+        "benko-gambit"
+      ],
+      "warmups": 20
+    }
+  }
+}
