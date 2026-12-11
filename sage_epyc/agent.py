@@ -64,12 +64,14 @@ def get_move(fen:str,time_left_ms:int)->str:
     if fallback is None:raise ValueError('Called in terminal position')
     if time_left_ms<100:
         move=fallback.uci()
+        ENGINE.record_shortcut_move(fen,move)
         ENGINE.last_info={'build':BUILD,'move':move,'fen':fen,'depth':0,'score_cp':None,
                           'forced_move':board.legal_moves.count()==1,'fallback':board.legal_moves.count()>1,
                           'stats':{'nodes':0,'stop':0},'clock_before_ms':time_left_ms,'weights_sha256':WEIGHTS}
         return move
     tb_move=tb_root_move(board)
     if tb_move is not None:
+        ENGINE.record_shortcut_move(fen,tb_move)
         ENGINE.last_info={'build':BUILD,'move':tb_move,'fen':fen,'depth':0,'score_cp':None,'tablebase':True,
                           'stats':{'nodes':0,'stop':0},'clock_before_ms':time_left_ms,'weights_sha256':WEIGHTS}
         print(f"S3E {tb_move} tablebase",file=sys.stderr,flush=True)
@@ -81,7 +83,7 @@ def get_move(fen:str,time_left_ms:int)->str:
     # The inherited driver can select a partial-iteration move while the root
     # TT still contains the previous completed iteration's variation.
     if not pv or pv[0]!=move:pv=[move]
-    ENGINE.push_own_move(ENGINE.last_move)
+    ENGINE.push_own_move(ENGINE.last_move,api_fen=fen)
     ENGINE.last_info.update(build=BUILD,move=move,fen=fen,pv=pv,weights_sha256=WEIGHTS,features=FEATURES,
                            elapsed_ms=round((time.perf_counter()-begin)*1000,3),
                            soft_ms=soft,hard_ms=hard,clock_before_ms=time_left_ms)

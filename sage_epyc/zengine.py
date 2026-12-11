@@ -75,9 +75,11 @@ class Engine:
         self.st[zb.ST_PLY] = 0
         h = zb.compute_hash(self.bd, self.st)
         # game history: keep the positions we have seen so repetition is detected
-        if self.game_hashes and self.game_hashes[-1] == h:
-            pass
-        else:
+        if (self.last_fen == fen and len(self.game_hashes) >= 2
+                and self.game_hashes[-2] == h and self.game_hashes[-1] != h):
+            # The API retried the previous turn. Replace its unplayed result.
+            self.game_hashes.pop()
+        if not self.game_hashes or self.game_hashes[-1] != h:
             self.game_hashes.append(int(h))
         if len(self.game_hashes) > 600:
             self.game_hashes = self.game_hashes[-600:]
@@ -88,13 +90,29 @@ class Engine:
         if self.mode >= 1:
             ze.nn_refresh(self.bd, self.acc, 0, self.w1, self.b1)
 
-    def push_own_move(self, m: int) -> None:
+    def push_own_move(self, m: int, *, api_fen: str | None = None) -> None:
         """Record the position after our move so the opponent's reply is checked for repetition."""
         if self.mode >= 1:
             ze.nn_push(self.bd, self.st, m, self.acc, 0, self.w1)
         if zb.make_move(self.bd, self.st, self.undo, self.hs, m):
             self.game_hashes.append(int(self.hs[self.st[zb.ST_HISTLEN] + 1]))
             zb.unmake_move(self.bd, self.st, self.undo, m)
+            if api_fen is not None:
+                self.last_move = m
+                self.last_fen = api_fen
+        elif api_fen is not None:
+            raise RuntimeError("Illegal API move")
+
+    def record_shortcut_move(self, fen: str, move: str) -> None:
+        """Record a move selected by the API without running search."""
+        self.set_position(fen)
+        moves = self.mvbuf[0]
+        count = zb.gen_moves(self.bd, self.st, moves, False)
+        for m in moves[:count]:
+            if zb.move_to_uci(m) == move:
+                self.push_own_move(int(m), api_fen=fen)
+                return
+        raise RuntimeError("API move missing from engine move generator")
 
     def _move_revisits_history(self, m: int) -> bool:
         """Check one legal root move against already-seen game positions."""
@@ -122,6 +140,7 @@ class Engine:
 
     def new_game(self) -> None:
         self.game_hashes = []
+        self.last_fen = ""
         self.tt[:] = 0
         self.history[:] = 0
         self.cont[:] = 0
