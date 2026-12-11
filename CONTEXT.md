@@ -1,6 +1,6 @@
 # Sage project context
 
-Updated: 2026-12-10. This is the project orientation and research index;
+Updated 2026-12-11. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
 ## Collaboration and current scope
@@ -9,12 +9,15 @@ Updated: 2026-12-10. This is the project orientation and research index;
   [NikodemSan/Sage](https://github.com/NikodemSan/Sage).
 - Nikodem primarily uses Codex on Windows. Zain primarily uses Claude Code locally
   or in cloud environments. Either may use specialist subagents within task scope.
-- The current shared phase is discovery, research preservation and collaborative
-  planning.
-- GitHub is the current shared persistent workspace. No central orchestrator,
-  direct cross-machine agent communication or autonomous experimentation system
-  has been established. Structure, responsibilities, branching and benchmarking
-  methodology remain open to revision.
+- We share development awareness through GitHub and verified text-only
+  [AgentCourier communication](research/communication.md). Engineering decisions
+  remain independent within each collaborator's authorised scope, with separate
+  computing resources.
+- The original submission remains at the repository root. The provisional
+  correctness baseline is [Sage EPYC at `5df4e2f`](https://github.com/NikodemSan/Sage/tree/5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38/sage_epyc)
+  with Net 4 (`sf_v4_ft`, SHA-256
+  `e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6`).
+  Candidate promotion and further benchmarking remain open decisions.
 
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
@@ -35,7 +38,7 @@ experiment status, decisions and blockers.
 
 ## Shared research index
 
-Evidence locations checked on 2026-12-10; availability is not validation or adoption.
+Evidence locations checked on 2026-12-11. See each record for validation status.
 
 | Work | Location and status |
 | --- | --- |
@@ -43,15 +46,15 @@ Evidence locations checked on 2026-12-10; availability is not validation or adop
 | Discovery research | [Research index](research/README.md) links the preserved Codex report, retained evidence and planned Claude collection. Detailed investigations stay outside this orientation file. |
 | Zain/Claude results summary (10 Dec) | [CLAUDE_REFINED.md](CLAUDE_REFINED.md) and [development-log entry](development-log/2026-12-10-2351-utc-claude-engine-and-net-results.md). Claude-measured on Azure EPYC 9V74; not independently verified. |
 | Zain/Claude engine candidate | [sage_epyc/](sage_epyc/): rewritten search + EPYC speed fixes + net `sf_v4_ft`, ≈ −19 ± 13 Elo vs taha_v9 (1,400 games, 10+0.1). Earlier step: [sage_refined/](sage_refined/). Not yet the root baseline; promotion is an open decision. |
-| Zain/Claude training work | [training/](training/): datagen, Lichess eval-DB converter, QAT trainer, bit-exact export; nets in `training/nets/`. Net 5 plan: [NET5_HANDOFF.md](NET5_HANDOFF.md) (Zain plans to train it on 10–11 Dec). |
+| Zain/Claude training work | [training/](training/) contains data generation, conversion, QAT training, export and networks. [NET5_HANDOFF.md](NET5_HANDOFF.md) records the proposed Net 5 recipe and validation plan. |
 | Zain/Claude testing tools | [testing/](testing/): fastchess match/SPRT runner, Stockfish gauntlet, Python UCI adapter, SPSA tuner. |
-| Zain/Claude loss analysis | [analysis/losses_report.md](analysis/losses_report.md): Stockfish review of 1,502 games vs taha_v9; heuristic labels. Main finding: eval quality, not search, is the remaining gap. |
+| Zain/Claude loss analysis | [analysis/losses_report.md](analysis/losses_report.md) reviews 1,502 games against taha_v9 with Stockfish and uses heuristic labels. Claude identifies evaluation quality as the main remaining gap. |
+| Codex terminal scoring | [Correctness report](https://github.com/NikodemSan/Sage/blob/685eb777d57cc6eb152823a519e67742d19dbba2/research/experiments/codex/terminal-scoring/REPORT.md) and [performance follow-up](https://github.com/NikodemSan/Sage/blob/12b143725a8b1acacd49faffd251a9a90bae7a26/research/experiments/codex/terminal-scoring/optimization/REPORT.md). Verified locally, unpromoted. |
+| Codex quiescence repetition | [Report and raw evidence](https://github.com/NikodemSan/Sage/blob/20de47766de7f9e70ff6b63b6442323b7eb9e5bd/research/experiments/codex/qsearch-repetition/REPORT.md). Verified locally on a separate branch from the same pinned baseline, unpromoted. |
 | Archived verification and rejected experiments | [Astra build report](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/BUILD_REPORT.md>), adjacent `tests/` and `reports/`; [Fable notes](archive/fable/v6/NOTES.md). Historical results; harnesses need adaptation for the final root engine and Windows. |
 
-The pinned Claude links identify the work inspected; later branch revisions may
-contain more. Local remote-tracking refs can be stale. Some Claude audit reports,
-reproductions and raw results may still be confined to a temporary environment;
-their full preservation status is unknown. Add durable artifact links as available.
+Claude's published results and handoff are indexed above. The preservation
+status of the earlier independent cloud audit and its raw evidence remains open.
 
 ## Open decisions
 
