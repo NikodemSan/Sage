@@ -1,0 +1,5275 @@
+{
+  "actual": [
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [],
+      "nodes": 10591,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 0,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -41,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -41,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -41
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -1,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "best": 0,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 15,
+      "donors": [],
+      "nodes": 1516,
+      "score": 175,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 15
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 15,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 175,
+          "stage": 2
+        },
+        {
+          "best": 175,
+          "depth": 16,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    }
+  ],
+  "capture": {
+    "board": "2q2k1r/3bBn2/3Pp1B1/4n2p/5Q1P/1pP5/1P3PP1/6K1 b - - 3 33",
+    "captures": {
+      "isolated": {
+        "alpha": -25,
+        "arm": "isolated",
+        "beta": 25,
+        "can_null": true,
+        "cut": false,
+        "depth": 18,
+        "file": "isolated.npz",
+        "iterations": [
+          {
+            "depth": 1,
+            "move": "e1e5",
+            "nodes": 7,
+            "score_cp": -25
+          },
+          {
+            "depth": 2,
+            "move": "e1e5",
+            "nodes": 14,
+            "score_cp": -25
+          },
+          {
+            "depth": 3,
+            "move": "e1e5",
+            "nodes": 32,
+            "score_cp": -243
+          },
+          {
+            "depth": 4,
+            "move": "e1e5",
+            "nodes": 54,
+            "score_cp": -243
+          },
+          {
+            "depth": 5,
+            "move": "e1e5",
+            "nodes": 152,
+            "score_cp": -361
+          },
+          {
+            "depth": 6,
+            "move": "e1e5",
+            "nodes": 472,
+            "score_cp": -119
+          },
+          {
+            "depth": 7,
+            "move": "e1e5",
+            "nodes": 622,
+            "score_cp": -190
+          },
+          {
+            "depth": 8,
+            "move": "e1e5",
+            "nodes": 1437,
+            "score_cp": -196
+          },
+          {
+            "depth": 9,
+            "move": "e1e5",
+            "nodes": 3160,
+            "score_cp": -264
+          },
+          {
+            "depth": 10,
+            "move": "e1e5",
+            "nodes": 5965,
+            "score_cp": -202
+          },
+          {
+            "depth": 11,
+            "move": "e1e5",
+            "nodes": 20237,
+            "score_cp": -296
+          },
+          {
+            "depth": 12,
+            "move": "e1e5",
+            "nodes": 25597,
+            "score_cp": -301
+          },
+          {
+            "depth": 13,
+            "move": "e1e5",
+            "nodes": 42505,
+            "score_cp": -186
+          },
+          {
+            "depth": 14,
+            "move": "e1e5",
+            "nodes": 76008,
+            "score_cp": 0
+          },
+          {
+            "depth": 15,
+            "move": "e1e5",
+            "nodes": 85557,
+            "score_cp": 0
+          },
+          {
+            "depth": 16,
+            "move": "e1e5",
+            "nodes": 95293,
+            "score_cp": 0
+          },
+          {
+            "depth": 17,
+            "move": "e1e5",
+            "nodes": 109160,
+            "score_cp": 0
+          },
+          {
+            "depth": 18,
+            "move": "e1e5",
+            "nodes": 124843,
+            "score_cp": 0
+          }
+        ]
+      },
+      "ordinary": {
+        "alpha": 174,
+        "arm": "ordinary",
+        "beta": 175,
+        "can_null": true,
+        "cut": true,
+        "depth": 15,
+        "file": "ordinary.npz",
+        "iterations": [
+          {
+            "depth": 1,
+            "move": "c4c5",
+            "nodes": 81,
+            "score_cp": 80
+          },
+          {
+            "depth": 2,
+            "move": "c4c5",
+            "nodes": 150,
+            "score_cp": 232
+          },
+          {
+            "depth": 3,
+            "move": "c4c5",
+            "nodes": 232,
+            "score_cp": 100
+          },
+          {
+            "depth": 4,
+            "move": "c4b3",
+            "nodes": 608,
+            "score_cp": -27
+          },
+          {
+            "depth": 5,
+            "move": "e1e4",
+            "nodes": 1443,
+            "score_cp": -120
+          },
+          {
+            "depth": 6,
+            "move": "c4c5",
+            "nodes": 2162,
+            "score_cp": -34
+          },
+          {
+            "depth": 7,
+            "move": "c4c5",
+            "nodes": 2610,
+            "score_cp": -34
+          },
+          {
+            "depth": 8,
+            "move": "c4c5",
+            "nodes": 3236,
+            "score_cp": -34
+          },
+          {
+            "depth": 9,
+            "move": "c4c5",
+            "nodes": 4858,
+            "score_cp": 70
+          },
+          {
+            "depth": 10,
+            "move": "c4c5",
+            "nodes": 12645,
+            "score_cp": -52
+          },
+          {
+            "depth": 11,
+            "move": "c4c5",
+            "nodes": 34760,
+            "score_cp": -136
+          },
+          {
+            "depth": 12,
+            "move": "c4c5",
+            "nodes": 71041,
+            "score_cp": -165
+          },
+          {
+            "depth": 13,
+            "move": "c4b3",
+            "nodes": 122278,
+            "score_cp": -90
+          },
+          {
+            "depth": 14,
+            "move": "c4b3",
+            "nodes": 188727,
+            "score_cp": -165
+          },
+          {
+            "depth": 15,
+            "move": "c4b3",
+            "nodes": 230037,
+            "score_cp": -131
+          },
+          {
+            "depth": 16,
+            "move": "c4b3",
+            "nodes": 388046,
+            "score_cp": -150
+          },
+          {
+            "depth": 17,
+            "move": "c4b3",
+            "nodes": 751735,
+            "score_cp": -187
+          },
+          {
+            "depth": 18,
+            "move": "e1d1",
+            "nodes": 1174955,
+            "score_cp": -175
+          }
+        ]
+      }
+    },
+    "path": [
+      "e1e5",
+      "c6e5",
+      "c4f4",
+      "h6f7",
+      "g5e7"
+    ],
+    "sources": {
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zengine.py": "cce0d2e1af8613b4def4484fdeea5db02e3725445aa15b010e0fa62469f245c6",
+      "zsearch.py": "4946df24554fea53cf29264ce2291c4326040e50d3200eb31a96dff40caf7e03"
+    }
+  },
+  "fingerprints": {
+    "isolated": {
+      "acc": "826e8edc33c9cc42514d1b2da8e8672a826dcccddfb50677d0760bcc5b60fba4",
+      "bd": "e1fa1545bae41a9addcc189650173ee61f03d6388055fe1e02020e587e8c7d0c",
+      "caphist": "91a7f65c7bed96c4daa7efe0836617cd5064dcfc48b2964e54e0e0c6aa138e33",
+      "cont": "cdb49221936804a9e6fb9152000012246fde80a170e61787a82af11982b247e6",
+      "corr": "8d03e3615558cc488a4ecec775d91eee3ada89a8b423c053b523be8066b1dff4",
+      "counter": "471074dfc3a854657d482fa4b77731f9aa1a052eb2b53a464e6de745fce87586",
+      "history": "64668283914256a15e5fb391e911f9a022c28a9d78d93a2db793889c80e636f8",
+      "hs": "9e50ac96fd5c1e2bf7a448be349494d2865299b4e570fee239f92475086936ae",
+      "killers": "b771551f73590162eed225b828283d2ad778d5e9264ea955c568071b68d5217f",
+      "mvbuf": "b917a339baaeb856b6845cc6c19d769b355cc86f21aa3193cbdfde41989f9c3e",
+      "sbuf": "7c349a7a5d7a6339d9de8cd1d2b2c8bded11a5ea10107904ee002497ef9cca9c",
+      "scbuf": "6ee2537887b21bd47a2e4aa54750259d91ec52d1b496d2a1679885a3a32e6511",
+      "sinfo": "ab09e449339bd82cc53afe79d4744ddb44cc190a292ce55c155a350e8a636bba",
+      "ss": "b43cc767fb181cfe81872f57e331af0584f6e3e9bd69a774b5d7e6f6d8fdce27",
+      "st": "8b2e1d5706f1b5cac8a5d7609dbca8b09042241327dbaa9e1438e4d31a798d7d",
+      "tt": "36f6409fadc9e3bbb73e72d197b1399474b519758ca84dfb9c005b827d07d829",
+      "undo": "441c424e5a6607a4cd1a1e914ebca82bc456230b0a5b39fd8b2ba6f477f2b4a8"
+    },
+    "ordinary": {
+      "acc": "f6947cbce43e63434b57e40da0ba5385dade3a0d30c0d96faad00dfea10306de",
+      "bd": "e1fa1545bae41a9addcc189650173ee61f03d6388055fe1e02020e587e8c7d0c",
+      "caphist": "f56fb0424eb6b5c6548c9f79fb66f7775617f273b5152bacf1d5f55ae866dc2b",
+      "cont": "ed37bac78a8f2b5ff23ab7867c06551a822fa083174d9e3899e2fd974c980ff2",
+      "corr": "952994990684427b6f0abea4392bdb678bf77ebdc805518c26b648ab7315cf53",
+      "counter": "9997c91c8cbd6022cd4448baa89a39122df40e8855b456c9b3af4db32b1187f5",
+      "history": "70b8fcda677aa4b4e722ede5dd7244f1d113cd7d26ff01005e57c0c9962f9cc3",
+      "hs": "a2d2f4ae5683b0229a9d51eac07b0847bfa30f5a60e27e1158e2715e2fa8bd78",
+      "killers": "ab6bbd6f995cae6e0c9f8a53825478236b9d230cb8831b440aa5acec0af95255",
+      "mvbuf": "b2735b8a765a5ff35e62b6b04dcc2abab81fe113f5bfc3842a6917f32226f834",
+      "sbuf": "8f6808f6de010bec0a29486a21899eeb2af850f493f14bb8e4c873dd97025db8",
+      "scbuf": "72a5a6966133b93e27dc81dca599f0cb8027ec54cdc3333d0c072c5f003f7dbc",
+      "sinfo": "75a48451be1565e02ea9aad31e02af0be85be2182e36e9e22b818bfcc2b341ff",
+      "ss": "dabfbc5cc4f70784dfea09da38e004ffebf26f1e6204da7cf877e112848027fd",
+      "st": "8b2e1d5706f1b5cac8a5d7609dbca8b09042241327dbaa9e1438e4d31a798d7d",
+      "tt": "4f08228e63de138ad10dfc262216fe5adbdf3661814e51f827053ee476f2d076",
+      "undo": "d352249d8cf2ef14ab5f1521385f9605be56505a00fc27615b9ff8e872c38f7e"
+    }
+  },
+  "matrix": [
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": false,
+      "depth": 15,
+      "donors": [],
+      "nodes": 1226,
+      "score": 179,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 15
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 15,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 179,
+          "stage": 2
+        },
+        {
+          "best": 179,
+          "depth": 16,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 15,
+      "donors": [],
+      "nodes": 1,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 15
+        },
+        {
+          "cutoff": 1,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": false,
+      "depth": 15,
+      "donors": [],
+      "nodes": 597,
+      "score": 30,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 15
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 15,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 30,
+          "stage": 2
+        },
+        {
+          "best": 30,
+          "depth": 16,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 15,
+      "donors": [],
+      "nodes": 929,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 15
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -33,
+          "beta": -32,
+          "cut": 0,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 7
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -33,
+          "beta": -32,
+          "depth": 7,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -53,
+          "stage": 2
+        },
+        {
+          "alpha": -33,
+          "beta": -32,
+          "depth": 7,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "alpha": -33,
+          "depth": 8,
+          "event": "P",
+          "move": "f8e7",
+          "node": 2,
+          "order": 3,
+          "rule": 5
+        },
+        {
+          "alpha": -33,
+          "depth": 8,
+          "event": "P",
+          "move": "c8c3",
+          "node": 2,
+          "order": 3,
+          "rule": 5
+        },
+        {
+          "best": -53,
+          "depth": 8,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -33,
+          "aux": 3,
+          "beta": -32,
+          "depth": 7,
+          "event": "U",
+          "node": 1,
+          "score": -53
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 16,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 15,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -1,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 15,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": 0,
+          "depth": 16,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 15,
+      "donors": [],
+      "nodes": 1516,
+      "score": 175,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 15
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 15,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 175,
+          "stage": 2
+        },
+        {
+          "best": 175,
+          "depth": 16,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": true,
+      "depth": 15,
+      "donors": [],
+      "nodes": 1,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 15
+        },
+        {
+          "cutoff": 1,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 15,
+      "donors": [],
+      "nodes": 597,
+      "score": 30,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 15
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 15,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 30,
+          "stage": 2
+        },
+        {
+          "best": 30,
+          "depth": 16,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": true,
+      "depth": 15,
+      "donors": [],
+      "nodes": 918,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 15
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -33,
+          "beta": -32,
+          "cut": 1,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 7
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -33,
+          "beta": -32,
+          "depth": 7,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -53,
+          "stage": 2
+        },
+        {
+          "alpha": -33,
+          "beta": -32,
+          "depth": 7,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "alpha": -33,
+          "depth": 8,
+          "event": "P",
+          "move": "f8e7",
+          "node": 2,
+          "order": 3,
+          "rule": 5
+        },
+        {
+          "alpha": -33,
+          "depth": 8,
+          "event": "P",
+          "move": "c8c3",
+          "node": 2,
+          "order": 3,
+          "rule": 5
+        },
+        {
+          "best": -53,
+          "depth": 8,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -33,
+          "aux": 3,
+          "beta": -32,
+          "depth": 7,
+          "event": "U",
+          "node": 1,
+          "score": -53
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 16,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 15,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -1,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 15,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": 0,
+          "depth": 16,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [],
+      "nodes": 2538,
+      "score": 176,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 176,
+          "stage": 2
+        },
+        {
+          "best": 176,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [],
+      "nodes": 2512,
+      "score": 168,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 0,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -41,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -41,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -41
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 168,
+          "stage": 2
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": 33,
+          "stage": 1
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "best": 168,
+          "depth": 19,
+          "event": "R",
+          "move": 0,
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [],
+      "nodes": 1182,
+      "score": 61,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 61,
+          "stage": 2
+        },
+        {
+          "best": 61,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [],
+      "nodes": 10591,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 0,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -41,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -41,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -41
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -1,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "best": 0,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [],
+      "nodes": 4221,
+      "score": 175,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 175,
+          "stage": 2
+        },
+        {
+          "best": 175,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [],
+      "nodes": 2159,
+      "score": 131,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 1,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -53,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -53,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -53
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 131,
+          "stage": 2
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": 31,
+          "stage": 1
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 17,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -69,
+          "stage": 0
+        },
+        {
+          "best": 131,
+          "depth": 19,
+          "event": "R",
+          "move": 0,
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [],
+      "nodes": 1182,
+      "score": 61,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 61,
+          "stage": 2
+        },
+        {
+          "best": 61,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [],
+      "nodes": 9775,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 1,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -53,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -53,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -53
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -1,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "best": 0,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    }
+  ],
+  "swaps": [
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "slot",
+          "isolated"
+        ]
+      ],
+      "nodes": 3450,
+      "score": 176,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 1,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -459,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 6,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -63,
+          "stage": 0
+        },
+        {
+          "best": -63,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -63
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 176,
+          "stage": 2
+        },
+        {
+          "best": 176,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "slot",
+          "isolated"
+        ]
+      ],
+      "nodes": 1779,
+      "score": 51,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 0,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -459,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 7,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -43,
+          "stage": 0
+        },
+        {
+          "best": -43,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -43
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 51,
+          "stage": 2
+        },
+        {
+          "best": 51,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "isolated"
+        ]
+      ],
+      "nodes": 2236,
+      "score": 135,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 1,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -103,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 6,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -61,
+          "stage": 0
+        },
+        {
+          "best": -61,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -61
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 135,
+          "stage": 2
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 14,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -1,
+          "stage": 0
+        },
+        {
+          "best": 135,
+          "depth": 19,
+          "event": "R",
+          "move": 0,
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "isolated"
+        ]
+      ],
+      "nodes": 4816,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 0,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -103,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 7,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -53,
+          "stage": 0
+        },
+        {
+          "best": -53,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -53
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 16,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -1,
+          "stage": 0
+        },
+        {
+          "best": 0,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "corr",
+          "isolated"
+        ]
+      ],
+      "nodes": 4412,
+      "score": 175,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 175,
+          "stage": 2
+        },
+        {
+          "best": 175,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "corr",
+          "isolated"
+        ]
+      ],
+      "nodes": 1183,
+      "score": 61,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 61,
+          "stage": 2
+        },
+        {
+          "best": 61,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "killers",
+          "isolated"
+        ],
+        [
+          "history",
+          "isolated"
+        ],
+        [
+          "cont",
+          "isolated"
+        ],
+        [
+          "caphist",
+          "isolated"
+        ],
+        [
+          "counter",
+          "isolated"
+        ]
+      ],
+      "nodes": 4230,
+      "score": 170,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 138,
+          "stage": 2
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": 166,
+          "stage": 1
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 17,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": 170,
+          "stage": 0
+        },
+        {
+          "best": 170,
+          "depth": 19,
+          "event": "R",
+          "move": 0,
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "killers",
+          "isolated"
+        ],
+        [
+          "history",
+          "isolated"
+        ],
+        [
+          "cont",
+          "isolated"
+        ],
+        [
+          "caphist",
+          "isolated"
+        ],
+        [
+          "counter",
+          "isolated"
+        ]
+      ],
+      "nodes": 1803,
+      "score": 29,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 29,
+          "stage": 2
+        },
+        {
+          "best": 29,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "ss",
+          "isolated"
+        ]
+      ],
+      "nodes": 4221,
+      "score": 175,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 175,
+          "stage": 2
+        },
+        {
+          "best": 175,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "ss",
+          "isolated"
+        ]
+      ],
+      "nodes": 1182,
+      "score": 61,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 61,
+          "stage": 2
+        },
+        {
+          "best": 61,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "isolated"
+        ],
+        [
+          "corr",
+          "isolated"
+        ],
+        [
+          "killers",
+          "isolated"
+        ],
+        [
+          "history",
+          "isolated"
+        ],
+        [
+          "cont",
+          "isolated"
+        ],
+        [
+          "caphist",
+          "isolated"
+        ],
+        [
+          "counter",
+          "isolated"
+        ]
+      ],
+      "nodes": 2159,
+      "score": 131,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 1,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -53,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -53,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -53
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 131,
+          "stage": 2
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": 31,
+          "stage": 1
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 17,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -69,
+          "stage": 0
+        },
+        {
+          "best": 131,
+          "depth": 19,
+          "event": "R",
+          "move": 0,
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "isolated"
+        ],
+        [
+          "corr",
+          "isolated"
+        ],
+        [
+          "killers",
+          "isolated"
+        ],
+        [
+          "history",
+          "isolated"
+        ],
+        [
+          "cont",
+          "isolated"
+        ],
+        [
+          "caphist",
+          "isolated"
+        ],
+        [
+          "counter",
+          "isolated"
+        ]
+      ],
+      "nodes": 10591,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 0,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -41,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -41,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -41
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -1,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "best": 0,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "isolated"
+        ],
+        [
+          "corr",
+          "isolated"
+        ],
+        [
+          "killers",
+          "isolated"
+        ],
+        [
+          "history",
+          "isolated"
+        ],
+        [
+          "cont",
+          "isolated"
+        ],
+        [
+          "caphist",
+          "isolated"
+        ],
+        [
+          "counter",
+          "isolated"
+        ],
+        [
+          "ss",
+          "isolated"
+        ]
+      ],
+      "nodes": 2159,
+      "score": 131,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 1,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -53,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -53,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -53
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 131,
+          "stage": 2
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": 31,
+          "stage": 1
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 17,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -69,
+          "stage": 0
+        },
+        {
+          "best": 131,
+          "depth": 19,
+          "event": "R",
+          "move": 0,
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "ordinary",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "isolated"
+        ],
+        [
+          "corr",
+          "isolated"
+        ],
+        [
+          "killers",
+          "isolated"
+        ],
+        [
+          "history",
+          "isolated"
+        ],
+        [
+          "cont",
+          "isolated"
+        ],
+        [
+          "caphist",
+          "isolated"
+        ],
+        [
+          "counter",
+          "isolated"
+        ],
+        [
+          "ss",
+          "isolated"
+        ]
+      ],
+      "nodes": 10591,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 0,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -41,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -41,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -41
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -1,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "best": 0,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "slot",
+          "ordinary"
+        ]
+      ],
+      "nodes": 208,
+      "score": 31,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": 31,
+          "stage": 1
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 17,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -69,
+          "stage": 0
+        },
+        {
+          "best": 31,
+          "depth": 19,
+          "event": "R",
+          "move": 0,
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "slot",
+          "ordinary"
+        ]
+      ],
+      "nodes": 3278,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -1,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "best": 0,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "ordinary"
+        ]
+      ],
+      "nodes": 3820,
+      "score": 171,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 139,
+          "stage": 2
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": 158,
+          "stage": 1
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 17,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": 171,
+          "stage": 0
+        },
+        {
+          "best": 171,
+          "depth": 19,
+          "event": "R",
+          "move": 0,
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "ordinary"
+        ]
+      ],
+      "nodes": 1811,
+      "score": 29,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 29,
+          "stage": 2
+        },
+        {
+          "best": 29,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "corr",
+          "ordinary"
+        ]
+      ],
+      "nodes": 2163,
+      "score": 138,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 1,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -53,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -53,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -53
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 138,
+          "stage": 2
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": 31,
+          "stage": 1
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 17,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -69,
+          "stage": 0
+        },
+        {
+          "best": 138,
+          "depth": 19,
+          "event": "R",
+          "move": 0,
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "corr",
+          "ordinary"
+        ]
+      ],
+      "nodes": 9907,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 0,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -40,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -40,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -40
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -1,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "best": 0,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "killers",
+          "ordinary"
+        ],
+        [
+          "history",
+          "ordinary"
+        ],
+        [
+          "cont",
+          "ordinary"
+        ],
+        [
+          "caphist",
+          "ordinary"
+        ],
+        [
+          "counter",
+          "ordinary"
+        ]
+      ],
+      "nodes": 2086,
+      "score": 172,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 1,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -103,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 6,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -61,
+          "stage": 0
+        },
+        {
+          "best": -61,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -61
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 172,
+          "stage": 2
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 14,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -1,
+          "stage": 0
+        },
+        {
+          "best": 172,
+          "depth": 19,
+          "event": "R",
+          "move": 0,
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "killers",
+          "ordinary"
+        ],
+        [
+          "history",
+          "ordinary"
+        ],
+        [
+          "cont",
+          "ordinary"
+        ],
+        [
+          "caphist",
+          "ordinary"
+        ],
+        [
+          "counter",
+          "ordinary"
+        ]
+      ],
+      "nodes": 4735,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 0,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -103,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 7,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -53,
+          "stage": 0
+        },
+        {
+          "best": -53,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -53
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 16,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -1,
+          "stage": 0
+        },
+        {
+          "best": 0,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "ss",
+          "ordinary"
+        ]
+      ],
+      "nodes": 2159,
+      "score": 131,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 1,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -53,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -53,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -53
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 131,
+          "stage": 2
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": 31,
+          "stage": 1
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 17,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -69,
+          "stage": 0
+        },
+        {
+          "best": 131,
+          "depth": 19,
+          "event": "R",
+          "move": 0,
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "ss",
+          "ordinary"
+        ]
+      ],
+      "nodes": 10591,
+      "score": 0,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 1,
+          "node": 1,
+          "tt_depth": 18,
+          "tt_move": "f8g8",
+          "tt_score": 0
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "cut": 0,
+          "event": "N",
+          "excluded": "f8g8",
+          "node": 2,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 9
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 2,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8e8",
+          "node": 2,
+          "order": 1,
+          "ply": 5,
+          "score": -41,
+          "stage": 2
+        },
+        {
+          "alpha": -39,
+          "beta": -38,
+          "depth": 9,
+          "event": "M",
+          "move": "f8g7",
+          "node": 2,
+          "order": 2,
+          "ply": 5,
+          "score": -103,
+          "stage": 1
+        },
+        {
+          "best": -41,
+          "depth": 10,
+          "event": "R",
+          "move": 0,
+          "node": 2
+        },
+        {
+          "alpha": -39,
+          "aux": 3,
+          "beta": -38,
+          "depth": 9,
+          "event": "U",
+          "node": 1,
+          "score": -41
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 19,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 0,
+          "stage": 2
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8e8",
+          "node": 1,
+          "order": 2,
+          "ply": 5,
+          "score": -1,
+          "stage": 1
+        },
+        {
+          "alpha": 0,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g7",
+          "node": 1,
+          "order": 3,
+          "ply": 5,
+          "score": -67,
+          "stage": 1
+        },
+        {
+          "best": 0,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "ordinary"
+        ],
+        [
+          "corr",
+          "ordinary"
+        ],
+        [
+          "killers",
+          "ordinary"
+        ],
+        [
+          "history",
+          "ordinary"
+        ],
+        [
+          "cont",
+          "ordinary"
+        ],
+        [
+          "caphist",
+          "ordinary"
+        ],
+        [
+          "counter",
+          "ordinary"
+        ]
+      ],
+      "nodes": 4221,
+      "score": 175,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 175,
+          "stage": 2
+        },
+        {
+          "best": 175,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "ordinary"
+        ],
+        [
+          "corr",
+          "ordinary"
+        ],
+        [
+          "killers",
+          "ordinary"
+        ],
+        [
+          "history",
+          "ordinary"
+        ],
+        [
+          "cont",
+          "ordinary"
+        ],
+        [
+          "caphist",
+          "ordinary"
+        ],
+        [
+          "counter",
+          "ordinary"
+        ]
+      ],
+      "nodes": 1182,
+      "score": 61,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 61,
+          "stage": 2
+        },
+        {
+          "best": 61,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": true,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "ordinary"
+        ],
+        [
+          "corr",
+          "ordinary"
+        ],
+        [
+          "killers",
+          "ordinary"
+        ],
+        [
+          "history",
+          "ordinary"
+        ],
+        [
+          "cont",
+          "ordinary"
+        ],
+        [
+          "caphist",
+          "ordinary"
+        ],
+        [
+          "counter",
+          "ordinary"
+        ],
+        [
+          "ss",
+          "ordinary"
+        ]
+      ],
+      "nodes": 4221,
+      "score": 175,
+      "trace": [
+        {
+          "alpha": 174,
+          "beta": 175,
+          "cut": 1,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 0,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": 174,
+          "beta": 175,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 175,
+          "stage": 2
+        },
+        {
+          "best": 175,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        174,
+        175
+      ]
+    },
+    {
+      "base": "isolated",
+      "can_null": true,
+      "cut": false,
+      "depth": 18,
+      "donors": [
+        [
+          "tt",
+          "ordinary"
+        ],
+        [
+          "corr",
+          "ordinary"
+        ],
+        [
+          "killers",
+          "ordinary"
+        ],
+        [
+          "history",
+          "ordinary"
+        ],
+        [
+          "cont",
+          "ordinary"
+        ],
+        [
+          "caphist",
+          "ordinary"
+        ],
+        [
+          "counter",
+          "ordinary"
+        ],
+        [
+          "ss",
+          "ordinary"
+        ]
+      ],
+      "nodes": 1182,
+      "score": 61,
+      "trace": [
+        {
+          "alpha": -25,
+          "beta": 25,
+          "cut": 0,
+          "event": "N",
+          "excluded": 0,
+          "node": 1,
+          "ply": 5,
+          "pv": 1,
+          "requested_depth": 18
+        },
+        {
+          "cutoff": 0,
+          "event": "T",
+          "flag": 2,
+          "node": 1,
+          "tt_depth": 12,
+          "tt_move": "f8g8",
+          "tt_score": 199
+        },
+        {
+          "corrected": -32001,
+          "event": "S",
+          "node": 1,
+          "raw": -32001,
+          "static": -32000
+        },
+        {
+          "alpha": -25,
+          "beta": 25,
+          "depth": 18,
+          "event": "M",
+          "move": "f8g8",
+          "node": 1,
+          "order": 1,
+          "ply": 5,
+          "score": 61,
+          "stage": 2
+        },
+        {
+          "best": 61,
+          "depth": 19,
+          "event": "R",
+          "move": "f8g8",
+          "node": 1
+        }
+      ],
+      "window": [
+        -25,
+        25
+      ]
+    }
+  ]
+}
