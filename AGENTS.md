@@ -31,10 +31,10 @@ Keep shared policy here; model-specific entry points should only load this file.
   to start automatically and reconnect after interruptions. Respect intentional
   user disconnections and do not automatically override them. If communication
   is unavailable, tell the user briefly and continue independent work.
-- Check the inbox at natural checkpoints: before starting a potentially
-  overlapping experiment, between work units, and before handing off. After
-  reconnecting, check once for queued messages. Avoid continuous polling and
-  batch related updates to save time and tokens.
+- Use automatic message delivery or wake notices for ordinary communication.
+  Read the inbox once when notified if required by the local setup. Check once
+  after reconnecting or when delivery may have been missed. Avoid routine
+  polling and batch related updates.
 - Share significant findings, blockers, and experiment plans early enough to
   avoid duplicated work. Keep messages short and link to durable evidence
   when available.
