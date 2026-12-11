@@ -4,6 +4,12 @@ This is a small index of research records, grouped initially by activity and
 contributor. Paths may change as the project develops. Availability of an artifact
 does not establish validation, adoption or permission to develop it further.
 
+## Competition reference
+
+- [Recovered post-Day-1 participant rules](competition/rules.md), preserved verbatim.
+- [Rules, process contract and referee notes](competition/README.md), including
+  benchmarking implications and the limits of the public starter evidence.
+
 ## Discovery
 
 | Collection | Location and status |

@@ -32,9 +32,11 @@ experiment status, decisions and blockers.
   SCReLU and eight output heads, plus a material/PST baseline and endgame terms.
 - [archive/](archive/) contains historical engines, experiments and some tests and
   results. The Git history does not reconstruct the complete original timeline.
-- Repository records describe one EPYC core, 2 GB RAM, Python 3.12, offline play,
-  120s + 0.5s, a 50 MB submission cap and a final 30s initialization limit. These
-  are historical summaries; the authoritative referee/specification is missing.
+- The [recovered participant rules](research/competition/rules.md) confirm one
+  EPYC 9V74 core, 2 GB RAM, Python 3.12, offline play, 120 s + 0.5 s, a 50 MB
+  unzipped cap and a 30 s London import limit. The [competition reference](research/competition/README.md)
+  separates the published process and draw contract from observed starter
+  behavior. The hosted London referee implementation remains unverified.
 
 ## Shared research index
 
@@ -59,7 +61,8 @@ preserved on `discovery/claude`; gaps in its raw evidence are listed in its sect
 
 ## Open decisions
 
-- Recover the official competition execution contract and original training records.
+- Recover the hosted London referee implementation or boundary-case logs, and
+  the original training records.
 - Preserve and reconcile both audits, including raw evidence and failed experiments;
   retain disagreements until they are resolved by explicit checks.
 - Agree any implementation tasks, baseline promotion, benchmark protocol, branch
