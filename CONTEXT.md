@@ -17,9 +17,9 @@ Updated 2026-12-11. This is the project orientation and research index.
   [Sage EPYC at `5df4e2f`](https://github.com/NikodemSan/Sage/tree/5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38/sage_epyc)
   with Net 4 (`sf_v4_ft`, SHA-256
   `e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6`)
-  as the comparison pin, with default search parameters. Nikodem approved the
-  workflow in AGENTS.md for Codex and recommends this pin as the shared baseline.
-  Zain's agreement on the workflow and baseline has been requested.
+  as the comparison pin, with default search parameters. See the
+  [workflow decision log](development-log/2026-12-11-1020-utc-codex-workflow-discovery.md)
+  for shared adoption status.
 
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.

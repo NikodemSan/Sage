@@ -50,9 +50,6 @@ Keep shared policy here; model-specific entry points should only load this file.
 
 ## Evaluate and retain experiments
 
-Nikodem approved this workflow for Codex. [CONTEXT.md](CONTEXT.md) records the
-status of shared adoption.
-
 - Start from the agreed development pin in CONTEXT.md. Record the exact source,
   network hash and runtime options. Preserve the original competition submission
   and keep the previous pin recoverable when proposing a replacement.
@@ -60,10 +57,10 @@ status of shared adoption.
   promising combinations against the same pin and their strongest component.
   Revisit a negative result when a specific interaction or changed condition
   gives a reason to expect a different outcome.
-- For promotion evidence, use matched opening pairs and the relevant recovered
-  competition constraints. Agree the strength target or noninferiority margin
-  before the deciding match. Review uncertainty, correctness and resource limits
-  together. Both humans agree before a candidate becomes the shared baseline.
+- Pin the openings and test conditions, and choose the stopping rule before a
+  match. Use paired openings and the relevant competition constraints for
+  promotion evidence. Agree the strength target or noninferiority margin in
+  advance. Both humans agree before a candidate becomes the shared baseline.
 - Record rejected and inconclusive results with their evidence. Before any
   approved branch retirement, check that its source and artifacts remain reachable
   through a durable ref. Follow the existing publication and deletion boundaries.
