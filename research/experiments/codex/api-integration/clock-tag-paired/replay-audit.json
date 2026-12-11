@@ -1,0 +1,224 @@
+{
+  "games": 48,
+  "games_with_halfmove_at_least_98": [
+    {
+      "calls_at_halfmove_98_or_99": 2,
+      "candidate_score": 0.5,
+      "cpu": 0,
+      "max_supplied_halfmove": 99,
+      "opening": "scotch-four-knights",
+      "pair": 2,
+      "played": 203,
+      "result": "1/2-1/2",
+      "termination": "fifty_moves",
+      "white": "combination"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 2,
+      "candidate_score": 0.5,
+      "cpu": 0,
+      "max_supplied_halfmove": 99,
+      "opening": "queens-indian",
+      "pair": 5,
+      "played": 493,
+      "result": "1/2-1/2",
+      "termination": "threefold_repetition",
+      "white": "combination-clock"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 2,
+      "candidate_score": 0.5,
+      "cpu": 2,
+      "max_supplied_halfmove": 99,
+      "opening": "french-tarrasch",
+      "pair": 3,
+      "played": 240,
+      "result": "1/2-1/2",
+      "termination": "fifty_moves",
+      "white": "combination-clock"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 2,
+      "candidate_score": 0.5,
+      "cpu": 2,
+      "max_supplied_halfmove": 99,
+      "opening": "reti-advance",
+      "pair": 6,
+      "played": 289,
+      "result": "1/2-1/2",
+      "termination": "fifty_moves",
+      "white": "combination-clock"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 2,
+      "candidate_score": 0.5,
+      "cpu": 4,
+      "max_supplied_halfmove": 99,
+      "opening": "dutch-stonewall",
+      "pair": 6,
+      "played": 210,
+      "result": "1/2-1/2",
+      "termination": "fifty_moves",
+      "white": "combination-clock"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 2,
+      "candidate_score": 0.5,
+      "cpu": 6,
+      "max_supplied_halfmove": 99,
+      "opening": "petroff",
+      "pair": 1,
+      "played": 293,
+      "result": "1/2-1/2",
+      "termination": "fifty_moves",
+      "white": "combination-clock"
+    }
+  ],
+  "lanes": {
+    "cpu0": {
+      "calls": 2014,
+      "imports": 24
+    },
+    "cpu2": {
+      "calls": 1506,
+      "imports": 24
+    },
+    "cpu4": {
+      "calls": 1769,
+      "imports": 24
+    },
+    "cpu6": {
+      "calls": 1761,
+      "imports": 24
+    }
+  },
+  "max_played_plies": 493,
+  "method": "Re-ran all four verifier commands and summary; compared decoded JSON with supervisor output. Independently counted scores and supplied halfmove clocks from raw rows.",
+  "score_counts": {
+    "0.0": 10,
+    "0.5": 35,
+    "1.0": 3
+  },
+  "tagged_losses": [
+    {
+      "calls_at_halfmove_98_or_99": 0,
+      "candidate_score": 0.0,
+      "cpu": 0,
+      "max_supplied_halfmove": 23,
+      "opening": "sicilian-taimanov",
+      "pair": 3,
+      "played": 177,
+      "result": "1-0",
+      "termination": "checkmate",
+      "white": "combination"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 0,
+      "candidate_score": 0.0,
+      "cpu": 0,
+      "max_supplied_halfmove": 15,
+      "opening": "qgd-orthodox",
+      "pair": 4,
+      "played": 159,
+      "result": "1-0",
+      "termination": "checkmate",
+      "white": "combination"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 0,
+      "candidate_score": 0.0,
+      "cpu": 4,
+      "max_supplied_halfmove": 27,
+      "opening": "italian-evans",
+      "pair": 1,
+      "played": 145,
+      "result": "1-0",
+      "termination": "checkmate",
+      "white": "combination"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 0,
+      "candidate_score": 0.0,
+      "cpu": 4,
+      "max_supplied_halfmove": 25,
+      "opening": "sicilian-dragon",
+      "pair": 2,
+      "played": 147,
+      "result": "1-0",
+      "termination": "checkmate",
+      "white": "combination"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 0,
+      "candidate_score": 0.0,
+      "cpu": 4,
+      "max_supplied_halfmove": 15,
+      "opening": "caro-kann-classical",
+      "pair": 3,
+      "played": 171,
+      "result": "1-0",
+      "termination": "checkmate",
+      "white": "combination"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 0,
+      "candidate_score": 0.0,
+      "cpu": 4,
+      "max_supplied_halfmove": 25,
+      "opening": "qga",
+      "pair": 4,
+      "played": 167,
+      "result": "1-0",
+      "termination": "checkmate",
+      "white": "combination"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 0,
+      "candidate_score": 0.0,
+      "cpu": 4,
+      "max_supplied_halfmove": 13,
+      "opening": "kings-indian-fianchetto",
+      "pair": 5,
+      "played": 149,
+      "result": "1-0",
+      "termination": "checkmate",
+      "white": "combination"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 0,
+      "candidate_score": 0.0,
+      "cpu": 6,
+      "max_supplied_halfmove": 11,
+      "opening": "petroff",
+      "pair": 1,
+      "played": 125,
+      "result": "1-0",
+      "termination": "checkmate",
+      "white": "combination"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 0,
+      "candidate_score": 0.0,
+      "cpu": 6,
+      "max_supplied_halfmove": 58,
+      "opening": "scandinavian",
+      "pair": 3,
+      "played": 259,
+      "result": "1-0",
+      "termination": "checkmate",
+      "white": "combination"
+    },
+    {
+      "calls_at_halfmove_98_or_99": 0,
+      "candidate_score": 0.0,
+      "cpu": 6,
+      "max_supplied_halfmove": 13,
+      "opening": "benko-gambit",
+      "pair": 5,
+      "played": 155,
+      "result": "1-0",
+      "termination": "checkmate",
+      "white": "combination"
+    }
+  ]
+}

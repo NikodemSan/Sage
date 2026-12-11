@@ -14,6 +14,7 @@ import chess
 from replication_openings import LINES as REPLICATION_LINES
 from screen import (
     PINS,
+    engine_hashes,
     openings as pilot_openings,
     prepare as prepare_engines,
     run as run_series,
@@ -45,7 +46,8 @@ LINES = (
 )
 
 
-def make_plan(replication=False):
+def make_plan(replication=False, *, clock_tag=False):
+    replication = replication or clock_tag
     lines = REPLICATION_LINES if replication else LINES
     timing = {"initial_ms": 60000, "increment_ms": 500, "max_ply": 600} if replication else TIMING
     fen_by_name = dict(pilot_openings())
@@ -67,9 +69,43 @@ def make_plan(replication=False):
         previous = [p for lane in make_plan()["lanes"].values() for p in lane]
         assert keys.isdisjoint(tuple(p["fen"].split()[:4]) for p in previous)
         assert keys.isdisjoint(tuple(fen.split()[:4]) for _, fen in pilot_openings())
-    return dict(candidate=CANDIDATE, series=SERIES, timing=timing, games=2 * len(lines),
+    plan = dict(candidate=CANDIDATE, series=SERIES, timing=timing, games=2 * len(lines),
                 stop=f"fixed {len(lines)} colour-swapped pairs; no early result-based stop or tuning",
                 lanes={str(cpu): positions[i::len(CPUS)] for i, cpu in enumerate(CPUS)})
+    if clock_tag:
+        published = json.loads(Path(__file__).with_name("sources.json").read_bytes())
+        plan.update(
+            candidate="combination-clock",
+            reference=CANDIDATE,
+            clock_tag_source=PINS["tt-clock"],
+            series="clock-tag",
+            sources={name: published[name] for name in ("combination", "combination-clock")},
+            assessment="descriptive paired strength and correctness screen",
+        )
+    return plan
+
+
+def read_plan(plan_file):
+    raw = plan_file.read_bytes()
+    plan = json.loads(raw)
+    assert plan == make_plan(replication=plan["games"] == 48,
+                             clock_tag=plan["series"] == "clock-tag")
+    return plan, hashlib.sha256(raw).hexdigest()
+
+
+def check_sources(scratch, plan):
+    manifest = json.loads((scratch / "sources.json").read_bytes())
+    for variant, commit in (("baseline", PINS["baseline"]), ("combination", CANDIDATE)):
+        for name, digest in manifest[variant].items():
+            data = subprocess.check_output(["git", "show", f"{commit}:sage_epyc/{name}"])
+            assert hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() == digest
+    if plan["series"] == "clock-tag":
+        assert all(manifest[name] == hashes for name, hashes in plan["sources"].items())
+        for name, hashes in plan["sources"].items():
+            assert engine_hashes(scratch / name / "sage_epyc") == hashes
+        reference, tagged = (plan["sources"][name] for name in ("combination", "combination-clock"))
+        assert reference.keys() == tagged.keys()
+        assert {name for name in reference if reference[name] != tagged[name]} == {"zsearch.py"}
 
 
 def pin_cpu(cpu):
@@ -83,17 +119,14 @@ def pin_cpu(cpu):
 
 
 def lane_plan(plan_file, cpu):
-    raw = plan_file.read_bytes()
-    plan = json.loads(raw)
-    assert plan == make_plan(replication=plan["games"] == 48)
-    return dict(timing=plan["timing"], sha256=hashlib.sha256(raw).hexdigest(),
+    plan, digest = read_plan(plan_file)
+    return dict(series=plan["series"], timing=plan["timing"], sha256=digest,
                 openings=[(p["label"], p["fen"]) for p in plan["lanes"][str(cpu)]])
 
 
 def analyze(root, plan_file):
-    actual = json.loads(plan_file.read_bytes())
+    actual, _ = read_plan(plan_file)
     replication = actual["games"] == 48
-    assert actual == make_plan(replication=replication)
     lines = REPLICATION_LINES if replication else LINES
     lanes = [json.loads((root / f"cpu{cpu}/verification.json").read_text(encoding="utf-8"))
              for cpu in CPUS]
@@ -143,7 +176,9 @@ def main():
     setup = subs.add_parser("prepare")
     setup.add_argument("scratch", type=Path)
     setup.add_argument("out", type=Path)
-    setup.add_argument("--replication", action="store_true")
+    mode = setup.add_mutually_exclusive_group()
+    mode.add_argument("--replication", action="store_true")
+    mode.add_argument("--clock-tag", action="store_true")
     for action in ("run", "verify"):
         worker = subs.add_parser(action)
         worker.add_argument("scratch", type=Path)
@@ -155,15 +190,11 @@ def main():
     out = args.out.resolve()
     plan_file = out / "plan.json"
     if args.action == "prepare":
-        plan = make_plan(replication=args.replication)
+        plan = make_plan(replication=args.replication, clock_tag=args.clock_tag)
         scratch = args.scratch.resolve()
         prepare_engines(scratch)
-        if args.replication:
-            manifest = json.loads((scratch / "sources.json").read_text())
-            for variant, commit in (("baseline", PINS["baseline"]), ("combination", CANDIDATE)):
-                for name, digest in manifest[variant].items():
-                    data = subprocess.check_output(["git", "show", f"{commit}:sage_epyc/{name}"])
-                    assert hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() == digest
+        if args.replication or args.clock_tag:
+            check_sources(scratch, plan)
         out.mkdir(parents=True)
         with plan_file.open("x", encoding="utf-8", newline="\n") as stream:
             print(json.dumps(plan, sort_keys=True, indent=2), file=stream)
@@ -176,7 +207,7 @@ def main():
         action = run_series if args.action == "run" else verify_series
         if args.action == "run":
             pin_cpu(args.cpu)
-        action(args.scratch.resolve(), lane, SERIES, plan=plan)
+        action(args.scratch.resolve(), lane, plan["series"], plan=plan)
 
 
 if __name__ == "__main__":
