@@ -46,6 +46,32 @@ result. The latter is descriptive on this opening suite. The two
 screens used different clocks and openings, so their scores are
 reported separately.
 
+## Results
+
+The integration candidate scored **24.5/48 (51.0%)** with **5 wins, 39
+draws and 4 losses**. It won three opening pairs, lost two and tied
+nineteen. The five non-tied pairs gave a two-sided paired randomization
+value of 1.0.
+
+| Termination | Games |
+| --- | ---: |
+| Threefold repetition | 37 |
+| Checkmate | 9 |
+| Fifty moves | 2 |
+| Ply cap or forfeit | 0 |
+
+Replay verified all 48 PGNs, 5,542 public API calls and 96 fresh
+imports. All imports took 13.15–14.40 seconds. The longest game lasted
+299 played plies and reached absolute ply 317. The benchmark ran for
+about 34 minutes. [Aggregate](SUMMARY.json) · [CPU 0](cpu0/) ·
+[CPU 2](cpu2/) · [CPU 4](cpu4/) · [CPU 6](cpu6/)
+
+The earlier 30+0.3 screen scored 18.5/32 (57.8%). The replication was
+near even, with only five non-tied pairs. The trials used different
+opening sets and clocks, so the difference cannot identify a clock
+effect. The combined evidence is inconclusive about a playing-strength
+gain. The pinned Net 4 build remains the baseline.
+
 ## Reproduce
 
 Run from the repository or an available worktree with the above Python
