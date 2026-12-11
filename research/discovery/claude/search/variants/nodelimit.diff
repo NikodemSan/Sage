@@ -1,0 +1,11 @@
+--- a/zsearch.py
++++ b/zsearch.py
+@@ -196,6 +196,8 @@
+ @fixed((int64[::1], float64[::1]))
+ def check_time(sinfo, tinfo):
+     sinfo[SI_CHECK] += 1
++    if tinfo[1] > 0 and sinfo[SI_NODES] >= tinfo[1]:
++        sinfo[SI_STOP] = 1
+     if (sinfo[SI_CHECK] & 255) == 0:
+         with objmode(now="f8"):
+             now = time.perf_counter()

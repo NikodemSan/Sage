@@ -1,0 +1,100 @@
+--- a/zengine.py
++++ b/zengine.py
+@@ -31,7 +31,7 @@
+         assert size == zs.TT_SIZE, "TT size is compiled into the search"
+         self.tt_key = np.zeros(size, dtype=np.int64)
+         self.tt_data = np.zeros(size, dtype=np.int64)
+-        self.sinfo = np.zeros(11, dtype=np.int64)
++        self.sinfo = np.zeros(32, dtype=np.int64)
+         self.contempt = 0
+         self.tinfo = np.zeros(2, dtype=np.float64)
+         self.tbl_mg = ze.TBL_MG.copy()
+--- a/zsearch.py
++++ b/zsearch.py
+@@ -254,10 +254,12 @@
+ @fixed(int64(int8[::1], int32[::1], int32[:, ::1], int64[::1], int32[:, ::1], int32[:, ::1], int64, int64, int64[::1], float64[::1], int64, int32[:, ::1], int32[:, ::1], int32[:, :, ::1], int16[:, ::1], int16[::1], int32, int64))
+ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, mode, tbl_mg, tbl_eg, acc, w1, w2, b2, qply):
+     sinfo[SI_NODES] += 1
++    sinfo[11] += 1
+     check_time(sinfo, tinfo)
+     if sinfo[SI_STOP]:
+         return 0
+     ply = st[ST_PLY]
++    sinfo[18] += 1
+     if CORRECTIONS and common_dead_material(bd,acc,ply,w1): return 0
+     if ply > sinfo[SI_SELDEPTH]:
+         sinfo[SI_SELDEPTH] = ply
+@@ -266,7 +268,10 @@
+     side = st[ST_SIDE]
+     ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
+     incheck = attacked(bd, ksq, side ^ 1)
++    sinfo[12] += 1
++    if incheck: sinfo[24] += 1
+     if not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
++        sinfo[13] += 1
+         return -MATE + ply if incheck else 0
+     if st[ST_HALF] >= 100 or is_repetition(hs, st[ST_HISTLEN], ply, st[ST_HALF]):
+         return 0
+@@ -275,7 +280,9 @@
+         n = gen_moves(bd, st, mvbuf[ply], False)
+     else:
+         stand = evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
++        sinfo[14] += 1
+         if stand >= beta:
++            sinfo[25] += 1
+             return stand
+         if stand > alpha:
+             alpha = stand
+@@ -316,6 +323,7 @@
+                         continue
+         if mode >= 1:
+             nn_push(bd, st, m, acc, ply, w1)
++        sinfo[21] += 1
+         if not make_move(bd, st, undo, hs, m):
+             continue
+         legal += 1
+@@ -400,6 +408,7 @@
+             tt_score += ply
+         if not pv_node and tt_depth >= depth:
+             if tt_flag == TT_EXACT:
++                sinfo[23] += 1
+                 return tt_score
+             if tt_flag == TT_LOWER and tt_score >= beta:
+                 return tt_score
+@@ -409,6 +418,7 @@
+     static_eval = 0
+     if not incheck:
+         static_eval = evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
++        sinfo[15] += 1
+         if tt_hit:
+             # use the table score as a better static estimate when its bound allows it
+             if (tt_flag == TT_LOWER and tt_score > static_eval) or (tt_flag == TT_UPPER and tt_score < static_eval) or tt_flag == TT_EXACT:
+@@ -417,9 +427,11 @@
+     if not pv_node and not incheck:
+         # reverse futility pruning
+         if depth <= 8 and static_eval - 70 * depth >= beta and static_eval < MATE_BOUND:
++            sinfo[16] += 1
+             return static_eval if has_legal_move(bd, st, undo, hs, mvbuf[ply]) else 0
+         # null move pruning
+         if can_null and depth >= 3 and static_eval >= beta and has_non_pawn(bd, side) and has_legal_move(bd, st, undo, hs, mvbuf[ply]):
++            sinfo[17] += 1
+             r = 3 + depth // 3 + min(2, (static_eval - beta) // 150)
+             make_null(bd, st, undo, hs)
+             if mode >= 1:
+@@ -444,6 +456,8 @@
+     mv = mvbuf[ply]
+     sc = scbuf[ply]
+     n = gen_moves(bd, st, mv, False)
++    sinfo[19] += 1
++    sinfo[22] += n
+     score_moves(bd, st, mv, sc, n, tt_move, killers, history, ply)
+ 
+     best = -INF
+@@ -463,6 +477,7 @@
+                 continue
+         if mode >= 1:
+             nn_push(bd, st, m, acc, ply, w1)
++        sinfo[20] += 1
+         if not make_move(bd, st, undo, hs, m):
+             continue
+         if is_root:

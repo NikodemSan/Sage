@@ -1,0 +1,26 @@
+--- a/zeval.py
++++ b/zeval.py
+@@ -175,7 +175,7 @@
+         wksq=SQ64[st[ST_KSQ_W]]; lksq=SQ64[st[ST_KSQ_B]]
+     else:
+         wksq=SQ64[st[ST_KSQ_B]]; lksq=SQ64[st[ST_KSQ_W]]
+-    bonus=int(MOPUP_GEOM[wksq,lksq])
++    bonus=int(MOPUP_GEOM[wksq,lksq])+1
+     if kbn:
+         # Bishop and knight: mate only happens in a corner of the bishop's colour,
+         # so reward distance to the nearer such corner (a1/h8 dark, a8/h1 light).
+@@ -207,6 +207,14 @@
+         a=np.int64(min(QA,max(0,acc[ply,side,k])))
+         b=np.int64(min(QA,max(0,acc[ply,side^1,k])))
+         total+=a*a*np.int64(w2[offset+k])+b*b*np.int64(w2[offset+h+k])
++    if MOPUP_ENABLED and count<=MOPUP_MAX_PIECES:
++        mu=mop_up_term(bd,st,acc,ply,h,count)
++        if mu!=0:
++            # Known win: replace the noisy NN/fade by a monotone progress score.
++            wm=int(acc[ply,1,h+12])&0xFFFF; bm=int(acc[ply,1,h+13])&0xFFFF
++            mat=wm if wm>bm else bm
++            v=1500+mat//4+4*abs(mu)
++            return v if mu>0 else -v
+     result=base+(total*CP_SCALE)//(QA*QA*QB)
+     # Scale with material left on the board (trade when ahead, keep pieces when behind) and
+     # fade toward zero as the fifty-move counter grows so a winning side keeps making progress.

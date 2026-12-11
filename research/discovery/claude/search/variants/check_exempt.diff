@@ -1,0 +1,26 @@
+--- a/zsearch.py
++++ b/zsearch.py
+@@ -456,15 +456,21 @@
+     for i in range(n):
+         m = pick_next(mv, sc, n, i)
+         is_quiet = (m & F_CAPTURE) == 0 and (m & M_PROMO) == 0
++        prune_cand = False
+         if legal > 0 and is_quiet and not pv_node and not incheck:
+             if depth <= 5 and legal >= lmp_limit:
+-                continue
++                prune_cand = True
+             if futile:
+-                continue
++                prune_cand = True
+         if mode >= 1:
+             nn_push(bd, st, m, acc, ply, w1)
+         if not make_move(bd, st, undo, hs, m):
+             continue
++        if prune_cand:
++            nk2 = st[ST_KSQ_W] if st[ST_SIDE] == WHITE else st[ST_KSQ_B]
++            if not attacked(bd, nk2, side):
++                unmake_move(bd, st, undo, m)
++                continue
+         if is_root:
+             if sinfo[SI_AVOID_REVISIT] and is_revisit(hs, st[ST_HISTLEN], ply + 1, st[ST_HALF]):
+                 unmake_move(bd, st, undo, m)

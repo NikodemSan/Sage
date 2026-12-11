@@ -1,0 +1,11 @@
+--- a/zsearch.py
++++ b/zsearch.py
+@@ -266,8 +266,6 @@
+     side = st[ST_SIDE]
+     ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
+     incheck = attacked(bd, ksq, side ^ 1)
+-    if not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
+-        return -MATE + ply if incheck else 0
+     if st[ST_HALF] >= 100 or is_repetition(hs, st[ST_HISTLEN], ply, st[ST_HALF]):
+         return 0
+     if incheck:

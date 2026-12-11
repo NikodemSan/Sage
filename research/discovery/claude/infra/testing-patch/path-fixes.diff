@@ -1,0 +1,25 @@
+--- a/testing/match.py
++++ b/testing/match.py
+@@ -6,7 +6,7 @@
+ """
+ import argparse, math, os, re, subprocess, sys, time
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-SF = "/opt/homebrew/bin/stockfish"
++SF = "<scratch>/infra/tools/sf-src/src/stockfish"
+ BOOK = os.path.join(HERE, "books", "UHO_Lichess_4852_v1.epd")
+ 
+ def engine_args(spec, tag):
+--- a/testing/match.sh
++++ b/testing/match.sh
+@@ -1,4 +1,4 @@
+ #!/bin/bash
+ # Thin wrapper: testing/match.sh <cand> <base> [--tc 10+0.1] [--games N] [-c 4] [--sprt --elo0 0 --elo1 5 --alpha .05 --beta .05]
+ # engine specs: sage | sage:<agent_dir> | sf:<UCI_Elo> | sf | path/to/uci_binary
+-exec /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 "$(dirname "$0")/match.py" "$@"
++exec <scratch>/venv/bin/python "$(dirname "$0")/match.py" "$@"
+--- a/testing/sage_py.sh
++++ b/testing/sage_py.sh
+@@ -1,2 +1,2 @@
+ #!/bin/bash
+-exec /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 "$(dirname "$0")/sage_py_uci.py" "$@"
++exec <scratch>/venv/bin/python "$(dirname "$0")/sage_py_uci.py" "$@"
