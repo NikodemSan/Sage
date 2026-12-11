@@ -1,0 +1,966 @@
+[
+  {
+    "file": "knight-probe-16-full-depth-and-order.json",
+    "final": {
+      "depth": 18,
+      "move": "e1d1",
+      "nodes": 1174955,
+      "score_cp": -175
+    },
+    "game": 283,
+    "interventions": {
+      "D": 1,
+      "O": 1
+    },
+    "mode": "full-depth-and-order",
+    "root_steps": [
+      {
+        "alpha": -175,
+        "beta": -87,
+        "depth": 15,
+        "event": "M",
+        "move": "e1e5",
+        "node": 2,
+        "order": 45,
+        "ply": 0,
+        "score": -175,
+        "stage": 0
+      }
+    ]
+  },
+  {
+    "file": "knight-probe-16-full-depth.json",
+    "final": {
+      "depth": 18,
+      "move": "e1d1",
+      "nodes": 1173390,
+      "score_cp": -175
+    },
+    "game": 283,
+    "interventions": {
+      "D": 1
+    },
+    "mode": "full-depth",
+    "root_steps": [
+      {
+        "alpha": -175,
+        "beta": -87,
+        "depth": 15,
+        "event": "M",
+        "move": "e1e5",
+        "node": 2,
+        "order": 45,
+        "ply": 0,
+        "score": -178,
+        "stage": 0
+      }
+    ]
+  },
+  {
+    "file": "knight-probe-16-skip-tt-and-order.json",
+    "final": {
+      "depth": 18,
+      "move": "e1d1",
+      "nodes": 1174139,
+      "score_cp": -175
+    },
+    "game": 283,
+    "interventions": {
+      "B": 1,
+      "O": 1
+    },
+    "mode": "skip-tt-and-order",
+    "root_steps": [
+      {
+        "alpha": -175,
+        "beta": -87,
+        "depth": 15,
+        "event": "M",
+        "move": "e1e5",
+        "node": 2,
+        "order": 45,
+        "ply": 0,
+        "score": -178,
+        "stage": 0
+      }
+    ]
+  },
+  {
+    "file": "knight-probe-16-skip-tt.json",
+    "final": {
+      "depth": 18,
+      "move": "e1d1",
+      "nodes": 1172831,
+      "score_cp": -175
+    },
+    "game": 283,
+    "interventions": {
+      "B": 1
+    },
+    "mode": "skip-tt",
+    "root_steps": [
+      {
+        "alpha": -175,
+        "beta": -87,
+        "depth": 15,
+        "event": "M",
+        "move": "e1e5",
+        "node": 2,
+        "order": 45,
+        "ply": 0,
+        "score": -175,
+        "stage": 0
+      }
+    ]
+  },
+  {
+    "file": "knight-reply-16.json",
+    "final": {
+      "depth": 18,
+      "move": "e1e5",
+      "nodes": 124843,
+      "score_cp": 0
+    },
+    "game": 283,
+    "interventions": {},
+    "mode": "isolated",
+    "root_steps": [
+      {
+        "alpha": -25,
+        "beta": 25,
+        "depth": 17,
+        "event": "M",
+        "move": "e1e5",
+        "node": 1,
+        "order": 1,
+        "ply": 0,
+        "score": 0,
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "file": "knight-reply-16.json",
+    "final": {
+      "depth": 18,
+      "move": "e1d1",
+      "nodes": 1172038,
+      "score_cp": -175
+    },
+    "game": 283,
+    "interventions": {},
+    "mode": "ordinary",
+    "root_steps": [
+      {
+        "alpha": -175,
+        "beta": -87,
+        "depth": 15,
+        "event": "M",
+        "move": "e1e5",
+        "node": 2,
+        "order": 45,
+        "ply": 0,
+        "score": -178,
+        "stage": 0
+      }
+    ]
+  },
+  {
+    "file": "probe-13-full-depth.json",
+    "final": {
+      "depth": 18,
+      "move": "a6a7",
+      "nodes": 434983,
+      "score_cp": 0
+    },
+    "game": 247,
+    "interventions": {},
+    "mode": "full-depth",
+    "root_steps": [
+      {
+        "alpha": -25,
+        "beta": 25,
+        "depth": 17,
+        "event": "M",
+        "move": "a6a7",
+        "node": 1,
+        "order": 1,
+        "ply": 0,
+        "score": 0,
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "file": "probe-16-both.json",
+    "final": {
+      "depth": 18,
+      "move": "e1d1",
+      "nodes": 1173390,
+      "score_cp": -175
+    },
+    "game": 283,
+    "interventions": {
+      "D": 1
+    },
+    "mode": "both",
+    "root_steps": [
+      {
+        "alpha": -175,
+        "beta": -87,
+        "depth": 15,
+        "event": "M",
+        "move": "e1e5",
+        "node": 2,
+        "order": 45,
+        "ply": 0,
+        "score": -178,
+        "stage": 0
+      }
+    ]
+  },
+  {
+    "file": "probe-16-full-depth.json",
+    "final": {
+      "depth": 18,
+      "move": "e1d1",
+      "nodes": 1173390,
+      "score_cp": -175
+    },
+    "game": 283,
+    "interventions": {
+      "D": 1
+    },
+    "mode": "full-depth",
+    "root_steps": [
+      {
+        "alpha": -175,
+        "beta": -87,
+        "depth": 15,
+        "event": "M",
+        "move": "e1e5",
+        "node": 2,
+        "order": 45,
+        "ply": 0,
+        "score": -178,
+        "stage": 0
+      }
+    ]
+  },
+  {
+    "file": "probe-16-skip-tt.json",
+    "final": {
+      "depth": 18,
+      "move": "e1d1",
+      "nodes": 1172831,
+      "score_cp": -175
+    },
+    "game": 283,
+    "interventions": {
+      "B": 1
+    },
+    "mode": "skip-tt",
+    "root_steps": [
+      {
+        "alpha": -175,
+        "beta": -87,
+        "depth": 15,
+        "event": "M",
+        "move": "e1e5",
+        "node": 2,
+        "order": 45,
+        "ply": 0,
+        "score": -175,
+        "stage": 0
+      }
+    ]
+  },
+  {
+    "file": "probe-17-both.json",
+    "final": {
+      "depth": 18,
+      "move": "e1e3",
+      "nodes": 1146600,
+      "score_cp": -100
+    },
+    "game": 291,
+    "interventions": {
+      "D": 1
+    },
+    "mode": "both",
+    "root_steps": [
+      {
+        "alpha": -112,
+        "beta": -62,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 1,
+        "order": 2,
+        "ply": 0,
+        "score": -112,
+        "stage": 1
+      },
+      {
+        "alpha": -100,
+        "beta": -62,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 13,
+        "order": 2,
+        "ply": 0,
+        "score": -112,
+        "stage": 1
+      }
+    ]
+  },
+  {
+    "file": "probe-17-full-depth.json",
+    "final": {
+      "depth": 18,
+      "move": "e1e3",
+      "nodes": 1146600,
+      "score_cp": -100
+    },
+    "game": 291,
+    "interventions": {
+      "D": 1
+    },
+    "mode": "full-depth",
+    "root_steps": [
+      {
+        "alpha": -112,
+        "beta": -62,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 1,
+        "order": 2,
+        "ply": 0,
+        "score": -112,
+        "stage": 1
+      },
+      {
+        "alpha": -100,
+        "beta": -62,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 13,
+        "order": 2,
+        "ply": 0,
+        "score": -112,
+        "stage": 1
+      }
+    ]
+  },
+  {
+    "file": "probe-17-skip-child-tt.json",
+    "final": {
+      "depth": 18,
+      "move": "e1e3",
+      "nodes": 1058193,
+      "score_cp": -99
+    },
+    "game": 291,
+    "interventions": {
+      "B": 1
+    },
+    "mode": "skip-child-tt",
+    "root_steps": [
+      {
+        "alpha": -112,
+        "beta": -62,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 1,
+        "order": 2,
+        "ply": 0,
+        "score": -112,
+        "stage": 1
+      },
+      {
+        "alpha": -99,
+        "beta": -62,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 14,
+        "order": 2,
+        "ply": 0,
+        "score": -112,
+        "stage": 1
+      }
+    ]
+  },
+  {
+    "file": "probe-17-skip-tt.json",
+    "final": {
+      "depth": 18,
+      "move": "e1e3",
+      "nodes": 1170968,
+      "score_cp": -95
+    },
+    "game": 291,
+    "interventions": {
+      "B": 1
+    },
+    "mode": "skip-tt",
+    "root_steps": [
+      {
+        "alpha": -112,
+        "beta": -62,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 1,
+        "order": 2,
+        "ply": 0,
+        "score": -112,
+        "stage": 1
+      },
+      {
+        "alpha": -95,
+        "beta": -62,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 9,
+        "order": 2,
+        "ply": 0,
+        "score": -112,
+        "stage": 1
+      }
+    ]
+  },
+  {
+    "file": "probe-18-full-depth.json",
+    "final": {
+      "depth": 18,
+      "move": "e7c5",
+      "nodes": 644520,
+      "score_cp": 0
+    },
+    "game": 52,
+    "interventions": {
+      "D": 5
+    },
+    "mode": "full-depth",
+    "root_steps": [
+      {
+        "alpha": 78,
+        "beta": 128,
+        "depth": 15,
+        "event": "M",
+        "move": "a8e8",
+        "node": 1,
+        "order": 5,
+        "ply": 0,
+        "score": 78,
+        "stage": 0
+      },
+      {
+        "alpha": 3,
+        "beta": 128,
+        "depth": 14,
+        "event": "M",
+        "move": "a8e8",
+        "node": 7,
+        "order": 6,
+        "ply": 0,
+        "score": 4,
+        "stage": 0
+      },
+      {
+        "alpha": 3,
+        "beta": 128,
+        "depth": 17,
+        "event": "M",
+        "move": "a8e8",
+        "node": 7,
+        "order": 6,
+        "ply": 0,
+        "score": 4,
+        "stage": 1
+      },
+      {
+        "alpha": 3,
+        "beta": 128,
+        "depth": 17,
+        "event": "M",
+        "move": "a8e8",
+        "node": 7,
+        "order": 6,
+        "ply": 0,
+        "score": 3,
+        "stage": 2
+      },
+      {
+        "alpha": 0,
+        "beta": 128,
+        "depth": 14,
+        "event": "M",
+        "move": "a8e8",
+        "node": 23,
+        "order": 6,
+        "ply": 0,
+        "score": 0,
+        "stage": 0
+      }
+    ]
+  },
+  {
+    "file": "probe-20-both.json",
+    "final": {
+      "depth": 18,
+      "move": "d1a1",
+      "nodes": 378664,
+      "score_cp": -30
+    },
+    "game": 86,
+    "interventions": {
+      "D": 1
+    },
+    "mode": "both",
+    "root_steps": [
+      {
+        "alpha": -30,
+        "beta": -8,
+        "depth": 17,
+        "event": "M",
+        "move": "g4f5",
+        "node": 1,
+        "order": 2,
+        "ply": 0,
+        "score": -33,
+        "stage": 1
+      }
+    ]
+  },
+  {
+    "file": "probe-20-full-depth.json",
+    "final": {
+      "depth": 18,
+      "move": "d1a1",
+      "nodes": 378664,
+      "score_cp": -30
+    },
+    "game": 86,
+    "interventions": {
+      "D": 1
+    },
+    "mode": "full-depth",
+    "root_steps": [
+      {
+        "alpha": -30,
+        "beta": -8,
+        "depth": 17,
+        "event": "M",
+        "move": "g4f5",
+        "node": 1,
+        "order": 2,
+        "ply": 0,
+        "score": -33,
+        "stage": 1
+      }
+    ]
+  },
+  {
+    "file": "probe-20-skip-tt.json",
+    "final": {
+      "depth": 18,
+      "move": "d1a1",
+      "nodes": 377994,
+      "score_cp": -30
+    },
+    "game": 86,
+    "interventions": {
+      "B": 1
+    },
+    "mode": "skip-tt",
+    "root_steps": [
+      {
+        "alpha": -30,
+        "beta": -8,
+        "depth": 17,
+        "event": "M",
+        "move": "g4f5",
+        "node": 1,
+        "order": 2,
+        "ply": 0,
+        "score": -33,
+        "stage": 1
+      }
+    ]
+  },
+  {
+    "file": "reply-13.json",
+    "final": {
+      "depth": 18,
+      "move": "a6a7",
+      "nodes": 669761,
+      "score_cp": 64
+    },
+    "game": 247,
+    "interventions": {},
+    "mode": "isolated",
+    "root_steps": [
+      {
+        "alpha": -25,
+        "beta": 25,
+        "depth": 17,
+        "event": "M",
+        "move": "a6a7",
+        "node": 1,
+        "order": 1,
+        "ply": 0,
+        "score": 26,
+        "stage": 2
+      },
+      {
+        "alpha": -25,
+        "beta": 100,
+        "depth": 17,
+        "event": "M",
+        "move": "a6a7",
+        "node": 19,
+        "order": 1,
+        "ply": 0,
+        "score": 100,
+        "stage": 2
+      },
+      {
+        "alpha": -25,
+        "beta": 325,
+        "depth": 17,
+        "event": "M",
+        "move": "a6a7",
+        "node": 23,
+        "order": 1,
+        "ply": 0,
+        "score": 64,
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "file": "reply-13.json",
+    "final": {
+      "depth": 18,
+      "move": "a6a7",
+      "nodes": 434983,
+      "score_cp": 0
+    },
+    "game": 247,
+    "interventions": {},
+    "mode": "ordinary",
+    "root_steps": [
+      {
+        "alpha": -25,
+        "beta": 25,
+        "depth": 17,
+        "event": "M",
+        "move": "a6a7",
+        "node": 1,
+        "order": 1,
+        "ply": 0,
+        "score": 0,
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "file": "reply-16.json",
+    "final": {
+      "depth": 18,
+      "move": "e1e5",
+      "nodes": 124843,
+      "score_cp": 0
+    },
+    "game": 283,
+    "interventions": {},
+    "mode": "isolated",
+    "root_steps": [
+      {
+        "alpha": -25,
+        "beta": 25,
+        "depth": 17,
+        "event": "M",
+        "move": "e1e5",
+        "node": 1,
+        "order": 1,
+        "ply": 0,
+        "score": 0,
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "file": "reply-16.json",
+    "final": {
+      "depth": 18,
+      "move": "e1d1",
+      "nodes": 1172038,
+      "score_cp": -175
+    },
+    "game": 283,
+    "interventions": {},
+    "mode": "ordinary",
+    "root_steps": [
+      {
+        "alpha": -175,
+        "beta": -87,
+        "depth": 15,
+        "event": "M",
+        "move": "e1e5",
+        "node": 2,
+        "order": 45,
+        "ply": 0,
+        "score": -178,
+        "stage": 0
+      }
+    ]
+  },
+  {
+    "file": "reply-17.json",
+    "final": {
+      "depth": 18,
+      "move": "e4g3",
+      "nodes": 403471,
+      "score_cp": -124
+    },
+    "game": 291,
+    "interventions": {},
+    "mode": "isolated",
+    "root_steps": [
+      {
+        "alpha": -151,
+        "beta": -101,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 1,
+        "order": 1,
+        "ply": 0,
+        "score": -101,
+        "stage": 2
+      },
+      {
+        "alpha": -151,
+        "beta": -26,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 11,
+        "order": 1,
+        "ply": 0,
+        "score": -124,
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "file": "reply-17.json",
+    "final": {
+      "depth": 18,
+      "move": "e1e3",
+      "nodes": 1170934,
+      "score_cp": -95
+    },
+    "game": 291,
+    "interventions": {},
+    "mode": "ordinary",
+    "root_steps": [
+      {
+        "alpha": -112,
+        "beta": -62,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 1,
+        "order": 2,
+        "ply": 0,
+        "score": -112,
+        "stage": 1
+      },
+      {
+        "alpha": -95,
+        "beta": -62,
+        "depth": 17,
+        "event": "M",
+        "move": "e4g3",
+        "node": 9,
+        "order": 2,
+        "ply": 0,
+        "score": -112,
+        "stage": 1
+      }
+    ]
+  },
+  {
+    "file": "reply-18.json",
+    "final": {
+      "depth": 18,
+      "move": "a8e8",
+      "nodes": 548945,
+      "score_cp": 13
+    },
+    "game": 52,
+    "interventions": {},
+    "mode": "isolated",
+    "root_steps": [
+      {
+        "alpha": -3,
+        "beta": 47,
+        "depth": 17,
+        "event": "M",
+        "move": "a8e8",
+        "node": 1,
+        "order": 1,
+        "ply": 0,
+        "score": -3,
+        "stage": 2
+      },
+      {
+        "alpha": -78,
+        "beta": 47,
+        "depth": 17,
+        "event": "M",
+        "move": "a8e8",
+        "node": 7,
+        "order": 1,
+        "ply": 0,
+        "score": 13,
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "file": "reply-18.json",
+    "final": {
+      "depth": 18,
+      "move": "e7c5",
+      "nodes": 633555,
+      "score_cp": 0
+    },
+    "game": 52,
+    "interventions": {},
+    "mode": "ordinary",
+    "root_steps": [
+      {
+        "alpha": 78,
+        "beta": 128,
+        "depth": 15,
+        "event": "M",
+        "move": "a8e8",
+        "node": 1,
+        "order": 5,
+        "ply": 0,
+        "score": 78,
+        "stage": 0
+      },
+      {
+        "alpha": 3,
+        "beta": 128,
+        "depth": 14,
+        "event": "M",
+        "move": "a8e8",
+        "node": 5,
+        "order": 6,
+        "ply": 0,
+        "score": 4,
+        "stage": 0
+      },
+      {
+        "alpha": 3,
+        "beta": 128,
+        "depth": 17,
+        "event": "M",
+        "move": "a8e8",
+        "node": 5,
+        "order": 6,
+        "ply": 0,
+        "score": 4,
+        "stage": 1
+      },
+      {
+        "alpha": 3,
+        "beta": 128,
+        "depth": 17,
+        "event": "M",
+        "move": "a8e8",
+        "node": 5,
+        "order": 6,
+        "ply": 0,
+        "score": 3,
+        "stage": 2
+      },
+      {
+        "alpha": 0,
+        "beta": 128,
+        "depth": 14,
+        "event": "M",
+        "move": "a8e8",
+        "node": 18,
+        "order": 6,
+        "ply": 0,
+        "score": 0,
+        "stage": 0
+      }
+    ]
+  },
+  {
+    "file": "reply-20.json",
+    "final": {
+      "depth": 18,
+      "move": "g4f5",
+      "nodes": 417950,
+      "score_cp": -30
+    },
+    "game": 86,
+    "interventions": {},
+    "mode": "isolated",
+    "root_steps": [
+      {
+        "alpha": -55,
+        "beta": -5,
+        "depth": 17,
+        "event": "M",
+        "move": "g4f5",
+        "node": 1,
+        "order": 1,
+        "ply": 0,
+        "score": -30,
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "file": "reply-20.json",
+    "final": {
+      "depth": 18,
+      "move": "d1a1",
+      "nodes": 380852,
+      "score_cp": -30
+    },
+    "game": 86,
+    "interventions": {},
+    "mode": "ordinary",
+    "root_steps": [
+      {
+        "alpha": -30,
+        "beta": -8,
+        "depth": 17,
+        "event": "M",
+        "move": "g4f5",
+        "node": 1,
+        "order": 2,
+        "ply": 0,
+        "score": -33,
+        "stage": 1
+      }
+    ]
+  }
+]
