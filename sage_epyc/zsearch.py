@@ -102,15 +102,22 @@ SC_TRIED = 1        # marks a move that was searched (after picking)
 SC_SKIPPED = 0      # marks a move that was pruned or illegal
 
 
-@fixed((int64, int64, int64, int64, int64))
-def tt_pack(move, score, depth, flag, gen):
-    return (np.int64(move) & 0x1FFFFF) | (np.int64(score + 32768) << 21) | (np.int64(depth) << 37) | (np.int64(flag) << 45) | (np.int64(gen) << 47)
+TT_HALF_SHIFT = 55
+TT_HALF_MASK = 0x7F
+
+
+@fixed((int64, int64, int64, int64, int64, int64))
+def tt_pack(move, score, depth, flag, gen, half):
+    return ((np.int64(move) & 0x1FFFFF) | (np.int64(score + 32768) << 21)
+            | (np.int64(depth) << 37) | (np.int64(flag) << 45) | (np.int64(gen) << 47)
+            | (np.int64(half) << TT_HALF_SHIFT))
 
 
 # Transposition table: one int64[2 * TT_SIZE] array, slot i = (tt[2i], tt[2i+1]) so a probe
 # touches one cache line. tt[2i] holds the key with its low 16 bits replaced by the raw static
 # eval (the index already fixes the key's low TT_BITS bits, so key bits 16.. identify it).
-# tt[2i+1] holds the packed move/score/depth/flag/generation word.
+# tt[2i+1] holds move/score/depth/flag/generation and the rule-50 clock. The key
+# stays board-only so a move can still be ordered across clock contexts.
 KEY_HI = ~np.int64(0xFFFF)
 
 
@@ -124,8 +131,10 @@ def tt_raw(tt, idx):
     return ((tt[2 * idx] & 0xFFFF) ^ 0x8000) - 0x8000
 
 
-@fixed((int64[::1], int64, int64, int64, int64, int64, int64, int64, int64))
-def tt_store(tt, key, move, score, depth, flag, ply, gen, raw_eval):
+@fixed((int64[::1], int64, int64, int64, int64, int64, int64, int64, int64, int64))
+def tt_store(tt, key, move, score, depth, flag, ply, gen, raw_eval, half):
+    if half >= 100:
+        return
     idx = key & TT_MASK
     if score > MATE_BOUND:
         score += ply
@@ -135,8 +144,9 @@ def tt_store(tt, key, move, score, depth, flag, ply, gen, raw_eval):
     old_depth = (old >> 37) & 0xFF
     old_gen = (old >> 47) & 0xFF
     if tt_match(tt, idx, key):
-        # same position: keep the deeper entry unless it is from an older search or we have exact
-        if old_gen == gen and old_depth > depth + 2 and flag != TT_EXACT:
+        # An incompatible score must not prevent caching one for this clock.
+        old_half = (old >> TT_HALF_SHIFT) & TT_HALF_MASK
+        if old_half == half and old_gen == gen and old_depth > depth + 2 and flag != TT_EXACT:
             return
         if move == 0:
             move = int(old & 0x1FFFFF)
@@ -144,7 +154,7 @@ def tt_store(tt, key, move, score, depth, flag, ply, gen, raw_eval):
         # a different position searched much deeper in this search is worth more
         return
     tt[2 * idx] = (key & KEY_HI) | (raw_eval & 0xFFFF)
-    tt[2 * idx + 1] = tt_pack(move, score, depth, flag, gen)
+    tt[2 * idx + 1] = tt_pack(move, score, depth, flag, gen, half)
 
 
 @fixed((int8[::1], int64, int64))
@@ -498,7 +508,8 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
         sinfo[SI_SELDEPTH] = ply
     if ply >= 120:
         return evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
-    if st[ST_HALF] >= 100:
+    half = st[ST_HALF]
+    if half >= 100:
         return 0
     pv_node = beta - alpha > 1
     side = st[ST_SIDE]
@@ -507,14 +518,16 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
 
     key = hs[st[ST_HISTLEN] + ply]
     idx = key & TT_MASK
-    tt_hit = tt_match(tt, idx, key)
+    tt_hit = False
     tt_move = 0
     tt_score = 0
     tt_flag = 0
     raw = EVAL_NONE
-    if tt_hit:
+    if tt_match(tt, idx, key):
         data = tt[2 * idx + 1]
         tt_move = int(data & 0x1FFFFF)
+        tt_hit = ((data >> TT_HALF_SHIFT) & TT_HALF_MASK) == half
+    if tt_hit:
         tt_score = int((data >> 21) & 0xFFFF) - 32768
         tt_flag = int((data >> 45) & 0x3)
         raw = int(tt_raw(tt, idx))
@@ -540,7 +553,7 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
             stand = tt_score
         if stand >= beta:
             if not tt_hit:
-                tt_store(tt, key, 0, stand, 0, TT_LOWER, ply, sinfo[SI_GEN], raw)
+                tt_store(tt, key, 0, stand, 0, TT_LOWER, ply, sinfo[SI_GEN], raw, half)
             return stand
         if stand > alpha:
             alpha = stand
@@ -603,7 +616,7 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
     if incheck and legal == 0:
         return -MATE + ply
     flag = TT_LOWER if best >= beta else TT_UPPER
-    tt_store(tt, key, best_move, best, 0, flag, ply, sinfo[SI_GEN], raw)
+    tt_store(tt, key, best_move, best, 0, flag, ply, sinfo[SI_GEN], raw, half)
     return best
 
 
@@ -617,6 +630,7 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
     if CORRECTIONS and common_dead_material(bd, acc, ply, w1):
         return 0
     hl = st[ST_HISTLEN]
+    half = st[ST_HALF]
     is_root = ply == 0
     pv_node = beta - alpha > 1
     row = ply + SS_OFF
@@ -624,7 +638,7 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
 
     side = st[ST_SIDE]
     if not is_root:
-        if st[ST_HALF] >= 100 or is_repetition(hs, hl, ply, st[ST_HALF]):
+        if half >= 100 or is_repetition(hs, hl, ply, half):
             k = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
             if attacked(bd, k, side ^ 1) and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
                 return -MATE + ply
@@ -674,11 +688,12 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
     if excluded == 0 and tt_match(tt, idx, key):
         data = tt[2 * idx + 1]
         tt_move = int(data & 0x1FFFFF)
+        tt_hit = ((data >> TT_HALF_SHIFT) & TT_HALF_MASK) == half
+    if tt_hit:
         tt_score = int((data >> 21) & 0xFFFF) - 32768
         tt_depth = int((data >> 37) & 0xFF)
         tt_flag = int((data >> 45) & 0x3)
         raw = int(tt_raw(tt, idx))
-        tt_hit = True
         if tt_score > MATE_BOUND:
             tt_score -= ply
         elif tt_score < -MATE_BOUND:
@@ -1000,7 +1015,7 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
 
     if excluded == 0:
         flag = TT_EXACT if best > alpha_orig and best < beta else (TT_LOWER if best >= beta else TT_UPPER)
-        tt_store(tt, key, best_move, best, depth, flag, ply, sinfo[SI_GEN], raw)
+        tt_store(tt, key, best_move, best, depth, flag, ply, sinfo[SI_GEN], raw, half)
         if (not incheck and raw != EVAL_NONE and abs(best) < MATE_BOUND
                 and (best_move == 0 or ((best_move & F_CAPTURE) == 0 and (best_move & M_PROMO) == 0))
                 and not (flag == TT_LOWER and best <= static_eval) and not (flag == TT_UPPER and best >= static_eval)):
