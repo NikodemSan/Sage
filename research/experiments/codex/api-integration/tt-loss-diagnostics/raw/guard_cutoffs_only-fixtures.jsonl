@@ -1,0 +1,19 @@
+{"case": "clock_crossing", "cold": 0, "entry": {"flag": 1, "half_tag": 1, "match": true, "move": 4117, "raw": 479}, "equal": true, "fen": "8/8/8/8/8/7k/8/KQ6 w - - 99 2", "fill": 534, "fill_half": 1, "phase": "negamax", "probe_half": 99, "warm": 0}
+{"case": "clock_crossing", "cold": 532, "entry": {"flag": 1, "half_tag": 99, "match": true, "move": 3989, "raw": 279}, "equal": true, "fen": "8/8/8/8/8/7k/8/KQ6 w - - 1 2", "fill": 0, "fill_half": 99, "phase": "negamax", "probe_half": 1, "warm": 532}
+{"case": "clock_crossing", "cold": 279, "entry": {"flag": 3, "half_tag": 1, "match": true, "move": 0, "raw": 479}, "equal": false, "fen": "8/8/8/8/8/7k/8/KQ6 w - - 99 2", "fill": 479, "fill_half": 1, "phase": "qsearch", "probe_half": 99, "warm": 479}
+{"case": "clock_crossing", "cold": 479, "entry": {"flag": 3, "half_tag": 99, "match": true, "move": 0, "raw": 279}, "equal": false, "fen": "8/8/8/8/8/7k/8/KQ6 w - - 1 2", "fill": 279, "fill_half": 99, "phase": "qsearch", "probe_half": 1, "warm": 279}
+{"case": "seeded_bound", "cold": 416, "equal": false, "fill_half": 1, "flag": 1, "marker": 2200, "phase": "negamax", "probe_half": 32, "same_context": 2200, "warm": 2200, "window": [0, 1]}
+{"case": "seeded_bound", "cold": 460, "equal": false, "fill_half": 1, "flag": 2, "marker": 2200, "phase": "negamax", "probe_half": 32, "same_context": 2200, "warm": 463, "window": [2199, 2200]}
+{"case": "seeded_bound", "cold": 460, "equal": false, "fill_half": 1, "flag": 3, "marker": 2200, "phase": "negamax", "probe_half": 32, "same_context": 2200, "warm": 463, "window": [2200, 2201]}
+{"case": "seeded_raw_only", "cold": 0, "equal": false, "fill_half": 1, "phase": "negamax", "probe_half": 99, "warm": 9000}
+{"case": "seeded_raw_only", "cold": 0, "equal": false, "fill_half": 99, "phase": "negamax", "probe_half": 99, "warm": 9000}
+{"case": "seeded_bound", "cold": 416, "equal": false, "fill_half": 1, "flag": 1, "marker": 2200, "phase": "qsearch", "probe_half": 32, "same_context": 2200, "warm": 2200, "window": [0, 1]}
+{"case": "seeded_bound", "cold": 416, "equal": false, "fill_half": 1, "flag": 2, "marker": 2200, "phase": "qsearch", "probe_half": 32, "same_context": 2200, "warm": 2200, "window": [2199, 2200]}
+{"case": "seeded_bound", "cold": 416, "equal": false, "fill_half": 1, "flag": 3, "marker": 2200, "phase": "qsearch", "probe_half": 32, "same_context": 2200, "warm": 2200, "window": [2200, 2201]}
+{"case": "seeded_raw_only", "cold": 279, "equal": false, "fill_half": 1, "phase": "qsearch", "probe_half": 99, "warm": 9000}
+{"case": "seeded_raw_only", "cold": 279, "equal": false, "fill_half": 99, "phase": "qsearch", "probe_half": 99, "warm": 9000}
+{"case": "ordering_move_at_different_clock", "fill_half": 1, "move": "b1b2", "probe_half": 32}
+{"case": "replace_deep_incompatible_entry", "kept_move": true, "stored_half": 1}
+{"case": "clock_100", "cold": 0, "equal": true, "phase": "negamax", "warm": 0}
+{"case": "clock_100", "cold": 0, "equal": true, "phase": "qsearch", "warm": 0}
+{"case": "negamax_mate_100", "phase": "negamax", "score": -29999}
