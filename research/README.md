@@ -33,6 +33,7 @@ The Codex report can be retrieved by topic:
 | Claude Net 5 | [Overnight report at `1718bd3`](https://github.com/NikodemSan/Sage/blob/1718bd3e7233e1e9eb5f25dffdef54ca2924baf1/NET5_RESULTS.md) links four network exports, tooling, preliminary match results and negative experiments. Raw overnight PGNs and training logs remain unpublished. |
 | Codex terminal scoring and qsearch repetition | Linked from [CONTEXT.md](../CONTEXT.md). |
 | Codex en passant hashing and API history | [En passant report](https://github.com/NikodemSan/Sage/blob/bb98ccd25c64f2d1f53b042654f02d56bad59ccd/research/experiments/codex/ep-hashing/REPORT.md) and [API history report](https://github.com/NikodemSan/Sage/blob/bea877f4a6c8342d9f17a150e2e2d744366c99e9/research/experiments/codex/api-history/REPORT.md). Independent Net 4 branches, locally verified and unpromoted. |
+| Codex Net 4 search scaling | [Matched-state diagnosis for game 283](https://github.com/NikodemSan/Sage/blob/9cee0ac7da20f4ddc835fe39914117127b8adfaf/research/experiments/codex/search-scaling/MATCHED-STATE.md), including replay script and checksummed raw state evidence. |
 
 Existing Zain/Claude implementations are separately linked from
 [CONTEXT.md](../CONTEXT.md). The `discovery/claude` branch retains the original
