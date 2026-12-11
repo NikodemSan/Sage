@@ -15,6 +15,12 @@ MOPUP_MAX_PIECES = 6
 MOPUP_MIN_MATERIAL = 500
 MOPUP_EDGE_WEIGHT = 16
 MOPUP_KING_WEIGHT = 8
+# Drawish-endgame scaling (Stockfish-style scale factors, out of 64, applied to the favoured side).
+# Off by default until match-tested; set EG_SCALE_DEFAULT = '1' (or env SAGE_EG_SCALE=1) to enable.
+EG_SCALE_DEFAULT = '0'
+EG_SCALE_ENABLED = os.environ.get('SAGE_EG_SCALE', EG_SCALE_DEFAULT) == '1'
+EG_SCALE_OCB = int(os.environ.get('SAGE_EG_SCALE_OCB', '48'))   # pure opposite-coloured bishops
+EG_SCALE_MAX_COUNT = 10                                          # board scan for the no-pawn rule only when this sparse
 META_COUNT_UNIT = 1 << 16
 META_MAJOR_UNIT = 1 << 20
 MOPUP_GEOM=np.zeros((64,64),np.int16)
@@ -251,6 +257,46 @@ def output_dot(us,them,wu,wt,h):
         t+=float(a*a)*wu[k]+float(b*b)*wt[k]
     return np.int64(t)
 
+@fixed((int8[::1], int32[::1], int64, int64, int64, int64))
+def eg_scale(bd,st,result,count,wmeta,bmeta):
+    """Scale a side-to-move eval in drawish endings:
+    - pure opposite-coloured bishops (one bishop each, no other piece): x EG_SCALE_OCB/64
+    - favoured side has no pawns and is at most a bishop up in non-pawn material:
+      x 0 with less than a rook (cannot win), x 4/64 if the other side has at most a bishop, else x 14/64.
+    The material metadata gives an O(1) pre-filter; the board is scanned only for candidates."""
+    if result==0:
+        return result
+    wmat=wmeta & 0xFFFF; bmat=bmeta & 0xFFFF
+    wmaj=(wmeta >> 20) & 0xF; bmaj=(bmeta >> 20) & 0xF
+    ocb_cand=(wmaj==0 and bmaj==0 and wmat>=330 and bmat>=330 and (wmat-330)%100==0 and (bmat-330)%100==0)
+    if not ocb_cand and count>EG_SCALE_MAX_COUNT:
+        return result
+    pw=0; pb=0; bw=0; bb=0; lw=0; lb=0
+    for s in range(64):
+        p=bd[SQ120[s]]
+        if p==1: pw+=1
+        elif p==7: pb+=1
+        elif p==3:
+            bw+=1; lw+=((s & 7)+(s >> 3)) & 1
+        elif p==9:
+            bb+=1; lb+=((s & 7)+(s >> 3)) & 1
+    npw=wmat-100*pw; npb=bmat-100*pb
+    favw=(result>0)==(st[ST_SIDE]==WHITE)
+    sf=64
+    if bw==1 and bb==1 and npw==330 and npb==330 and lw!=lb:
+        sf=EG_SCALE_OCB
+    if favw:
+        pf=pw; nf=npw; no=npb
+    else:
+        pf=pb; nf=npb; no=npw
+    if pf==0 and nf>0 and nf-no<=330:
+        f2=0 if nf<500 else (4 if no<=330 else 14)
+        if f2<sf:
+            sf=f2
+    if sf==64:
+        return result
+    return result*sf//64
+
 @fixed((int8[::1], int32[::1], int64, int32[:, ::1], int32[:, ::1], int32[:, :, ::1], int64, int16[:, ::1], float64[::1], int32))
 def evaluate(bd,st,mode,tbl_mg,tbl_eg,acc,ply,w1,w2,b2):
     h=w1.shape[1]
@@ -266,6 +312,8 @@ def evaluate(bd,st,mode,tbl_mg,tbl_eg,acc,ply,w1,w2,b2):
     # fade toward zero as the fifty-move counter grows so a winning side keeps making progress.
     wmat=int(acc[ply,1,h+12])&0xFFFF; bmat=int(acc[ply,1,h+13])&0xFFFF
     result=result*(208+(wmat+bmat)//120)//256
+    if EG_SCALE_ENABLED:
+        result=eg_scale(bd,st,result,count,int(acc[ply,1,h+12]),int(acc[ply,1,h+13]))
     result-=result*int(st[ST_HALF])//212
     if MOPUP_ENABLED and count<=MOPUP_MAX_PIECES:
         result+=mop_up_term(bd,st,acc,ply,h,count)
