@@ -1,0 +1,20 @@
+train shards 50 val shards sf/lichess 8 2
+loaded N=7576496 val=1264914 in 2s
+val loss (init) 0.01558
+=== epoch 0 val loss 0.00887  [selfplay 0.00957 lichess 0.00868] (26s)
+ep 1 step 500/3696 loss 0.00757 lr 1.91e-03  296260 pos/s
+=== epoch 1 val loss 0.00851  [selfplay 0.00934 lichess 0.00829] (50s)
+ep 2 step 1000/3696 loss 0.00665 lr 1.66e-03  305158 pos/s
+=== epoch 2 val loss 0.00845  [selfplay 0.00944 lichess 0.00819] (74s)
+ep 3 step 1500/3696 loss 0.00626 lr 1.30e-03  312809 pos/s
+=== epoch 3 val loss 0.00848  [selfplay 0.00958 lichess 0.00819] (96s)
+ep 4 step 2000/3696 loss 0.00580 lr 8.82e-04  318459 pos/s
+=== epoch 4 val loss 0.00850  [selfplay 0.00966 lichess 0.00819] (119s)
+ep 5 step 2500/3696 loss 0.00566 lr 4.89e-04  322018 pos/s
+=== epoch 5 val loss 0.00851  [selfplay 0.00975 lichess 0.00818] (141s)
+ep 6 step 3000/3696 loss 0.00548 lr 1.88e-04  324680 pos/s
+QAT on from step 3142
+=== epoch 6 val loss 0.00853  [selfplay 0.00981 lichess 0.00820] (164s)
+ep 7 step 3500/3696 loss 0.00526 lr 3.37e-05  324310 pos/s
+=== epoch 7 val loss 0.00854  [selfplay 0.00982 lichess 0.00820] (189s)
+exported nets/sf_v1.npz acc bound 3567

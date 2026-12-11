@@ -1,0 +1,26 @@
+train shards 96 val shards sf/lichess 14 2
+loaded N=21135813 val=1564951 in 6s
+val loss (init) 0.01509
+ep 0 step 500/7740 loss 0.00916 lr 1.98e-03  323009 pos/s
+ep 0 step 1000/7740 loss 0.00792 lr 1.92e-03  342339 pos/s
+=== epoch 0 val loss 0.00803  [selfplay 0.00881 lichess 0.00759] (64s)
+ep 1 step 1500/7740 loss 0.00704 lr 1.82e-03  336847 pos/s
+ep 1 step 2000/7740 loss 0.00704 lr 1.69e-03  345276 pos/s
+ep 1 step 2500/7740 loss 0.00701 lr 1.53e-03  351043 pos/s
+=== epoch 1 val loss 0.00780  [selfplay 0.00862 lichess 0.00733] (123s)
+ep 2 step 3000/7740 loss 0.00647 lr 1.35e-03  346447 pos/s
+ep 2 step 3500/7740 loss 0.00659 lr 1.16e-03  350203 pos/s
+=== epoch 2 val loss 0.00773  [selfplay 0.00859 lichess 0.00724] (183s)
+ep 3 step 4000/7740 loss 0.00626 lr 9.58e-04  347210 pos/s
+ep 3 step 4500/7740 loss 0.00621 lr 7.60e-04  349691 pos/s
+ep 3 step 5000/7740 loss 0.00620 lr 5.72e-04  351251 pos/s
+=== epoch 3 val loss 0.00772  [selfplay 0.00864 lichess 0.00720] (243s)
+ep 4 step 5500/7740 loss 0.00594 lr 4.02e-04  348483 pos/s
+ep 4 step 6000/7740 loss 0.00602 lr 2.57e-04  350380 pos/s
+=== epoch 4 val loss 0.00771  [selfplay 0.00867 lichess 0.00718] (303s)
+ep 5 step 6500/7740 loss 0.00569 lr 1.43e-04  348707 pos/s
+QAT on from step 6579
+ep 5 step 7000/7740 loss 0.00584 lr 6.43e-05  349955 pos/s
+ep 5 step 7500/7740 loss 0.00594 lr 2.47e-05  350876 pos/s
+=== epoch 5 val loss 0.00772  [selfplay 0.00869 lichess 0.00718] (366s)
+exported nets/sf_v2.npz acc bound 4635

@@ -43,7 +43,8 @@ Evidence locations checked on 2026-12-11. See each record for validation status.
 | Work | Location and status |
 | --- | --- |
 | Original engine and historical decisions | [README.md](README.md), [provenance.json](provenance.json), and archived notes. Include rejected approaches when reviewing a proposal. |
-| Discovery research | [Research index](research/README.md) links the preserved Codex report, retained evidence and planned Claude collection. Detailed investigations stay outside this orientation file. |
+| Discovery research | [Research index](research/README.md) links the preserved Codex report and the [Claude cloud audit at `5188c44`](https://github.com/NikodemSan/Sage/blob/5188c4452e93cf3edf315eaed16a1a656482f6d4/research/discovery/claude/REPORT.md) (branch `discovery/claude`, not merged). Detailed investigations stay outside this orientation file. |
+| Zain/Claude engineering handoff (11 Dec) | [research/experiments/claude/REPORT.md](research/experiments/claude/REPORT.md): exact candidate and v9 opponent references, net provenance, raw match/training/benchmark evidence, SPSA and negative results, overlap with Codex work and Claude's planned work. |
 | Zain/Claude results summary (10 Dec) | [CLAUDE_REFINED.md](CLAUDE_REFINED.md) and [development-log entry](development-log/2026-12-10-2351-utc-claude-engine-and-net-results.md). Claude-measured on Azure EPYC 9V74; not independently verified. |
 | Zain/Claude engine candidate | [sage_epyc/](sage_epyc/): rewritten search + EPYC speed fixes + net `sf_v4_ft`, ≈ −19 ± 13 Elo vs taha_v9 (1,400 games, 10+0.1). Earlier step: [sage_refined/](sage_refined/). Not yet the root baseline; promotion is an open decision. |
 | Zain/Claude training work | [training/](training/) contains data generation, conversion, QAT training, export and networks. [NET5_HANDOFF.md](NET5_HANDOFF.md) records the proposed Net 5 recipe and validation plan. |
@@ -53,8 +54,8 @@ Evidence locations checked on 2026-12-11. See each record for validation status.
 | Codex quiescence repetition | [Report and raw evidence](https://github.com/NikodemSan/Sage/blob/20de47766de7f9e70ff6b63b6442323b7eb9e5bd/research/experiments/codex/qsearch-repetition/REPORT.md). Verified locally on a separate branch from the same pinned baseline, unpromoted. |
 | Archived verification and rejected experiments | [Astra build report](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/BUILD_REPORT.md>), adjacent `tests/` and `reports/`; [Fable notes](archive/fable/v6/NOTES.md). Historical results; harnesses need adaptation for the final root engine and Windows. |
 
-Claude's published results and handoff are indexed above. The preservation
-status of the earlier independent cloud audit and its raw evidence remains open.
+Claude's published results and handoff are indexed above. The earlier cloud audit is
+preserved on `discovery/claude`; gaps in its raw evidence are listed in its section 11.
 
 ## Open decisions
 

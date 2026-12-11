@@ -1,0 +1,21 @@
+step,match,opponent,kind,where,tc,wins,draws,losses,games,elo,err,status
+1,Original Sage,v9 (2nd place),vs v9,Mac,10+0.1,15,13,92,120,-264,76,done
+2,New search v1 vs original Sage,Original Sage,head-to-head,Mac,10+0.1,,,,,168,39,done
+3,New search v3 vs v1,Search v1,head-to-head,Mac,10+0.1,57,100,43,200,24,34,done
+4,Net 2 vs original net,Old net,head-to-head,Mac,10+0.1,,,,,110,52,done
+5,Sage + Net 2,v9 (2nd place),vs v9,Mac,10+0.1,27,52,41,120,-41,47,done
+6,"Sage + Net 2, real clock",v9 (2nd place),vs v9,Mac,120+0.5,0,9,1,10,-35,62,done
+7,"Sage + Net 2, 5s clock",v9 (2nd place),vs v9,Mac,5+0.1,2,4,4,10,-70,79,done
+8,Net 3 vs Net 2,Net 2,head-to-head,Mac,10+0.1,68,106,26,200,74,27,done
+9,Sage + Net 3,v9 (2nd place),vs v9,Mac (busy),10+0.1,41,71,88,200,-83,32,done
+10,Sage + Net 2,v9 (2nd place),vs v9,Azure EPYC 9V74,10+0.1,66,115,219,400,-140,27,done
+11,Sage + Net 3,v9 (2nd place),vs v9,Azure EPYC 9V74,10+0.1,73,146,181,400,-96,25,done
+12,Sage + Net 3 Wide,v9 (2nd place),vs v9,Azure EPYC 9V74,10+0.1,88,142,170,400,-72,23,done
+13,Sage + Net 4,v9 (2nd place),vs v9,Azure EPYC 9V74,10+0.1,86,169,145,400,-52,22,done
+14,"Sage + Net 4, real clock",v9 (2nd place),vs v9,Azure EPYC 9V74,120+0.5,39,80,81,200,-74,29,done
+15,Net 4 vs Net 3 Wide,Net 3 Wide,head-to-head,Azure EPYC 9V74,10+0.1,209,269,122,600,51,17,done
+16,"Sage + Net 4, fast engine",v9 (2nd place),vs v9,Azure EPYC 9V74,10+0.1,115,156,129,400,-12,24,done
+17,Sage + Net 4 Wide,v9 (2nd place),vs v9,Azure EPYC 9V74,10+0.1,85,136,179,400,-83,24,done
+18,"Sage + Net 4, fast + tuned",v9 (2nd place),vs v9,Azure EPYC 9V74,10+0.1,114,145,141,400,-23,25,done
+19,"Sage + Net 4, fast engine",v9 (2nd place),vs v9,Azure EPYC 9V74,10+0.1,268,398,334,1000,-23,14,done
+20,"Sage + Net 4, fast + tuned",v9 (2nd place),vs v9,Azure EPYC 9V74,10+0.1,268,386,346,1000,-27,15,done

@@ -1,0 +1,65 @@
+train shards 312 val shards sf/lichess 22 13
+sf_repeat 3: epoch size 114173563 (self-play 4619761)
+loaded N=104934041 val=7412119 in 26s
+val loss (init) 0.00650
+ep 0 step 500/27872 loss 0.00570 lr 3.00e-04  125202 pos/s
+ep 0 step 1000/27872 loss 0.00566 lr 2.99e-04  150430 pos/s
+ep 0 step 1500/27872 loss 0.00557 lr 2.98e-04  163640 pos/s
+ep 0 step 2000/27872 loss 0.00561 lr 2.96e-04  170469 pos/s
+ep 0 step 2500/27872 loss 0.00555 lr 2.94e-04  178363 pos/s
+ep 0 step 3000/27872 loss 0.00549 lr 2.92e-04  183902 pos/s
+ep 0 step 3500/27872 loss 0.00556 lr 2.89e-04  188194 pos/s
+ep 0 step 4000/27872 loss 0.00548 lr 2.86e-04  191895 pos/s
+ep 0 step 4500/27872 loss 0.00557 lr 2.82e-04  194782 pos/s
+ep 0 step 5000/27872 loss 0.00544 lr 2.78e-04  197168 pos/s
+ep 0 step 5500/27872 loss 0.00544 lr 2.74e-04  199234 pos/s
+ep 0 step 6000/27872 loss 0.00544 lr 2.69e-04  201073 pos/s
+ep 0 step 6500/27872 loss 0.00538 lr 2.64e-04  202623 pos/s
+=== epoch 0 val loss 0.00627  [selfplay 0.00707 lichess 0.00616] (576s)
+ep 1 step 7000/27872 loss 0.00513 lr 2.59e-04  197664 pos/s
+ep 1 step 7500/27872 loss 0.00534 lr 2.53e-04  198904 pos/s
+ep 1 step 8000/27872 loss 0.00534 lr 2.47e-04  199732 pos/s
+ep 1 step 8500/27872 loss 0.00536 lr 2.41e-04  200830 pos/s
+ep 1 step 9000/27872 loss 0.00537 lr 2.34e-04  201845 pos/s
+ep 1 step 9500/27872 loss 0.00530 lr 2.27e-04  202778 pos/s
+ep 1 step 10000/27872 loss 0.00525 lr 2.20e-04  203141 pos/s
+ep 1 step 10500/27872 loss 0.00533 lr 2.13e-04  203362 pos/s
+ep 1 step 11000/27872 loss 0.00532 lr 2.05e-04  203589 pos/s
+ep 1 step 11500/27872 loss 0.00528 lr 1.98e-04  203888 pos/s
+ep 1 step 12000/27872 loss 0.00529 lr 1.90e-04  203992 pos/s
+ep 1 step 12500/27872 loss 0.00528 lr 1.83e-04  204218 pos/s
+ep 1 step 13000/27872 loss 0.00535 lr 1.75e-04  204456 pos/s
+ep 1 step 13500/27872 loss 0.00527 lr 1.67e-04  204604 pos/s
+=== epoch 1 val loss 0.00625  [selfplay 0.00708 lichess 0.00614] (1134s)
+ep 2 step 14000/27872 loss 0.00515 lr 1.59e-04  201159 pos/s
+ep 2 step 14500/27872 loss 0.00515 lr 1.51e-04  201032 pos/s
+ep 2 step 15000/27872 loss 0.00525 lr 1.43e-04  201536 pos/s
+ep 2 step 15500/27872 loss 0.00516 lr 1.35e-04  202131 pos/s
+ep 2 step 16000/27872 loss 0.00515 lr 1.28e-04  202800 pos/s
+ep 2 step 16500/27872 loss 0.00515 lr 1.20e-04  203454 pos/s
+ep 2 step 17000/27872 loss 0.00521 lr 1.13e-04  204050 pos/s
+ep 2 step 17500/27872 loss 0.00520 lr 1.05e-04  204637 pos/s
+ep 2 step 18000/27872 loss 0.00512 lr 9.81e-05  205191 pos/s
+ep 2 step 18500/27872 loss 0.00523 lr 9.11e-05  205588 pos/s
+ep 2 step 19000/27872 loss 0.00515 lr 8.44e-05  206079 pos/s
+ep 2 step 19500/27872 loss 0.00518 lr 7.78e-05  206570 pos/s
+ep 2 step 20000/27872 loss 0.00516 lr 7.16e-05  207064 pos/s
+ep 2 step 20500/27872 loss 0.00510 lr 6.56e-05  207539 pos/s
+=== epoch 2 val loss 0.00624  [selfplay 0.00709 lichess 0.00612] (1668s)
+ep 3 step 21000/27872 loss 0.00503 lr 5.99e-05  205187 pos/s
+ep 3 step 21500/27872 loss 0.00512 lr 5.46e-05  205665 pos/s
+ep 3 step 22000/27872 loss 0.00502 lr 4.96e-05  206127 pos/s
+ep 3 step 22500/27872 loss 0.00515 lr 4.49e-05  206558 pos/s
+ep 3 step 23000/27872 loss 0.00509 lr 4.06e-05  206971 pos/s
+ep 3 step 23500/27872 loss 0.00512 lr 3.67e-05  207370 pos/s
+QAT on from step 23692
+ep 3 step 24000/27872 loss 0.00511 lr 3.31e-05  207725 pos/s
+ep 3 step 24500/27872 loss 0.00504 lr 3.00e-05  208063 pos/s
+ep 3 step 25000/27872 loss 0.00511 lr 2.73e-05  208385 pos/s
+ep 3 step 25500/27872 loss 0.00510 lr 2.50e-05  208702 pos/s
+ep 3 step 26000/27872 loss 0.00509 lr 2.31e-05  208998 pos/s
+ep 3 step 26500/27872 loss 0.00506 lr 2.17e-05  209291 pos/s
+ep 3 step 27000/27872 loss 0.00513 lr 2.07e-05  209586 pos/s
+ep 3 step 27500/27872 loss 0.00510 lr 2.01e-05  209874 pos/s
+=== epoch 3 val loss 0.00624  [selfplay 0.00711 lichess 0.00612] (2190s)
+exported nets/sf_v4w_ft.npz acc bound 8192
