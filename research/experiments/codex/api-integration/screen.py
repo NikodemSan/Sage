@@ -115,16 +115,17 @@ def score(result, candidate_white):
             "1/2-1/2": 0.5, "void": None}[result]
 
 
-def game_order(series):
+def game_order(series, opening_set, alternate):
     reference, candidate = SERIES[series]
-    for pair, (label, fen) in enumerate(openings(), 1):
-        for swap in (False, True):
+    for pair, (label, fen) in enumerate(opening_set, 1):
+        first = alternate and pair % 2 == 0
+        for swap in (first, not first):
             names = {chess.WHITE: candidate if swap else reference,
                      chess.BLACK: reference if swap else candidate}
             yield pair, label, fen, names
 
 
-def run(scratch, out, series):
+def run(scratch, out, series, *, plan=None):
     legacy = pilot(scratch)
     manifest = json.loads((scratch / "sources.json").read_text())
     candidate = SERIES[series][1]
@@ -133,7 +134,10 @@ def run(scratch, out, series):
         assert engine_hashes(engine) == manifest[name]
         assert legacy["digest"](engine / "weights.npz") == legacy["NET"]
     out.mkdir(parents=True)
-    params = argparse.Namespace(**TC)
+    opening_set = plan["openings"] if plan else openings()
+    settings = plan["timing"] if plan else TC
+    params = argparse.Namespace(**settings)
+    order = list(game_order(series, opening_set, bool(plan)))
     with (out / "match.jsonl").open("x", encoding="utf-8") as raw, (
         out / "match.pgn"
     ).open("x", encoding="utf-8") as pgns:
@@ -142,11 +146,12 @@ def run(scratch, out, series):
                 row["candidate_score"] = score(row["result"], row["white"] == candidate)
             print(json.dumps(row, sort_keys=True), file=raw, flush=True)
 
-        record(event="setup", series=series, variants=SERIES[series], pins=PINS, **TC,
-               openings=openings(), games_planned=8, weights_sha256=legacy["NET"],
+        record(event="setup", series=series, variants=SERIES[series], pins=PINS, **settings,
+               openings=opening_set, games_planned=len(order), weights_sha256=legacy["NET"],
+               plan_sha256=plan["sha256"] if plan else None,
                sources={n: manifest[n] for n in paths}, python=sys.version.split()[0],
                chess=chess.__version__, platform=sys.platform)
-        for pair, label, fen, names in game_order(series):
+        for pair, label, fen, names in order:
             pgn, row = legacy["play"](params, paths, pair, names, fen, record)
             pgn.headers["Event"] = f"Sage Windows integration {series}"
             print(pgn, file=pgns, end="\n\n", flush=True)
@@ -154,24 +159,28 @@ def run(scratch, out, series):
                   row["played"], flush=True)
 
 
-def verify(scratch, out, series):
+def verify(scratch, out, series, *, plan=None):
     legacy = pilot(scratch)
     candidate = SERIES[series][1]
+    opening_set = plan["openings"] if plan else openings()
+    settings = plan["timing"] if plan else TC
+    order = list(game_order(series, opening_set, bool(plan)))
     with (out / "match.jsonl").open(encoding="utf-8") as stream, (
         out / "match.pgn"
     ).open(encoding="utf-8") as pgns:
         records = map(json.loads, stream)
         setup = next(records)
         assert setup["event"] == "setup" and setup["series"] == series and setup["pins"] == PINS
-        assert setup["variants"] == list(SERIES[series]) and setup["games_planned"] == 8
-        assert setup["openings"] == [list(row) for row in openings()]
-        assert all(setup[k] == v for k, v in TC.items())
+        assert setup["variants"] == list(SERIES[series]) and setup["games_planned"] == len(order)
+        assert setup["openings"] == [list(row) for row in opening_set]
+        assert all(setup[k] == v for k, v in settings.items())
+        assert setup.get("plan_sha256") == (plan["sha256"] if plan else None)
         assert setup["weights_sha256"] == legacy["NET"]
         manifest = json.loads((scratch / "sources.json").read_text())
         assert all(manifest[n] == setup["sources"][n] for n in SERIES[series])
         terms, outcomes, features = Counter(), Counter(), Counter()
         pairs, elapsed, imports = defaultdict(list), [], []
-        for pair, label, fen, names in game_order(series):
+        for pair, label, fen, names in order:
             accepted = {}
             for side in (chess.WHITE, chess.BLACK):
                 row = next(records)
