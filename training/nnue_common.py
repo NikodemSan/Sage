@@ -132,6 +132,25 @@ def load_npz_into(model, path):
         model.w2.copy_(torch.tensor(w2[:, :2 * hid] / QB)); model.b2.copy_(torch.tensor(w2[:, 2 * hid] / QB))
 
 
+def endgame_mask(pieces, chunk=2_000_000):
+    """Positions in the categories where analysis/losses_report.md found Sage over-optimistic:
+    endgame by the report's rule (queens off, or <= 13 points of non-pawn material, N=B=3 R=5 Q=9)
+    or opposite-coloured bishops (exactly one bishop each, on different square colours)."""
+    val = np.array([0, 3, 3, 5, 9, 0, 0], np.int32)          # P N B R Q K, pad -> 6
+    out = np.zeros(len(pieces), bool)
+    for i in range(0, len(pieces), chunk):
+        p = pieces[i:i + chunk].astype(np.int32)
+        valid = p != PAD
+        t = np.where(valid, (p // 64) % 6, 6); white = valid & (p < 384); sq = p % 64
+        q = (t == 4).sum(1); npm = val[t].sum(1)
+        b = t == 2; light = ((sq % 8 + sq // 8) % 2) == 1
+        wb = (b & white).sum(1); bb = (b & valid & ~white).sum(1)
+        wl = (b & white & light).sum(1); bl = (b & valid & ~white & light).sum(1)
+        ocb = (wb == 1) & (bb == 1) & (wl != bl)
+        out[i:i + chunk] = (q == 0) | (npm <= 13) | ocb
+    return out
+
+
 def np_to_t(d, dev):
     """put a loaded dict on device with precomputed baseline/bucket"""
     base, bkt = baseline_and_bucket(d['pieces'], d['stm'])

@@ -12,6 +12,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('net'); ap.add_argument('--ckpt', default='ckpt/last.pt')
 ap.add_argument('--max_shards', type=int, default=0)
 ap.add_argument('--lam', type=float, default=0.8); ap.add_argument('--nverify', type=int, default=400)
+ap.add_argument('--engine_dir', default='', help='engine folder for checks [2] and [4] (default: repo root). Its weights.npz must be NET (zeval reads the king-bucket layout from it)')
 ap.add_argument('--old', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weights.npz'))
 a = ap.parse_args()
 
@@ -24,22 +25,34 @@ new = dict(np.load(a.net)); old = dict(np.load(a.old, allow_pickle=True))
 
 # ---- 1. float model vs integer eval
 kbv = (new['w1'].shape[0] - 1) // 768; hv = new['w1'].shape[1]
-model = SageNet(kbv, hv); model.load_state_dict(torch.load(a.ckpt, map_location='cpu')); model.eval()
+model = None
+if os.path.exists(a.ckpt):
+    model = SageNet(kbv, hv); model.load_state_dict(torch.load(a.ckpt, map_location='cpu')); model.eval()
 k = a.nverify
 P = V['pieces'][:k]; S = V['stm'][:k]; K_ = V['kings'][:k]
 base, bkt = baseline_and_bucket(P, S)
 f, s, _ = np_features(P, S, K_, kbv)
-with torch.no_grad():
-    fl = model(torch.tensor(f), torch.tensor(s), torch.tensor(base), torch.tensor(bkt).long()).numpy()
 iq = np_eval(new, P, S, K_)
-d = np.abs(fl - iq)
-print('[1] float vs integer(numpy): mean|d|=%.3f cp  p99=%.3f  max=%.3f  (n=%d)' % (d.mean(), np.percentile(d, 99), d.max(), k))
+if model is None: print('[1] skipped: no checkpoint', a.ckpt)
+else:
+  with torch.no_grad():
+    fl = model(torch.tensor(f), torch.tensor(s), torch.tensor(base), torch.tensor(bkt).long()).numpy()
+  d = np.abs(fl - iq)
+  print('[1] float vs integer(numpy): mean|d|=%.3f cp  p99=%.3f  max=%.3f  (n=%d)' % (d.mean(), np.percentile(d, 99), d.max(), k))
 
 # ---- 2. numpy vs real zeval
 os.environ['SAGE_STAGE3E_MOPUP'] = '0'
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+ENG = os.path.abspath(a.engine_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+if a.engine_dir:
+    import hashlib
+    same = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+    assert same(os.path.join(ENG, 'weights.npz')) == same(a.net), '--engine_dir weights.npz must be the net under test'
+sys.path.insert(0, ENG)
 import zboard as zb, zeval as ze
 w1 = np.ascontiguousarray(new['w1'].astype(np.int16)); HV = w1.shape[1]; b1 = new['b1']; w2 = new['w2']; b2 = np.int32(int(new['b2']))
+if 'float64' in str(ze.evaluate.signatures):   # sage_epyc: vectorised float output dot
+    w2 = np.ascontiguousarray(np.asarray(w2).astype(np.int16).astype(np.float64))
+print('engine for [2]/[4]:', ENG)
 bd, st, undo, hs = zb.new_state(); acc = np.zeros((zb.MAX_PLY + 2, 2, HV + 16), np.int32)
 PV = np.array([0, 100, 320, 330, 500, 900, 20000, 100, 320, 330, 500, 900, 20000])
 real = []; mine = []
@@ -63,6 +76,30 @@ for i in sel2:
 real = np.array(real); mine = np.array(mine)
 print('[2] numpy-integer (+engine material scale) vs real zeval.evaluate (>6 pieces): max|d|=%d  exact-match=%.1f%%  (n=%d)'
       % (np.abs(real - mine).max(), 100 * (real == mine).mean(), len(real)))
+
+# ---- 4. incremental accumulator updates (nn_push + make_move) == full recompute (nn_refresh), random walks
+rng4 = np.random.default_rng(1); buf = np.zeros(256, np.int32); n4 = 0; bad4 = 0
+for i in sel2[:60]:
+    b = chess.Board(None)
+    for p in P[i]:
+        if p == PAD: continue
+        c, rest = divmod(int(p) // 64, 6)
+        b.set_piece_at(int(p) % 64, chess.Piece(rest + 1, c == 0))
+    b.turn = (S[i] == 0)
+    if not b.is_valid(): continue
+    zb.set_fen(bd, st, b.fen().split()[0] + (' w' if b.turn else ' b') + ' - - 0 1'); st[zb.ST_PLY] = 0
+    ze.nn_refresh(bd, acc, 0, w1, b1)
+    for ply in range(40):
+        nm = zb.gen_moves(bd, st, buf, False); moved = False
+        for m in rng4.permutation(buf[:nm]):
+            ze.nn_push(bd, st, int(m), acc, ply, w1)
+            if zb.make_move(bd, st, undo, hs, int(m)): moved = True; break
+        if not moved: break
+        inc = int(ze.evaluate(bd, st, 1, ze.TBL_MG, ze.TBL_EG, acc, ply + 1, w1, w2, b2))
+        acc2 = np.zeros_like(acc); ze.nn_refresh(bd, acc2, ply + 1, w1, b1)
+        full = int(ze.evaluate(bd, st, 1, ze.TBL_MG, ze.TBL_EG, acc2, ply + 1, w1, w2, b2))
+        n4 += 1; bad4 += inc != full
+print('[4] incremental (nn_push+make_move) vs full recompute (nn_refresh) along random walks: mismatches=%d of %d' % (bad4, n4))
 
 # ---- 3. old vs new on held-out (per source)
 rng = np.random.default_rng(0)

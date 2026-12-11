@@ -26,6 +26,7 @@ ap.add_argument('--no_lichess', action='store_true')
 ap.add_argument('--max_lichess_shards', type=int, default=0, help='cap the number of lichess TRAIN shards (memory)')
 ap.add_argument('--lichess_offset', type=int, default=0, help='with --max_lichess_shards: skip this many lichess train shards first')
 ap.add_argument('--sf_repeat', type=int, default=1, help='oversample own self-play (src 0) positions this many times per epoch')
+ap.add_argument('--eg_repeat', type=int, default=1, help='oversample endgame / opposite-bishop positions (nnue_common.endgame_mask) this many times per epoch')
 a = ap.parse_args()
 dev = 'mps'
 torch.manual_seed(0); np.random.seed(0)
@@ -41,13 +42,20 @@ if a.max_lichess_shards:
     tfiles = [f for f in tfiles if 'lichess' not in f] + li[a.lichess_offset:a.lichess_offset + a.max_lichess_shards]
 print('train shards', len(tfiles), 'val shards sf/lichess', len(vsf), len(vli), flush=True)
 t0 = time.time()
-TD = np_to_t(load_shards(tfiles), dev); VD = np_to_t(load_shards(vfiles), dev)
+TDn = load_shards(tfiles)
+EGM = endgame_mask(TDn['pieces']) if a.eg_repeat > 1 else None
+TD = np_to_t(TDn, dev); del TDn
+VD = np_to_t(load_shards(vfiles), dev)
 N = len(TD['score']); NV = len(VD['score'])
 EPI = torch.arange(N, device=dev)                       # epoch index pool (self-play optionally repeated)
 if a.sf_repeat > 1:
     sfi = torch.nonzero(TD['src'] == 0).flatten()
     EPI = torch.cat([EPI] + [sfi] * (a.sf_repeat - 1))
     print('sf_repeat %d: epoch size %d (self-play %d)' % (a.sf_repeat, len(EPI), len(sfi)), flush=True)
+if EGM is not None:
+    egi = torch.tensor(np.nonzero(EGM)[0], device=dev)
+    EPI = torch.cat([EPI] + [egi] * (a.eg_repeat - 1))
+    print('eg_repeat %d: %d endgame/OCB positions (%.1f%%), epoch size %d' % (a.eg_repeat, len(egi), 100 * len(egi) / N, len(EPI)), flush=True)
 NE = len(EPI)
 print('loaded N=%d val=%d in %.0fs' % (N, NV, time.time() - t0), flush=True)
 T = Tables(dev, a.kb)
@@ -99,6 +107,6 @@ for ep in range(a.epochs):
     print('=== epoch %d val loss %.5f  [selfplay %.5f lichess %.5f] (%.0fs)' % (ep, v, last_val_sf, last_val_li, time.time() - t0), flush=True)
     torch.save(model.state_dict(), a.ckpt)
     if done: break
-meta = dict(sf_repeat=a.sf_repeat, init_npz=os.path.basename(a.init_npz), lr=a.lr, kb=a.kb, hidden=a.hidden, qat_frac=a.qat_frac, epochs=a.epochs, steps=step, positions_train=int(N), lam=a.lam, K=a.K, batch=a.batch, val_loss=v, val_loss_selfplay=last_val_sf, val_loss_lichess=last_val_li)
+meta = dict(sf_repeat=a.sf_repeat, eg_repeat=a.eg_repeat, init_npz=os.path.basename(a.init_npz), lr=a.lr, kb=a.kb, hidden=a.hidden, qat_frac=a.qat_frac, epochs=a.epochs, steps=step, positions_train=int(N), lam=a.lam, K=a.K, batch=a.batch, val_loss=v, val_loss_selfplay=last_val_sf, val_loss_lichess=last_val_li)
 bound = export_npz(model, a.out, meta)
 print('exported', a.out, 'acc bound', bound, flush=True)
