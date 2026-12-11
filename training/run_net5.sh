@@ -12,6 +12,8 @@
 #   bash training/run_net5.sh                      start detached: log training/train_v5.log, pid training/train_v5.pid
 #   STAGES=pilot bash training/run_net5.sh         ~5 min smoke test (512/16, 1,500 steps)
 #   STAGES="h512 h1024" PASSES=4 bash training/run_net5.sh
+#   STAGES=h512c PASSES=2 LR=6e-5 LR_END=1e-5 ...   continue a finished h512 run (CONT_FROM=ckpt, default its last segment) at low lr
+#   STAGES=h512egc PASSES=2 LR=6e-5 LR_END=1e-5 ...   continuation with endgame oversampling
 #   STAGES=h512eg ...   same recipe + endgame/opposite-bishop positions oversampled x EG_REPEAT (train.py --eg_repeat)
 #   DRY_RUN=1 STAGES="pilot h512 h1024" bash training/run_net5.sh   print the commands only
 # Resumable: a segment whose checkpoint and export both exist is skipped.
@@ -76,15 +78,16 @@ for stage in $STAGES; do
             --lr "$LR" --lr_end "$LR" --sf_repeat "$SF_REPEAT" --max_lichess_shards "$HALF" --lichess_offset 0 \
             --ckpt ckpt/net5_pilot.pt --out nets/net5_work/pilot_h512.npz
         ;;
-    h512|h1024|h512eg|h1024eg)
-        H=${stage#h}; H=${H%eg}; tagname=$stage; extra=()
-        [[ $stage == *eg ]] && extra=(--eg_repeat "$EG_REPEAT")
+    h512|h1024|h512eg|h1024eg|h512c|h512egc)
+        H=${stage#h}; H=${H%c}; H=${H%eg}; tagname=$stage; extra=()
+        [[ $stage == *eg* ]] && extra=(--eg_repeat "$EG_REPEAT")
         init=$(init_net "$H" | tail -1)
         for (( i = 0; i < S; i++ )); do
             ck=ckpt/net5_${tagname}_seg$i.pt
             if (( i == S - 1 )); then out=nets/sf_v5_${tagname}_ft.npz; qat=$QAT_FRAC; else out=nets/net5_work/${tagname}_seg$i.npz; qat=0; fi
             if [[ -f $ck && -f $out ]]; then echo "=== skip h$H segment $i (done)"; continue; fi
-            if (( i == 0 )); then from=(--init_npz "$init"); else from=(--init "ckpt/net5_${tagname}_seg$((i - 1)).pt"); fi
+            if (( i == 0 )) && [[ $stage == *c ]]; then from=(--init "${CONT_FROM:-ckpt/net5_h${H}_seg7.pt}")   # continuation: start from the finished net
+            elif (( i == 0 )); then from=(--init_npz "$init"); else from=(--init "ckpt/net5_${tagname}_seg$((i - 1)).pt"); fi
             off=$(( (i % 2) * HALF ))
             lr0=$(lr_at "$i" "$S"); lr1=$(lr_at $((i + 1)) "$S")
             echo "=== $(date -u +%FT%TZ) $tagname segment $((i + 1))/$S: lichess offset $off, lr $lr0->$lr1, qat $qat"

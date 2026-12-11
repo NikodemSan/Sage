@@ -32,14 +32,14 @@ def stats(w, d, l):
     lo, hi = [-400 * math.log10(1 / min(max(x, 1e-3), 1 - 1e-3) - 1) for x in (s - 1.96 * se, s + 1.96 * se)]
     return s, elo, (hi - lo) / 2
 
-def run(e1, e2, tc="10+0.1", games=60, conc=4, tag=None, rounds_seed=1, quiet=False, sprt=None):
+def run(e1, e2, tc="10+0.1", games=60, conc=4, tag=None, rounds_seed=1, quiet=False, sprt=None, book=None):
     """Returns dict with w,d,l (from e1's view), score, elo, err, bad (illegal/timeouts/crashes), pgn."""
     tag = tag or f"{e1}_vs_{e2}_{tc}_{int(time.time())}".replace(":", "").replace("+", "p").replace("/", "_")
     os.makedirs(f"{HERE}/results", exist_ok=True)
     pgn, log = f"{HERE}/results/{tag}.pgn", f"{HERE}/results/{tag}.log"
     cmd = [f"{HERE}/fastchess", *engine_args(e1, 1), *engine_args(e2, 2),
            "-each", f"tc={tc}", "-rounds", str((games + 1) // 2), "-games", "2", "-repeat",
-           "-concurrency", str(conc), "-openings", f"file={BOOK}", "format=epd", "order=random",
+           "-concurrency", str(conc), "-openings", f"file={book or BOOK}", "format=epd", "order=random",
            "-srand", str(rounds_seed), "-pgnout", f"file={pgn}", "-maxmoves", "200",
            "-draw", "movenumber=40", "movecount=8", "score=10", "-resign", "movecount=5", "score=800",
            "-recover", "-autosaveinterval", "0"]
@@ -89,12 +89,13 @@ if __name__ == "__main__":
     ap.add_argument("--tc", default="10+0.1"); ap.add_argument("--games", type=int, default=60)
     ap.add_argument("-c", "--concurrency", type=int, default=4); ap.add_argument("--tag")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--book", help="EPD opening file (default: UHO Lichess book)")
     ap.add_argument("--sprt", action="store_true", help="SPRT mode: e1 = candidate, e2 = base; --games is the max-games cap")
     ap.add_argument("--elo0", type=float, default=0); ap.add_argument("--elo1", type=float, default=5)
     ap.add_argument("--alpha", type=float, default=0.05); ap.add_argument("--beta", type=float, default=0.05)
     a = ap.parse_args()
     sp = (a.elo0, a.elo1, a.alpha, a.beta) if a.sprt else None
-    r = run(a.e1, a.e2, a.tc, a.games, a.concurrency, a.tag, a.seed, sprt=sp)
+    r = run(a.e1, a.e2, a.tc, a.games, a.concurrency, a.tag, a.seed, sprt=sp, book=os.path.abspath(a.book) if a.book else None)
     report(a.e1, a.e2, r)
     if r.get("ptnml"): print(r["ptnml"])
     if r.get("llr"): print("SPRT", r["llr"], "(H1 accepted if LLR>=%.2f, H0 if <=%.2f)" % (math.log((1-a.beta)/a.alpha), math.log(a.beta/(1-a.alpha))))
