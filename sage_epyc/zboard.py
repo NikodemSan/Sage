@@ -102,6 +102,7 @@ BP, BN, BB, BR, BQ, BK = 7, 8, 9, 10, 11, 12
 WHITE, BLACK = 0, 1
 
 ST_SIDE, ST_EP, ST_CASTLE, ST_HALF, ST_KSQ_W, ST_KSQ_B, ST_PLY, ST_HISTLEN = 0, 1, 2, 3, 4, 5, 6, 7
+# ST_EP holds a target only when the side to move can legally capture en passant.
 MAX_PLY = 128
 HIST = 1024
 
@@ -187,7 +188,8 @@ def set_fen(bd: np.ndarray, st: np.ndarray, fen: str) -> None:
     st[ST_CASTLE] = c
     st[ST_EP] = 0
     if parts[3] != "-":
-        st[ST_EP] = SQ120[(ord(parts[3][0]) - 97) + 8 * (int(parts[3][1]) - 1)]
+        ep = SQ120[(ord(parts[3][0]) - 97) + 8 * (int(parts[3][1]) - 1)]
+        st[ST_EP] = ep if ep_is_legal(bd, st, ep, st[ST_SIDE]) else 0
     st[ST_HALF] = int(parts[4]) if len(parts) > 4 else 0
     st[ST_PLY] = 0
 
@@ -249,6 +251,30 @@ def in_check(bd, st):
     return attacked(bd, ksq, side ^ 1)
 
 
+@fixed((int8[::1], int32[::1], int64, int64))
+def ep_is_legal(bd, st, ep, side):
+    # Probe at most two captures without disturbing state, undo or hash history.
+    pawn = WP if side == WHITE else BP
+    captured = BP if side == WHITE else WP
+    cap_sq = ep - 10 if side == WHITE else ep + 10
+    if bd[ep] != EMPTY or bd[cap_sq] != captured:
+        return False
+    king = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
+    for fr in (cap_sq - 1, cap_sq + 1):
+        if bd[fr] != pawn:
+            continue
+        bd[fr] = EMPTY
+        bd[cap_sq] = EMPTY
+        bd[ep] = pawn
+        legal = not attacked(bd, king, side ^ 1)
+        bd[ep] = EMPTY
+        bd[cap_sq] = captured
+        bd[fr] = pawn
+        if legal:
+            return True
+    return False
+
+
 # --- hashing -------------------------------------------------------------------------------------
 @fixed((int8[::1], int32[::1]))
 def compute_hash(bd, st):
@@ -261,13 +287,7 @@ def compute_hash(bd, st):
     h ^= Z_CASTLE[st[ST_CASTLE]]
     ep = st[ST_EP]
     if ep != 0:
-        # only hash ep if a capture is actually possible
-        if st[ST_SIDE] == WHITE:
-            if bd[ep - 11] == WP or bd[ep - 9] == WP:
-                h ^= Z_EP[ep]
-        else:
-            if bd[ep + 11] == BP or bd[ep + 9] == BP:
-                h ^= Z_EP[ep]
+        h ^= Z_EP[ep]
     if st[ST_SIDE] == BLACK:
         h ^= Z_SIDE
     return h
@@ -449,12 +469,7 @@ def make_move(bd, st, undo, hs, m):
     h ^= Z_CASTLE[st[ST_CASTLE]]
     ep = st[ST_EP]
     if ep != 0:
-        if side == WHITE:
-            if bd[ep - 11] == WP or bd[ep - 9] == WP:
-                h ^= Z_EP[ep]
-        else:
-            if bd[ep + 11] == BP or bd[ep + 9] == BP:
-                h ^= Z_EP[ep]
+        h ^= Z_EP[ep]
 
     st[ST_HALF] += 1
     if m & F_EP:
@@ -504,17 +519,12 @@ def make_move(bd, st, undo, hs, m):
     st[ST_CASTLE] &= CASTLE_MASK[fr] & CASTLE_MASK[to]
     h ^= Z_CASTLE[st[ST_CASTLE]]
 
+    st[ST_EP] = 0
     if m & F_DOUBLE:
-        st[ST_EP] = (fr + to) >> 1
-        nep = st[ST_EP]
-        if side == WHITE:
-            if bd[nep + 11] == BP or bd[nep + 9] == BP:
-                h ^= Z_EP[nep]
-        else:
-            if bd[nep - 11] == WP or bd[nep - 9] == WP:
-                h ^= Z_EP[nep]
-    else:
-        st[ST_EP] = 0
+        ep = (fr + to) >> 1
+        if ep_is_legal(bd, st, ep, side ^ 1):
+            st[ST_EP] = ep
+            h ^= Z_EP[ep]
 
     st[ST_SIDE] = side ^ 1
     h ^= Z_SIDE
@@ -536,12 +546,7 @@ def make_null(bd, st, undo, hs):
     h = hs[st[ST_HISTLEN] + ply]
     ep = st[ST_EP]
     if ep != 0:
-        if st[ST_SIDE] == WHITE:
-            if bd[ep - 11] == WP or bd[ep - 9] == WP:
-                h ^= Z_EP[ep]
-        else:
-            if bd[ep + 11] == BP or bd[ep + 9] == BP:
-                h ^= Z_EP[ep]
+        h ^= Z_EP[ep]
     st[ST_EP] = 0
     st[ST_SIDE] ^= 1
     st[ST_PLY] = ply + 1

@@ -1,0 +1,122 @@
+{"baseline": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38", "board_sha256": "93669b3588649f077b9aad2ad0fbae1922c1377a93651327e5327353a6757438", "chess": "1.11.2", "llvmlite": "0.46.0", "numba": "0.64.0", "numpy": "2.4.3", "platform": "Windows", "python": "3.14.2", "weights_sha256": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6"}
+{"double_push": "d7d5", "fen": "k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 2", "fixture": "file_pin_white_capture", "parent": "k3r3/3p4/8/4P3/8/8/8/4K3 b - - 0 1"}
+{"actual": -8872513243818128400, "case": "file_pin_white_capture_recompute", "expected": -8872513243818128400, "fen": "k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": -8872513243818128400, "case": "file_pin_white_capture_initialisation", "expected": -8872513243818128400, "fen": "k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": false, "case": "file_pin_white_capture_oracle_identity", "expected": false, "fen": "k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": ["e1d1", "e1d2", "e1e2", "e1f1", "e1f2", "e5e6"], "case": "file_pin_white_capture_legal_moves", "expected": ["e1d1", "e1d2", "e1e2", "e1f1", "e1f2", "e5e6"], "fen": "k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": -658325553883746701, "case": "file_pin_white_capture_null_recompute", "expected": -658325553883746701, "fen": "k3r3/8/8/3pP3/8/8/8/4K3 b - - 1 2", "passed": true}
+{"actual": -658325553883746701, "case": "file_pin_white_capture_null_initialisation", "expected": -658325553883746701, "fen": "k3r3/8/8/3pP3/8/8/8/4K3 b - - 1 2", "passed": true}
+{"actual": true, "case": "file_pin_white_capture_null_undo", "expected": true, "fen": "k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": true, "case": "file_pin_white_capture_double_push_undo", "expected": true, "fen": "k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"double_push": "d2d4", "fen": "4k3/8/8/8/3Pp3/8/8/K3R3 b - d3 0 1", "fixture": "file_pin_black_capture", "parent": "4k3/8/8/8/4p3/8/3P4/K3R3 w - - 0 1"}
+{"actual": 7763359313724287357, "case": "file_pin_black_capture_recompute", "expected": 7763359313724287357, "fen": "4k3/8/8/8/3Pp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"actual": 7763359313724287357, "case": "file_pin_black_capture_initialisation", "expected": 7763359313724287357, "fen": "4k3/8/8/8/3Pp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"actual": false, "case": "file_pin_black_capture_oracle_identity", "expected": false, "fen": "4k3/8/8/8/3Pp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"actual": ["e4e3", "e8d7", "e8d8", "e8e7", "e8f7", "e8f8"], "case": "file_pin_black_capture_legal_moves", "expected": ["e4e3", "e8d7", "e8d8", "e8e7", "e8f7", "e8f8"], "fen": "4k3/8/8/8/3Pp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"actual": 1855296657734126846, "case": "file_pin_black_capture_null_recompute", "expected": 1855296657734126846, "fen": "4k3/8/8/8/3Pp3/8/8/K3R3 w - - 1 2", "passed": true}
+{"actual": 1855296657734126846, "case": "file_pin_black_capture_null_initialisation", "expected": 1855296657734126846, "fen": "4k3/8/8/8/3Pp3/8/8/K3R3 w - - 1 2", "passed": true}
+{"actual": true, "case": "file_pin_black_capture_null_undo", "expected": true, "fen": "4k3/8/8/8/3Pp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"actual": true, "case": "file_pin_black_capture_double_push_undo", "expected": true, "fen": "4k3/8/8/8/3Pp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"double_push": "f7f5", "fen": "k7/8/8/r4pPK/8/8/8/8 w - f6 0 2", "fixture": "rank_pin_white_capture", "parent": "k7/5p2/8/r5PK/8/8/8/8 b - - 0 1"}
+{"actual": 4867483996860571222, "case": "rank_pin_white_capture_recompute", "expected": 4867483996860571222, "fen": "k7/8/8/r4pPK/8/8/8/8 w - f6 0 2", "passed": true}
+{"actual": 4867483996860571222, "case": "rank_pin_white_capture_initialisation", "expected": 4867483996860571222, "fen": "k7/8/8/r4pPK/8/8/8/8 w - f6 0 2", "passed": true}
+{"actual": false, "case": "rank_pin_white_capture_oracle_identity", "expected": false, "fen": "k7/8/8/r4pPK/8/8/8/8 w - f6 0 2", "passed": true}
+{"actual": ["g5g6", "h5g6", "h5h4", "h5h6"], "case": "rank_pin_white_capture_legal_moves", "expected": ["g5g6", "h5g6", "h5h4", "h5h6"], "fen": "k7/8/8/r4pPK/8/8/8/8 w - f6 0 2", "passed": true}
+{"actual": 3571194752754924501, "case": "rank_pin_white_capture_null_recompute", "expected": 3571194752754924501, "fen": "k7/8/8/r4pPK/8/8/8/8 b - - 1 2", "passed": true}
+{"actual": 3571194752754924501, "case": "rank_pin_white_capture_null_initialisation", "expected": 3571194752754924501, "fen": "k7/8/8/r4pPK/8/8/8/8 b - - 1 2", "passed": true}
+{"actual": true, "case": "rank_pin_white_capture_null_undo", "expected": true, "fen": "k7/8/8/r4pPK/8/8/8/8 w - f6 0 2", "passed": true}
+{"actual": true, "case": "rank_pin_white_capture_double_push_undo", "expected": true, "fen": "k7/8/8/r4pPK/8/8/8/8 w - f6 0 2", "passed": true}
+{"double_push": "f2f4", "fen": "8/8/8/8/R4Ppk/8/8/K7 b - f3 0 1", "fixture": "rank_pin_black_capture", "parent": "8/8/8/8/R5pk/8/5P2/K7 w - - 0 1"}
+{"actual": 2549845940596783203, "case": "rank_pin_black_capture_recompute", "expected": 2549845940596783203, "fen": "8/8/8/8/R4Ppk/8/8/K7 b - f3 0 1", "passed": true}
+{"actual": 2549845940596783203, "case": "rank_pin_black_capture_initialisation", "expected": 2549845940596783203, "fen": "8/8/8/8/R4Ppk/8/8/K7 b - f3 0 1", "passed": true}
+{"actual": false, "case": "rank_pin_black_capture_oracle_identity", "expected": false, "fen": "8/8/8/8/R4Ppk/8/8/K7 b - f3 0 1", "passed": true}
+{"actual": ["g4g3", "h4g3", "h4h3", "h4h5"], "case": "rank_pin_black_capture_legal_moves", "expected": ["g4g3", "h4g3", "h4h3", "h4h5"], "fen": "8/8/8/8/R4Ppk/8/8/K7 b - f3 0 1", "passed": true}
+{"actual": 5864099085422288352, "case": "rank_pin_black_capture_null_recompute", "expected": 5864099085422288352, "fen": "8/8/8/8/R4Ppk/8/8/K7 w - - 1 2", "passed": true}
+{"actual": 5864099085422288352, "case": "rank_pin_black_capture_null_initialisation", "expected": 5864099085422288352, "fen": "8/8/8/8/R4Ppk/8/8/K7 w - - 1 2", "passed": true}
+{"actual": true, "case": "rank_pin_black_capture_null_undo", "expected": true, "fen": "8/8/8/8/R4Ppk/8/8/K7 b - f3 0 1", "passed": true}
+{"actual": true, "case": "rank_pin_black_capture_double_push_undo", "expected": true, "fen": "8/8/8/8/R4Ppk/8/8/K7 b - f3 0 1", "passed": true}
+{"double_push": "d7d5", "fen": "k6b/8/8/3pP3/8/2K5/8/8 w - d6 0 2", "fixture": "diagonal_pin_white_capture", "parent": "k6b/3p4/8/4P3/8/2K5/8/8 b - - 0 1"}
+{"actual": 1128905308910172708, "case": "diagonal_pin_white_capture_recompute", "expected": 1128905308910172708, "fen": "k6b/8/8/3pP3/8/2K5/8/8 w - d6 0 2", "passed": true}
+{"actual": 1128905308910172708, "case": "diagonal_pin_white_capture_initialisation", "expected": 1128905308910172708, "fen": "k6b/8/8/3pP3/8/2K5/8/8 w - d6 0 2", "passed": true}
+{"actual": false, "case": "diagonal_pin_white_capture_oracle_identity", "expected": false, "fen": "k6b/8/8/3pP3/8/2K5/8/8 w - d6 0 2", "passed": true}
+{"actual": ["c3b2", "c3b3", "c3b4", "c3c2", "c3d2", "c3d3", "c3d4"], "case": "diagonal_pin_white_capture_legal_moves", "expected": ["c3b2", "c3b3", "c3b4", "c3c2", "c3d2", "c3d3", "c3d4"], "fen": "k6b/8/8/3pP3/8/2K5/8/8 w - d6 0 2", "passed": true}
+{"actual": 9054774258006450087, "case": "diagonal_pin_white_capture_null_recompute", "expected": 9054774258006450087, "fen": "k6b/8/8/3pP3/8/2K5/8/8 b - - 1 2", "passed": true}
+{"actual": 9054774258006450087, "case": "diagonal_pin_white_capture_null_initialisation", "expected": 9054774258006450087, "fen": "k6b/8/8/3pP3/8/2K5/8/8 b - - 1 2", "passed": true}
+{"actual": true, "case": "diagonal_pin_white_capture_null_undo", "expected": true, "fen": "k6b/8/8/3pP3/8/2K5/8/8 w - d6 0 2", "passed": true}
+{"actual": true, "case": "diagonal_pin_white_capture_double_push_undo", "expected": true, "fen": "k6b/8/8/3pP3/8/2K5/8/8 w - d6 0 2", "passed": true}
+{"double_push": "d2d4", "fen": "8/8/2k5/8/3Pp3/8/8/K6B b - d3 0 1", "fixture": "diagonal_pin_black_capture", "parent": "8/8/2k5/8/4p3/8/3P4/K6B w - - 0 1"}
+{"actual": -6259185751526396533, "case": "diagonal_pin_black_capture_recompute", "expected": -6259185751526396533, "fen": "8/8/2k5/8/3Pp3/8/8/K6B b - d3 0 1", "passed": true}
+{"actual": -6259185751526396533, "case": "diagonal_pin_black_capture_initialisation", "expected": -6259185751526396533, "fen": "8/8/2k5/8/3Pp3/8/8/K6B b - d3 0 1", "passed": true}
+{"actual": false, "case": "diagonal_pin_black_capture_oracle_identity", "expected": false, "fen": "8/8/2k5/8/3Pp3/8/8/K6B b - d3 0 1", "passed": true}
+{"actual": ["c6b5", "c6b6", "c6b7", "c6c7", "c6d5", "c6d6", "c6d7"], "case": "diagonal_pin_black_capture_legal_moves", "expected": ["c6b5", "c6b6", "c6b7", "c6c7", "c6d5", "c6d6", "c6d7"], "fen": "8/8/2k5/8/3Pp3/8/8/K6B b - d3 0 1", "passed": true}
+{"actual": -2656754431577372664, "case": "diagonal_pin_black_capture_null_recompute", "expected": -2656754431577372664, "fen": "8/8/2k5/8/3Pp3/8/8/K6B w - - 1 2", "passed": true}
+{"actual": -2656754431577372664, "case": "diagonal_pin_black_capture_null_initialisation", "expected": -2656754431577372664, "fen": "8/8/2k5/8/3Pp3/8/8/K6B w - - 1 2", "passed": true}
+{"actual": true, "case": "diagonal_pin_black_capture_null_undo", "expected": true, "fen": "8/8/2k5/8/3Pp3/8/8/K6B b - d3 0 1", "passed": true}
+{"actual": true, "case": "diagonal_pin_black_capture_double_push_undo", "expected": true, "fen": "8/8/2k5/8/3Pp3/8/8/K6B b - d3 0 1", "passed": true}
+{"double_push": "d7d5", "fen": "k7/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "fixture": "either_capture_white_capture", "parent": "k7/3p4/8/2P1P3/8/8/8/4K3 b - - 0 1"}
+{"actual": 6638588307804198903, "case": "either_capture_white_capture_recompute", "expected": 6638588307804198903, "fen": "k7/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": 6638588307804198903, "case": "either_capture_white_capture_initialisation", "expected": 6638588307804198903, "fen": "k7/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": true, "case": "either_capture_white_capture_oracle_identity", "expected": true, "fen": "k7/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": ["c5c6", "c5d6", "e1d1", "e1d2", "e1e2", "e1f1", "e1f2", "e5d6", "e5e6"], "case": "either_capture_white_capture_legal_moves", "expected": ["c5c6", "c5d6", "e1d1", "e1d2", "e1e2", "e1f1", "e1f2", "e5d6", "e5e6"], "fen": "k7/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": 4264202743969252378, "case": "either_capture_white_capture_null_recompute", "expected": 4264202743969252378, "fen": "k7/8/8/2PpP3/8/8/8/4K3 b - - 1 2", "passed": true}
+{"actual": 4264202743969252378, "case": "either_capture_white_capture_null_initialisation", "expected": 4264202743969252378, "fen": "k7/8/8/2PpP3/8/8/8/4K3 b - - 1 2", "passed": true}
+{"actual": true, "case": "either_capture_white_capture_null_undo", "expected": true, "fen": "k7/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": true, "case": "either_capture_white_capture_double_push_undo", "expected": true, "fen": "k7/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"double_push": "d2d4", "fen": "4k3/8/8/8/2pPp3/8/8/K7 b - d3 0 1", "fixture": "either_capture_black_capture", "parent": "4k3/8/8/8/2p1p3/8/3P4/K7 w - - 0 1"}
+{"actual": -8486451560328088631, "case": "either_capture_black_capture_recompute", "expected": -8486451560328088631, "fen": "4k3/8/8/8/2pPp3/8/8/K7 b - d3 0 1", "passed": true}
+{"actual": -8486451560328088631, "case": "either_capture_black_capture_initialisation", "expected": -8486451560328088631, "fen": "4k3/8/8/8/2pPp3/8/8/K7 b - d3 0 1", "passed": true}
+{"actual": true, "case": "either_capture_black_capture_oracle_identity", "expected": true, "fen": "4k3/8/8/8/2pPp3/8/8/K7 b - d3 0 1", "passed": true}
+{"actual": ["c4c3", "c4d3", "e4d3", "e4e3", "e8d7", "e8d8", "e8e7", "e8f7", "e8f8"], "case": "either_capture_black_capture_legal_moves", "expected": ["c4c3", "c4d3", "e4d3", "e4e3", "e8d7", "e8d8", "e8e7", "e8f7", "e8f8"], "fen": "4k3/8/8/8/2pPp3/8/8/K7 b - d3 0 1", "passed": true}
+{"actual": 5915380946870331436, "case": "either_capture_black_capture_null_recompute", "expected": 5915380946870331436, "fen": "4k3/8/8/8/2pPp3/8/8/K7 w - - 1 2", "passed": true}
+{"actual": 5915380946870331436, "case": "either_capture_black_capture_null_initialisation", "expected": 5915380946870331436, "fen": "4k3/8/8/8/2pPp3/8/8/K7 w - - 1 2", "passed": true}
+{"actual": true, "case": "either_capture_black_capture_null_undo", "expected": true, "fen": "4k3/8/8/8/2pPp3/8/8/K7 b - d3 0 1", "passed": true}
+{"actual": true, "case": "either_capture_black_capture_double_push_undo", "expected": true, "fen": "4k3/8/8/8/2pPp3/8/8/K7 b - d3 0 1", "passed": true}
+{"double_push": "d7d5", "fen": "k3r3/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "fixture": "one_of_two_white_capture", "parent": "k3r3/3p4/8/2P1P3/8/8/8/4K3 b - - 0 1"}
+{"actual": 8380093369674735757, "case": "one_of_two_white_capture_recompute", "expected": 8380093369674735757, "fen": "k3r3/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": 8380093369674735757, "case": "one_of_two_white_capture_initialisation", "expected": 8380093369674735757, "fen": "k3r3/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": true, "case": "one_of_two_white_capture_oracle_identity", "expected": true, "fen": "k3r3/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": ["c5c6", "c5d6", "e1d1", "e1d2", "e1e2", "e1f1", "e1f2", "e5e6"], "case": "one_of_two_white_capture_legal_moves", "expected": ["c5c6", "c5d6", "e1d1", "e1d2", "e1e2", "e1f1", "e1f2", "e5e6"], "fen": "k3r3/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": 1387231469757412192, "case": "one_of_two_white_capture_null_recompute", "expected": 1387231469757412192, "fen": "k3r3/8/8/2PpP3/8/8/8/4K3 b - - 1 2", "passed": true}
+{"actual": 1387231469757412192, "case": "one_of_two_white_capture_null_initialisation", "expected": 1387231469757412192, "fen": "k3r3/8/8/2PpP3/8/8/8/4K3 b - - 1 2", "passed": true}
+{"actual": true, "case": "one_of_two_white_capture_null_undo", "expected": true, "fen": "k3r3/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"actual": true, "case": "one_of_two_white_capture_double_push_undo", "expected": true, "fen": "k3r3/8/8/2PpP3/8/8/8/4K3 w - d6 0 2", "passed": true}
+{"double_push": "d2d4", "fen": "4k3/8/8/8/2pPp3/8/8/K3R3 b - d3 0 1", "fixture": "one_of_two_black_capture", "parent": "4k3/8/8/8/2p1p3/8/3P4/K3R3 w - - 0 1"}
+{"actual": 8775401290509921458, "case": "one_of_two_black_capture_recompute", "expected": 8775401290509921458, "fen": "4k3/8/8/8/2pPp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"actual": 8775401290509921458, "case": "one_of_two_black_capture_initialisation", "expected": 8775401290509921458, "fen": "4k3/8/8/8/2pPp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"actual": true, "case": "one_of_two_black_capture_oracle_identity", "expected": true, "fen": "4k3/8/8/8/2pPp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"actual": ["c4c3", "c4d3", "e4e3", "e8d7", "e8d8", "e8e7", "e8f7", "e8f8"], "case": "one_of_two_black_capture_legal_moves", "expected": ["c4c3", "c4d3", "e4e3", "e8d7", "e8d8", "e8e7", "e8f7", "e8f8"], "fen": "4k3/8/8/8/2pPp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"actual": -6780791428300834985, "case": "one_of_two_black_capture_null_recompute", "expected": -6780791428300834985, "fen": "4k3/8/8/8/2pPp3/8/8/K3R3 w - - 1 2", "passed": true}
+{"actual": -6780791428300834985, "case": "one_of_two_black_capture_null_initialisation", "expected": -6780791428300834985, "fen": "4k3/8/8/8/2pPp3/8/8/K3R3 w - - 1 2", "passed": true}
+{"actual": true, "case": "one_of_two_black_capture_null_undo", "expected": true, "fen": "4k3/8/8/8/2pPp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"actual": true, "case": "one_of_two_black_capture_double_push_undo", "expected": true, "fen": "4k3/8/8/8/2pPp3/8/8/K3R3 b - d3 0 1", "passed": true}
+{"double_push": "d7d5", "fen": "k7/8/8/3pP3/4K3/8/8/8 w - d6 0 2", "fixture": "check_evasion_white_capture", "parent": "k7/3p4/8/4P3/4K3/8/8/8 b - - 0 1"}
+{"actual": -7209006944668562730, "case": "check_evasion_white_capture_recompute", "expected": -7209006944668562730, "fen": "k7/8/8/3pP3/4K3/8/8/8 w - d6 0 2", "passed": true}
+{"actual": -7209006944668562730, "case": "check_evasion_white_capture_initialisation", "expected": -7209006944668562730, "fen": "k7/8/8/3pP3/4K3/8/8/8 w - d6 0 2", "passed": true}
+{"actual": true, "case": "check_evasion_white_capture_oracle_identity", "expected": true, "fen": "k7/8/8/3pP3/4K3/8/8/8 w - d6 0 2", "passed": true}
+{"actual": ["e4d3", "e4d4", "e4d5", "e4e3", "e4f3", "e4f4", "e4f5", "e5d6"], "case": "check_evasion_white_capture_legal_moves", "expected": ["e4d3", "e4d4", "e4d5", "e4e3", "e4f3", "e4f4", "e4f5", "e5d6"], "fen": "k7/8/8/3pP3/4K3/8/8/8 w - d6 0 2", "passed": true}
+{"actual": true, "case": "check_evasion_white_capture_double_push_undo", "expected": true, "fen": "k7/8/8/3pP3/4K3/8/8/8 w - d6 0 2", "passed": true}
+{"double_push": "d2d4", "fen": "8/8/8/4k3/3Pp3/8/8/K7 b - d3 0 1", "fixture": "check_evasion_black_capture", "parent": "8/8/8/4k3/4p3/8/3P4/K7 w - - 0 1"}
+{"actual": -8187706289877232968, "case": "check_evasion_black_capture_recompute", "expected": -8187706289877232968, "fen": "8/8/8/4k3/3Pp3/8/8/K7 b - d3 0 1", "passed": true}
+{"actual": -8187706289877232968, "case": "check_evasion_black_capture_initialisation", "expected": -8187706289877232968, "fen": "8/8/8/4k3/3Pp3/8/8/K7 b - d3 0 1", "passed": true}
+{"actual": true, "case": "check_evasion_black_capture_oracle_identity", "expected": true, "fen": "8/8/8/4k3/3Pp3/8/8/K7 b - d3 0 1", "passed": true}
+{"actual": ["e4d3", "e5d4", "e5d5", "e5d6", "e5e6", "e5f4", "e5f5", "e5f6"], "case": "check_evasion_black_capture_legal_moves", "expected": ["e4d3", "e5d4", "e5d5", "e5d6", "e5e6", "e5f4", "e5f5", "e5f6"], "fen": "8/8/8/4k3/3Pp3/8/8/K7 b - d3 0 1", "passed": true}
+{"actual": true, "case": "check_evasion_black_capture_double_push_undo", "expected": true, "fen": "8/8/8/4k3/3Pp3/8/8/K7 b - d3 0 1", "passed": true}
+{"double_push": "e2e4", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "fixture": "no_capturer_white_capture", "parent": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"}
+{"actual": -7965772196776307037, "case": "no_capturer_white_capture_recompute", "expected": -7965772196776307037, "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "passed": true}
+{"actual": -7965772196776307037, "case": "no_capturer_white_capture_initialisation", "expected": -7965772196776307037, "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "passed": true}
+{"actual": false, "case": "no_capturer_white_capture_oracle_identity", "expected": false, "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "passed": true}
+{"actual": ["a7a5", "a7a6", "b7b5", "b7b6", "b8a6", "b8c6", "c7c5", "c7c6", "d7d5", "d7d6", "e7e5", "e7e6", "f7f5", "f7f6", "g7g5", "g7g6", "g8f6", "g8h6", "h7h5", "h7h6"], "case": "no_capturer_white_capture_legal_moves", "expected": ["a7a5", "a7a6", "b7b5", "b7b6", "b8a6", "b8c6", "c7c5", "c7c6", "d7d5", "d7d6", "e7e5", "e7e6", "f7f5", "f7f6", "g7g5", "g7g6", "g8f6", "g8h6", "h7h5", "h7h6"], "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "passed": true}
+{"actual": -2058061229896699104, "case": "no_capturer_white_capture_null_recompute", "expected": -2058061229896699104, "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2", "passed": true}
+{"actual": -2058061229896699104, "case": "no_capturer_white_capture_null_initialisation", "expected": -2058061229896699104, "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2", "passed": true}
+{"actual": true, "case": "no_capturer_white_capture_null_undo", "expected": true, "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "passed": true}
+{"actual": true, "case": "no_capturer_white_capture_double_push_undo", "expected": true, "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "passed": true}
+{"double_push": "e7e5", "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq e6 0 2", "fixture": "no_capturer_black_capture", "parent": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1"}
+{"actual": -1378515139273982623, "case": "no_capturer_black_capture_recompute", "expected": -1378515139273982623, "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq e6 0 2", "passed": true}
+{"actual": -1378515139273982623, "case": "no_capturer_black_capture_initialisation", "expected": -1378515139273982623, "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq e6 0 2", "passed": true}
+{"actual": false, "case": "no_capturer_black_capture_oracle_identity", "expected": false, "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq e6 0 2", "passed": true}
+{"actual": ["a2a3", "a2a4", "b1a3", "b1c3", "b2b3", "b2b4", "c2c3", "c2c4", "d2d3", "d2d4", "e2e3", "e2e4", "f2f3", "f2f4", "g1f3", "g1h3", "g2g3", "g2g4", "h2h3", "h2h4"], "case": "no_capturer_black_capture_legal_moves", "expected": ["a2a3", "a2a4", "b1a3", "b1c3", "b2b3", "b2b4", "c2c3", "c2c4", "d2d3", "d2d4", "e2e3", "e2e4", "f2f3", "f2f4", "g1f3", "g1h3", "g2g3", "g2g4", "h2h3", "h2h4"], "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq e6 0 2", "passed": true}
+{"actual": -6999385899785742110, "case": "no_capturer_black_capture_null_recompute", "expected": -6999385899785742110, "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 2", "passed": true}
+{"actual": -6999385899785742110, "case": "no_capturer_black_capture_null_initialisation", "expected": -6999385899785742110, "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 2", "passed": true}
+{"actual": true, "case": "no_capturer_black_capture_null_undo", "expected": true, "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq e6 0 2", "passed": true}
+{"actual": true, "case": "no_capturer_black_capture_double_push_undo", "expected": true, "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq e6 0 2", "passed": true}
+{"random_ep_targets": 380, "random_positions": 2880, "seed": 41751, "summary": {"checked": 9530, "failed": 0}}
