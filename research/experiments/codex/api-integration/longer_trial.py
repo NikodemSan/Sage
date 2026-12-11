@@ -3,15 +3,22 @@
 import argparse
 from collections import Counter
 import hashlib
-import itertools
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 
 import chess
 
-from screen import openings as pilot_openings, prepare as prepare_engines, run as run_series, verify as verify_series
+from replication_openings import LINES as REPLICATION_LINES
+from screen import (
+    PINS,
+    openings as pilot_openings,
+    prepare as prepare_engines,
+    run as run_series,
+    verify as verify_series,
+)
 
 
 CANDIDATE = "b4bedaff5d681f7513b32fe93fb221793172c3de"
@@ -38,10 +45,12 @@ LINES = (
 )
 
 
-def make_plan():
+def make_plan(replication=False):
+    lines = REPLICATION_LINES if replication else LINES
+    timing = {"initial_ms": 60000, "increment_ms": 500, "max_ply": 600} if replication else TIMING
     fen_by_name = dict(pilot_openings())
     positions = []
-    for label, san in LINES:
+    for label, san in lines:
         if san is None:
             fen = fen_by_name[label]
         else:
@@ -52,9 +61,14 @@ def make_plan():
         board = chess.Board(fen)
         assert board.is_valid() and not board.is_game_over() and 0 < board.ply() < 24
         positions.append({"label": label, "fen": fen, "san": san})
-    assert len({p["fen"] for p in positions}) == 16
-    return dict(candidate=CANDIDATE, series=SERIES, timing=TIMING, games=32,
-                stop="fixed 16 colour-swapped pairs; no early result-based stop or tuning",
+    keys = {tuple(p["fen"].split()[:4]) for p in positions}
+    assert len(keys) == len(lines)
+    if replication:
+        previous = [p for lane in make_plan()["lanes"].values() for p in lane]
+        assert keys.isdisjoint(tuple(p["fen"].split()[:4]) for p in previous)
+        assert keys.isdisjoint(tuple(fen.split()[:4]) for _, fen in pilot_openings())
+    return dict(candidate=CANDIDATE, series=SERIES, timing=timing, games=2 * len(lines),
+                stop=f"fixed {len(lines)} colour-swapped pairs; no early result-based stop or tuning",
                 lanes={str(cpu): positions[i::len(CPUS)] for i, cpu in enumerate(CPUS)})
 
 
@@ -71,14 +85,16 @@ def pin_cpu(cpu):
 def lane_plan(plan_file, cpu):
     raw = plan_file.read_bytes()
     plan = json.loads(raw)
-    assert plan == make_plan()
+    assert plan == make_plan(replication=plan["games"] == 48)
     return dict(timing=plan["timing"], sha256=hashlib.sha256(raw).hexdigest(),
                 openings=[(p["label"], p["fen"]) for p in plan["lanes"][str(cpu)]])
 
 
 def analyze(root, plan_file):
     actual = json.loads(plan_file.read_bytes())
-    assert actual == make_plan()
+    replication = actual["games"] == 48
+    assert actual == make_plan(replication=replication)
+    lines = REPLICATION_LINES if replication else LINES
     lanes = [json.loads((root / f"cpu{cpu}/verification.json").read_text(encoding="utf-8"))
              for cpu in CPUS]
     outcomes, terms, features = Counter(), Counter(), Counter()
@@ -89,21 +105,29 @@ def analyze(root, plan_file):
         features.update(lane["features"])
         assert pairs.keys().isdisjoint(lane["pair_scores"])
         pairs.update(lane["pair_scores"])
-    assert pairs.keys() == {name for name, _ in LINES}
+    assert pairs.keys() == {name for name, _ in lines}
     assert sum(outcomes.values()) == actual["games"]
     assert all(len(scores) == 2 and None not in scores for scores in pairs.values())
-    pair_points = {name: sum(pairs[name]) for name, _ in LINES}
+    pair_points = {name: sum(pairs[name]) for name, _ in lines}
     pentanomial = {str(points): list(pair_points.values()).count(points)
                    for points in (0.0, 0.5, 1.0, 1.5, 2.0)}
     margins = [int(2 * (x - 1)) for x in pair_points.values() if x != 1]
     observed = abs(sum(margins))
-    permutations = [sum(m * s for m, s in zip(margins, signs, strict=True))
-                    for signs in itertools.product((-1, 1), repeat=len(margins))]
+    permutations = Counter({0: 1})
+    for margin in margins:
+        new = Counter()
+        for score, count in permutations.items():
+            new[score + margin] += count
+            new[score - margin] += count
+        permutations = new
     summary = dict(
         outcomes=outcomes, terminations=terms, features=features, pair_points=pair_points,
         pentanomial=pentanomial, candidate_points=sum(pair_points.values()),
         informative_pair_count=len(margins),
-        paired_randomization_p_two_sided=sum(abs(x) >= observed for x in permutations) / len(permutations),
+        paired_randomization_p_two_sided=(
+            sum(count for x, count in permutations.items() if abs(x) >= observed)
+            / permutations.total()
+        ),
         calls=sum(lane["calls"] for lane in lanes),
         imports=sum(lane["imports"] for lane in lanes),
         import_min_ms=min(lane["import_min_ms"] for lane in lanes),
@@ -119,6 +143,7 @@ def main():
     setup = subs.add_parser("prepare")
     setup.add_argument("scratch", type=Path)
     setup.add_argument("out", type=Path)
+    setup.add_argument("--replication", action="store_true")
     for action in ("run", "verify"):
         worker = subs.add_parser(action)
         worker.add_argument("scratch", type=Path)
@@ -130,8 +155,15 @@ def main():
     out = args.out.resolve()
     plan_file = out / "plan.json"
     if args.action == "prepare":
-        plan = make_plan()
-        prepare_engines(args.scratch.resolve())
+        plan = make_plan(replication=args.replication)
+        scratch = args.scratch.resolve()
+        prepare_engines(scratch)
+        if args.replication:
+            manifest = json.loads((scratch / "sources.json").read_text())
+            for variant, commit in (("baseline", PINS["baseline"]), ("combination", CANDIDATE)):
+                for name, digest in manifest[variant].items():
+                    data = subprocess.check_output(["git", "show", f"{commit}:sage_epyc/{name}"])
+                    assert hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() == digest
         out.mkdir(parents=True)
         with plan_file.open("x", encoding="utf-8", newline="\n") as stream:
             print(json.dumps(plan, sort_keys=True, indent=2), file=stream)
