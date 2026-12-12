@@ -1,6 +1,6 @@
 # Sage
 
-![alt text](https://media.licdn.com/dms/image/v2/D4E22AQGgXqpJbxjGug/feedshare-shrink_800/B4EaCfADRmG4Ac-/0/1789373986192?e=1790812800&v=beta&t=RjHRw5Rjjxho3mBh70A2JXYfVSmu6yEA1cO-HltwNKg)
+![alt text](https://media.licdn.com/dms/image/v2/D4E22AQGg9S4BI6dTgA/feedshare-shrink_1280/B4EaEmE_tAH4AM-/0/1791640206416?e=1798675200&v=beta&t=I0JWOE4k3XMALEG7Oui6zF9uyHegrjvcpvkcJRxdVyw)
 
 
 
@@ -15,8 +15,8 @@ The version of Sage in the root of the repository is the final submitted build. 
 This project did not start on GitHub. Most of it was developed locally, usually as folders and frozen `.zip` submissions, so the Git history here does not match the real development timeline. I have tried to reconstruct that timeline below from the builds, hashes, benchmarks and match results we kept - which is why this has taken me so long.
 
 
-![alt_text](https://cdn.discordapp.com/attachments/1033113402198986813/1551655053587251362/Screenshot_20260915_022106_Chrome.jpg?ex=6ab2c2e1&is=6ab17161&hm=5aa48c3d5b556a46b5f936483494642f41fcd2d38acf2d3a41e0bc3f1f2df660&)
-![alt_text](https://cdn.discordapp.com/attachments/1033113402198986813/1551655054480511016/Screenshot_20260915_022057_Chrome.jpg?ex=6ab2c2e1&is=6ab17161&hm=e33cc5b0c31fd9ccc056ab1e62f966df920e339b39deb8cf8377a58a94ae36a2&)
+![alt_text](https://media.licdn.com/dms/image/v2/D4E22AQGKHUN6LfkWew/feedshare-shrink_1280/B4EaCsIj4SH8AQ-/0/1789594320649?e=1798675200&v=beta&t=8mYSo1GdmmqC3PmDRXorQb43DKeocgH_9ZWXGhS4bGs)
+![alt_text](https://media.licdn.com/dms/image/v2/D4E22AQF5mtO_XBVLwA/feedshare-shrink_1280/B4EaCsIj6EIgAM-/0/1789594320905?e=1798675200&v=beta&t=CaA0fuRLhz9qhxgXNgAseTOQuhrChF9zKx740tzPqug)
 ---
 
 
