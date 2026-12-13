@@ -1,0 +1,186 @@
+{
+  "runner": "6743dd5f1867f8a409d13b383daba7bdc4ca39d3869fd46f906c438dd3314fdc",
+  "cases": "ae765a569cc704959a815434fc08f1612c2d50f78d351ca0e3ddf49d2b4309f2",
+  "probe": "99bac18a25e784a9ce90050674d8ed858dda9dcd9a5011479cedcc283268bdc9",
+  "replay": "ab5bbce58d33157c9101b51c14002e949fd1e6d1af0b3a45659a7898e29a6e05",
+  "previous": "ba50798f59f9a860109d56316d81962d575470b7c1b43d06d3a9d15587e360bf",
+  "harness": "0505ccec3c5dc0edb0e33b6e6ac72519b66ba90c6d3b40102c761449c2103449",
+  "schedule": [
+    [
+      6,
+      21,
+      24
+    ],
+    [
+      20,
+      17,
+      19
+    ],
+    [
+      22,
+      2,
+      16
+    ],
+    [
+      18,
+      23,
+      5
+    ],
+    [
+      3,
+      0,
+      4
+    ],
+    [
+      15,
+      1,
+      25
+    ]
+  ],
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "inputs": {
+    "0": {
+      "probe_reply": "a4a5",
+      "probe_nodes": 1714,
+      "reply_count": 50,
+      "d1_cp": 86,
+      "ties": 1
+    },
+    "1": {
+      "probe_reply": "b6c4",
+      "probe_nodes": 1701,
+      "reply_count": 45,
+      "d1_cp": -106,
+      "ties": 1
+    },
+    "2": {
+      "probe_reply": "d1e1",
+      "probe_nodes": 1132,
+      "reply_count": 42,
+      "d1_cp": 75,
+      "ties": 2
+    },
+    "3": {
+      "probe_reply": "g5f6",
+      "probe_nodes": 1481,
+      "reply_count": 37,
+      "d1_cp": -105,
+      "ties": 1
+    },
+    "4": {
+      "probe_reply": "g8h7",
+      "probe_nodes": 123,
+      "reply_count": 2,
+      "d1_cp": -12,
+      "ties": 1
+    },
+    "5": {
+      "probe_reply": "f3g4",
+      "probe_nodes": 1093,
+      "reply_count": 39,
+      "d1_cp": 202,
+      "ties": 1
+    },
+    "6": {
+      "probe_reply": "d5e5",
+      "probe_nodes": 380,
+      "reply_count": 20,
+      "d1_cp": 95,
+      "ties": 1
+    },
+    "15": {
+      "probe_reply": "e3d4",
+      "probe_nodes": 1270,
+      "reply_count": 45,
+      "d1_cp": -34,
+      "ties": 1
+    },
+    "16": {
+      "probe_reply": "e5f6",
+      "probe_nodes": 915,
+      "reply_count": 30,
+      "d1_cp": 141,
+      "ties": 1
+    },
+    "17": {
+      "probe_reply": "g2f1",
+      "probe_nodes": 1293,
+      "reply_count": 38,
+      "d1_cp": 59,
+      "ties": 1
+    },
+    "18": {
+      "probe_reply": "b3d5",
+      "probe_nodes": 420,
+      "reply_count": 24,
+      "d1_cp": 137,
+      "ties": 1
+    },
+    "19": {
+      "probe_reply": "d1c1",
+      "probe_nodes": 1548,
+      "reply_count": 33,
+      "d1_cp": 7,
+      "ties": 1
+    },
+    "20": {
+      "probe_reply": "d8f6",
+      "probe_nodes": 574,
+      "reply_count": 29,
+      "d1_cp": -17,
+      "ties": 1
+    },
+    "21": {
+      "probe_reply": "c6d5",
+      "probe_nodes": 2011,
+      "reply_count": 40,
+      "d1_cp": -25,
+      "ties": 1
+    },
+    "22": {
+      "probe_reply": "d7g7",
+      "probe_nodes": 733,
+      "reply_count": 25,
+      "d1_cp": 112,
+      "ties": 1
+    },
+    "23": {
+      "probe_reply": "h3h7",
+      "probe_nodes": 648,
+      "reply_count": 25,
+      "d1_cp": 128,
+      "ties": 1
+    },
+    "24": {
+      "probe_reply": "b8b7",
+      "probe_nodes": 934,
+      "reply_count": 34,
+      "d1_cp": -71,
+      "ties": 1
+    },
+    "25": {
+      "probe_reply": "c8h3",
+      "probe_nodes": 785,
+      "reply_count": 36,
+      "d1_cp": -79,
+      "ties": 1
+    }
+  },
+  "estimated_nodes": [
+    130002423,
+    129200863,
+    129622987,
+    117756522,
+    115255911,
+    128840532
+  ],
+  "policy": "At the replay child, order the highest forced Net 4 D1 score first. Freeze by lexicographic UCI for ties. Charge all D1-D3 probe nodes.",
+  "gate": "At least two mistakes improve by at least 30 cp at both Stockfish depths, including the independent holdout. Controls have no 30 cp regression at both depths and at most one lower completed depth. This gates a live trigger investigation. It is a position screen with archived probe sites."
+}

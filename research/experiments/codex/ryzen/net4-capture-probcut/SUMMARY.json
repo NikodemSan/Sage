@@ -1,0 +1,1782 @@
+{
+  "advance": false,
+  "arm_stats": {
+    "candidate": {
+      "depth_median": 21.0,
+      "hard_stops": 72,
+      "max_wall_ms": 1502.574,
+      "min_cpu_wall_fraction": 0.9060373832274026,
+      "timed_nodes_median": 1252352.0
+    },
+    "pin": {
+      "depth_median": 21.0,
+      "hard_stops": 72,
+      "max_wall_ms": 1505.581,
+      "min_cpu_wall_fraction": 0.9476734304861753,
+      "timed_nodes_median": 1309952.0
+    }
+  },
+  "candidate_probe_iterations_verified": 1008,
+  "cases": [
+    {
+      "case": 0,
+      "game": "azure-net4-245",
+      "group": "loss",
+      "probcut": [
+        1706,
+        792,
+        756
+      ],
+      "probe_nodes": 193417,
+      "runs": [
+        {
+          "candidate": [
+            "h4h3",
+            18,
+            -38
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "h4h3",
+            19,
+            -15
+          ]
+        },
+        {
+          "candidate": [
+            "h4h3",
+            18,
+            -38
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "h4h3",
+            19,
+            -15
+          ]
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "game": "azure-net4-134",
+      "group": "loss",
+      "probcut": [
+        1248,
+        788,
+        764
+      ],
+      "probe_nodes": 166824,
+      "runs": [
+        {
+          "candidate": [
+            "c6d8",
+            20,
+            0
+          ],
+          "difference": [
+            -124,
+            -138
+          ],
+          "grade": "worse",
+          "pin": [
+            "c6e5",
+            20,
+            -6
+          ]
+        },
+        {
+          "candidate": [
+            "c6d8",
+            20,
+            0
+          ],
+          "difference": [
+            -124,
+            -138
+          ],
+          "grade": "worse",
+          "pin": [
+            "c6e5",
+            20,
+            -6
+          ]
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "game": "occupancy-round-64",
+      "group": "fresh-control",
+      "probcut": [
+        822,
+        596,
+        571
+      ],
+      "probe_nodes": 95228,
+      "runs": [
+        {
+          "candidate": [
+            "b6d6",
+            21,
+            -64
+          ],
+          "difference": [
+            8,
+            9
+          ],
+          "grade": "unclear",
+          "pin": [
+            "f7g6",
+            21,
+            -86
+          ]
+        },
+        {
+          "candidate": [
+            "b6d6",
+            21,
+            -64
+          ],
+          "difference": [
+            8,
+            9
+          ],
+          "grade": "unclear",
+          "pin": [
+            "f7g6",
+            21,
+            -86
+          ]
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "game": "occupancy-round-16",
+      "group": "fresh-control",
+      "probcut": [
+        1282,
+        821,
+        781
+      ],
+      "probe_nodes": 152993,
+      "runs": [
+        {
+          "candidate": [
+            "f4h6",
+            19,
+            -29
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "f4h6",
+            20,
+            -20
+          ]
+        },
+        {
+          "candidate": [
+            "f4h6",
+            19,
+            -29
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "f4h6",
+            20,
+            -20
+          ]
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "game": "cpu0-pgn-10",
+      "group": "prior-control",
+      "probcut": [
+        936,
+        691,
+        675
+      ],
+      "probe_nodes": 179069,
+      "runs": [
+        {
+          "candidate": [
+            "e5d6",
+            22,
+            -32
+          ],
+          "difference": [
+            -2,
+            -6
+          ],
+          "grade": "unclear",
+          "pin": [
+            "e5e8",
+            21,
+            -35
+          ]
+        },
+        {
+          "candidate": [
+            "e5d6",
+            22,
+            -32
+          ],
+          "difference": [
+            -2,
+            -6
+          ],
+          "grade": "unclear",
+          "pin": [
+            "e5e8",
+            21,
+            -35
+          ]
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "game": "cpu2-pgn-5",
+      "group": "prior-control",
+      "probcut": [
+        448,
+        314,
+        309
+      ],
+      "probe_nodes": 156891,
+      "runs": [
+        {
+          "candidate": [
+            "g2g3",
+            18,
+            2
+          ],
+          "difference": [
+            4,
+            4
+          ],
+          "grade": "unclear",
+          "pin": [
+            "e2d4",
+            20,
+            20
+          ]
+        },
+        {
+          "candidate": [
+            "g2g3",
+            18,
+            2
+          ],
+          "difference": [
+            4,
+            4
+          ],
+          "grade": "unclear",
+          "pin": [
+            "e2d4",
+            19,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "game": "azure-net4-21",
+      "group": "loss",
+      "probcut": [
+        517,
+        357,
+        342
+      ],
+      "probe_nodes": 79876,
+      "runs": [
+        {
+          "candidate": [
+            "c7c5",
+            22,
+            -46
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "c7c5",
+            21,
+            -53
+          ]
+        },
+        {
+          "candidate": [
+            "c7c5",
+            22,
+            -46
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "c7c5",
+            21,
+            -53
+          ]
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "game": "azure-net4-64",
+      "group": "loss",
+      "probcut": [
+        904,
+        573,
+        549
+      ],
+      "probe_nodes": 143233,
+      "runs": [
+        {
+          "candidate": [
+            "b4c3",
+            19,
+            244
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "b4c3",
+            18,
+            16
+          ]
+        },
+        {
+          "candidate": [
+            "b4c3",
+            19,
+            244
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "b4c3",
+            18,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "game": "occupancy-round-49",
+      "group": "fresh-control",
+      "probcut": [
+        277,
+        185,
+        180
+      ],
+      "probe_nodes": 33402,
+      "runs": [
+        {
+          "candidate": [
+            "a8a5",
+            34,
+            0
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "a8a5",
+            34,
+            0
+          ]
+        },
+        {
+          "candidate": [
+            "a8a5",
+            34,
+            0
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "a8a5",
+            34,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "game": "occupancy-round-23",
+      "group": "fresh-control",
+      "probcut": [
+        1109,
+        678,
+        656
+      ],
+      "probe_nodes": 246393,
+      "runs": [
+        {
+          "candidate": [
+            "e7c7",
+            22,
+            16
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "e7c7",
+            24,
+            23
+          ]
+        },
+        {
+          "candidate": [
+            "e7c7",
+            22,
+            16
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "e7c7",
+            24,
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "game": "cpu6-pgn-4",
+      "group": "prior-control",
+      "probcut": [
+        277,
+        181,
+        168
+      ],
+      "probe_nodes": 19047,
+      "runs": [
+        {
+          "candidate": [
+            "c4c5",
+            30,
+            0
+          ],
+          "difference": [
+            -1,
+            0
+          ],
+          "grade": "unclear",
+          "pin": [
+            "f2g3",
+            29,
+            0
+          ]
+        },
+        {
+          "candidate": [
+            "c4c5",
+            30,
+            0
+          ],
+          "difference": [
+            -1,
+            0
+          ],
+          "grade": "unclear",
+          "pin": [
+            "f2g3",
+            29,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "case": 11,
+      "game": "cpu0-pgn-11",
+      "group": "prior-control",
+      "probcut": [
+        1098,
+        654,
+        620
+      ],
+      "probe_nodes": 115784,
+      "runs": [
+        {
+          "candidate": [
+            "b4e4",
+            22,
+            0
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "b4e4",
+            21,
+            0
+          ]
+        },
+        {
+          "candidate": [
+            "b4e4",
+            22,
+            0
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "b4e4",
+            21,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "case": 12,
+      "game": "azure-net4-174",
+      "group": "loss",
+      "probcut": [
+        1328,
+        849,
+        832
+      ],
+      "probe_nodes": 339545,
+      "runs": [
+        {
+          "candidate": [
+            "f6f4",
+            18,
+            -99
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "f6f4",
+            21,
+            -106
+          ]
+        },
+        {
+          "candidate": [
+            "f6f4",
+            18,
+            -99
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "f6f4",
+            21,
+            -106
+          ]
+        }
+      ]
+    },
+    {
+      "case": 13,
+      "game": "azure-net4-234",
+      "group": "loss",
+      "probcut": [
+        222,
+        133,
+        116
+      ],
+      "probe_nodes": 57466,
+      "runs": [
+        {
+          "candidate": [
+            "a2a4",
+            27,
+            -157
+          ],
+          "difference": [
+            -166,
+            -170
+          ],
+          "grade": "worse",
+          "pin": [
+            "a2b2",
+            24,
+            -115
+          ]
+        },
+        {
+          "candidate": [
+            "a2a4",
+            27,
+            -157
+          ],
+          "difference": [
+            -166,
+            -170
+          ],
+          "grade": "worse",
+          "pin": [
+            "a2b2",
+            24,
+            -115
+          ]
+        }
+      ]
+    },
+    {
+      "case": 14,
+      "game": "occupancy-round-4",
+      "group": "fresh-control",
+      "probcut": [
+        588,
+        414,
+        410
+      ],
+      "probe_nodes": 116350,
+      "runs": [
+        {
+          "candidate": [
+            "d1a1",
+            23,
+            41
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "d1a1",
+            23,
+            47
+          ]
+        },
+        {
+          "candidate": [
+            "d1a1",
+            23,
+            41
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "d1a1",
+            23,
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "case": 15,
+      "game": "occupancy-round-27",
+      "group": "fresh-control",
+      "probcut": [
+        1273,
+        846,
+        834
+      ],
+      "probe_nodes": 263966,
+      "runs": [
+        {
+          "candidate": [
+            "g8g6",
+            20,
+            -89
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "g8g6",
+            19,
+            -67
+          ]
+        },
+        {
+          "candidate": [
+            "g8g6",
+            20,
+            -89
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "g8g6",
+            19,
+            -67
+          ]
+        }
+      ]
+    },
+    {
+      "case": 16,
+      "game": "cpu4-pgn-4",
+      "group": "prior-control",
+      "probcut": [
+        436,
+        286,
+        279
+      ],
+      "probe_nodes": 98165,
+      "runs": [
+        {
+          "candidate": [
+            "d7e6",
+            22,
+            347
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "d7e6",
+            22,
+            369
+          ]
+        },
+        {
+          "candidate": [
+            "d7e6",
+            22,
+            347
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "d7e6",
+            22,
+            369
+          ]
+        }
+      ]
+    },
+    {
+      "case": 17,
+      "game": "cpu4-pgn-11",
+      "group": "prior-control",
+      "probcut": [
+        1686,
+        1063,
+        1011
+      ],
+      "probe_nodes": 282584,
+      "runs": [
+        {
+          "candidate": [
+            "f8f7",
+            18,
+            20
+          ],
+          "difference": [
+            -57,
+            -80
+          ],
+          "grade": "worse",
+          "pin": [
+            "g5g6",
+            20,
+            15
+          ]
+        },
+        {
+          "candidate": [
+            "f8f7",
+            18,
+            20
+          ],
+          "difference": [
+            -57,
+            -80
+          ],
+          "grade": "worse",
+          "pin": [
+            "g5g6",
+            20,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "case": 18,
+      "game": "azure-net4-77",
+      "group": "loss",
+      "probcut": [
+        669,
+        345,
+        322
+      ],
+      "probe_nodes": 77340,
+      "runs": [
+        {
+          "candidate": [
+            "e7g6",
+            24,
+            -149
+          ],
+          "difference": [
+            -371,
+            -391
+          ],
+          "grade": "worse",
+          "pin": [
+            "e7g8",
+            26,
+            -152
+          ]
+        },
+        {
+          "candidate": [
+            "e7g6",
+            24,
+            -149
+          ],
+          "difference": [
+            -371,
+            -391
+          ],
+          "grade": "worse",
+          "pin": [
+            "e7g8",
+            26,
+            -152
+          ]
+        }
+      ]
+    },
+    {
+      "case": 19,
+      "game": "azure-net4-221",
+      "group": "loss",
+      "probcut": [
+        830,
+        493,
+        483
+      ],
+      "probe_nodes": 99773,
+      "runs": [
+        {
+          "candidate": [
+            "a4b5",
+            22,
+            -54
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "a4b5",
+            21,
+            -72
+          ]
+        },
+        {
+          "candidate": [
+            "a4b5",
+            22,
+            -54
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "a4b5",
+            21,
+            -72
+          ]
+        }
+      ]
+    },
+    {
+      "case": 20,
+      "game": "occupancy-round-22",
+      "group": "fresh-control",
+      "probcut": [
+        118,
+        60,
+        59
+      ],
+      "probe_nodes": 50561,
+      "runs": [
+        {
+          "candidate": [
+            "f3e4",
+            22,
+            16
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "f3e4",
+            21,
+            51
+          ]
+        },
+        {
+          "candidate": [
+            "f3e4",
+            22,
+            16
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "f3e4",
+            21,
+            51
+          ]
+        }
+      ]
+    },
+    {
+      "case": 21,
+      "game": "occupancy-round-45",
+      "group": "fresh-control",
+      "probcut": [
+        177,
+        134,
+        131
+      ],
+      "probe_nodes": 73304,
+      "runs": [
+        {
+          "candidate": [
+            "g7g6",
+            20,
+            -77
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "g7g6",
+            21,
+            -99
+          ]
+        },
+        {
+          "candidate": [
+            "g7g6",
+            20,
+            -77
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "g7g6",
+            21,
+            -99
+          ]
+        }
+      ]
+    },
+    {
+      "case": 22,
+      "game": "cpu2-pgn-8",
+      "group": "prior-control",
+      "probcut": [
+        267,
+        190,
+        189
+      ],
+      "probe_nodes": 72462,
+      "runs": [
+        {
+          "candidate": [
+            "d4d5",
+            24,
+            143
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "d4d5",
+            22,
+            142
+          ]
+        },
+        {
+          "candidate": [
+            "d4d5",
+            24,
+            143
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "d4d5",
+            22,
+            142
+          ]
+        }
+      ]
+    },
+    {
+      "case": 23,
+      "game": "cpu6-pgn-7",
+      "group": "prior-control",
+      "probcut": [
+        339,
+        235,
+        231
+      ],
+      "probe_nodes": 54787,
+      "runs": [
+        {
+          "candidate": [
+            "d3g6",
+            22,
+            -32
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "d3g6",
+            24,
+            -32
+          ]
+        },
+        {
+          "candidate": [
+            "d3g6",
+            22,
+            -32
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "d3g6",
+            24,
+            -32
+          ]
+        }
+      ]
+    },
+    {
+      "case": 24,
+      "game": "azure-net4-80",
+      "group": "loss",
+      "probcut": [
+        1138,
+        877,
+        867
+      ],
+      "probe_nodes": 176318,
+      "runs": [
+        {
+          "candidate": [
+            "g2f3",
+            18,
+            -115
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "g2f3",
+            20,
+            -72
+          ]
+        },
+        {
+          "candidate": [
+            "g2f3",
+            18,
+            -115
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "g2f3",
+            20,
+            -72
+          ]
+        }
+      ]
+    },
+    {
+      "case": 25,
+      "game": "azure-net4-93",
+      "group": "loss",
+      "probcut": [
+        334,
+        210,
+        210
+      ],
+      "probe_nodes": 104027,
+      "runs": [
+        {
+          "candidate": [
+            "f6e7",
+            21,
+            -114
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "f6e7",
+            19,
+            -96
+          ]
+        },
+        {
+          "candidate": [
+            "f6e7",
+            21,
+            -114
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "f6e7",
+            19,
+            -96
+          ]
+        }
+      ]
+    },
+    {
+      "case": 26,
+      "game": "occupancy-round-60",
+      "group": "fresh-control",
+      "probcut": [
+        1825,
+        1261,
+        1229
+      ],
+      "probe_nodes": 325470,
+      "runs": [
+        {
+          "candidate": [
+            "c3a5",
+            21,
+            236
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "c3a5",
+            22,
+            245
+          ]
+        },
+        {
+          "candidate": [
+            "c3a5",
+            21,
+            236
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "c3a5",
+            22,
+            245
+          ]
+        }
+      ]
+    },
+    {
+      "case": 27,
+      "game": "occupancy-round-71",
+      "group": "fresh-control",
+      "probcut": [
+        269,
+        173,
+        166
+      ],
+      "probe_nodes": 50718,
+      "runs": [
+        {
+          "candidate": [
+            "g4e5",
+            24,
+            0
+          ],
+          "difference": [
+            -15,
+            -18
+          ],
+          "grade": "unclear",
+          "pin": [
+            "g2f3",
+            22,
+            0
+          ]
+        },
+        {
+          "candidate": [
+            "g4e5",
+            24,
+            0
+          ],
+          "difference": [
+            -15,
+            -18
+          ],
+          "grade": "unclear",
+          "pin": [
+            "g2f3",
+            22,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "case": 28,
+      "game": "cpu4-pgn-9",
+      "group": "prior-control",
+      "probcut": [
+        905,
+        523,
+        506
+      ],
+      "probe_nodes": 129404,
+      "runs": [
+        {
+          "candidate": [
+            "c4c3",
+            19,
+            130
+          ],
+          "difference": [
+            8,
+            10
+          ],
+          "grade": "unclear",
+          "pin": [
+            "a1c1",
+            20,
+            105
+          ]
+        },
+        {
+          "candidate": [
+            "c4c3",
+            19,
+            130
+          ],
+          "difference": [
+            8,
+            10
+          ],
+          "grade": "unclear",
+          "pin": [
+            "a1c1",
+            20,
+            105
+          ]
+        }
+      ]
+    },
+    {
+      "case": 29,
+      "game": "cpu2-pgn-3",
+      "group": "prior-control",
+      "probcut": [
+        116,
+        87,
+        85
+      ],
+      "probe_nodes": 5573,
+      "runs": [
+        {
+          "candidate": [
+            "c8b8",
+            34,
+            0
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "c8b8",
+            35,
+            0
+          ]
+        },
+        {
+          "candidate": [
+            "c8b8",
+            34,
+            0
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "c8b8",
+            35,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "case": 30,
+      "game": "azure-net4-85",
+      "group": "loss",
+      "probcut": [
+        884,
+        659,
+        644
+      ],
+      "probe_nodes": 137056,
+      "runs": [
+        {
+          "candidate": [
+            "f6e4",
+            19,
+            -76
+          ],
+          "difference": [
+            -3,
+            12
+          ],
+          "grade": "unclear",
+          "pin": [
+            "d3c2",
+            21,
+            -75
+          ]
+        },
+        {
+          "candidate": [
+            "f6e4",
+            19,
+            -76
+          ],
+          "difference": [
+            -3,
+            12
+          ],
+          "grade": "unclear",
+          "pin": [
+            "d3c2",
+            21,
+            -75
+          ]
+        }
+      ]
+    },
+    {
+      "case": 31,
+      "game": "azure-net4-96",
+      "group": "loss",
+      "probcut": [
+        676,
+        455,
+        424
+      ],
+      "probe_nodes": 138891,
+      "runs": [
+        {
+          "candidate": [
+            "g1c1",
+            19,
+            -67
+          ],
+          "difference": [
+            169,
+            188
+          ],
+          "grade": "better",
+          "pin": [
+            "d6c6",
+            21,
+            -204
+          ]
+        },
+        {
+          "candidate": [
+            "g1c1",
+            19,
+            -67
+          ],
+          "difference": [
+            169,
+            188
+          ],
+          "grade": "better",
+          "pin": [
+            "d6c6",
+            21,
+            -204
+          ]
+        }
+      ]
+    },
+    {
+      "case": 32,
+      "game": "occupancy-round-69",
+      "group": "fresh-control",
+      "probcut": [
+        416,
+        313,
+        305
+      ],
+      "probe_nodes": 99214,
+      "runs": [
+        {
+          "candidate": [
+            "f6d6",
+            23,
+            -31
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "f6d6",
+            22,
+            -19
+          ]
+        },
+        {
+          "candidate": [
+            "f6d6",
+            23,
+            -31
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "f6d6",
+            22,
+            -19
+          ]
+        }
+      ]
+    },
+    {
+      "case": 33,
+      "game": "occupancy-round-7",
+      "group": "fresh-control",
+      "probcut": [
+        668,
+        453,
+        432
+      ],
+      "probe_nodes": 83568,
+      "runs": [
+        {
+          "candidate": [
+            "g5d8",
+            21,
+            20
+          ],
+          "difference": [
+            27,
+            25
+          ],
+          "grade": "unclear",
+          "pin": [
+            "g5g6",
+            21,
+            0
+          ]
+        },
+        {
+          "candidate": [
+            "g5d8",
+            21,
+            20
+          ],
+          "difference": [
+            27,
+            25
+          ],
+          "grade": "unclear",
+          "pin": [
+            "g5g6",
+            21,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case": 34,
+      "game": "cpu2-pgn-10",
+      "group": "prior-control",
+      "probcut": [
+        522,
+        372,
+        368
+      ],
+      "probe_nodes": 95916,
+      "runs": [
+        {
+          "candidate": [
+            "a5c7",
+            20,
+            -86
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "a5c7",
+            21,
+            -86
+          ]
+        },
+        {
+          "candidate": [
+            "a5c7",
+            20,
+            -86
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "a5c7",
+            21,
+            -86
+          ]
+        }
+      ]
+    },
+    {
+      "case": 35,
+      "game": "cpu0-pgn-8",
+      "group": "prior-control",
+      "probcut": [
+        949,
+        604,
+        603
+      ],
+      "probe_nodes": 137654,
+      "runs": [
+        {
+          "candidate": [
+            "e2f3",
+            19,
+            16
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "e2f3",
+            21,
+            36
+          ]
+        },
+        {
+          "candidate": [
+            "e2f3",
+            19,
+            16
+          ],
+          "difference": [
+            0,
+            0
+          ],
+          "grade": "same",
+          "pin": [
+            "e2f3",
+            21,
+            36
+          ]
+        }
+      ]
+    }
+  ],
+  "comparison_by_group": {
+    "fresh-control": [
+      {
+        "same": 9,
+        "unclear": 3
+      },
+      {
+        "same": 9,
+        "unclear": 3
+      }
+    ],
+    "loss": [
+      {
+        "better": 1,
+        "same": 7,
+        "unclear": 1,
+        "worse": 3
+      },
+      {
+        "better": 1,
+        "same": 7,
+        "unclear": 1,
+        "worse": 3
+      }
+    ],
+    "prior-control": [
+      {
+        "same": 7,
+        "unclear": 4,
+        "worse": 1
+      },
+      {
+        "same": 7,
+        "unclear": 4,
+        "worse": 1
+      }
+    ]
+  },
+  "d14_shared": 72,
+  "jitter": [],
+  "median_d14_nodes_pct": 11.05327371802306,
+  "net": [
+    -3,
+    -3
+  ],
+  "probe_counts": {
+    "cutoffs": 17107,
+    "legal_attempts": 27259,
+    "qsearch_passes": 17665
+  },
+  "probe_nodes": 4652269,
+  "repeated": {
+    "fresh-control": {
+      "same": 9,
+      "unclear": 3
+    },
+    "loss": {
+      "better": 1,
+      "same": 7,
+      "unclear": 1,
+      "worse": 3
+    },
+    "prior-control": {
+      "same": 7,
+      "unclear": 4,
+      "worse": 1
+    }
+  }
+}

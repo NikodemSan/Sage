@@ -1,0 +1,85 @@
+{
+  "advance": "At least two repeatable >=30cp gains at both oracle depths on fresh Azure losses, at most one repeatable >=30cp regression across all cases, net >=2 per repetition, and median completed depth-14 cumulative node cost <=5%.",
+  "allow_rescue": false,
+  "candidate": "Half fail-high bonus for a quiet exact PV best move below root at depth >=3",
+  "cases": "12 quiet-refutation Azure losses from previously unused game ids, 12 fresh occupancy-match draw/win controls across unique openings, and 12 prior history-screen routine regression controls.",
+  "cases_sha256": "25efc3acd5932d49c14eb192b057827a50608d7d438d463702331192c6fc00b6",
+  "control_pgns": {
+    "cpu0": "925da3cf96d658b1e0ebcd183abb74547f3c1296f0f50f45b87c7d29764ac100",
+    "cpu10": "233db0d5978388483031a2c2764dff3fd1b5db28da9424a93938592464f0fa0f",
+    "cpu2": "92dd85cc9b882d09bf0de38700e7e7dfa4deab465e58df396702a0f0ae57f68e",
+    "cpu4": "2b243783706830fb980deaed8ddd002406c30b2de3398f98513a74e12eab7c81",
+    "cpu6": "f8a80704a58340f2f21e88fd6241f999449d93a9d87ab865e6bb827e9db725ea",
+    "cpu8": "29184057aa017db24163a231d923ed1b75b2178663eae0af64b928c5985aba5e"
+  },
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "engine_threads": 1,
+  "engines": {
+    "candidate": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "19fdf995db19e751d4966264dc0db5686c06d132b611d3a0df8bc67ad38cd85b"
+    },
+    "pin": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "917bce6faf8e4e142fc9c5ef4f472b21986529c0e5dae66dd7799e7346334762"
+    },
+    "probe": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "b4fd39f6ca77f6a737d9cd3db88b6626013a66f05e6dce4735d2393fc0eddf7b"
+    }
+  },
+  "hard_ms": 1500,
+  "hash_mib": 128,
+  "history_prime_depth": 8,
+  "history_prime_last_own_turns": 3,
+  "input_hashes": {
+    "cases.json": "e7d5cc58d5e8f8aa1bc4de37faed432df13d62be2222bab8951c5a5eab3f1906",
+    "mistakes.csv": "b2aa0bbe0dab0277c905d981a4ea9e9ed6d6998b6964cc6bf91c382e5bff9378",
+    "sage_replay_scores.csv": "757c523815aa078d95315aadac58b875d8f5e20501a9fbf5ac05e454697223dc"
+  },
+  "net": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+  "oracle_depths": [
+    20,
+    22
+  ],
+  "oracle_hash_mib": 64,
+  "oracle_threads": 1,
+  "population": {
+    "endgame": 12,
+    "opening": 5
+  },
+  "prepare_sha256": "b2203ece521e5bf6fcbb2b83f0a87f331c4d8d0547499567c137aeed1e34610e",
+  "probe_depth": 14,
+  "reference": "Net 4 incremental pawn key and occupancy masks",
+  "reference_manifest_sha256": "667e4be9308ed1472f40dbe79220db1dad4ac45825a558c2e9cf90d2c9458a4e",
+  "repetitions": 2,
+  "runner_sha256": "a1259ac49b1191ea5fa1525ec794f40ce60938d05402b7dd49d881d3755bf588",
+  "schedule": "ABBA on even lanes and BAAB on odd lanes, reverse case order on repeat",
+  "seed": 121226,
+  "soft_ms": 15000,
+  "source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+  "stockfish_sha256": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "summary_sha256": "9b62af29c2922beb20035c65e4577013080aef574b9237546d05021460dba5dd"
+}

@@ -1,0 +1,81 @@
+{
+  "source": {
+    "pawn_key_patch_sha256": "dc80ca451068d61c056999386bed73d998e6f3dbd2b5e45c1c5057d43a433607",
+    "sage_epyc": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+    "v9": "70a3f18c855d96d2ccb215e0589e39234e448506",
+    "v9_url": "https://github.com/TahaKhanM/AIChessathon-onsite/tree/70a3f18c855d96d2ccb215e0589e39234e448506"
+  },
+  "raw_match_summary_sha256": "a0399cc176661dd90e1d18bf60d1fd0a8ae4a834d31a1dd2ec2864f1cc08e402",
+  "raw_match_plan_sha256": "ed1205e5994489c227dea1433f54a94fce20b1c7af6d41cf025dbe3aa5d5430c",
+  "harness_sha256": "7efa317059db8e0a3edbcdb67fe198e1f6cd02675eec3beea0af5a391e79d0fa",
+  "stockfish_sha256": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "stockfish_threads": 1,
+  "stockfish_hash_mib": 64,
+  "losses": [
+    6,
+    11,
+    12,
+    13,
+    19,
+    23,
+    24,
+    27,
+    30,
+    35,
+    36,
+    53,
+    54,
+    57,
+    58,
+    59,
+    60,
+    62,
+    73,
+    74,
+    79
+  ],
+  "controls": [
+    5,
+    14,
+    20,
+    28,
+    29,
+    61,
+    80,
+    1,
+    3,
+    4,
+    7,
+    8
+  ],
+  "host_cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "sage_turn_limit": 36,
+  "screen_nodes": 24000,
+  "max_shortlist_per_game": 4,
+  "shortlist": {
+    "min_best": -150,
+    "max_best": 320,
+    "max_played": -65,
+    "min_gap": 65
+  },
+  "confirmation": {
+    "depths": [
+      20,
+      22
+    ],
+    "min_best": -100,
+    "max_best": 250,
+    "max_played": -100,
+    "min_gap": 100
+  },
+  "controls_selection": "Counterpart of same opening and Sage colour under the other arm where available, with at least 24 plies. Draws before wins, then fill in round order.",
+  "history": "Stockfish sees the full played history from the referee's starting FEN. Score from Sage's perspective.",
+  "scope": "First 36 Sage turns or game end, with the first four nominees checked in chronological order. Only the earliest confirmed turning point per game is retained. Counts are within this bounded screen."
+}

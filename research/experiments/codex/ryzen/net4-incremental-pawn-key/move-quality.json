@@ -1,0 +1,409 @@
+{
+  "counts": {
+    "all": {
+      "worse": 1,
+      "same": 23
+    },
+    "loss": {
+      "worse": 1,
+      "same": 11
+    },
+    "control": {
+      "same": 12
+    }
+  },
+  "timing": {
+    "depth_delta": {
+      "1": 6,
+      "0": 18
+    },
+    "median_node_pct": 9.504766789393472,
+    "stopped": {
+      "pin": 24,
+      "candidate": 24
+    },
+    "partial": {
+      "pin": 4,
+      "candidate": 3
+    }
+  },
+  "cases": [
+    {
+      "index": 0,
+      "group": "loss",
+      "game": "azure-net4-36",
+      "pin": "d7f7",
+      "candidate": "d8g8",
+      "scores": {
+        "pin": {
+          "20": {
+            "cp": -33,
+            "mate": null,
+            "nodes": 968040,
+            "pv": [
+              "d7f7",
+              "b4c4",
+              "e3f3",
+              "f1f3",
+              "f7f3",
+              "c4c8",
+              "f3f8",
+              "c8d8",
+              "f8d8",
+              "c2c7",
+              "d8a8",
+              "c7b7",
+              "a8a5",
+              "b7a7",
+              "a5b5",
+              "b6b7",
+              "b5b2",
+              "a7a8",
+              "h8h7",
+              "b7b8r"
+            ]
+          },
+          "22": {
+            "cp": -17,
+            "mate": null,
+            "nodes": 2240697,
+            "pv": [
+              "d7f7",
+              "b4c4",
+              "e3f3",
+              "f1f3",
+              "f7f3",
+              "c4c8",
+              "f3f8",
+              "c8d8",
+              "f8d8",
+              "c2c7",
+              "d8a8",
+              "c7c5",
+              "d4d3",
+              "b2c1",
+              "g7d4",
+              "c5d5",
+              "d4c3",
+              "d5d3",
+              "c3a5",
+              "c1e3",
+              "a8e8",
+              "e3c5",
+              "e8e1",
+              "h1g2",
+              "e1b1",
+              "d3d8",
+              "h8h7",
+              "d8d7",
+              "h7g6",
+              "d7b7",
+              "b1b5",
+              "c5d4"
+            ]
+          }
+        },
+        "candidate": {
+          "20": {
+            "cp": -219,
+            "mate": null,
+            "nodes": 807392,
+            "pv": [
+              "d8g8",
+              "a5a6",
+              "b7a6",
+              "b6b7",
+              "e3e8",
+              "b4b6",
+              "e8b8",
+              "c2c7",
+              "g8e8",
+              "f1g1",
+              "d7c7",
+              "b6c7",
+              "g7e5",
+              "c7b6",
+              "h8h7",
+              "b6b3",
+              "e8h5",
+              "g1g2",
+              "h5f5",
+              "b3d5",
+              "f5f4",
+              "d5d7",
+              "h7h8",
+              "d7c6",
+              "b8f8",
+              "b2c1",
+              "f4f6"
+            ]
+          },
+          "22": {
+            "cp": -307,
+            "mate": null,
+            "nodes": 4808603,
+            "pv": [
+              "d8g8",
+              "a5a6",
+              "b7a6",
+              "b6b7",
+              "e3e8",
+              "b4b6",
+              "e8b8",
+              "c2c7",
+              "d7c7",
+              "b6c7",
+              "g8f8",
+              "b2a3",
+              "b8b7",
+              "c7b7",
+              "f8a3",
+              "b7a8",
+              "a3f8",
+              "a8a6",
+              "g7e5",
+              "a6e2",
+              "f8f5",
+              "f1d1"
+            ]
+          }
+        }
+      },
+      "differences": [
+        -186,
+        -290
+      ],
+      "grade": "worse"
+    },
+    {
+      "index": 1,
+      "group": "loss",
+      "game": "azure-net4-213",
+      "pin": "e1d2",
+      "candidate": "e1d2",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 2,
+      "group": "control",
+      "game": "cpu2-pgn-8",
+      "pin": "d4d5",
+      "candidate": "d4d5",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 3,
+      "group": "control",
+      "game": "cpu2-pgn-5",
+      "pin": "e2d4",
+      "candidate": "e2d4",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 4,
+      "group": "loss",
+      "game": "azure-net4-210",
+      "pin": "g1e2",
+      "candidate": "g1e2",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 5,
+      "group": "loss",
+      "game": "azure-net4-31",
+      "pin": "g2g4",
+      "candidate": "g2g4",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 6,
+      "group": "control",
+      "game": "cpu6-pgn-4",
+      "pin": "f2g3",
+      "candidate": "f2g3",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 7,
+      "group": "control",
+      "game": "cpu2-pgn-10",
+      "pin": "a5c7",
+      "candidate": "a5c7",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 8,
+      "group": "loss",
+      "game": "azure-net4-242",
+      "pin": "e8d8",
+      "candidate": "e8d8",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 9,
+      "group": "loss",
+      "game": "azure-net4-16",
+      "pin": "h7g8",
+      "candidate": "h7g8",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 10,
+      "group": "control",
+      "game": "cpu4-pgn-9",
+      "pin": "a1c1",
+      "candidate": "a1c1",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 11,
+      "group": "control",
+      "game": "cpu2-pgn-3",
+      "pin": "c8b8",
+      "candidate": "c8b8",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 12,
+      "group": "loss",
+      "game": "azure-net4-173",
+      "pin": "a1g1",
+      "candidate": "a1g1",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 13,
+      "group": "loss",
+      "game": "azure-net4-95",
+      "pin": "c3b3",
+      "candidate": "c3b3",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 14,
+      "group": "control",
+      "game": "cpu0-pgn-10",
+      "pin": "e5e8",
+      "candidate": "e5e8",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 15,
+      "group": "control",
+      "game": "cpu0-pgn-8",
+      "pin": "e2f3",
+      "candidate": "e2f3",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 16,
+      "group": "loss",
+      "game": "azure-net4-296",
+      "pin": "b1f1",
+      "candidate": "b1f1",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 17,
+      "group": "loss",
+      "game": "azure-net4-89",
+      "pin": "d6e5",
+      "candidate": "d6e5",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 18,
+      "group": "control",
+      "game": "cpu4-pgn-4",
+      "pin": "d7e6",
+      "candidate": "d7e6",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 19,
+      "group": "control",
+      "game": "cpu0-pgn-11",
+      "pin": "b4e4",
+      "candidate": "b4e4",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 20,
+      "group": "loss",
+      "game": "azure-net4-282",
+      "pin": "b6c7",
+      "candidate": "b6c7",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 21,
+      "group": "loss",
+      "game": "azure-net4-107",
+      "pin": "e1c1",
+      "candidate": "e1c1",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 22,
+      "group": "control",
+      "game": "cpu6-pgn-7",
+      "pin": "d3g6",
+      "candidate": "d3g6",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    },
+    {
+      "index": 23,
+      "group": "control",
+      "game": "cpu4-pgn-11",
+      "pin": "g5g6",
+      "candidate": "g5g6",
+      "scores": {},
+      "differences": [],
+      "grade": "same"
+    }
+  ]
+}

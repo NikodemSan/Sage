@@ -1,0 +1,48 @@
+{
+  "cpu": 4,
+  "fen": "r1bqkb1r/p4pp1/2p2n1p/n3p1N1/8/8/PPPPBPPP/RNBQK2R w KQkq - 0 9",
+  "imports_ms": {
+    "faster": 15630.497900005139,
+    "v9": 18950.082999996084
+  },
+  "replies": [
+    {
+      "engine": "v9",
+      "reply": {
+        "depth": 12,
+        "diagnostics": {
+          "aborted": false,
+          "depth": 12,
+          "event": "move",
+          "fallback_count": 0,
+          "history_resets": 0,
+          "left": 1500,
+          "model": "nnue:6573ac452b30",
+          "ms": 115.2,
+          "nodes": 54392,
+          "partial": false,
+          "qnodes": 17652,
+          "reason": "search",
+          "score": -3,
+          "seldepth": 18,
+          "turn": 1
+        },
+        "fallback": false,
+        "move": "g5h3",
+        "nodes": 54392,
+        "score_cp": -3
+      }
+    },
+    {
+      "engine": "faster",
+      "reply": {
+        "depth": 15,
+        "fallback": false,
+        "move": "g5h3",
+        "nodes": 45905,
+        "score_cp": -2,
+        "tablebase": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+{
+  "advance_for_confirmation": false,
+  "bootstrap_95_score_interval": [
+    -0.08333333333333333,
+    0.09375
+  ],
+  "descriptive_common_opponent_elo_difference": 7.277201930407635,
+  "games": 96,
+  "lanes": [
+    {
+      "cpu": 0,
+      "hashes": {
+        "match.jsonl": "cd71350b7c82aa02a13ea675b3cac050abde555ebe67d6f13759c3d5f6198d01",
+        "match.pgn": "5b709aeb698ef27144cc238e5540c483dc6f5e74798073142c03c0b17ff7f937"
+      },
+      "metrics": {
+        "faster": {
+          "calls": 517,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15413.745599995309,
+          "max_call_ms": 8796.666900001583,
+          "tablebase_hits": 21
+        },
+        "pin": {
+          "calls": 590,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15533.492600006866,
+          "max_call_ms": 17973.07759999967,
+          "tablebase_hits": 24
+        },
+        "v9": {
+          "calls": 1110,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 18187.48439999763,
+          "max_call_ms": 6453.333400000702,
+          "tablebase_hits": 0
+        }
+      }
+    },
+    {
+      "cpu": 2,
+      "hashes": {
+        "match.jsonl": "ed13feefe9055ea5afa195ca5c46638a49a2f1f117f080bdad55a357cb92cfe1",
+        "match.pgn": "6cc04590714389f702b41f971a8da3ab783884508db17b76ff144c0b99ad6350"
+      },
+      "metrics": {
+        "faster": {
+          "calls": 536,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15167.054800003825,
+          "max_call_ms": 13354.15340000327,
+          "tablebase_hits": 5
+        },
+        "pin": {
+          "calls": 319,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15248.620400001528,
+          "max_call_ms": 13594.485699999495,
+          "tablebase_hits": 0
+        },
+        "v9": {
+          "calls": 855,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 17945.015299999795,
+          "max_call_ms": 6837.171999999555,
+          "tablebase_hits": 0
+        }
+      }
+    },
+    {
+      "cpu": 4,
+      "hashes": {
+        "match.jsonl": "72939d5bbe0408a075082e3f836bc1199ec1245ce3552b9c26e3e21132a754af",
+        "match.pgn": "3f4717eb090a2e6d88fcb525e9002e93dc06de543a8a16b98288a86de4ea894f"
+      },
+      "metrics": {
+        "faster": {
+          "calls": 562,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15834.471699999995,
+          "max_call_ms": 13624.527300002228,
+          "tablebase_hits": 1
+        },
+        "pin": {
+          "calls": 361,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15839.95380000124,
+          "max_call_ms": 12087.528000003658,
+          "tablebase_hits": 11
+        },
+        "v9": {
+          "calls": 924,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 19072.614700002305,
+          "max_call_ms": 7090.910300001269,
+          "tablebase_hits": 0
+        }
+      }
+    },
+    {
+      "cpu": 6,
+      "hashes": {
+        "match.jsonl": "dd9f9b83c0abc7e6a2c8c302ffa67ce65d5a1d53edd3536e4357da925ec13b39",
+        "match.pgn": "3f595e0e06b33117167a951cf13c93078129a69cc1751f5008238d324ec67d8f"
+      },
+      "metrics": {
+        "faster": {
+          "calls": 522,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15597.948100003123,
+          "max_call_ms": 12033.62780000316,
+          "tablebase_hits": 19
+        },
+        "pin": {
+          "calls": 793,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15776.33909999713,
+          "max_call_ms": 12855.55430000386,
+          "tablebase_hits": 23
+        },
+        "v9": {
+          "calls": 1314,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 18197.313000004215,
+          "max_call_ms": 6487.3969000036595,
+          "tablebase_hits": 0
+        }
+      }
+    },
+    {
+      "cpu": 8,
+      "hashes": {
+        "match.jsonl": "6f10cc7feca2183af1b606bd7e0a78f1aae0b7fea0423f64b5d904a9d4eaca38",
+        "match.pgn": "80d5a2a07fbc22fe9d2363a2753245d542eeb485e4842985879d43e93be4b4b9"
+      },
+      "metrics": {
+        "faster": {
+          "calls": 529,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15308.958900001016,
+          "max_call_ms": 11117.763499998546,
+          "tablebase_hits": 48
+        },
+        "pin": {
+          "calls": 591,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15082.522999997309,
+          "max_call_ms": 19827.87559999997,
+          "tablebase_hits": 2
+        },
+        "v9": {
+          "calls": 1121,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 18001.707800001896,
+          "max_call_ms": 7008.060999993177,
+          "tablebase_hits": 0
+        }
+      }
+    },
+    {
+      "cpu": 10,
+      "hashes": {
+        "match.jsonl": "23b6c17fa9f0995c70461f28da4850ae890d8b8b91f8c3eee204aa0f6b566433",
+        "match.pgn": "80cba2b6732825599a9abe216fd6d248036a4794ba37d0c1104f0d368aa232e8"
+      },
+      "metrics": {
+        "faster": {
+          "calls": 561,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15870.06079999992,
+          "max_call_ms": 10497.509900000296,
+          "tablebase_hits": 9
+        },
+        "pin": {
+          "calls": 616,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 16404.76099999796,
+          "max_call_ms": 18470.83460000431,
+          "tablebase_hits": 64
+        },
+        "v9": {
+          "calls": 1176,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 19474.7606000019,
+          "max_call_ms": 7194.651899997552,
+          "tablebase_hits": 0
+        }
+      }
+    }
+  ],
+  "opening_scores": {
+    "alekhine-modern": {
+      "faster": [
+        0.0,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.0
+      ]
+    },
+    "bogo-indian": {
+      "faster": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "caro-kann-panov": {
+      "faster": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "english-four-knights": {
+      "faster": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "english-symmetrical": {
+      "faster": [
+        0.5,
+        0.0
+      ],
+      "pin": [
+        0.0,
+        0.5
+      ]
+    },
+    "french-advance": {
+      "faster": [
+        0.5,
+        0.0
+      ],
+      "pin": [
+        0.0,
+        0.5
+      ]
+    },
+    "french-classical": {
+      "faster": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        1.0
+      ]
+    },
+    "italian-pianissimo": {
+      "faster": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "italian-two-knights": {
+      "faster": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "kings-indian-mar-del-plata": {
+      "faster": [
+        0.5,
+        0.0
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "london-system": {
+      "faster": [
+        0.5,
+        1.0
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "modern-benoni": {
+      "faster": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        1.0,
+        0.5
+      ]
+    },
+    "nimzo-samisch": {
+      "faster": [
+        1.0,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.0
+      ]
+    },
+    "petroff-modern": {
+      "faster": [
+        0.0,
+        0.5
+      ],
+      "pin": [
+        0.0,
+        0.5
+      ]
+    },
+    "philidor-hanham": {
+      "faster": [
+        1.0,
+        1.0
+      ],
+      "pin": [
+        1.0,
+        0.5
+      ]
+    },
+    "qgd-exchange": {
+      "faster": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.0,
+        0.5
+      ]
+    },
+    "qgd-tartakower": {
+      "faster": [
+        0.0,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "ruy-berlin": {
+      "faster": [
+        1.0,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "semi-slav-moscow": {
+      "faster": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "sicilian-alapin": {
+      "faster": [
+        0.5,
+        0.0
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "sicilian-kan": {
+      "faster": [
+        0.5,
+        0.0
+      ],
+      "pin": [
+        0.5,
+        0.0
+      ]
+    },
+    "sicilian-scheveningen": {
+      "faster": [
+        0.5,
+        0.0
+      ],
+      "pin": [
+        0.5,
+        1.0
+      ]
+    },
+    "sicilian-sveshnikov": {
+      "faster": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.0,
+        0.5
+      ]
+    },
+    "slav-mainline": {
+      "faster": [
+        1.0,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "paired_score_difference": 0.010416666666666685,
+  "plan_sha256": "ce3643b8014e4bd9d0ec7790a3701435606d00709aaf7e32f9922363c31be0ea",
+  "score_fractions": {
+    "faster": 0.46875,
+    "pin": 0.4583333333333333
+  },
+  "terminations": {
+    "faster": {
+      "checkmate": 15,
+      "fifty_moves": 3,
+      "insufficient_material": 2,
+      "threefold_repetition": 28
+    },
+    "pin": {
+      "checkmate": 12,
+      "insufficient_material": 3,
+      "threefold_repetition": 33
+    }
+  },
+  "usable_as_strength_screen": true,
+  "wdl": {
+    "faster": {
+      "draw": 33,
+      "loss": 9,
+      "win": 6
+    },
+    "pin": {
+      "draw": 36,
+      "loss": 8,
+      "win": 4
+    }
+  }
+}

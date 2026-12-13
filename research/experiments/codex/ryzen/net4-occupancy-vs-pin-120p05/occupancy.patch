@@ -1,0 +1,164 @@
+﻿diff --git a/zboard.py b/zboard.py
+index a807f38..fb21d73 100644
+--- a/zboard.py
++++ b/zboard.py
+@@ -72,7 +72,9 @@ try:
+         _nrtdynmod._define_atomic_inc_dec = _plain_inc_dec
+ except Exception:
+     pass
++from llvmlite import ir  # noqa: E402
+ from numba import boolean, int8, int16, int32, int64, float64, njit  # noqa: E402
++from numba.extending import intrinsic  # noqa: E402
+ 
+ 
+ def fixed(sig, **kw):
+@@ -103,6 +105,7 @@ WHITE, BLACK = 0, 1
+ 
+ ST_SIDE, ST_EP, ST_CASTLE, ST_HALF, ST_KSQ_W, ST_KSQ_B, ST_PLY, ST_HISTLEN = 0, 1, 2, 3, 4, 5, 6, 7
+ ST_PAWN_KEY = 8
++ST_OCCUPANCY = 9  # Two consecutive 32-bit words per colour.
+ PAWN_KEY_MASK = (1 << 31) - 1
+ MAX_PLY = 128
+ HIST = 1024
+@@ -115,8 +118,17 @@ F_CAPTURE, F_EP, F_CASTLE, F_DOUBLE = 1 << 17, 1 << 18, 1 << 19, 1 << 20
+ 
+ SQ120 = np.array([21 + (s & 7) + 10 * (s >> 3) for s in range(64)], dtype=np.int32)
+ SQ64 = np.full(120, -1, dtype=np.int32)
++OCC_WORD = np.zeros(120, dtype=np.int32)
++OCC_BIT = np.zeros(120, dtype=np.int32)
+ for _s in range(64):
+-    SQ64[SQ120[_s]] = _s
++    _sq = SQ120[_s]
++    SQ64[_sq] = _s
++    OCC_WORD[_sq] = _s >> 5
++    OCC_BIT[_sq] = np.uint32(1 << (_s & 31)).view(np.int32)
++
++CASTLE_OCC_XOR = np.zeros(120, dtype=np.int32)
++for _king, _rook_from, _rook_to in ((27, 28, 26), (23, 21, 24), (97, 98, 96), (93, 91, 94)):
++    CASTLE_OCC_XOR[_king] = OCC_BIT[_rook_from] ^ OCC_BIT[_rook_to]
+ 
+ N_OFF = np.array([-21, -19, -12, -8, 8, 12, 19, 21], dtype=np.int32)
+ B_OFF = np.array([-11, -9, 9, 11], dtype=np.int32)
+@@ -147,7 +159,7 @@ def new_state() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+     for s in range(64):
+         bd[SQ120[s]] = EMPTY
+     st = np.zeros(16, dtype=np.int32)
+-    undo = np.zeros((MAX_PLY + 2, 5), dtype=np.int32)
++    undo = np.zeros((MAX_PLY + 2, 9), dtype=np.int32)
+     hs = np.zeros(HIST, dtype=np.int64)
+     return bd, st, undo, hs
+ 
+@@ -161,6 +173,7 @@ def set_fen(bd: np.ndarray, st: np.ndarray, fen: str) -> None:
+     parts = fen.split()
+     rows = parts[0].split("/")
+     pawn_key = 0
++    st[ST_OCCUPANCY:ST_OCCUPANCY + 4] = 0
+     for s in range(64):
+         bd[SQ120[s]] = EMPTY
+     for r, row in enumerate(rows):
+@@ -173,6 +186,7 @@ def set_fen(bd: np.ndarray, st: np.ndarray, fen: str) -> None:
+                 p = CHAR_TO_PIECE[ch]
+                 square = SQ120[rank * 8 + f]
+                 bd[square] = p
++                st[ST_OCCUPANCY + 2 * int(p >= BP) + OCC_WORD[square]] |= OCC_BIT[square]
+                 if p == WP or p == BP:
+                     pawn_key ^= int(Z_PIECE[p, square]) & PAWN_KEY_MASK
+                 if p == WK:
+@@ -281,6 +295,21 @@ def compute_hash(bd, st):
+ 
+ 
+ # --- move generation ------------------------------------------------------------------------------
++@intrinsic
++def lowest_set_bit(typing_context, mask):
++    signature = int32(mask)
++
++    def emit(context, builder, signature, arguments):
++        (value,) = arguments
++        flag = ir.IntType(1)
++        function_type = ir.FunctionType(value.type, [value.type, flag])
++        intrinsic_fn = builder.module.declare_intrinsic("llvm.cttz", [value.type], fnty=function_type)
++        count = builder.call(intrinsic_fn, [value, ir.Constant(flag, 1)])
++        return builder.trunc(count, ir.IntType(32))
++
++    return signature, emit
++
++
+ @fixed((int8[::1], int32[::1], int32[::1], boolean))
+ def gen_moves(bd, st, mv, captures_only):
+     """Pseudo-legal moves into mv[0:n]; returns n. Captures-only also yields promotions."""
+@@ -289,7 +318,6 @@ def gen_moves(bd, st, mv, captures_only):
+     ep = st[ST_EP]
+     if side == WHITE:
+         lo = 1
+-        hi = 6
+         elo = 7
+         ehi = 12
+         fwd = 10
+@@ -303,7 +331,6 @@ def gen_moves(bd, st, mv, captures_only):
+         rook = WR
+     else:
+         lo = 7
+-        hi = 12
+         elo = 1
+         ehi = 6
+         fwd = -10
+@@ -315,12 +342,12 @@ def gen_moves(bd, st, mv, captures_only):
+         c2 = CASTLE_BQ
+         ksq0 = 95
+         rook = BR
+-    for s in range(64):
+-        sq = SQ120[s]
+-        p = bd[sq]
+-        if p < lo or p > hi:
+-            continue
+-        pt = p - lo + 1
++    base = ST_OCCUPANCY + 2 * side
++    pieces = np.uint64(np.uint32(st[base])) | (np.uint64(np.uint32(st[base + 1])) << np.uint64(32))
++    while pieces != 0:
++        sq = SQ120[lowest_set_bit(pieces)]
++        pieces &= pieces - np.uint64(1)
++        pt = bd[sq] - lo + 1
+         if pt == 1:
+             t = sq + fwd
+             is_prom = sq >= prom_lo and sq <= prom_hi
+@@ -406,6 +433,8 @@ def unmake_move(bd, st, undo, m):
+     st[ST_EP] = undo[ply, 2]
+     st[ST_HALF] = undo[ply, 3]
+     st[ST_PAWN_KEY] = undo[ply, 4]
++    for word in range(4):
++        st[ST_OCCUPANCY + word] = undo[ply, 5 + word]
+ 
+     p = bd[to]
+     if promo:
+@@ -455,6 +484,12 @@ def make_move(bd, st, undo, hs, m):
+     undo[ply, 3] = st[ST_HALF]
+     pawn_key = st[ST_PAWN_KEY]
+     undo[ply, 4] = pawn_key
++    for word in range(4):
++        undo[ply, 5 + word] = st[ST_OCCUPANCY + word]
++    ours = ST_OCCUPANCY + 2 * side
++    theirs = ST_OCCUPANCY + 2 * (side ^ 1)
++    st[ours + OCC_WORD[fr]] ^= OCC_BIT[fr]
++    st[ours + OCC_WORD[to]] ^= OCC_BIT[to]
+ 
+     h ^= Z_CASTLE[st[ST_CASTLE]]
+     ep = st[ST_EP]
+@@ -473,8 +508,10 @@ def make_move(bd, st, undo, hs, m):
+         h ^= captured_key
+         pawn_key ^= captured_key & PAWN_KEY_MASK
+         bd[csq] = EMPTY
++        st[theirs + OCC_WORD[csq]] ^= OCC_BIT[csq]
+         undo[ply, 0] = BP if side == WHITE else WP
+     elif cap != EMPTY:
++        st[theirs + OCC_WORD[to]] ^= OCC_BIT[to]
+         captured_key = Z_PIECE[cap, to]
+         h ^= captured_key
+         if cap == WP or cap == BP:
+@@ -499,6 +536,7 @@ def make_move(bd, st, undo, hs, m):
+         h ^= Z_PIECE[p, to]
+ 
+     if m & F_CASTLE:
++        st[ours + OCC_WORD[to]] ^= CASTLE_OCC_XOR[to]
+         if to == 27:
+             bd[28] = EMPTY
+             bd[26] = WR

@@ -1,0 +1,5916 @@
+{
+  "games": 96,
+  "counts": {
+    "eligible_moves": 3039,
+    "attack": 26,
+    "offer": 50
+  },
+  "cases": [
+    {
+      "id": 0,
+      "opening": "ruy-exchange",
+      "round": 2,
+      "ply": 24,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "2kr1bnr/1pp2bpp/p4p2/8/2pNPB2/2N5/PPP2PPP/R2R2K1 w - - 4 13",
+      "san": "Bxc7",
+      "played": "f4c7",
+      "search": {
+        "depth": 35,
+        "fallback": false,
+        "move": "f4c7",
+        "nodes": 4300050,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r1b1kbnr/1pp3pp/p4p2/2p5/4P3/1N6/PPP2PPP/RNBR2K1 b kq - 0 9",
+      "prefix": [
+        "c8e6",
+        "c1f4",
+        "c5c4",
+        "b3d4",
+        "e8c8",
+        "b1c3",
+        "e6f7"
+      ],
+      "actual_next": [
+        "c8c7",
+        "d4b5",
+        "a6b5",
+        "c3b5",
+        "c7c8"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          100,
+          -230,
+          -230,
+          -550,
+          -450,
+          -450
+        ],
+        "checks": [
+          false,
+          true,
+          true
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 2,
+          "ply": 24,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "opening": "ruy-exchange",
+      "round": 2,
+      "ply": 26,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "3r1bnr/1pk2bpp/p4p2/8/2pNP3/2N5/PPP2PPP/R2R2K1 w - - 0 14",
+      "san": "Ndb5+",
+      "played": "d4b5",
+      "search": {
+        "depth": 40,
+        "fallback": false,
+        "move": "d4b5",
+        "nodes": 1977492,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r1b1kbnr/1pp3pp/p4p2/2p5/4P3/1N6/PPP2PPP/RNBR2K1 b kq - 0 9",
+      "prefix": [
+        "c8e6",
+        "c1f4",
+        "c5c4",
+        "b3d4",
+        "e8c8",
+        "b1c3",
+        "e6f7",
+        "f4c7",
+        "c8c7"
+      ],
+      "actual_next": [
+        "a6b5",
+        "c3b5",
+        "c7c8",
+        "b5a7",
+        "c8c7"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          -320,
+          -220,
+          -220,
+          -220,
+          -220
+        ],
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 2,
+          "ply": 26,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "opening": "ruy-chigorin",
+      "round": 5,
+      "ply": 39,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "r1b2rk1/1q2bppp/Rn1p4/1P1Pp3/4P3/2PQ1N1P/5PP1/1NB1R1K1 b - - 0 20",
+      "san": "Rxa6",
+      "played": "a8a6",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "a8a6",
+        "nodes": 1487408,
+        "score_cp": -83,
+        "tablebase": false
+      },
+      "history_root": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 w - - 1 12",
+      "prefix": [
+        "d4d5",
+        "a5c4",
+        "b2b3",
+        "c4b6",
+        "a2a4",
+        "c5c4",
+        "a4b5",
+        "c4b3",
+        "c2d3",
+        "f6d7",
+        "d1b3",
+        "d7c5",
+        "b3c2",
+        "c5d3",
+        "c2d3",
+        "c7b7",
+        "a1a6"
+      ],
+      "actual_next": [
+        "b5a6",
+        "b7a6",
+        "d3a6",
+        "c8a6",
+        "c1e3"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          500,
+          0,
+          100,
+          -800,
+          100,
+          100
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 5,
+          "ply": 39,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "opening": "ruy-chigorin",
+      "round": 7,
+      "ply": 68,
+      "arm": "pawn-key",
+      "game_score": 1.0,
+      "fen": "1r3r1k/3bbnnB/p2p2Q1/2pPp3/q1P1N1P1/P3PN1P/7K/5RR1 w - - 7 35",
+      "san": "Nxe5",
+      "played": "f3e5",
+      "search": {
+        "depth": 20,
+        "fallback": false,
+        "move": "f3e5",
+        "nodes": 2342765,
+        "score_cp": 431,
+        "tablebase": false
+      },
+      "history_root": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 w - - 1 12",
+      "prefix": [
+        "d4d5",
+        "c8d7",
+        "b2b3",
+        "f8b8",
+        "c1g5",
+        "c7d8",
+        "g5e3",
+        "g7g6",
+        "b1d2",
+        "e7f8",
+        "a1b1",
+        "a5b7",
+        "c2d3",
+        "f6h5",
+        "d3f1",
+        "f7f6",
+        "a2a3",
+        "h5g7",
+        "b1a1",
+        "d8c7",
+        "d1c2",
+        "f6f5",
+        "e4f5",
+        "g6f5",
+        "c3c4",
+        "f8e7",
+        "f1d3",
+        "b8f8",
+        "g2g4",
+        "f5f4",
+        "d3h7",
+        "g8h8",
+        "g1h2",
+        "b5c4",
+        "b3c4",
+        "b7d8",
+        "e1g1",
+        "f4e3",
+        "f2e3",
+        "d8f7",
+        "c2g6",
+        "c7a5",
+        "d2e4",
+        "a5a4",
+        "a1f1",
+        "a8b8"
+      ],
+      "actual_next": [
+        "d6e5",
+        "f1f7",
+        "f8f7",
+        "g6h6",
+        "b8b2"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          100,
+          -220,
+          100,
+          -400,
+          -400,
+          -400
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 7,
+          "ply": 68,
+          "arm": "pawn-key",
+          "game_score": 1.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "opening": "italian-evans",
+      "round": 11,
+      "ply": 21,
+      "arm": "pawn-key",
+      "game_score": 0.0,
+      "fen": "r1bqk2r/ppp2ppp/1bn2n2/4p3/2BP4/B1N2N2/P4PPP/R2Q1RK1 b kq - 1 11",
+      "san": "Nxd4",
+      "played": "c6d4",
+      "search": {
+        "depth": 23,
+        "fallback": false,
+        "move": "c6d4",
+        "nodes": 2207927,
+        "score_cp": -172,
+        "tablebase": false
+      },
+      "history_root": "r1bqk2r/ppp2ppp/1bnp1n2/8/2BPP3/2N2N2/P4PPP/R1BQ1RK1 w kq - 3 10",
+      "prefix": [
+        "e4e5",
+        "d6e5",
+        "c1a3"
+      ],
+      "actual_next": [
+        "f3d4",
+        "b6d4",
+        "c3b5",
+        "c7c5",
+        "b5d4"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          100,
+          -220,
+          100,
+          100,
+          100,
+          -230
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 11,
+          "ply": 21,
+          "arm": "pawn-key",
+          "game_score": 0.0
+        },
+        {
+          "round": 12,
+          "ply": 21,
+          "arm": "pin",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "opening": "petroff",
+      "round": 14,
+      "ply": 75,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "4R1k1/6p1/2p2r1p/p2n3P/P1rP4/5NPK/6P1/4R3 b - - 12 38",
+      "san": "Rf8",
+      "played": "f6f8",
+      "search": {
+        "depth": 21,
+        "fallback": false,
+        "move": "f6f8",
+        "nodes": 2219702,
+        "score_cp": -100,
+        "tablebase": false
+      },
+      "history_root": "rnbq1rk1/pp3ppp/2pb4/8/2pP4/2PB1N2/P4PPP/R1BQ1RK1 w - - 0 11",
+      "prefix": [
+        "d3c4",
+        "b8d7",
+        "d1c2",
+        "d7f6",
+        "c1g5",
+        "b7b5",
+        "c4b3",
+        "a7a5",
+        "a2a4",
+        "h7h6",
+        "g5h4",
+        "c8e6",
+        "b3e6",
+        "f7e6",
+        "f1e1",
+        "d8d7",
+        "h4g3",
+        "f6d5",
+        "c3c4",
+        "b5c4",
+        "c2c4",
+        "a8b8",
+        "c4e2",
+        "b8b6",
+        "h2h3",
+        "d6g3",
+        "f2g3",
+        "b6b3",
+        "g1h2",
+        "d7d6",
+        "e2e4",
+        "b3b4",
+        "e4e6",
+        "d6e6",
+        "e1e6",
+        "b4b2",
+        "a1a3",
+        "f8f6",
+        "e6e5",
+        "f6f8",
+        "h3h4",
+        "g8h7",
+        "h4h5",
+        "f8d8",
+        "h2h3",
+        "d8f8",
+        "a3a1",
+        "b2c2",
+        "a1f1",
+        "h7g8",
+        "f1e1",
+        "c2c4",
+        "e5e6",
+        "f8f6",
+        "e6e8"
+      ],
+      "actual_next": [
+        "e1e6",
+        "c4a4",
+        "e8f8",
+        "g8f8",
+        "e6c6"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          100,
+          -400,
+          100,
+          0
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 14,
+          "ply": 75,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "opening": "scotch-four-knights",
+      "round": 17,
+      "ply": 60,
+      "arm": "pin",
+      "game_score": 1.0,
+      "fen": "6k1/p1p2p2/2p3p1/3qPPR1/1r5B/4Q2P/P1r1p2K/4R3 w - - 1 31",
+      "san": "Qg3",
+      "played": "e3g3",
+      "search": {
+        "depth": 22,
+        "fallback": false,
+        "move": "e3g3",
+        "nodes": 1501057,
+        "score_cp": 534,
+        "tablebase": false
+      },
+      "history_root": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 w - - 0 11",
+      "prefix": [
+        "f2f4",
+        "d8e7",
+        "d1f3",
+        "e7e6",
+        "h2h3",
+        "b4c3",
+        "b2c3",
+        "d6d5",
+        "e4e5",
+        "f6e4",
+        "f1e1",
+        "a8b8",
+        "g1h2",
+        "b8b2",
+        "c3c4",
+        "c8a6",
+        "d3e4",
+        "d5e4",
+        "f3a3",
+        "b2c2",
+        "a3a6",
+        "e6g6",
+        "e1g1",
+        "e4e3",
+        "a6a3",
+        "g6e4",
+        "a1e1",
+        "e3e2",
+        "a3f3",
+        "e4c4",
+        "g2g4",
+        "c4d5",
+        "f3e3",
+        "e8b8",
+        "g4g5",
+        "h6g5",
+        "g1g5",
+        "g7g6",
+        "f4f5",
+        "b8b4"
+      ],
+      "actual_next": [
+        "b4h4",
+        "g3h4",
+        "d5e5",
+        "h4g3",
+        "e5g3"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          -330,
+          170,
+          70,
+          70,
+          -830
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 5
+      },
+      "copies": [
+        {
+          "round": 17,
+          "ply": 60,
+          "arm": "pin",
+          "game_score": 1.0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "opening": "scotch-four-knights",
+      "round": 19,
+      "ply": 29,
+      "arm": "pawn-key",
+      "game_score": 0.0,
+      "fen": "r1b1r1k1/p1p2pp1/2p1qn1p/3pP3/5P1B/2PB1Q1P/P1P3P1/R4RK1 b - - 0 15",
+      "san": "Ne4",
+      "played": "f6e4",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "f6e4",
+        "nodes": 2862284,
+        "score_cp": -117,
+        "tablebase": false
+      },
+      "history_root": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 w - - 0 11",
+      "prefix": [
+        "f2f4",
+        "d8e7",
+        "h2h3",
+        "e7e6",
+        "d1f3",
+        "b4c3",
+        "b2c3",
+        "d6d5",
+        "e4e5"
+      ],
+      "actual_next": [
+        "a1e1",
+        "a7a5",
+        "d3e4",
+        "d5e4",
+        "e1e4"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          0,
+          -320,
+          10,
+          -90
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 19,
+          "ply": 29,
+          "arm": "pawn-key",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "opening": "vienna-gambit",
+      "round": 22,
+      "ply": 47,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "r5k1/pp4p1/6Q1/3q3p/2pP3b/2P3B1/P1P2KPP/R7 b - - 0 24",
+      "san": "Rf8+",
+      "played": "a8f8",
+      "search": {
+        "depth": 23,
+        "fallback": false,
+        "move": "a8f8",
+        "nodes": 1762008,
+        "score_cp": -38,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/pp2bppp/2n5/2ppP3/3P4/2PB1N2/P1P3PP/R1BQ1RK1 w - - 2 10",
+      "prefix": [
+        "d1e1",
+        "c5c4",
+        "d3e2",
+        "c8f5",
+        "f3g5",
+        "d8d7",
+        "e2h5",
+        "c6d8",
+        "e1g3",
+        "f5g6",
+        "h5g4",
+        "d7c6",
+        "f1f2",
+        "f7f6",
+        "e5f6",
+        "f8f6",
+        "c1f4",
+        "h7h5",
+        "g4f3",
+        "d8f7",
+        "g5f7",
+        "f6f7",
+        "f3d5",
+        "c6d5",
+        "g3g6",
+        "e7h4",
+        "f4g3",
+        "f7f2",
+        "g1f2"
+      ],
+      "actual_next": [
+        "f2g1",
+        "h4g3",
+        "h2g3",
+        "d5f5",
+        "g6f5"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          0,
+          330,
+          0,
+          0,
+          -900
+        ],
+        "checks": [
+          true,
+          false,
+          false
+        ],
+        "recaptured": null
+      },
+      "copies": [
+        {
+          "round": 22,
+          "ply": 47,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "opening": "vienna-gambit",
+      "round": 22,
+      "ply": 49,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "5rk1/pp4p1/6Q1/3q3p/2pP3b/2P3B1/P1P3PP/R5K1 b - - 2 25",
+      "san": "Bxg3",
+      "played": "h4g3",
+      "search": {
+        "depth": 27,
+        "fallback": false,
+        "move": "h4g3",
+        "nodes": 2353640,
+        "score_cp": -67,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/pp2bppp/2n5/2ppP3/3P4/2PB1N2/P1P3PP/R1BQ1RK1 w - - 2 10",
+      "prefix": [
+        "d1e1",
+        "c5c4",
+        "d3e2",
+        "c8f5",
+        "f3g5",
+        "d8d7",
+        "e2h5",
+        "c6d8",
+        "e1g3",
+        "f5g6",
+        "h5g4",
+        "d7c6",
+        "f1f2",
+        "f7f6",
+        "e5f6",
+        "f8f6",
+        "c1f4",
+        "h7h5",
+        "g4f3",
+        "d8f7",
+        "g5f7",
+        "f6f7",
+        "f3d5",
+        "c6d5",
+        "g3g6",
+        "e7h4",
+        "f4g3",
+        "f7f2",
+        "g1f2",
+        "a8f8",
+        "f2g1"
+      ],
+      "actual_next": [
+        "h2g3",
+        "d5f5",
+        "g6f5",
+        "f8f5",
+        "a1b1"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          330,
+          0,
+          0,
+          -900,
+          0,
+          0
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 22,
+          "ply": 49,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "opening": "vienna-gambit",
+      "round": 23,
+      "ply": 20,
+      "arm": "pawn-key",
+      "game_score": 0.0,
+      "fen": "r1bq1rk1/pp2bppp/2n5/3pP3/2pP4/2PB1N2/P1P3PP/1RBQ1RK1 w - - 0 11",
+      "san": "Bxh7+",
+      "played": "d3h7",
+      "search": {
+        "depth": 19,
+        "fallback": false,
+        "move": "d3h7",
+        "nodes": 1283248,
+        "score_cp": 25,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/pp2bppp/2n5/2ppP3/3P4/2PB1N2/P1P3PP/R1BQ1RK1 w - - 2 10",
+      "prefix": [
+        "a1b1",
+        "c5c4"
+      ],
+      "actual_next": [
+        "g8h7",
+        "f3g5",
+        "h7g6",
+        "h2h4",
+        "e7g5"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          100,
+          -230,
+          -230,
+          -230,
+          -230,
+          -550
+        ],
+        "checks": [
+          true,
+          true,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 23,
+          "ply": 20,
+          "arm": "pawn-key",
+          "game_score": 0.0
+        },
+        {
+          "round": 24,
+          "ply": 20,
+          "arm": "pin",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "opening": "vienna-gambit",
+      "round": 23,
+      "ply": 22,
+      "arm": "pawn-key",
+      "game_score": 0.0,
+      "fen": "r1bq1r2/pp2bppk/2n5/3pP3/2pP4/2P2N2/P1P3PP/1RBQ1RK1 w - - 0 12",
+      "san": "Ng5+",
+      "played": "f3g5",
+      "search": {
+        "depth": 22,
+        "fallback": false,
+        "move": "f3g5",
+        "nodes": 1183168,
+        "score_cp": 1,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/pp2bppp/2n5/2ppP3/3P4/2PB1N2/P1P3PP/R1BQ1RK1 w - - 2 10",
+      "prefix": [
+        "a1b1",
+        "c5c4",
+        "d3h7",
+        "g8h7"
+      ],
+      "actual_next": [
+        "h7g6",
+        "h2h4",
+        "e7g5",
+        "c1g5",
+        "d8e8"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          0,
+          0,
+          -320,
+          10,
+          10
+        ],
+        "checks": [
+          true,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 23,
+          "ply": 22,
+          "arm": "pawn-key",
+          "game_score": 0.0
+        },
+        {
+          "round": 24,
+          "ply": 22,
+          "arm": "pin",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "opening": "vienna-gambit",
+      "round": 23,
+      "ply": 80,
+      "arm": "pawn-key",
+      "game_score": 0.0,
+      "fen": "4r3/4q2k/4r1pP/3p1b2/2pP4/2P2RQ1/6P1/2R3K1 w - - 3 41",
+      "san": "Rcf1",
+      "played": "c1f1",
+      "search": {
+        "depth": 19,
+        "fallback": false,
+        "move": "c1f1",
+        "nodes": 1026810,
+        "score_cp": -529,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/pp2bppp/2n5/2ppP3/3P4/2PB1N2/P1P3PP/R1BQ1RK1 w - - 2 10",
+      "prefix": [
+        "a1b1",
+        "c5c4",
+        "d3h7",
+        "g8h7",
+        "f3g5",
+        "h7g6",
+        "h2h4",
+        "e7g5",
+        "c1g5",
+        "d8e8",
+        "f1f4",
+        "f8h8",
+        "d1f3",
+        "c6e7",
+        "f3f2",
+        "b7b5",
+        "b1f1",
+        "c8e6",
+        "f2g3",
+        "g6h7",
+        "h4h5",
+        "h8f8",
+        "h5h6",
+        "g7g6",
+        "f4f3",
+        "e7g8",
+        "a2a3",
+        "e8d7",
+        "g3f4",
+        "a7a5",
+        "f4g3",
+        "a8b8",
+        "g1h2",
+        "b5b4",
+        "a3b4",
+        "a5b4",
+        "c3b4",
+        "b8b4",
+        "f1a1",
+        "b4a4",
+        "a1b1",
+        "a4a6",
+        "c2c3",
+        "e6g4",
+        "f3f4",
+        "g4f5",
+        "b1f1",
+        "f7f6",
+        "e5f6",
+        "g8f6",
+        "g3h4",
+        "d7c7",
+        "h2g1",
+        "f6e4",
+        "f1c1",
+        "f8e8",
+        "f4f3",
+        "e4g5",
+        "h4g5",
+        "c7e7",
+        "g5g3",
+        "a6e6"
+      ],
+      "actual_next": [
+        "e6e1",
+        "g1h2",
+        "e1f1",
+        "f3f1",
+        "h7h6"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          0,
+          -500,
+          0,
+          -100
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 23,
+          "ply": 80,
+          "arm": "pawn-key",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "opening": "sicilian-dragon",
+      "round": 25,
+      "ply": 28,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "2rq1rk1/1p1bppbp/p2p2p1/4n3/3NP2P/2N1BPn1/PPPQB1P1/1K1RR3 w - - 5 15",
+      "san": "Bd3",
+      "played": "e2d3",
+      "search": {
+        "depth": 23,
+        "fallback": false,
+        "move": "e2d3",
+        "nodes": 1622944,
+        "score_cp": 46,
+        "tablebase": false
+      },
+      "history_root": "2rq1rk1/pp1bppbp/2np1np1/8/2BNP3/2N1BP2/PPPQ2PP/2KR3R w - - 7 11",
+      "prefix": [
+        "c4e2",
+        "a7a6",
+        "h2h4",
+        "f6h5",
+        "h1e1",
+        "h5g3",
+        "c1b1",
+        "c6e5"
+      ],
+      "actual_next": [
+        "f7f5",
+        "e4f5",
+        "e5d3",
+        "d2d3",
+        "g3f5"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          100,
+          -230,
+          90,
+          -10
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 25,
+          "ply": 28,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "opening": "sicilian-dragon",
+      "round": 26,
+      "ply": 26,
+      "arm": "pin",
+      "game_score": 1.0,
+      "fen": "2rq1rk1/1p1bppbp/p1np2p1/8/3NP2P/2N1BPn1/PPPQB1P1/2KRR3 w - - 3 14",
+      "san": "Nxc6",
+      "played": "d4c6",
+      "search": {
+        "depth": 24,
+        "fallback": false,
+        "move": "d4c6",
+        "nodes": 2084489,
+        "score_cp": 27,
+        "tablebase": false
+      },
+      "history_root": "2rq1rk1/pp1bppbp/2np1np1/8/2BNP3/2N1BP2/PPPQ2PP/2KR3R w - - 7 11",
+      "prefix": [
+        "c4e2",
+        "a7a6",
+        "h2h4",
+        "f6h5",
+        "h1e1",
+        "h5g3"
+      ],
+      "actual_next": [
+        "d7c6",
+        "c3d5",
+        "c6d5",
+        "e4d5",
+        "g3e2"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          320,
+          0,
+          0,
+          -320,
+          10,
+          -320
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 26,
+          "ply": 26,
+          "arm": "pin",
+          "game_score": 1.0
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "opening": "sicilian-dragon",
+      "round": 26,
+      "ply": 28,
+      "arm": "pin",
+      "game_score": 1.0,
+      "fen": "2rq1rk1/1p2ppbp/p1bp2p1/8/4P2P/2N1BPn1/PPPQB1P1/2KRR3 w - - 0 15",
+      "san": "Nd5",
+      "played": "c3d5",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "c3d5",
+        "nodes": 1378409,
+        "score_cp": 38,
+        "tablebase": false
+      },
+      "history_root": "2rq1rk1/pp1bppbp/2np1np1/8/2BNP3/2N1BP2/PPPQ2PP/2KR3R w - - 7 11",
+      "prefix": [
+        "c4e2",
+        "a7a6",
+        "h2h4",
+        "f6h5",
+        "h1e1",
+        "h5g3",
+        "d4c6",
+        "d7c6"
+      ],
+      "actual_next": [
+        "c6d5",
+        "e4d5",
+        "g3e2",
+        "e1e2",
+        "c8c4"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          -320,
+          10,
+          -320,
+          0,
+          0
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 26,
+          "ply": 28,
+          "arm": "pin",
+          "game_score": 1.0
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "opening": "sicilian-dragon",
+      "round": 26,
+      "ply": 56,
+      "arm": "pin",
+      "game_score": 1.0,
+      "fen": "2r2k2/1p2pp1p/p2p2pP/1q1Pb3/3r2P1/PP1Q1P2/K1P1R3/2B1R3 w - - 9 29",
+      "san": "Qxb5",
+      "played": "d3b5",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "d3b5",
+        "nodes": 1497858,
+        "score_cp": 142,
+        "tablebase": false
+      },
+      "history_root": "2rq1rk1/pp1bppbp/2np1np1/8/2BNP3/2N1BP2/PPPQ2PP/2KR3R w - - 7 11",
+      "prefix": [
+        "c4e2",
+        "a7a6",
+        "h2h4",
+        "f6h5",
+        "h1e1",
+        "h5g3",
+        "d4c6",
+        "d7c6",
+        "c3d5",
+        "c6d5",
+        "e4d5",
+        "g3e2",
+        "e1e2",
+        "c8c4",
+        "h4h5",
+        "d8c7",
+        "c1b1",
+        "c7d7",
+        "h5h6",
+        "g7f6",
+        "g2g4",
+        "f8c8",
+        "b2b3",
+        "g8f8",
+        "d2d3",
+        "d7b5",
+        "a2a3",
+        "f6c3",
+        "b1a2",
+        "c3h8",
+        "d1e1",
+        "h8c3",
+        "e3d2",
+        "c3e5",
+        "d2c1",
+        "c4d4"
+      ],
+      "actual_next": [
+        "a6b5",
+        "f3f4",
+        "e5f4",
+        "c2c3",
+        "f4c1"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          900,
+          0,
+          0,
+          -100,
+          -100,
+          -430
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 26,
+          "ply": 56,
+          "arm": "pin",
+          "game_score": 1.0
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "opening": "sicilian-dragon",
+      "round": 28,
+      "ply": 35,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "2r2rk1/5pbp/4bnp1/q2Pp3/1p6/1B3P2/PPPQNBPP/1K1R3R b - - 0 18",
+      "san": "Nxd5",
+      "played": "f6d5",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "f6d5",
+        "nodes": 1387328,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "2rq1rk1/pp1bppbp/2np1np1/8/2BNP3/2N1BP2/PPPQ2PP/2KR3R w - - 7 11",
+      "prefix": [
+        "c4b3",
+        "c6d4",
+        "e3d4",
+        "b7b5",
+        "d4a7",
+        "b5b4",
+        "c3e2",
+        "d8a5",
+        "a7d4",
+        "e7e5",
+        "d4f2",
+        "d7e6",
+        "c1b1",
+        "d6d5",
+        "e4d5"
+      ],
+      "actual_next": [
+        "b3d5",
+        "f8d8",
+        "c2c4",
+        "c8c4",
+        "d5e6"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          100,
+          -220,
+          -220,
+          -220,
+          -120,
+          -450
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 28,
+          "ply": 35,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "opening": "sicilian-rossolimo",
+      "round": 30,
+      "ply": 39,
+      "arm": "pin",
+      "game_score": 0.0,
+      "fen": "3rr1k1/p4p1p/2pqb1p1/Ppp1p2n/4P3/1P1PQNNP/2PR1PP1/5RK1 b - - 7 20",
+      "san": "Nf4",
+      "played": "h5f4",
+      "search": {
+        "depth": 22,
+        "fallback": false,
+        "move": "h5f4",
+        "nodes": 1274776,
+        "score_cp": -11,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/p3ppbp/1pp2np1/2p5/4P3/2NPBN1P/PPPQ1PP1/R3K2R b KQ - 1 9",
+      "prefix": [
+        "e7e5",
+        "e3h6",
+        "d8d6",
+        "h6g7",
+        "g8g7",
+        "a2a4",
+        "f8e8",
+        "b2b3",
+        "c8a6",
+        "e1g1",
+        "a8d8",
+        "a1d1",
+        "f6h5",
+        "a4a5",
+        "b6b5",
+        "c3e2",
+        "g7g8",
+        "d2e3",
+        "a6c8",
+        "d1d2",
+        "c8e6",
+        "e2g3"
+      ],
+      "actual_next": [
+        "f1d1",
+        "b5b4",
+        "g3e2",
+        "h7h6",
+        "e2f4"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          -320
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 5
+      },
+      "copies": [
+        {
+          "round": 30,
+          "ply": 39,
+          "arm": "pin",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "opening": "sicilian-taimanov",
+      "round": 33,
+      "ply": 52,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "2r1b1k1/4bppp/p3pn2/N7/1p3B1P/P1N2nP1/1PP1R3/2KR4 w - - 0 27",
+      "san": "axb4",
+      "played": "a3b4",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "a3b4",
+        "nodes": 2033004,
+        "score_cp": 46,
+        "tablebase": false
+      },
+      "history_root": "r1b1k2r/1pqp1ppp/p3pn2/4n3/1b1NP3/2N1BP2/PPPQ2PP/2KR1B1R w kq - 1 10",
+      "prefix": [
+        "d4b3",
+        "b7b5",
+        "d2d4",
+        "b4e7",
+        "d4b6",
+        "c7b6",
+        "e3b6",
+        "d7d6",
+        "a2a3",
+        "e8g8",
+        "b3a5",
+        "c8d7",
+        "f3f4",
+        "e5g6",
+        "g2g3",
+        "f8c8",
+        "f1g2",
+        "d7e8",
+        "e4e5",
+        "d6e5",
+        "g2a8",
+        "c8a8",
+        "f4e5",
+        "g6e5",
+        "h1e1",
+        "e5f3",
+        "e1e2",
+        "a8c8",
+        "h2h4",
+        "c8b8",
+        "b6c7",
+        "b8c8",
+        "c7f4",
+        "b5b4"
+      ],
+      "actual_next": [
+        "e7b4",
+        "a5b7",
+        "e8c6",
+        "d1d8",
+        "c8d8"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          -500
+        ],
+        "checks": [
+          false,
+          false,
+          true
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 33,
+          "ply": 52,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "opening": "sicilian-taimanov",
+      "round": 33,
+      "ply": 56,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "2r3k1/1N3ppp/p1b1pn2/8/1b3B1P/2N2nP1/1PP1R3/2KR4 w - - 2 29",
+      "san": "Rd8+",
+      "played": "d1d8",
+      "search": {
+        "depth": 26,
+        "fallback": false,
+        "move": "d1d8",
+        "nodes": 1933557,
+        "score_cp": 43,
+        "tablebase": false
+      },
+      "history_root": "r1b1k2r/1pqp1ppp/p3pn2/4n3/1b1NP3/2N1BP2/PPPQ2PP/2KR1B1R w kq - 1 10",
+      "prefix": [
+        "d4b3",
+        "b7b5",
+        "d2d4",
+        "b4e7",
+        "d4b6",
+        "c7b6",
+        "e3b6",
+        "d7d6",
+        "a2a3",
+        "e8g8",
+        "b3a5",
+        "c8d7",
+        "f3f4",
+        "e5g6",
+        "g2g3",
+        "f8c8",
+        "f1g2",
+        "d7e8",
+        "e4e5",
+        "d6e5",
+        "g2a8",
+        "c8a8",
+        "f4e5",
+        "g6e5",
+        "h1e1",
+        "e5f3",
+        "e1e2",
+        "a8c8",
+        "h2h4",
+        "c8b8",
+        "b6c7",
+        "b8c8",
+        "c7f4",
+        "b5b4",
+        "a3b4",
+        "e7b4",
+        "a5b7",
+        "e8c6"
+      ],
+      "actual_next": [
+        "c8d8",
+        "b7d8",
+        "c6a8",
+        "d8e6",
+        "f7e6"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          -500,
+          0,
+          0,
+          100,
+          -220
+        ],
+        "checks": [
+          true,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 33,
+          "ply": 56,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "opening": "sicilian-taimanov",
+      "round": 33,
+      "ply": 60,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "b2N2k1/5ppp/p3pn2/8/1b3B1P/2N2nP1/1PP1R3/2K5 w - - 1 31",
+      "san": "Nxe6",
+      "played": "d8e6",
+      "search": {
+        "depth": 27,
+        "fallback": false,
+        "move": "d8e6",
+        "nodes": 3909977,
+        "score_cp": 72,
+        "tablebase": false
+      },
+      "history_root": "r1b1k2r/1pqp1ppp/p3pn2/4n3/1b1NP3/2N1BP2/PPPQ2PP/2KR1B1R w kq - 1 10",
+      "prefix": [
+        "d4b3",
+        "b7b5",
+        "d2d4",
+        "b4e7",
+        "d4b6",
+        "c7b6",
+        "e3b6",
+        "d7d6",
+        "a2a3",
+        "e8g8",
+        "b3a5",
+        "c8d7",
+        "f3f4",
+        "e5g6",
+        "g2g3",
+        "f8c8",
+        "f1g2",
+        "d7e8",
+        "e4e5",
+        "d6e5",
+        "g2a8",
+        "c8a8",
+        "f4e5",
+        "g6e5",
+        "h1e1",
+        "e5f3",
+        "e1e2",
+        "a8c8",
+        "h2h4",
+        "c8b8",
+        "b6c7",
+        "b8c8",
+        "c7f4",
+        "b5b4",
+        "a3b4",
+        "e7b4",
+        "a5b7",
+        "e8c6",
+        "d1d8",
+        "c8d8",
+        "b7d8",
+        "c6a8"
+      ],
+      "actual_next": [
+        "f7e6",
+        "e2e6",
+        "b4c3",
+        "b2c3",
+        "a8d5"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          100,
+          -220,
+          -120,
+          -440,
+          -110,
+          -110
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 33,
+          "ply": 60,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "opening": "sicilian-taimanov",
+      "round": 34,
+      "ply": 60,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "1r2b1k1/5p1p/p3pb2/4np2/3R4/1N4P1/1PP1B2P/2KR4 w - - 6 31",
+      "san": "Rd6",
+      "played": "d4d6",
+      "search": {
+        "depth": 24,
+        "fallback": false,
+        "move": "d4d6",
+        "nodes": 2229982,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r1b1k2r/1pqp1ppp/p3pn2/4n3/1b1NP3/2N1BP2/PPPQ2PP/2KR1B1R w kq - 1 10",
+      "prefix": [
+        "d4b3",
+        "b7b5",
+        "d2d4",
+        "b4e7",
+        "d4b6",
+        "c7b6",
+        "e3b6",
+        "d7d6",
+        "a2a3",
+        "e8g8",
+        "b3a5",
+        "c8d7",
+        "f3f4",
+        "e5g6",
+        "g2g3",
+        "f8c8",
+        "f1g2",
+        "b5b4",
+        "e4e5",
+        "a8b8",
+        "b6a7",
+        "d6e5",
+        "a7b8",
+        "c8b8",
+        "f4e5",
+        "g6e5",
+        "a3b4",
+        "e7b4",
+        "a5b3",
+        "e5g4",
+        "c3e4",
+        "d7e8",
+        "e4f6",
+        "g7f6",
+        "d1d4",
+        "f6f5",
+        "g2f3",
+        "g4e5",
+        "f3e2",
+        "b4e7",
+        "h1d1",
+        "e7f6"
+      ],
+      "actual_next": [
+        "e5c6",
+        "e2a6",
+        "f6e7",
+        "a6e2",
+        "e7d6"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          100,
+          100,
+          100,
+          -400
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 5
+      },
+      "copies": [
+        {
+          "round": 34,
+          "ply": 60,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "opening": "sicilian-taimanov",
+      "round": 36,
+      "ply": 43,
+      "arm": "pawn-key",
+      "game_score": 0.0,
+      "fen": "2rq1rk1/1p3ppp/p3p3/1b1p2P1/3Q3P/1N1B4/P1P5/1K1R3R b - - 6 22",
+      "san": "Bxd3",
+      "played": "b5d3",
+      "search": {
+        "depth": 21,
+        "fallback": false,
+        "move": "b5d3",
+        "nodes": 1285893,
+        "score_cp": -71,
+        "tablebase": false
+      },
+      "history_root": "r1b1k2r/1pqp1ppp/p3pn2/4n3/1b1NP3/2N1BP2/PPPQ2PP/2KR1B1R w kq - 1 10",
+      "prefix": [
+        "g2g4",
+        "e5g4",
+        "f3g4",
+        "f6e4",
+        "d2d3",
+        "e4c3",
+        "b2c3",
+        "b4c3",
+        "d4b3",
+        "d7d5",
+        "e3b6",
+        "c7b6",
+        "d3c3",
+        "e8g8",
+        "h2h4",
+        "c8d7",
+        "c3c5",
+        "b6d8",
+        "g4g5",
+        "d7c6",
+        "f1d3",
+        "a8c8",
+        "c5d4",
+        "c6b5",
+        "c1b1"
+      ],
+      "actual_next": [
+        "c2d3",
+        "f7f6",
+        "h1f1",
+        "f6g5",
+        "f1f8"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          330,
+          0,
+          0,
+          0,
+          100,
+          -400
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 36,
+          "ply": 43,
+          "arm": "pawn-key",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "opening": "french-tarrasch",
+      "round": 37,
+      "ply": 43,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "r4rk1/1pb2pp1/p1n4p/P4n2/R7/1NB2N1P/1P3PP1/3R2K1 b - - 0 22",
+      "san": "Rfd8",
+      "played": "f8d8",
+      "search": {
+        "depth": 30,
+        "fallback": false,
+        "move": "f8d8",
+        "nodes": 2192771,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r1bqk2r/pp2nppp/2nb4/1B1p4/8/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 2 10",
+      "prefix": [
+        "f1e1",
+        "e8g8",
+        "b5d3",
+        "h7h6",
+        "h2h3",
+        "e7f5",
+        "c1d2",
+        "d6c7",
+        "a2a4",
+        "a7a6",
+        "a4a5",
+        "f5d6",
+        "d1c1",
+        "c8f5",
+        "d3f5",
+        "d6f5",
+        "c1d1",
+        "d8d6",
+        "a1a4",
+        "d5d4",
+        "c2c3",
+        "d4c3",
+        "d2c3",
+        "d6d1",
+        "e1d1"
+      ],
+      "actual_next": [
+        "a4a1",
+        "d8d1",
+        "a1d1",
+        "a8d8",
+        "d1d8"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          0,
+          500,
+          0,
+          0,
+          -500
+        ],
+        "checks": [
+          false,
+          true,
+          false
+        ],
+        "recaptured": 5
+      },
+      "copies": [
+        {
+          "round": 37,
+          "ply": 43,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "opening": "french-tarrasch",
+      "round": 37,
+      "ply": 45,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "r2r2k1/1pb2pp1/p1n4p/P4n2/8/1NB2N1P/1P3PP1/R2R2K1 b - - 2 23",
+      "san": "Rxd1+",
+      "played": "d8d1",
+      "search": {
+        "depth": 29,
+        "fallback": false,
+        "move": "d8d1",
+        "nodes": 1850297,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r1bqk2r/pp2nppp/2nb4/1B1p4/8/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 2 10",
+      "prefix": [
+        "f1e1",
+        "e8g8",
+        "b5d3",
+        "h7h6",
+        "h2h3",
+        "e7f5",
+        "c1d2",
+        "d6c7",
+        "a2a4",
+        "a7a6",
+        "a4a5",
+        "f5d6",
+        "d1c1",
+        "c8f5",
+        "d3f5",
+        "d6f5",
+        "c1d1",
+        "d8d6",
+        "a1a4",
+        "d5d4",
+        "c2c3",
+        "d4c3",
+        "d2c3",
+        "d6d1",
+        "e1d1",
+        "f8d8",
+        "a4a1"
+      ],
+      "actual_next": [
+        "a1d1",
+        "a8d8",
+        "d1d8",
+        "c6d8",
+        "g1f1"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          500,
+          0,
+          0,
+          -500,
+          0,
+          0
+        ],
+        "checks": [
+          true,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 37,
+          "ply": 45,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "opening": "french-tarrasch",
+      "round": 38,
+      "ply": 29,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "r1bq1rk1/1pb2pp1/p1n4p/P2p1n2/8/1N1B1N1P/1PPB1PP1/R2QR1K1 b - - 0 15",
+      "san": "Re8",
+      "played": "f8e8",
+      "search": {
+        "depth": 24,
+        "fallback": false,
+        "move": "f8e8",
+        "nodes": 2927202,
+        "score_cp": -24,
+        "tablebase": false
+      },
+      "history_root": "r1bqk2r/pp2nppp/2nb4/1B1p4/8/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 2 10",
+      "prefix": [
+        "f1e1",
+        "e8g8",
+        "b5d3",
+        "h7h6",
+        "h2h3",
+        "e7f5",
+        "c1d2",
+        "d6c7",
+        "a2a4",
+        "a7a6",
+        "a4a5"
+      ],
+      "actual_next": [
+        "b3c5",
+        "f5d6",
+        "e1e8",
+        "d6e8",
+        "d1e2"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          0,
+          -500,
+          0,
+          0
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 38,
+          "ply": 29,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "opening": "french-tarrasch",
+      "round": 38,
+      "ply": 39,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "r1bq2k1/1pb2pp1/p1n2n1p/P1N5/3p4/3B1N1P/1PPBQPP1/R5K1 b - - 1 20",
+      "san": "Bxa5",
+      "played": "c7a5",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "c7a5",
+        "nodes": 1621188,
+        "score_cp": -60,
+        "tablebase": false
+      },
+      "history_root": "r1bqk2r/pp2nppp/2nb4/1B1p4/8/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 2 10",
+      "prefix": [
+        "f1e1",
+        "e8g8",
+        "b5d3",
+        "h7h6",
+        "h2h3",
+        "e7f5",
+        "c1d2",
+        "d6c7",
+        "a2a4",
+        "a7a6",
+        "a4a5",
+        "f8e8",
+        "b3c5",
+        "f5d6",
+        "e1e8",
+        "d6e8",
+        "d1e2",
+        "e8f6",
+        "d2c3",
+        "d5d4",
+        "c3d2"
+      ],
+      "actual_next": [
+        "c5e4",
+        "f6d5",
+        "d2a5",
+        "c6a5",
+        "f3d4"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          100,
+          100,
+          100,
+          -230,
+          100,
+          0
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 38,
+          "ply": 39,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "opening": "french-tarrasch",
+      "round": 38,
+      "ply": 57,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "r2n2k1/1p3pp1/p3b2p/2N5/3N4/7P/1PP2PP1/R5K1 b - - 1 29",
+      "san": "Bd5",
+      "played": "e6d5",
+      "search": {
+        "depth": 26,
+        "fallback": false,
+        "move": "e6d5",
+        "nodes": 1757605,
+        "score_cp": -3,
+        "tablebase": false
+      },
+      "history_root": "r1bqk2r/pp2nppp/2nb4/1B1p4/8/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 2 10",
+      "prefix": [
+        "f1e1",
+        "e8g8",
+        "b5d3",
+        "h7h6",
+        "h2h3",
+        "e7f5",
+        "c1d2",
+        "d6c7",
+        "a2a4",
+        "a7a6",
+        "a4a5",
+        "f8e8",
+        "b3c5",
+        "f5d6",
+        "e1e8",
+        "d6e8",
+        "d1e2",
+        "e8f6",
+        "d2c3",
+        "d5d4",
+        "c3d2",
+        "c7a5",
+        "c5e4",
+        "f6d5",
+        "d2a5",
+        "c6a5",
+        "f3d4",
+        "d5f4",
+        "e2e3",
+        "f4d3",
+        "e3d3",
+        "c8d7",
+        "e4c5",
+        "a5c6",
+        "d4f3",
+        "d7e6",
+        "d3d8",
+        "c6d8",
+        "f3d4"
+      ],
+      "actual_next": [
+        "d4f5",
+        "d8e6",
+        "f5e7",
+        "g8f8",
+        "e7d5"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          -330
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 5
+      },
+      "copies": [
+        {
+          "round": 38,
+          "ply": 57,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "opening": "french-tarrasch",
+      "round": 39,
+      "ply": 30,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "3r1rk1/1pq1npp1/p1nb3p/3p4/P5b1/1N3NB1/1PP1BPPP/R2QR1K1 w - - 4 16",
+      "san": "Nfd4",
+      "played": "f3d4",
+      "search": {
+        "depth": 22,
+        "fallback": false,
+        "move": "f3d4",
+        "nodes": 1192466,
+        "score_cp": 45,
+        "tablebase": false
+      },
+      "history_root": "r1bqk2r/pp2nppp/2nb4/1B1p4/8/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 2 10",
+      "prefix": [
+        "f1e1",
+        "e8g8",
+        "a2a4",
+        "c8g4",
+        "c1g5",
+        "a7a6",
+        "b5e2",
+        "h7h6",
+        "g5h4",
+        "d8c7",
+        "h4g3",
+        "a8d8"
+      ],
+      "actual_next": [
+        "g4e2",
+        "e1e2",
+        "c6d4",
+        "b3d4",
+        "e7c6"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          -330,
+          0,
+          -320,
+          0,
+          0
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 39,
+          "ply": 30,
+          "arm": "pin",
+          "game_score": 0.5
+        },
+        {
+          "round": 40,
+          "ply": 30,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "opening": "french-tarrasch",
+      "round": 39,
+      "ply": 38,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "3rr1k1/1pq2pp1/p1nb3p/3p4/P2N4/1P4B1/2P1RPPP/R2Q2K1 w - - 1 20",
+      "san": "Nxc6",
+      "played": "d4c6",
+      "search": {
+        "depth": 27,
+        "fallback": false,
+        "move": "d4c6",
+        "nodes": 2217984,
+        "score_cp": 14,
+        "tablebase": false
+      },
+      "history_root": "r1bqk2r/pp2nppp/2nb4/1B1p4/8/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 2 10",
+      "prefix": [
+        "f1e1",
+        "e8g8",
+        "a2a4",
+        "c8g4",
+        "c1g5",
+        "a7a6",
+        "b5e2",
+        "h7h6",
+        "g5h4",
+        "d8c7",
+        "h4g3",
+        "a8d8",
+        "f3d4",
+        "g4e2",
+        "e1e2",
+        "c6d4",
+        "b3d4",
+        "e7c6",
+        "b2b3",
+        "f8e8"
+      ],
+      "actual_next": [
+        "c7c6",
+        "g3d6",
+        "c6d6",
+        "d1d3",
+        "e8e2"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          320,
+          0,
+          330,
+          0,
+          0,
+          -500
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 39,
+          "ply": 38,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "opening": "french-tarrasch",
+      "round": 39,
+      "ply": 40,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "3rr1k1/1p3pp1/p1qb3p/3p4/P7/1P4B1/2P1RPPP/R2Q2K1 w - - 0 21",
+      "san": "Bxd6",
+      "played": "g3d6",
+      "search": {
+        "depth": 26,
+        "fallback": false,
+        "move": "g3d6",
+        "nodes": 1980399,
+        "score_cp": 7,
+        "tablebase": false
+      },
+      "history_root": "r1bqk2r/pp2nppp/2nb4/1B1p4/8/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 2 10",
+      "prefix": [
+        "f1e1",
+        "e8g8",
+        "a2a4",
+        "c8g4",
+        "c1g5",
+        "a7a6",
+        "b5e2",
+        "h7h6",
+        "g5h4",
+        "d8c7",
+        "h4g3",
+        "a8d8",
+        "f3d4",
+        "g4e2",
+        "e1e2",
+        "c6d4",
+        "b3d4",
+        "e7c6",
+        "b2b3",
+        "f8e8",
+        "d4c6",
+        "c7c6"
+      ],
+      "actual_next": [
+        "c6d6",
+        "d1d3",
+        "e8e2",
+        "d3e2",
+        "d6c6"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          330,
+          0,
+          0,
+          -500,
+          0,
+          0
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 39,
+          "ply": 40,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "opening": "scandinavian",
+      "round": 45,
+      "ply": 79,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "k3rr2/1p1q2p1/p2bp3/Pn1p1pBP/1P1P1P2/2P4R/Q5K1/3BR3 b - - 0 40",
+      "san": "Be7",
+      "played": "d6e7",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "d6e7",
+        "nodes": 3160224,
+        "score_cp": -15,
+        "tablebase": false
+      },
+      "history_root": "r3kb1r/pp1n1ppp/2p1pnb1/q3N3/2BP2PP/2N5/PPP2P2/R1BQK2R w KQkq - 1 10",
+      "prefix": [
+        "e5d7",
+        "f6d7",
+        "h4h5",
+        "g6e4",
+        "e1g1",
+        "e4d5",
+        "c3d5",
+        "c6d5",
+        "c4d3",
+        "f8d6",
+        "c1d2",
+        "a5d8",
+        "g1g2",
+        "d8e7",
+        "d1f3",
+        "e8c8",
+        "a1e1",
+        "c8b8",
+        "f1h1",
+        "h7h6",
+        "c2c3",
+        "a7a6",
+        "a2a4",
+        "h8f8",
+        "a4a5",
+        "d7f6",
+        "e1e2",
+        "e7d7",
+        "h1h3",
+        "f6e8",
+        "b2b4",
+        "d8c8",
+        "e2e1",
+        "e8c7",
+        "f3e2",
+        "b8a7",
+        "h3f3",
+        "f7f5",
+        "f3h3",
+        "c8e8",
+        "e2f3",
+        "f8f7",
+        "g4g5",
+        "h6g5",
+        "d2g5",
+        "d7c6",
+        "e1c1",
+        "c6d7",
+        "c1e1",
+        "a7a8",
+        "d3c2",
+        "e8h8",
+        "c2d1",
+        "h8g8",
+        "f3e2",
+        "g8e8",
+        "e2d2",
+        "f7f8",
+        "d2a2",
+        "c7b5",
+        "f2f4"
+      ],
+      "actual_next": [
+        "g5e7",
+        "d7e7",
+        "d1a4",
+        "g7g5",
+        "a4b5"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          -330,
+          0,
+          0,
+          0,
+          -320
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 45,
+          "ply": 79,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "opening": "scandinavian",
+      "round": 46,
+      "ply": 85,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "kbr2r2/1p6/p3p1p1/P5P1/qP1P1P1R/2PQR3/7B/6K1 b - - 2 43",
+      "san": "e5",
+      "played": "e6e5",
+      "search": {
+        "depth": 29,
+        "fallback": false,
+        "move": "e6e5",
+        "nodes": 1638491,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r3kb1r/pp1n1ppp/2p1pnb1/q3N3/2BP2PP/2N5/PPP2P2/R1BQK2R w KQkq - 1 10",
+      "prefix": [
+        "e5d7",
+        "f6d7",
+        "h4h5",
+        "g6e4",
+        "e1g1",
+        "e4d5",
+        "c3d5",
+        "c6d5",
+        "c4d3",
+        "f8d6",
+        "c1d2",
+        "a5b6",
+        "c2c3",
+        "d6c7",
+        "a2a4",
+        "a7a6",
+        "a4a5",
+        "b6d6",
+        "f2f4",
+        "d7f6",
+        "d1f3",
+        "f6e4",
+        "d3e4",
+        "d5e4",
+        "f3e4",
+        "e8c8",
+        "e4f3",
+        "h8e8",
+        "b2b4",
+        "h7h6",
+        "f1f2",
+        "d6d7",
+        "a1b1",
+        "d7b5",
+        "b1e1",
+        "c8b8",
+        "f2e2",
+        "b5c4",
+        "e2e4",
+        "c4a2",
+        "e1e2",
+        "g7g6",
+        "h5g6",
+        "f7g6",
+        "g1g2",
+        "a2c4",
+        "d2e1",
+        "h6h5",
+        "g4g5",
+        "d8d5",
+        "e1g3",
+        "d5f5",
+        "e2e3",
+        "c4c6",
+        "g2g1",
+        "b8a8",
+        "f3e2",
+        "h5h4",
+        "g3h2",
+        "c7b8",
+        "e3h3",
+        "f5f8",
+        "e2d3",
+        "e8c8",
+        "h3h4",
+        "c6a4",
+        "e4e3"
+      ],
+      "actual_next": [
+        "f4e5",
+        "a4a1",
+        "g1g2",
+        "c8c3",
+        "d3c3"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          -100,
+          -100,
+          -100,
+          0,
+          -500
+        ],
+        "checks": [
+          false,
+          true,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 46,
+          "ply": 85,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "opening": "scandinavian",
+      "round": 46,
+      "ply": 87,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "kbr2r2/1p6/p5p1/P3P1P1/qP1P3R/2PQR3/7B/6K1 b - - 0 44",
+      "san": "Qa1+",
+      "played": "a4a1",
+      "search": {
+        "depth": 33,
+        "fallback": false,
+        "move": "a4a1",
+        "nodes": 1558009,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r3kb1r/pp1n1ppp/2p1pnb1/q3N3/2BP2PP/2N5/PPP2P2/R1BQK2R w KQkq - 1 10",
+      "prefix": [
+        "e5d7",
+        "f6d7",
+        "h4h5",
+        "g6e4",
+        "e1g1",
+        "e4d5",
+        "c3d5",
+        "c6d5",
+        "c4d3",
+        "f8d6",
+        "c1d2",
+        "a5b6",
+        "c2c3",
+        "d6c7",
+        "a2a4",
+        "a7a6",
+        "a4a5",
+        "b6d6",
+        "f2f4",
+        "d7f6",
+        "d1f3",
+        "f6e4",
+        "d3e4",
+        "d5e4",
+        "f3e4",
+        "e8c8",
+        "e4f3",
+        "h8e8",
+        "b2b4",
+        "h7h6",
+        "f1f2",
+        "d6d7",
+        "a1b1",
+        "d7b5",
+        "b1e1",
+        "c8b8",
+        "f2e2",
+        "b5c4",
+        "e2e4",
+        "c4a2",
+        "e1e2",
+        "g7g6",
+        "h5g6",
+        "f7g6",
+        "g1g2",
+        "a2c4",
+        "d2e1",
+        "h6h5",
+        "g4g5",
+        "d8d5",
+        "e1g3",
+        "d5f5",
+        "e2e3",
+        "c4c6",
+        "g2g1",
+        "b8a8",
+        "f3e2",
+        "h5h4",
+        "g3h2",
+        "c7b8",
+        "e3h3",
+        "f5f8",
+        "e2d3",
+        "e8c8",
+        "h3h4",
+        "c6a4",
+        "e4e3",
+        "e6e5",
+        "f4e5"
+      ],
+      "actual_next": [
+        "g1g2",
+        "c8c3",
+        "d3c3",
+        "a1f1",
+        "g2g3"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          0,
+          100,
+          -400,
+          -400,
+          -400
+        ],
+        "checks": [
+          true,
+          false,
+          true
+        ],
+        "recaptured": null
+      },
+      "copies": [
+        {
+          "round": 46,
+          "ply": 87,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "opening": "scandinavian",
+      "round": 46,
+      "ply": 89,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "kbr2r2/1p6/p5p1/P3P1P1/1P1P3R/2PQR3/6KB/q7 b - - 2 45",
+      "san": "Rxc3",
+      "played": "c8c3",
+      "search": {
+        "depth": 37,
+        "fallback": false,
+        "move": "c8c3",
+        "nodes": 1576023,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r3kb1r/pp1n1ppp/2p1pnb1/q3N3/2BP2PP/2N5/PPP2P2/R1BQK2R w KQkq - 1 10",
+      "prefix": [
+        "e5d7",
+        "f6d7",
+        "h4h5",
+        "g6e4",
+        "e1g1",
+        "e4d5",
+        "c3d5",
+        "c6d5",
+        "c4d3",
+        "f8d6",
+        "c1d2",
+        "a5b6",
+        "c2c3",
+        "d6c7",
+        "a2a4",
+        "a7a6",
+        "a4a5",
+        "b6d6",
+        "f2f4",
+        "d7f6",
+        "d1f3",
+        "f6e4",
+        "d3e4",
+        "d5e4",
+        "f3e4",
+        "e8c8",
+        "e4f3",
+        "h8e8",
+        "b2b4",
+        "h7h6",
+        "f1f2",
+        "d6d7",
+        "a1b1",
+        "d7b5",
+        "b1e1",
+        "c8b8",
+        "f2e2",
+        "b5c4",
+        "e2e4",
+        "c4a2",
+        "e1e2",
+        "g7g6",
+        "h5g6",
+        "f7g6",
+        "g1g2",
+        "a2c4",
+        "d2e1",
+        "h6h5",
+        "g4g5",
+        "d8d5",
+        "e1g3",
+        "d5f5",
+        "e2e3",
+        "c4c6",
+        "g2g1",
+        "b8a8",
+        "f3e2",
+        "h5h4",
+        "g3h2",
+        "c7b8",
+        "e3h3",
+        "f5f8",
+        "e2d3",
+        "e8c8",
+        "h3h4",
+        "c6a4",
+        "e4e3",
+        "e6e5",
+        "f4e5",
+        "a4a1",
+        "g1g2"
+      ],
+      "actual_next": [
+        "d3c3",
+        "a1f1",
+        "g2g3",
+        "f1f2",
+        "g3h3"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          100,
+          -400,
+          -400,
+          -400,
+          -400,
+          -400
+        ],
+        "checks": [
+          false,
+          true,
+          true
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 46,
+          "ply": 89,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "opening": "scandinavian",
+      "round": 47,
+      "ply": 36,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "r3k2r/pp1n1pp1/3bpq1p/3p3P/P2P2P1/3B4/1PP2PK1/R1BQ3R w kq - 5 19",
+      "san": "Be3",
+      "played": "c1e3",
+      "search": {
+        "depth": 26,
+        "fallback": false,
+        "move": "c1e3",
+        "nodes": 1771797,
+        "score_cp": 59,
+        "tablebase": false
+      },
+      "history_root": "r3kb1r/pp1n1ppp/2p1pnb1/q3N3/2BP2PP/2N5/PPP2P2/R1BQK2R w KQkq - 1 10",
+      "prefix": [
+        "e5d7",
+        "f6d7",
+        "h4h5",
+        "g6e4",
+        "e1g1",
+        "e4d5",
+        "c3d5",
+        "c6d5",
+        "c4d3",
+        "f8d6",
+        "f1e1",
+        "h7h6",
+        "a2a4",
+        "a5d8",
+        "g1g2",
+        "d8h4",
+        "e1h1",
+        "h4f6"
+      ],
+      "actual_next": [
+        "d6f4",
+        "d1f3",
+        "f4e3",
+        "f3e3",
+        "f6g5"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          0,
+          -330,
+          0,
+          0
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 47,
+          "ply": 36,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "opening": "qgd-orthodox",
+      "round": 50,
+      "ply": 119,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "r1b5/6pk/7p/P1Qp4/2pNq3/R6P/5PP1/6K1 b - - 3 60",
+      "san": "Qe1+",
+      "played": "e4e1",
+      "search": {
+        "depth": 26,
+        "fallback": false,
+        "move": "e4e1",
+        "nodes": 842400,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/pp1nbppp/2p1p3/3n2B1/2BP4/2N1PN2/PP3PPP/2RQK2R w K - 1 10",
+      "prefix": [
+        "g5e7",
+        "d8e7",
+        "e1g1",
+        "b7b6",
+        "c3d5",
+        "e6d5",
+        "c4d3",
+        "c8b7",
+        "f1e1",
+        "f8e8",
+        "a2a3",
+        "c6c5",
+        "d3b5",
+        "e8d8",
+        "b5d7",
+        "d8d7",
+        "d4c5",
+        "b6c5",
+        "d1a4",
+        "d7c7",
+        "b2b4",
+        "c5c4",
+        "f3d4",
+        "a7a5",
+        "b4a5",
+        "e7c5",
+        "a4b4",
+        "c5a5",
+        "b4d6",
+        "a5c5",
+        "d6f4",
+        "h7h6",
+        "h2h3",
+        "g8h7",
+        "c1b1",
+        "b7a6",
+        "e1c1",
+        "c7e7",
+        "c1c3",
+        "f7f6",
+        "b1b4",
+        "h7h8",
+        "f4g3",
+        "e7e5",
+        "b4a4",
+        "a6b7",
+        "a4b4",
+        "b7c8",
+        "b4b5",
+        "c5d6",
+        "d4f3",
+        "d6c6",
+        "b5b1",
+        "e5e7",
+        "f3d4",
+        "c6e8",
+        "g3d6",
+        "e8f7",
+        "b1b5",
+        "e7d7",
+        "d6c6",
+        "c8b7",
+        "c6c5",
+        "d7c7",
+        "c5d6",
+        "h8h7",
+        "c3c1",
+        "a8a6",
+        "b5b6",
+        "a6b6",
+        "d6b6",
+        "b7c8",
+        "a3a4",
+        "c7b7",
+        "b6c5",
+        "b7c7",
+        "c5a3",
+        "f7e7",
+        "a3a2",
+        "e7e4",
+        "a4a5",
+        "e4d3",
+        "g1h2",
+        "c7a7",
+        "d4c6",
+        "a7a8",
+        "c1a1",
+        "d3e4",
+        "a2b2",
+        "f6f5",
+        "b2d4",
+        "e4e6",
+        "d4c5",
+        "f5f4",
+        "c6d4",
+        "e6e5",
+        "e3f4",
+        "e5f4",
+        "h2g1",
+        "f4e4",
+        "a1a3"
+      ],
+      "actual_next": [
+        "g1h2",
+        "e1f2",
+        "a3f3",
+        "a8a5",
+        "c5a5"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          0,
+          100,
+          100,
+          200,
+          -300
+        ],
+        "checks": [
+          true,
+          false,
+          false
+        ],
+        "recaptured": null
+      },
+      "copies": [
+        {
+          "round": 50,
+          "ply": 119,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "opening": "semi-slav-meran",
+      "round": 53,
+      "ply": 44,
+      "arm": "pin",
+      "game_score": 0.0,
+      "fen": "r2k3r/1b1n2p1/p1qb2Qp/2pn4/Np2p3/5P1N/PP2BBPP/R4RK1 w - - 0 23",
+      "san": "Bh4+",
+      "played": "f2h4",
+      "search": {
+        "depth": 20,
+        "fallback": false,
+        "move": "f2h4",
+        "nodes": 3230340,
+        "score_cp": -70,
+        "tablebase": false
+      },
+      "history_root": "r2qkb1r/1b1n1ppp/p3pn2/1pp5/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 0 11",
+      "prefix": [
+        "d4d5",
+        "d8c7",
+        "d5e6",
+        "f7e6",
+        "f3g5",
+        "c7c6",
+        "d3e2",
+        "b5b4",
+        "c3a4",
+        "h7h6",
+        "g5h3",
+        "f8d6",
+        "c1f4",
+        "e6e5",
+        "f4e3",
+        "f6e4",
+        "f2f3",
+        "e4f6",
+        "d1c2",
+        "f6d5",
+        "c2g6",
+        "e8d8",
+        "e3f2",
+        "e5e4"
+      ],
+      "actual_next": [
+        "d8c8",
+        "h4g3",
+        "e4f3",
+        "e2f3",
+        "d6g3"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          0,
+          0,
+          -100,
+          0,
+          -330
+        ],
+        "checks": [
+          true,
+          false,
+          false
+        ],
+        "recaptured": null
+      },
+      "copies": [
+        {
+          "round": 53,
+          "ply": 44,
+          "arm": "pin",
+          "game_score": 0.0
+        },
+        {
+          "round": 54,
+          "ply": 44,
+          "arm": "pawn-key",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "opening": "semi-slav-meran",
+      "round": 53,
+      "ply": 46,
+      "arm": "pin",
+      "game_score": 0.0,
+      "fen": "r1k4r/1b1n2p1/p1qb2Qp/2pn4/Np2p2B/5P1N/PP2B1PP/R4RK1 w - - 2 24",
+      "san": "Bg3",
+      "played": "h4g3",
+      "search": {
+        "depth": 22,
+        "fallback": false,
+        "move": "h4g3",
+        "nodes": 1475752,
+        "score_cp": -120,
+        "tablebase": false
+      },
+      "history_root": "r2qkb1r/1b1n1ppp/p3pn2/1pp5/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 0 11",
+      "prefix": [
+        "d4d5",
+        "d8c7",
+        "d5e6",
+        "f7e6",
+        "f3g5",
+        "c7c6",
+        "d3e2",
+        "b5b4",
+        "c3a4",
+        "h7h6",
+        "g5h3",
+        "f8d6",
+        "c1f4",
+        "e6e5",
+        "f4e3",
+        "f6e4",
+        "f2f3",
+        "e4f6",
+        "d1c2",
+        "f6d5",
+        "c2g6",
+        "e8d8",
+        "e3f2",
+        "e5e4",
+        "f2h4",
+        "d8c8"
+      ],
+      "actual_next": [
+        "e4f3",
+        "e2f3",
+        "d6g3",
+        "g6c6",
+        "b7c6"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          -100,
+          0,
+          -330,
+          570,
+          -330
+        ],
+        "checks": [
+          false,
+          false,
+          true
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 53,
+          "ply": 46,
+          "arm": "pin",
+          "game_score": 0.0
+        },
+        {
+          "round": 54,
+          "ply": 46,
+          "arm": "pawn-key",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "opening": "semi-slav-meran",
+      "round": 55,
+      "ply": 53,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "r4rk1/6p1/b3p2p/2n1N3/4P1q1/4Q3/PP3PP1/2RR2K1 b - - 1 27",
+      "san": "Qe2",
+      "played": "g4e2",
+      "search": {
+        "depth": 27,
+        "fallback": false,
+        "move": "g4e2",
+        "nodes": 3324437,
+        "score_cp": -166,
+        "tablebase": false
+      },
+      "history_root": "r2qkb1r/1b1n1ppp/p3pn2/1pp5/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 0 11",
+      "prefix": [
+        "d4d5",
+        "f8d6",
+        "d5e6",
+        "f7e6",
+        "d3b5",
+        "d6h2",
+        "f3h2",
+        "a6b5",
+        "c3b5",
+        "e8g8",
+        "b5d6",
+        "b7a6",
+        "d1b3",
+        "c5c4",
+        "b3h3",
+        "d7c5",
+        "f1d1",
+        "d8e7",
+        "c1g5",
+        "h7h6",
+        "g5h4",
+        "e7c7",
+        "h4f6",
+        "f8f6",
+        "h2g4",
+        "f6f8",
+        "a1c1",
+        "c7e7",
+        "d6c4",
+        "e7g5",
+        "h3e3",
+        "g5g4",
+        "c4e5"
+      ],
+      "actual_next": [
+        "e3e2",
+        "a6e2",
+        "d1d2",
+        "c5d3",
+        "e5d3"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          -900,
+          0,
+          0,
+          0,
+          -320
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 55,
+          "ply": 53,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "opening": "semi-slav-meran",
+      "round": 55,
+      "ply": 57,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "r4rk1/6p1/4p2p/2n1N3/4P3/8/PP1RbPP1/2R3K1 b - - 1 29",
+      "san": "Nd3",
+      "played": "c5d3",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "c5d3",
+        "nodes": 1646931,
+        "score_cp": -176,
+        "tablebase": false
+      },
+      "history_root": "r2qkb1r/1b1n1ppp/p3pn2/1pp5/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 0 11",
+      "prefix": [
+        "d4d5",
+        "f8d6",
+        "d5e6",
+        "f7e6",
+        "d3b5",
+        "d6h2",
+        "f3h2",
+        "a6b5",
+        "c3b5",
+        "e8g8",
+        "b5d6",
+        "b7a6",
+        "d1b3",
+        "c5c4",
+        "b3h3",
+        "d7c5",
+        "f1d1",
+        "d8e7",
+        "c1g5",
+        "h7h6",
+        "g5h4",
+        "e7c7",
+        "h4f6",
+        "f8f6",
+        "h2g4",
+        "f6f8",
+        "a1c1",
+        "c7e7",
+        "d6c4",
+        "e7g5",
+        "h3e3",
+        "g5g4",
+        "c4e5",
+        "g4e2",
+        "e3e2",
+        "a6e2",
+        "d1d2"
+      ],
+      "actual_next": [
+        "e5d3",
+        "e2d3",
+        "d2d3",
+        "a8a2",
+        "d3b3"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          -320,
+          0,
+          -330,
+          -230,
+          -230
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 55,
+          "ply": 57,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "opening": "semi-slav-meran",
+      "round": 56,
+      "ply": 41,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "r4rk1/4q1p1/b2Npn1p/4n3/2pRP3/4B2Q/PP3PPN/R5K1 b - - 3 21",
+      "san": "Nd3",
+      "played": "e5d3",
+      "search": {
+        "depth": 23,
+        "fallback": false,
+        "move": "e5d3",
+        "nodes": 1781168,
+        "score_cp": -146,
+        "tablebase": false
+      },
+      "history_root": "r2qkb1r/1b1n1ppp/p3pn2/1pp5/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 0 11",
+      "prefix": [
+        "d4d5",
+        "f8d6",
+        "d5e6",
+        "f7e6",
+        "d3b5",
+        "d6h2",
+        "f3h2",
+        "a6b5",
+        "c3b5",
+        "e8g8",
+        "b5d6",
+        "b7a6",
+        "d1b3",
+        "c5c4",
+        "b3h3",
+        "d8e7",
+        "f1d1",
+        "h7h6",
+        "d1d4",
+        "d7e5",
+        "c1e3"
+      ],
+      "actual_next": [
+        "d6c4",
+        "e6e5",
+        "d4d3",
+        "a6c4",
+        "d3c3"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          -100,
+          -100,
+          -420,
+          -100,
+          -100
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 56,
+          "ply": 41,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "opening": "semi-slav-meran",
+      "round": 56,
+      "ply": 53,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "r3r1k1/5qp1/4bn1p/2B1p3/4P3/4RQ2/PP3PPN/R5K1 b - - 7 27",
+      "san": "Rxa2",
+      "played": "a8a2",
+      "search": {
+        "depth": 23,
+        "fallback": false,
+        "move": "a8a2",
+        "nodes": 2357753,
+        "score_cp": -147,
+        "tablebase": false
+      },
+      "history_root": "r2qkb1r/1b1n1ppp/p3pn2/1pp5/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 0 11",
+      "prefix": [
+        "d4d5",
+        "f8d6",
+        "d5e6",
+        "f7e6",
+        "d3b5",
+        "d6h2",
+        "f3h2",
+        "a6b5",
+        "c3b5",
+        "e8g8",
+        "b5d6",
+        "b7a6",
+        "d1b3",
+        "c5c4",
+        "b3h3",
+        "d8e7",
+        "f1d1",
+        "h7h6",
+        "d1d4",
+        "d7e5",
+        "c1e3",
+        "e5d3",
+        "d6c4",
+        "e6e5",
+        "d4d3",
+        "a6c4",
+        "d3c3",
+        "c4e6",
+        "e3c5",
+        "e7f7",
+        "h3f3",
+        "f8e8",
+        "c3e3"
+      ],
+      "actual_next": [
+        "a1a2",
+        "e6a2",
+        "h2g4",
+        "f6d7",
+        "f3f7"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          100,
+          -400,
+          100,
+          100,
+          100,
+          -800
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 56,
+          "ply": 53,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "opening": "qga",
+      "round": 57,
+      "ply": 49,
+      "arm": "pin",
+      "game_score": 0.0,
+      "fen": "2r1kn1r/5ppp/p6q/1b1pPB2/3P4/RPp2N2/5PPP/2R1Q1K1 b k - 4 25",
+      "san": "Ne6",
+      "played": "f8e6",
+      "search": {
+        "depth": 24,
+        "fallback": false,
+        "move": "f8e6",
+        "nodes": 1187595,
+        "score_cp": -87,
+        "tablebase": false
+      },
+      "history_root": "r2qkb1r/1b1n1ppp/p3pn2/1pp5/3P4/1B2PN2/PP2QPPP/RNBR2K1 w kq - 4 10",
+      "prefix": [
+        "b1c3",
+        "c5c4",
+        "b3c2",
+        "b5b4",
+        "c3a4",
+        "d8a5",
+        "e3e4",
+        "b7c6",
+        "b2b3",
+        "c6b5",
+        "e2e1",
+        "a8c8",
+        "a4b2",
+        "c4c3",
+        "b2d3",
+        "f8e7",
+        "d3f4",
+        "a5b6",
+        "e4e5",
+        "f6d5",
+        "f4d5",
+        "e6d5",
+        "a2a4",
+        "b4a3",
+        "c1a3",
+        "e7a3",
+        "a1a3",
+        "d7f8",
+        "d1c1",
+        "b6h6",
+        "c2f5"
+      ],
+      "actual_next": [
+        "a3a2",
+        "e8g8",
+        "a2c2",
+        "h6f4",
+        "f5e6"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          -320
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 5
+      },
+      "copies": [
+        {
+          "round": 57,
+          "ply": 49,
+          "arm": "pin",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "opening": "qga",
+      "round": 58,
+      "ply": 43,
+      "arm": "pawn-key",
+      "game_score": 0.0,
+      "fen": "2r1k2r/3nbppp/pq6/1b1pP3/3P4/BPp2N2/2B2PPP/R2RQ1K1 b k - 0 22",
+      "san": "Bxa3",
+      "played": "e7a3",
+      "search": {
+        "depth": 27,
+        "fallback": false,
+        "move": "e7a3",
+        "nodes": 2996671,
+        "score_cp": -89,
+        "tablebase": false
+      },
+      "history_root": "r2qkb1r/1b1n1ppp/p3pn2/1pp5/3P4/1B2PN2/PP2QPPP/RNBR2K1 w kq - 4 10",
+      "prefix": [
+        "b1c3",
+        "c5c4",
+        "b3c2",
+        "b5b4",
+        "c3a4",
+        "d8a5",
+        "e3e4",
+        "b7c6",
+        "b2b3",
+        "c6b5",
+        "e2e1",
+        "a8c8",
+        "a4b2",
+        "c4c3",
+        "b2d3",
+        "f8e7",
+        "d3f4",
+        "a5b6",
+        "e4e5",
+        "f6d5",
+        "f4d5",
+        "e6d5",
+        "a2a4",
+        "b4a3",
+        "c1a3"
+      ],
+      "actual_next": [
+        "a1a3",
+        "d7f8",
+        "c2f5",
+        "b5d7",
+        "f5d7"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          330,
+          0,
+          0,
+          0,
+          0,
+          -330
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 58,
+          "ply": 43,
+          "arm": "pawn-key",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "opening": "qga",
+      "round": 60,
+      "ply": 32,
+      "arm": "pin",
+      "game_score": 0.0,
+      "fen": "rq3rk1/3n1ppp/p2bpn2/3b4/Np1N4/1B2B1P1/PP2QP1P/2RR2K1 w - - 2 17",
+      "san": "Bxd5",
+      "played": "b3d5",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "b3d5",
+        "nodes": 1800225,
+        "score_cp": -98,
+        "tablebase": false
+      },
+      "history_root": "r2qkb1r/1b1n1ppp/p3pn2/1pp5/3P4/1B2PN2/PP2QPPP/RNBR2K1 w kq - 4 10",
+      "prefix": [
+        "e3e4",
+        "c5d4",
+        "f3d4",
+        "d8b8",
+        "b1c3",
+        "f8d6",
+        "g2g3",
+        "e8g8",
+        "c1e3",
+        "b5b4",
+        "c3a4",
+        "b7e4",
+        "a1c1",
+        "e4d5"
+      ],
+      "actual_next": [
+        "f6d5",
+        "d4f5",
+        "b8b5",
+        "e2f3",
+        "d5e3"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          330,
+          0,
+          0,
+          0,
+          0,
+          -330
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 60,
+          "ply": 32,
+          "arm": "pin",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "opening": "qga",
+      "round": 60,
+      "ply": 102,
+      "arm": "pin",
+      "game_score": 0.0,
+      "fen": "8/1R3pkp/R3p1p1/8/3NnP1K/P5P1/r6P/4r3 w - - 3 52",
+      "san": "Nxe6+",
+      "played": "d4e6",
+      "search": {
+        "depth": 24,
+        "fallback": false,
+        "move": "d4e6",
+        "nodes": 1513142,
+        "score_cp": -183,
+        "tablebase": false
+      },
+      "history_root": "r2qkb1r/1b1n1ppp/p3pn2/1pp5/3P4/1B2PN2/PP2QPPP/RNBR2K1 w kq - 4 10",
+      "prefix": [
+        "e3e4",
+        "c5d4",
+        "f3d4",
+        "d8b8",
+        "b1c3",
+        "f8d6",
+        "g2g3",
+        "e8g8",
+        "c1e3",
+        "b5b4",
+        "c3a4",
+        "b7e4",
+        "a1c1",
+        "e4d5",
+        "b3d5",
+        "f6d5",
+        "d4f5",
+        "b8b5",
+        "e2f3",
+        "d5e3",
+        "f5d6",
+        "b5a4",
+        "f3e3",
+        "a4a2",
+        "d6c4",
+        "a8d8",
+        "e3d2",
+        "d8c8",
+        "d2b4",
+        "d7f6",
+        "b4a3",
+        "a2a3",
+        "b2a3",
+        "f6d5",
+        "c4d6",
+        "c8a8",
+        "c1c5",
+        "f8d8",
+        "d6e4",
+        "g8f8",
+        "c5a5",
+        "d5c7",
+        "d1b1",
+        "a8a7",
+        "g1g2",
+        "c7d5",
+        "b1b3",
+        "g7g6",
+        "b3b5",
+        "f8e7",
+        "e4c5",
+        "d8d6",
+        "b5b3",
+        "a7c7",
+        "c5d3",
+        "c7c2",
+        "b3b7",
+        "e7f6",
+        "d3c5",
+        "f6g7",
+        "c5e4",
+        "d6c6",
+        "b7a7",
+        "d5c7",
+        "e4g5",
+        "c6c4",
+        "g5f3",
+        "c4e4",
+        "g2g1",
+        "e4e2",
+        "a7b7",
+        "c7d5",
+        "f3d4",
+        "e2e1",
+        "g1g2",
+        "c2a2",
+        "a5a6",
+        "d5e3",
+        "g2h3",
+        "e3d1",
+        "f2f4",
+        "d1f2",
+        "h3h4",
+        "f2e4"
+      ],
+      "actual_next": [
+        "g7h6",
+        "h2h3",
+        "f7e6",
+        "a6e6",
+        "e4d2"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          100,
+          100,
+          100,
+          -220,
+          -120,
+          -120
+        ],
+        "checks": [
+          true,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 60,
+          "ply": 102,
+          "arm": "pin",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "opening": "nimzo-rubinstein",
+      "round": 62,
+      "ply": 124,
+      "arm": "pawn-key",
+      "game_score": 0.0,
+      "fen": "1r6/6pk/8/P7/3Bp1Bp/3nP2P/bp4PK/1R6 w - - 2 63",
+      "san": "Rxb2",
+      "played": "b1b2",
+      "search": {
+        "depth": 29,
+        "fallback": false,
+        "move": "b1b2",
+        "nodes": 1187215,
+        "score_cp": -202,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/pp3ppp/2n1pn2/2p5/2BP4/P1P1PN2/5PPP/R1BQ1RK1 b - - 0 10",
+      "prefix": [
+        "d8c7",
+        "c1b2",
+        "f8d8",
+        "f1e1",
+        "c5d4",
+        "c3d4",
+        "c6d4",
+        "a1c1",
+        "d4c6",
+        "d1c2",
+        "c7e7",
+        "c2b1",
+        "h7h6",
+        "c4f1",
+        "e6e5",
+        "h2h3",
+        "c8d7",
+        "a3a4",
+        "a8c8",
+        "e1d1",
+        "d7e8",
+        "d1d8",
+        "c8d8",
+        "b1a1",
+        "f6e4",
+        "b2a3",
+        "e7c7",
+        "a1b1",
+        "e4f6",
+        "f1b5",
+        "a7a6",
+        "b5f1",
+        "d8d7",
+        "a3b2",
+        "c7a5",
+        "b2c3",
+        "a5d5",
+        "f3d2",
+        "d5e6",
+        "f1d3",
+        "e6e7",
+        "d2c4",
+        "b7b5",
+        "c4b6",
+        "d7b7",
+        "a4a5",
+        "b7b8",
+        "c3e1",
+        "e7d6",
+        "c1d1",
+        "d6c5",
+        "d1c1",
+        "c5f8",
+        "b1a1",
+        "f8e7",
+        "d3e2",
+        "b8d8",
+        "a1b1",
+        "d8b8",
+        "e2d1",
+        "e7d6",
+        "d1f3",
+        "e5e4",
+        "c1d1",
+        "d6e7",
+        "f3e2",
+        "e7c5",
+        "b1c1",
+        "c5c1",
+        "d1c1",
+        "b5b4",
+        "c1a1",
+        "h6h5",
+        "g1h2",
+        "h5h4",
+        "h2g1",
+        "g8h7",
+        "g1h2",
+        "h7g6",
+        "e1d2",
+        "g6h6",
+        "d2e1",
+        "h6h7",
+        "a1a2",
+        "f6d7",
+        "b6d7",
+        "e8d7",
+        "e2a6",
+        "b4b3",
+        "a2b2",
+        "d7e6",
+        "a6e2",
+        "c6e5",
+        "e1c3",
+        "e5d3",
+        "b2b1",
+        "e6c4",
+        "f2f3",
+        "f7f5",
+        "c3d4",
+        "b3b2",
+        "f3e4",
+        "f5e4",
+        "e2g4",
+        "c4a2"
+      ],
+      "actual_next": [
+        "d3b2",
+        "a5a6",
+        "a2d5",
+        "a6a7",
+        "b8a8"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          100,
+          -400,
+          -400,
+          -400,
+          -400,
+          -400
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 62,
+          "ply": 124,
+          "arm": "pawn-key",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "opening": "grunfeld-exchange",
+      "round": 70,
+      "ply": 24,
+      "arm": "pawn-key",
+      "game_score": 1.0,
+      "fen": "r2q1rk1/pp2ppbp/6p1/n7/2BPP1b1/4BP2/P3N1PP/R2Q1RK1 w - - 1 13",
+      "san": "Bxf7+",
+      "played": "c4f7",
+      "search": {
+        "depth": 19,
+        "fallback": false,
+        "move": "c4f7",
+        "nodes": 1199912,
+        "score_cp": 56,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/pp2ppbp/2n3p1/2p5/2BPP3/2P1B3/P3NPPP/R2Q1RK1 b - - 3 10",
+      "prefix": [
+        "c5d4",
+        "c3d4",
+        "c8g4",
+        "f2f3",
+        "c6a5"
+      ],
+      "actual_next": [
+        "f8f7",
+        "f3g4",
+        "f7f1",
+        "g1f1",
+        "b7b5"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          100,
+          -230,
+          100,
+          -400,
+          100,
+          100
+        ],
+        "checks": [
+          true,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 70,
+          "ply": 24,
+          "arm": "pawn-key",
+          "game_score": 1.0
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "opening": "kings-indian-fianchetto",
+      "round": 73,
+      "ply": 63,
+      "arm": "pawn-key",
+      "game_score": 0.0,
+      "fen": "br5k/p5b1/P1q1n1pp/2B1p3/2Q1P3/5NPP/5P2/2R2BK1 b - - 0 32",
+      "san": "Nxc5",
+      "played": "e6c5",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "e6c5",
+        "nodes": 2061258,
+        "score_cp": -160,
+        "tablebase": false
+      },
+      "history_root": "r1b2rk1/pp1n1pbp/1qpp1np1/4p3/2PPP3/2N2NPP/PP3PB1/R1BQ1RK1 w - - 1 10",
+      "prefix": [
+        "c4c5",
+        "d6c5",
+        "d4e5",
+        "f6e8",
+        "c3a4",
+        "b6c7",
+        "e5e6",
+        "f7e6",
+        "f3g5",
+        "d7e5",
+        "a4c5",
+        "c7e7",
+        "c5d3",
+        "e5d3",
+        "d1d3",
+        "e6e5",
+        "c1e3",
+        "e8c7",
+        "a2a4",
+        "h7h6",
+        "d3c4",
+        "g8h8",
+        "g5f3",
+        "c7e6",
+        "c4c3",
+        "e7c7",
+        "a4a5",
+        "f8d8",
+        "f1d1",
+        "d8d1",
+        "a1d1",
+        "b7b6",
+        "b2b4",
+        "b6a5",
+        "b4a5",
+        "a8b8",
+        "g2f1",
+        "c6c5",
+        "d1c1",
+        "c8b7",
+        "c3c4",
+        "c7c6",
+        "a5a6",
+        "b7a8",
+        "e3c5"
+      ],
+      "actual_next": [
+        "c4c5",
+        "b8c8",
+        "c5c6",
+        "a8c6",
+        "g1g2"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          330,
+          10,
+          10,
+          -890,
+          10,
+          10
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 73,
+          "ply": 63,
+          "arm": "pawn-key",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "opening": "kings-indian-fianchetto",
+      "round": 76,
+      "ply": 34,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "r1b2r2/1pnn2bk/1qp1p2p/p1p3p1/P3P2N/2N3PP/1P3PBK/R1BQ1R2 w - - 0 18",
+      "san": "Bxg5",
+      "played": "c1g5",
+      "search": {
+        "depth": 21,
+        "fallback": false,
+        "move": "c1g5",
+        "nodes": 2188038,
+        "score_cp": 59,
+        "tablebase": false
+      },
+      "history_root": "r1b2rk1/pp1n1pbp/1qpp1np1/4p3/2PPP3/2N2NPP/PP3PB1/R1BQ1RK1 w - - 1 10",
+      "prefix": [
+        "c4c5",
+        "d6c5",
+        "d4e5",
+        "f6e8",
+        "e5e6",
+        "f7e6",
+        "a2a4",
+        "a7a5",
+        "g1h2",
+        "e8c7",
+        "f3g5",
+        "h7h6",
+        "g5f3",
+        "g8h7",
+        "f3h4",
+        "g6g5"
+      ],
+      "actual_next": [
+        "h6g5",
+        "d1h5",
+        "h7g8",
+        "h4g6",
+        "f8f6"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          100,
+          -230,
+          -230,
+          -230,
+          -230,
+          -230
+        ],
+        "checks": [
+          false,
+          true,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 76,
+          "ply": 34,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "opening": "benko-gambit",
+      "round": 77,
+      "ply": 56,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "3rn1k1/5pb1/2nB2pp/rN2P3/8/5NP1/4RPKP/3R4 w - - 1 29",
+      "san": "Nc7",
+      "played": "b5c7",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "b5c7",
+        "nodes": 3279763,
+        "score_cp": 94,
+        "tablebase": false
+      },
+      "history_root": "rn1qk2r/4ppbp/3p1np1/2pP4/4P3/2N2N2/PP3PPP/R1BQ1K1R w kq - 2 10",
+      "prefix": [
+        "g2g3",
+        "b8a6",
+        "f1g2",
+        "e8g8",
+        "a2a4",
+        "a6b4",
+        "d1e2",
+        "d8d7",
+        "h1d1",
+        "h7h6",
+        "c3b5",
+        "f8b8",
+        "a1a3",
+        "f6e8",
+        "b2b3",
+        "e7e6",
+        "d5e6",
+        "d7e6",
+        "e2c4",
+        "e6c4",
+        "b3c4",
+        "b4c2",
+        "a3a2",
+        "c2b4",
+        "a2e2",
+        "a8a4",
+        "c1f4",
+        "b8a8",
+        "f4d6",
+        "b4c6",
+        "d6c5",
+        "a4c4",
+        "c5a3",
+        "c4a4",
+        "a3d6",
+        "a8d8",
+        "e4e5",
+        "a4a5"
+      ],
+      "actual_next": [
+        "e8c7",
+        "d1c1",
+        "c7e6",
+        "c1c6",
+        "d8a8"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          -320,
+          -320,
+          -320,
+          0,
+          0
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 77,
+          "ply": 56,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "opening": "benko-gambit",
+      "round": 78,
+      "ply": 46,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "r3n1k1/5pb1/3p2pp/1Np5/rnP1PB2/5NP1/4RPKP/3R4 w - - 2 24",
+      "san": "Bxd6",
+      "played": "f4d6",
+      "search": {
+        "depth": 26,
+        "fallback": false,
+        "move": "f4d6",
+        "nodes": 2107142,
+        "score_cp": 99,
+        "tablebase": false
+      },
+      "history_root": "rn1qk2r/4ppbp/3p1np1/2pP4/4P3/2N2N2/PP3PPP/R1BQ1K1R w kq - 2 10",
+      "prefix": [
+        "g2g3",
+        "b8a6",
+        "f1g2",
+        "e8g8",
+        "a2a4",
+        "a6b4",
+        "d1e2",
+        "d8d7",
+        "h1d1",
+        "h7h6",
+        "c3b5",
+        "f8b8",
+        "a1a3",
+        "f6e8",
+        "b2b3",
+        "e7e6",
+        "d5e6",
+        "d7e6",
+        "e2c4",
+        "e6c4",
+        "b3c4",
+        "b4c2",
+        "a3a2",
+        "c2b4",
+        "a2e2",
+        "a8a4",
+        "c1f4",
+        "b8a8"
+      ],
+      "actual_next": [
+        "b4c6",
+        "d1c1",
+        "e8d6",
+        "b5d6",
+        "g7d4"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          100,
+          100,
+          100,
+          -230,
+          90,
+          90
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 78,
+          "ply": 46,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "opening": "benko-gambit",
+      "round": 79,
+      "ply": 59,
+      "arm": "pin",
+      "game_score": 0.0,
+      "fen": "r1r3k1/3qppb1/2Np2p1/1N1P3n/P1P1P3/R1Bn2PP/2Q1R1K1/8 b - - 0 30",
+      "san": "Nhf4+",
+      "played": "h5f4",
+      "search": {
+        "depth": 17,
+        "fallback": false,
+        "move": "h5f4",
+        "nodes": 1681318,
+        "score_cp": -197,
+        "tablebase": false
+      },
+      "history_root": "rn1qk2r/4ppbp/3p1np1/2pP4/4P3/2N2N2/PP3PPP/R1BQ1K1R w kq - 2 10",
+      "prefix": [
+        "g2g3",
+        "e8g8",
+        "f1g2",
+        "d8c8",
+        "h1e1",
+        "b8d7",
+        "a2a4",
+        "c5c4",
+        "d1e2",
+        "c8a6",
+        "c1e3",
+        "f8c8",
+        "e3d4",
+        "d7c5",
+        "a1a3",
+        "h7h5",
+        "e1d1",
+        "a6b7",
+        "h2h3",
+        "c5b3",
+        "c3b5",
+        "a8a6",
+        "e2c2",
+        "a6a8",
+        "d1b1",
+        "b3c5",
+        "b1e1",
+        "c5b3",
+        "e1e2",
+        "b7d7",
+        "d4c3",
+        "b3c5",
+        "f3d4",
+        "h5h4",
+        "d4c6",
+        "h4g3",
+        "f2g3",
+        "c5d3",
+        "b2b3",
+        "f6h5",
+        "b3c4"
+      ],
+      "actual_next": [
+        "g3f4",
+        "d3f4",
+        "g2f2",
+        "c8c6",
+        "c3g7"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          -320,
+          -220,
+          -220,
+          100,
+          -230
+        ],
+        "checks": [
+          true,
+          true,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 79,
+          "ply": 59,
+          "arm": "pin",
+          "game_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "opening": "english-botvinnik",
+      "round": 81,
+      "ply": 73,
+      "arm": "pawn-key",
+      "game_score": 1.0,
+      "fen": "8/2q2p1k/2rppb1p/p3n2P/4PB2/1P4P1/P1rRQR1K/5B2 b - - 14 37",
+      "san": "Rxd2",
+      "played": "c2d2",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "c2d2",
+        "nodes": 1805015,
+        "score_cp": 151,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/pp2npbp/3pp1p1/2p5/2PnP3/2NPB1P1/PP2NPBP/R2Q1RK1 w - - 2 10",
+      "prefix": [
+        "a1b1",
+        "e7c6",
+        "h2h4",
+        "a8b8",
+        "h4h5",
+        "g6g5",
+        "f2f4",
+        "g5f4",
+        "e3f4",
+        "h7h6",
+        "g1h2",
+        "g8h7",
+        "g2h3",
+        "d4e2",
+        "d1e2",
+        "a7a6",
+        "e2d2",
+        "b7b5",
+        "f1f2",
+        "g7d4",
+        "f2f1",
+        "d4g7",
+        "b2b3",
+        "c8b7",
+        "c3e2",
+        "c6e5",
+        "d2e3",
+        "d8e7",
+        "b1d1",
+        "b7a8",
+        "f1f2",
+        "a6a5",
+        "e2c3",
+        "a8c6",
+        "c4b5",
+        "c6b5",
+        "c3b5",
+        "b8b5",
+        "d3d4",
+        "c5d4",
+        "d1d4",
+        "f8c8",
+        "d4d2",
+        "b5c5",
+        "e3e2",
+        "c5c3",
+        "e2a6",
+        "c8c6",
+        "a6e2",
+        "e7c7",
+        "h3f1",
+        "g7f6",
+        "d2d1",
+        "c3c2",
+        "d1d2"
+      ],
+      "actual_next": [
+        "f4d2",
+        "c6c2",
+        "f2f6",
+        "c2d2",
+        "e2d2"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          500,
+          0,
+          0,
+          -330,
+          0,
+          -500
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 81,
+          "ply": 73,
+          "arm": "pawn-key",
+          "game_score": 1.0
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "opening": "english-botvinnik",
+      "round": 82,
+      "ply": 25,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "1rbq1rk1/pp3pb1/2npp1pp/2p4P/1PPnP3/2NPB1P1/P3NPB1/1R1Q1RK1 b - - 0 13",
+      "san": "Nxb4",
+      "played": "c6b4",
+      "search": {
+        "depth": 23,
+        "fallback": false,
+        "move": "c6b4",
+        "nodes": 3499695,
+        "score_cp": 18,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/pp2npbp/3pp1p1/2p5/2PnP3/2NPB1P1/PP2NPBP/R2Q1RK1 w - - 2 10",
+      "prefix": [
+        "a1b1",
+        "e7c6",
+        "h2h4",
+        "a8b8",
+        "h4h5",
+        "h7h6",
+        "b2b4"
+      ],
+      "actual_next": [
+        "h5g6",
+        "f7g6",
+        "e3d4",
+        "c5d4",
+        "b1b4"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          100,
+          0,
+          100,
+          -220,
+          110,
+          -210
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 5
+      },
+      "copies": [
+        {
+          "round": 82,
+          "ply": 25,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "opening": "english-botvinnik",
+      "round": 82,
+      "ply": 49,
+      "arm": "pin",
+      "game_score": 0.5,
+      "fen": "1rb4k/pp4b1/3Q3p/1N6/2P1Pr1q/1R6/P5B1/5RK1 b - - 0 25",
+      "san": "Rxf1+",
+      "played": "f4f1",
+      "search": {
+        "depth": 27,
+        "fallback": false,
+        "move": "f4f1",
+        "nodes": 1772831,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/pp2npbp/3pp1p1/2p5/2PnP3/2NPB1P1/PP2NPBP/R2Q1RK1 w - - 2 10",
+      "prefix": [
+        "a1b1",
+        "e7c6",
+        "h2h4",
+        "a8b8",
+        "h4h5",
+        "h7h6",
+        "b2b4",
+        "c6b4",
+        "h5g6",
+        "f7g6",
+        "e3d4",
+        "c5d4",
+        "b1b4",
+        "d4c3",
+        "d3d4",
+        "e6e5",
+        "d4e5",
+        "g7e5",
+        "d1d5",
+        "g8h8",
+        "b4b3",
+        "g6g5",
+        "f2f4",
+        "e5g7",
+        "e2c3",
+        "g5f4",
+        "g3f4",
+        "d8h4",
+        "c3b5",
+        "f8f4",
+        "d5d6"
+      ],
+      "actual_next": [
+        "g1f1",
+        "h4f6",
+        "d6f6",
+        "g7f6",
+        "g2h3"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          500,
+          0,
+          0,
+          -900,
+          0,
+          0
+        ],
+        "checks": [
+          true,
+          true,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 82,
+          "ply": 49,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "opening": "reti-advance",
+      "round": 88,
+      "ply": 49,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "5rk1/1ppq1pp1/r1n2b1p/p1P5/PnRNRB1P/3P1NP1/1P2QP2/6K1 b - - 0 25",
+      "san": "Bxd4",
+      "played": "f6d4",
+      "search": {
+        "depth": 25,
+        "fallback": false,
+        "move": "f6d4",
+        "nodes": 1472014,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r2q1rk1/ppp1bppp/2n2n2/5b2/2Pp1B2/3P1NP1/PP3PBP/RN1QR1K1 b - - 3 10",
+      "prefix": [
+        "f6d7",
+        "b1d2",
+        "a7a5",
+        "d2b3",
+        "e7f6",
+        "a2a4",
+        "h7h6",
+        "h2h3",
+        "f5g6",
+        "e1e2",
+        "a8a7",
+        "a1c1",
+        "g6h7",
+        "f3e1",
+        "c6b4",
+        "g2e4",
+        "h7e4",
+        "e2e4",
+        "a7a6",
+        "c4c5",
+        "d7b8",
+        "c1c4",
+        "b8c6",
+        "e1f3",
+        "d8d7",
+        "h3h4",
+        "f8a8",
+        "d1e2",
+        "a8f8",
+        "b3d4"
+      ],
+      "actual_next": [
+        "f3d4",
+        "f7f5",
+        "d4c6",
+        "f5e4",
+        "c6b4"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          320,
+          -10,
+          -10,
+          -330,
+          170,
+          -150
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 88,
+          "ply": 49,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "opening": "dutch-stonewall",
+      "round": 89,
+      "ply": 21,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "rn3rk1/pb2q1pp/1ppbpn2/3pNp2/2PP4/1P4P1/PBQNPPBP/R4RK1 b - - 3 11",
+      "san": "Nbd7",
+      "played": "b8d7",
+      "search": {
+        "depth": 20,
+        "fallback": false,
+        "move": "b8d7",
+        "nodes": 2099626,
+        "score_cp": -24,
+        "tablebase": false
+      },
+      "history_root": "rnb2rk1/p3q1pp/1ppbpn2/3p1p2/2PP4/1P3NP1/PBQ1PPBP/RN3RK1 w - - 0 10",
+      "prefix": [
+        "f3e5",
+        "c8b7",
+        "b1d2"
+      ],
+      "actual_next": [
+        "f1d1",
+        "f6e4",
+        "e5d7",
+        "e7d7",
+        "d2e4"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          0,
+          -320,
+          0,
+          -320
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 89,
+          "ply": 21,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        },
+        {
+          "round": 90,
+          "ply": 21,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "opening": "dutch-stonewall",
+      "round": 89,
+      "ply": 23,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "r4rk1/pb1nq1pp/1ppbpn2/3pNp2/2PP4/1P4P1/PBQNPPBP/R2R2K1 b - - 5 12",
+      "san": "Ne4",
+      "played": "f6e4",
+      "search": {
+        "depth": 21,
+        "fallback": false,
+        "move": "f6e4",
+        "nodes": 1571860,
+        "score_cp": -23,
+        "tablebase": false
+      },
+      "history_root": "rnb2rk1/p3q1pp/1ppbpn2/3p1p2/2PP4/1P3NP1/PBQ1PPBP/RN3RK1 w - - 0 10",
+      "prefix": [
+        "f3e5",
+        "c8b7",
+        "b1d2",
+        "b8d7",
+        "f1d1"
+      ],
+      "actual_next": [
+        "e5d7",
+        "e7d7",
+        "d2e4",
+        "f5e4",
+        "f2f3"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          -320,
+          0,
+          -320,
+          0,
+          0
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 89,
+          "ply": 23,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        },
+        {
+          "round": 90,
+          "ply": 23,
+          "arm": "pin",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "opening": "dutch-stonewall",
+      "round": 89,
+      "ply": 41,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "3r1rk1/p2q2pp/1p1b4/3p4/3B1P2/1P4P1/P1Q3KP/R2R4 b - - 1 21",
+      "san": "Rfe8",
+      "played": "f8e8",
+      "search": {
+        "depth": 21,
+        "fallback": false,
+        "move": "f8e8",
+        "nodes": 1488658,
+        "score_cp": -21,
+        "tablebase": false
+      },
+      "history_root": "rnb2rk1/p3q1pp/1ppbpn2/3p1p2/2PP4/1P3NP1/PBQ1PPBP/RN3RK1 w - - 0 10",
+      "prefix": [
+        "f3e5",
+        "c8b7",
+        "b1d2",
+        "b8d7",
+        "f1d1",
+        "f6e4",
+        "e5d7",
+        "e7d7",
+        "d2e4",
+        "f5e4",
+        "f2f3",
+        "e4f3",
+        "e2f3",
+        "c6c5",
+        "f3f4",
+        "c5d4",
+        "b2d4",
+        "a8d8",
+        "c4d5",
+        "b7d5",
+        "g2d5",
+        "e6d5",
+        "g1g2"
+      ],
+      "actual_next": [
+        "d1e1",
+        "d8c8",
+        "c2d3",
+        "d6c5",
+        "e1e8"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          -500
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 5
+      },
+      "copies": [
+        {
+          "round": 89,
+          "ply": 41,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "opening": "dutch-stonewall",
+      "round": 91,
+      "ply": 90,
+      "arm": "pin",
+      "game_score": 1.0,
+      "fen": "3b4/p4k2/b1p1p3/1pPp2q1/PP1Pp1Pp/4P2Q/3BB2P/7K w - - 2 46",
+      "san": "Qf1+",
+      "played": "h3f1",
+      "search": {
+        "depth": 23,
+        "fallback": false,
+        "move": "h3f1",
+        "nodes": 1943702,
+        "score_cp": 64,
+        "tablebase": false
+      },
+      "history_root": "rnb2rk1/p3q1pp/1ppbpn2/3p1p2/2PP4/1P3NP1/PBQ1PPBP/RN3RK1 w - - 0 10",
+      "prefix": [
+        "f3e5",
+        "c8b7",
+        "b1d2",
+        "b8d7",
+        "a1c1",
+        "a8c8",
+        "d2f3",
+        "f6e4",
+        "e5d7",
+        "e7d7",
+        "f1d1",
+        "d7e7",
+        "e2e3",
+        "f8d8",
+        "f3d2",
+        "d8f8",
+        "f2f4",
+        "b7a6",
+        "d2e4",
+        "f5e4",
+        "g2f1",
+        "e7e8",
+        "d1d2",
+        "g8h8",
+        "d2g2",
+        "g7g5",
+        "f1e2",
+        "e8g6",
+        "c1f1",
+        "b6b5",
+        "c4c5",
+        "d6c7",
+        "a2a4",
+        "f8g8",
+        "c2d1",
+        "g8g7",
+        "b2c1",
+        "c8g8",
+        "f1f2",
+        "g6f6",
+        "b3b4",
+        "h7h5",
+        "g1h1",
+        "h5h4",
+        "g3g4",
+        "g8f8",
+        "g2g1",
+        "f8f7",
+        "d1e1",
+        "f7f8",
+        "e1d1",
+        "h8g8",
+        "d1f1",
+        "g7f7",
+        "f1h3",
+        "f6g6",
+        "c1d2",
+        "f7f6",
+        "f2f1",
+        "f6f7",
+        "d2c1",
+        "f7g7",
+        "f4g5",
+        "g7f7",
+        "f1f7",
+        "f8f7",
+        "g1f1",
+        "g6g5",
+        "f1f7",
+        "g8f7",
+        "c1d2",
+        "c7d8"
+      ],
+      "actual_next": [
+        "g5f6",
+        "f1f4",
+        "h4h3",
+        "h1g1",
+        "f6f4"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          -900
+        ],
+        "checks": [
+          true,
+          false,
+          false
+        ],
+        "recaptured": null
+      },
+      "copies": [
+        {
+          "round": 91,
+          "ply": 90,
+          "arm": "pin",
+          "game_score": 1.0
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "opening": "dutch-stonewall",
+      "round": 91,
+      "ply": 92,
+      "arm": "pin",
+      "game_score": 1.0,
+      "fen": "3b4/p4k2/b1p1pq2/1pPp4/PP1Pp1Pp/4P3/3BB2P/5Q1K w - - 4 47",
+      "san": "Qf4",
+      "played": "f1f4",
+      "search": {
+        "depth": 23,
+        "fallback": false,
+        "move": "f1f4",
+        "nodes": 1104914,
+        "score_cp": 96,
+        "tablebase": false
+      },
+      "history_root": "rnb2rk1/p3q1pp/1ppbpn2/3p1p2/2PP4/1P3NP1/PBQ1PPBP/RN3RK1 w - - 0 10",
+      "prefix": [
+        "f3e5",
+        "c8b7",
+        "b1d2",
+        "b8d7",
+        "a1c1",
+        "a8c8",
+        "d2f3",
+        "f6e4",
+        "e5d7",
+        "e7d7",
+        "f1d1",
+        "d7e7",
+        "e2e3",
+        "f8d8",
+        "f3d2",
+        "d8f8",
+        "f2f4",
+        "b7a6",
+        "d2e4",
+        "f5e4",
+        "g2f1",
+        "e7e8",
+        "d1d2",
+        "g8h8",
+        "d2g2",
+        "g7g5",
+        "f1e2",
+        "e8g6",
+        "c1f1",
+        "b6b5",
+        "c4c5",
+        "d6c7",
+        "a2a4",
+        "f8g8",
+        "c2d1",
+        "g8g7",
+        "b2c1",
+        "c8g8",
+        "f1f2",
+        "g6f6",
+        "b3b4",
+        "h7h5",
+        "g1h1",
+        "h5h4",
+        "g3g4",
+        "g8f8",
+        "g2g1",
+        "f8f7",
+        "d1e1",
+        "f7f8",
+        "e1d1",
+        "h8g8",
+        "d1f1",
+        "g7f7",
+        "f1h3",
+        "f6g6",
+        "c1d2",
+        "f7f6",
+        "f2f1",
+        "f6f7",
+        "d2c1",
+        "f7g7",
+        "f4g5",
+        "g7f7",
+        "f1f7",
+        "f8f7",
+        "g1f1",
+        "g6g5",
+        "f1f7",
+        "g8f7",
+        "c1d2",
+        "c7d8",
+        "h3f1",
+        "g5f6"
+      ],
+      "actual_next": [
+        "h4h3",
+        "h1g1",
+        "f6f4",
+        "e3f4",
+        "b5a4"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          0,
+          -900,
+          0,
+          -100
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 91,
+          "ply": 92,
+          "arm": "pin",
+          "game_score": 1.0
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "opening": "dutch-stonewall",
+      "round": 92,
+      "ply": 76,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "6rk/R5pp/5bq1/3rBp2/2p1nP2/4PNP1/1Q5P/4R1K1 w - - 0 39",
+      "san": "Bxf6",
+      "played": "e5f6",
+      "search": {
+        "depth": 24,
+        "fallback": false,
+        "move": "e5f6",
+        "nodes": 1548604,
+        "score_cp": 24,
+        "tablebase": false
+      },
+      "history_root": "rnb2rk1/p3q1pp/1ppbpn2/3p1p2/2PP4/1P3NP1/PBQ1PPBP/RN3RK1 w - - 0 10",
+      "prefix": [
+        "f3e5",
+        "c8b7",
+        "b1d2",
+        "b8d7",
+        "a1c1",
+        "a8c8",
+        "e5d7",
+        "f6d7",
+        "d2f3",
+        "c6c5",
+        "e2e3",
+        "d7f6",
+        "f1d1",
+        "f8d8",
+        "c2d3",
+        "b7a6",
+        "d3b1",
+        "d5c4",
+        "b3c4",
+        "f6e4",
+        "d4d5",
+        "a6b7",
+        "b1c2",
+        "e6d5",
+        "c4d5",
+        "d8e8",
+        "b2a1",
+        "c8d8",
+        "a2a4",
+        "b7c8",
+        "d1e1",
+        "e7f7",
+        "g2f1",
+        "c8d7",
+        "f1c4",
+        "f7h5",
+        "f3h4",
+        "g8h8",
+        "c4e2",
+        "h5h6",
+        "f2f4",
+        "d6e7",
+        "h4f3",
+        "e7f6",
+        "a1e5",
+        "h6g6",
+        "c2b2",
+        "d7a4",
+        "c1a1",
+        "b6b5",
+        "e2b5",
+        "a4b5",
+        "b2b5",
+        "e8g8",
+        "b5b2",
+        "d8d5",
+        "a1a7",
+        "c5c4"
+      ],
+      "actual_next": [
+        "g7f6",
+        "f3g5",
+        "e4g5",
+        "f4g5",
+        "g6g5"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          330,
+          0,
+          0,
+          -320,
+          0,
+          -100
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 92,
+          "ply": 76,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "opening": "pirc-austrian",
+      "round": 93,
+      "ply": 34,
+      "arm": "pawn-key",
+      "game_score": 1.0,
+      "fen": "r4qk1/p1pbn2p/1p1n2pb/3Pp1N1/P3p1P1/2N1B3/1PPQB2P/R6K w - - 0 18",
+      "san": "Nb5",
+      "played": "c3b5",
+      "search": {
+        "depth": 21,
+        "fallback": false,
+        "move": "c3b5",
+        "nodes": 1436337,
+        "score_cp": 97,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/ppp1npbp/5np1/3Pp3/4P3/2NB1N2/PPP3PP/R1BQ1RK1 w - - 1 10",
+      "prefix": [
+        "d3e2",
+        "f6e8",
+        "g1h1",
+        "e8d6",
+        "c1e3",
+        "c8d7",
+        "a2a4",
+        "f7f5",
+        "f3g5",
+        "f5e4",
+        "f1f8",
+        "d8f8",
+        "g2g4",
+        "g7h6",
+        "d1d2",
+        "b7b6"
+      ],
+      "actual_next": [
+        "h6g5",
+        "e3g5",
+        "d7b5",
+        "a4b5",
+        "d6f7"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          -320,
+          10,
+          -310,
+          20,
+          20
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 3
+      },
+      "copies": [
+        {
+          "round": 93,
+          "ply": 34,
+          "arm": "pawn-key",
+          "game_score": 1.0
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "opening": "pirc-austrian",
+      "round": 96,
+      "ply": 31,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "r1br3k/pp4bp/2n2pp1/4p2n/2B1P3/2N1BN2/PPP3PP/R4RK1 b - - 3 16",
+      "san": "Nf4",
+      "played": "h5f4",
+      "search": {
+        "depth": 26,
+        "fallback": false,
+        "move": "h5f4",
+        "nodes": 3211400,
+        "score_cp": -32,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/ppp1npbp/5np1/3Pp3/4P3/2NB1N2/PPP3PP/R1BQ1RK1 w - - 1 10",
+      "prefix": [
+        "d1e1",
+        "c7c6",
+        "d5c6",
+        "e7c6",
+        "e1h4",
+        "f6h5",
+        "h4d8",
+        "f8d8",
+        "c1g5",
+        "f7f6",
+        "d3c4",
+        "g8h8",
+        "g5e3"
+      ],
+      "actual_next": [
+        "a1d1",
+        "c8g4",
+        "c4b3",
+        "g4e6",
+        "e3f4"
+      ],
+      "motif": {
+        "kind": "offer",
+        "material": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          -320
+        ],
+        "checks": [
+          false,
+          false,
+          false
+        ],
+        "recaptured": 5
+      },
+      "copies": [
+        {
+          "round": 96,
+          "ply": 31,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "opening": "pirc-austrian",
+      "round": 96,
+      "ply": 57,
+      "arm": "pawn-key",
+      "game_score": 0.5,
+      "fen": "3r3k/1p4bp/p1nr4/6P1/1P1NRN2/2P5/1P4P1/3R2K1 b - - 0 29",
+      "san": "Nxd4",
+      "played": "c6d4",
+      "search": {
+        "depth": 28,
+        "fallback": false,
+        "move": "c6d4",
+        "nodes": 1935938,
+        "score_cp": 0,
+        "tablebase": false
+      },
+      "history_root": "r1bq1rk1/ppp1npbp/5np1/3Pp3/4P3/2NB1N2/PPP3PP/R1BQ1RK1 w - - 1 10",
+      "prefix": [
+        "d1e1",
+        "c7c6",
+        "d5c6",
+        "e7c6",
+        "e1h4",
+        "f6h5",
+        "h4d8",
+        "f8d8",
+        "c1g5",
+        "f7f6",
+        "d3c4",
+        "g8h8",
+        "g5e3",
+        "h5f4",
+        "a1d1",
+        "c8g4",
+        "c4b3",
+        "g4e6",
+        "e3f4",
+        "e6b3",
+        "a2b3",
+        "e5f4",
+        "c3d5",
+        "g6g5",
+        "b3b4",
+        "a7a6",
+        "c2c3",
+        "d8d6",
+        "h2h4",
+        "a8d8",
+        "h4g5",
+        "f6f5",
+        "f1e1",
+        "g7f8",
+        "f3d4",
+        "f5e4",
+        "d5f4",
+        "f8g7",
+        "e1e4"
+      ],
+      "actual_next": [
+        "c3d4",
+        "d6d4",
+        "d1d4",
+        "g7d4",
+        "g1h2"
+      ],
+      "motif": {
+        "kind": "attack",
+        "material": [
+          320,
+          0,
+          100,
+          -400,
+          100,
+          100
+        ],
+        "checks": [
+          false,
+          false,
+          true
+        ],
+        "recaptured": 1
+      },
+      "copies": [
+        {
+          "round": 96,
+          "ply": 57,
+          "arm": "pawn-key",
+          "game_score": 0.5
+        }
+      ]
+    }
+  ]
+}

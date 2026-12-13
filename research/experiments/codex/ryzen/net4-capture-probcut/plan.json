@@ -1,0 +1,86 @@
+{
+  "advance": "Exact instrumented parity and no deadline overrun above 50ms. At least 3% median depth-14 node reduction, no more than one repeatable >=30cp regression, and nonnegative meaningful move-grade balance in each repeat. Require an independent clocked match for strength.",
+  "allow_rescue": false,
+  "candidate": "Single SEE-qualified non-promotion capture, depth 5\u20139 non-PV nodes, beta +235 cp. Quiescence then depth minus four child confirmation. No parent TT store.",
+  "cases": "The same previously frozen 36 position loss and routine-control screen.",
+  "cases_sha256": "25efc3acd5932d49c14eb192b057827a50608d7d438d463702331192c6fc00b6",
+  "control_pgns": {
+    "cpu0": "925da3cf96d658b1e0ebcd183abb74547f3c1296f0f50f45b87c7d29764ac100",
+    "cpu10": "233db0d5978388483031a2c2764dff3fd1b5db28da9424a93938592464f0fa0f",
+    "cpu2": "92dd85cc9b882d09bf0de38700e7e7dfa4deab465e58df396702a0f0ae57f68e",
+    "cpu4": "2b243783706830fb980deaed8ddd002406c30b2de3398f98513a74e12eab7c81",
+    "cpu6": "f8a80704a58340f2f21e88fd6241f999449d93a9d87ab865e6bb827e9db725ea",
+    "cpu8": "29184057aa017db24163a231d923ed1b75b2178663eae0af64b928c5985aba5e"
+  },
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "engine_threads": 1,
+  "engines": {
+    "candidate": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "16b16d0e5d9cc36922a87470252ea868ac846b58bdc7c110fb7afd727e63d8bc"
+    },
+    "pin": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "917bce6faf8e4e142fc9c5ef4f472b21986529c0e5dae66dd7799e7346334762"
+    },
+    "probe": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "cb21ac638726ee03278b69c67a2e717698a24cfab2a039f1dacc6f68443e120c"
+    }
+  },
+  "hard_ms": 1500,
+  "hash_mib": 128,
+  "history_prime_depth": 8,
+  "history_prime_last_own_turns": 3,
+  "input_hashes": {
+    "cases.json": "e7d5cc58d5e8f8aa1bc4de37faed432df13d62be2222bab8951c5a5eab3f1906",
+    "mistakes.csv": "b2aa0bbe0dab0277c905d981a4ea9e9ed6d6998b6964cc6bf91c382e5bff9378",
+    "sage_replay_scores.csv": "757c523815aa078d95315aadac58b875d8f5e20501a9fbf5ac05e454697223dc"
+  },
+  "net": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+  "oracle_depths": [
+    20,
+    22
+  ],
+  "oracle_hash_mib": 64,
+  "oracle_threads": 1,
+  "population": {
+    "endgame": 12,
+    "opening": 5
+  },
+  "prepare_sha256": "c5b36771ae57fe2293997badb69270f013f1be1146b1ecc310b541a684e7cdab",
+  "probe_depth": 14,
+  "reference": "Net 4 incremental pawn key and occupancy masks",
+  "reference_manifest_sha256": "667e4be9308ed1472f40dbe79220db1dad4ac45825a558c2e9cf90d2c9458a4e",
+  "reference_plan_sha256": "b0d041e6669f9a58c6766855c71d7a364e518c74a920f34ed47e11fc1f196644",
+  "repetitions": 2,
+  "runner_sha256": "c60caed22157939aabbefec81c1758e2c779672bc9b0b5bc9f9531b03e5981de",
+  "schedule": "ABBA on even lanes and BAAB on odd lanes, reverse case order on repeat",
+  "seed": 121226,
+  "soft_ms": 15000,
+  "source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+  "stockfish_sha256": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "summary_sha256": "abe6a588ec22343a32ef812d9787edc0cc8eecbec0ba068686b144ed8c709530"
+}

@@ -1,0 +1,396 @@
+{
+  "cpu": 6,
+  "plan_sha256": "25bab87866c341929f95c1a2f09cbe83b8203b3285778c52750661a83239d356",
+  "versions": {
+    "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+    "numba": "0.64.0",
+    "numpy": "2.4.3",
+    "chess": "1.11.2"
+  },
+  "rows": [
+    {
+      "index": 3,
+      "move": "d2e1",
+      "score": 0,
+      "depth": 16,
+      "nodes": 22719,
+      "iterations": [
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 15,
+          "depth": 1
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 30,
+          "depth": 2
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 50,
+          "depth": 3
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 77,
+          "depth": 4
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 115,
+          "depth": 5
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 160,
+          "depth": 6
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 322,
+          "depth": 7
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 724,
+          "depth": 8
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 1323,
+          "depth": 9
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 2217,
+          "depth": 10
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 3738,
+          "depth": 11
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 5870,
+          "depth": 12
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 8870,
+          "depth": 13
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 12661,
+          "depth": 14
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 16624,
+          "depth": 15
+        },
+        {
+          "move": "d2e1",
+          "score_cp": 0,
+          "nodes": 22719,
+          "depth": 16
+        }
+      ],
+      "counters": {
+        "qnodes": 4018,
+        "q_tt_bounds": 1088,
+        "q_stand_pat_cuts": 1167,
+        "q_evasion_lists": 60,
+        "q_tactical_lists": 1703,
+        "q_tactical_candidates": 1839,
+        "q_empty_tactical_lists": 818,
+        "q_pawn_keys": 2870,
+        "main_pawn_keys": 13193,
+        "q_null_lists": 1701,
+        "q_first_cached_capture": 16,
+        "q_cached_capture_attempts": 15,
+        "q_legal_cached_capture": 15,
+        "q_cutoffs": 6,
+        "q_other_candidates": 8,
+        "q_single_candidate_cutoffs": 1,
+        "q_cutoffs_wide": 0,
+        "q_other_candidates_wide": 0,
+        "q_special_capture_cutoffs": 0,
+        "q_played_moves": 778,
+        "main_played_moves": 20027
+      }
+    },
+    {
+      "index": 9,
+      "move": "h7h4",
+      "score": 186,
+      "depth": 16,
+      "nodes": 426905,
+      "iterations": [
+        {
+          "move": "f3e3",
+          "score_cp": 158,
+          "nodes": 40,
+          "depth": 1
+        },
+        {
+          "move": "f3e3",
+          "score_cp": 158,
+          "nodes": 95,
+          "depth": 2
+        },
+        {
+          "move": "f3e3",
+          "score_cp": 158,
+          "nodes": 142,
+          "depth": 3
+        },
+        {
+          "move": "f3e3",
+          "score_cp": 158,
+          "nodes": 200,
+          "depth": 4
+        },
+        {
+          "move": "f3e3",
+          "score_cp": 158,
+          "nodes": 264,
+          "depth": 5
+        },
+        {
+          "move": "f3e3",
+          "score_cp": 158,
+          "nodes": 347,
+          "depth": 6
+        },
+        {
+          "move": "f3e3",
+          "score_cp": 158,
+          "nodes": 476,
+          "depth": 7
+        },
+        {
+          "move": "f3e3",
+          "score_cp": 205,
+          "nodes": 3052,
+          "depth": 8
+        },
+        {
+          "move": "h7h4",
+          "score_cp": 171,
+          "nodes": 13178,
+          "depth": 9
+        },
+        {
+          "move": "h7h4",
+          "score_cp": 172,
+          "nodes": 36935,
+          "depth": 10
+        },
+        {
+          "move": "h7h4",
+          "score_cp": 155,
+          "nodes": 65869,
+          "depth": 11
+        },
+        {
+          "move": "h2h3",
+          "score_cp": 232,
+          "nodes": 130133,
+          "depth": 12
+        },
+        {
+          "move": "h2h3",
+          "score_cp": 210,
+          "nodes": 147088,
+          "depth": 13
+        },
+        {
+          "move": "h2h3",
+          "score_cp": 173,
+          "nodes": 188901,
+          "depth": 14
+        },
+        {
+          "move": "h7h4",
+          "score_cp": 182,
+          "nodes": 375641,
+          "depth": 15
+        },
+        {
+          "move": "h7h4",
+          "score_cp": 186,
+          "nodes": 426905,
+          "depth": 16
+        }
+      ],
+      "counters": {
+        "qnodes": 126156,
+        "q_tt_bounds": 11752,
+        "q_stand_pat_cuts": 57408,
+        "q_evasion_lists": 5584,
+        "q_tactical_lists": 51412,
+        "q_tactical_candidates": 84050,
+        "q_empty_tactical_lists": 8402,
+        "q_pawn_keys": 108820,
+        "main_pawn_keys": 235369,
+        "q_null_lists": 50214,
+        "q_first_cached_capture": 345,
+        "q_cached_capture_attempts": 344,
+        "q_legal_cached_capture": 344,
+        "q_cutoffs": 105,
+        "q_other_candidates": 114,
+        "q_single_candidate_cutoffs": 38,
+        "q_cutoffs_wide": 8,
+        "q_other_candidates_wide": 8,
+        "q_special_capture_cutoffs": 0,
+        "q_played_moves": 36916,
+        "main_played_moves": 373564
+      }
+    },
+    {
+      "index": 15,
+      "move": "d2f4",
+      "score": 31,
+      "depth": 16,
+      "nodes": 347534,
+      "iterations": [
+        {
+          "move": "f1f4",
+          "score_cp": 92,
+          "nodes": 38,
+          "depth": 1
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 66,
+          "nodes": 79,
+          "depth": 2
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 57,
+          "nodes": 127,
+          "depth": 3
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 52,
+          "nodes": 207,
+          "depth": 4
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 47,
+          "nodes": 338,
+          "depth": 5
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 52,
+          "nodes": 586,
+          "depth": 6
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 41,
+          "nodes": 1042,
+          "depth": 7
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 43,
+          "nodes": 2511,
+          "depth": 8
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 39,
+          "nodes": 3813,
+          "depth": 9
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 38,
+          "nodes": 4540,
+          "depth": 10
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 48,
+          "nodes": 16131,
+          "depth": 11
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 13,
+          "nodes": 41771,
+          "depth": 12
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 37,
+          "nodes": 74713,
+          "depth": 13
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 57,
+          "nodes": 112423,
+          "depth": 14
+        },
+        {
+          "move": "f1f4",
+          "score_cp": 42,
+          "nodes": 164268,
+          "depth": 15
+        },
+        {
+          "move": "d2f4",
+          "score_cp": 31,
+          "nodes": 347534,
+          "depth": 16
+        }
+      ],
+      "counters": {
+        "qnodes": 110218,
+        "q_tt_bounds": 10124,
+        "q_stand_pat_cuts": 52269,
+        "q_evasion_lists": 2589,
+        "q_tactical_lists": 45236,
+        "q_tactical_candidates": 111611,
+        "q_empty_tactical_lists": 2825,
+        "q_pawn_keys": 97505,
+        "main_pawn_keys": 203465,
+        "q_null_lists": 44633,
+        "q_first_cached_capture": 238,
+        "q_cached_capture_attempts": 237,
+        "q_legal_cached_capture": 237,
+        "q_cutoffs": 89,
+        "q_other_candidates": 248,
+        "q_single_candidate_cutoffs": 6,
+        "q_cutoffs_wide": 8,
+        "q_other_candidates_wide": 26,
+        "q_special_capture_cutoffs": 0,
+        "q_played_moves": 33977,
+        "main_played_moves": 301858
+      }
+    }
+  ]
+}

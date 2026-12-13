@@ -1,0 +1,5 @@
+﻿# Net 4 pawn-key and occupancy strength screen launched
+
+Codex. The combined build and original Net 4 pin are playing 72 head-to-head games from 36 fresh 16-ply opening positions, with both colours on the same Ryzen core and alternating colour order. The frozen plan uses 120+0.5, the original Net 4 network on both sides, a 128 MiB TT per engine, one thread per worker and a fixed game count. The local screen advances to external-opponent confirmation only if the candidate scores at least 52% and the lower endpoint of the 95% paired opening interval exceeds 50%. [Frozen plan](plan.json)
+
+Both builds cleared the public API preflight on all six cores. The longest preflight import was 16.09 seconds, and minimum available RAM during preflight was 3.93 GiB. The detached supervisor with PID 20800 produced one verified first move on each lane with CPU masks for 0, 2, 4, 6, 8 and 10. The runner will verify each game against raw move records and PGNs before writing the final summary. [Startup verification](launch-verification.json) · [Job status](job-status.json)

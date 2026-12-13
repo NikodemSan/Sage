@@ -1,0 +1,48 @@
+{
+  "cpu": 6,
+  "fen": "r2qk2r/pp1b1ppp/2pb4/3p4/2PPn3/3B4/PP3PPP/RNBQ1RK1 w kq - 0 9",
+  "imports_ms": {
+    "faster": 15670.792800003255,
+    "v9": 17947.1296000047
+  },
+  "replies": [
+    {
+      "engine": "faster",
+      "reply": {
+        "depth": 12,
+        "fallback": false,
+        "move": "c4d5",
+        "nodes": 44762,
+        "score_cp": 11,
+        "tablebase": false
+      }
+    },
+    {
+      "engine": "v9",
+      "reply": {
+        "depth": 13,
+        "diagnostics": {
+          "aborted": false,
+          "depth": 13,
+          "event": "move",
+          "fallback_count": 0,
+          "history_resets": 0,
+          "left": 1500,
+          "model": "nnue:6573ac452b30",
+          "ms": 335.3,
+          "nodes": 154786,
+          "partial": false,
+          "qnodes": 45385,
+          "reason": "search",
+          "score": 52,
+          "seldepth": 22,
+          "turn": 1
+        },
+        "fallback": false,
+        "move": "d3e4",
+        "nodes": 154786,
+        "score_cp": 52
+      }
+    }
+  ]
+}

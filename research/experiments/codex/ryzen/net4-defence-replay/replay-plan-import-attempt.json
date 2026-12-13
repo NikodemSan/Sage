@@ -1,0 +1,79 @@
+{
+  "ids": [
+    10,
+    38,
+    1,
+    8,
+    20,
+    25,
+    34,
+    37
+  ],
+  "groups": {
+    "10": "prior-anchor",
+    "38": "downstream-probe",
+    "1": "sound",
+    "8": "sound",
+    "20": "sound",
+    "25": "sound",
+    "34": "sound",
+    "37": "sound"
+  },
+  "packages": {
+    "pawn-key": {
+      "source": {
+        "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+        "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+        "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+        "zboard.py": "c3dfb028a25f81f3562b3550cf1c8f8101915e89ce6b732c1d9f02fa25a39886",
+        "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+        "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+        "zsearch.py": "917bce6faf8e4e142fc9c5ef4f472b21986529c0e5dae66dd7799e7346334762"
+      },
+      "diagnostics": {
+        "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+        "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+        "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+        "zboard.py": "c3dfb028a25f81f3562b3550cf1c8f8101915e89ce6b732c1d9f02fa25a39886",
+        "zengine.py": "7fcefc337d1eb1db451b7d7ee35490ca976b72b0b830e9516d8a2bd830a77ac5",
+        "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+        "zsearch.py": "f9d987cf586affb790f4ac0a4419c3084e0ff89d56f486629f59ec3e50a580cb"
+      }
+    },
+    "pin": {
+      "source": {
+        "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+        "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+        "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+        "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+        "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+        "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+        "zsearch.py": "62dac1e350ea5092615f406612733fc39bf520cf63bfc72ff573a2712ba205cf"
+      },
+      "diagnostics": {
+        "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+        "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+        "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+        "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+        "zengine.py": "7fcefc337d1eb1db451b7d7ee35490ca976b72b0b830e9516d8a2bd830a77ac5",
+        "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+        "zsearch.py": "7f1a96056da4f64bbd0ad40b718319f03db8fa55b35703f8f6c34b584afb686e"
+      }
+    }
+  },
+  "build_cpus": {
+    "pawn-key": 0,
+    "pin": 2
+  },
+  "depths": [
+    20,
+    24
+  ],
+  "threads": 1,
+  "hash_mib": 64,
+  "stockfish_sha256": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "coverage_sha256": "f20c47c1acf8a36dcfbf0def6a1c24602c3cf3af5bfde6ca8dffdb6bc05338a5",
+  "harness_sha256": "1ec415d6d620a610706976a76e530339e3fa54784024c48006a4c7f7f937a770",
+  "selection": "Include Vienna prior anchor, separate exploratory probes with archive score >= -100, Stockfish played <= -100 D20 and <= -150 D24 and defence >= +125 D24. Controls from confirmed sound moves, prefer giving check on the sacrifice.",
+  "retest": "Original node cap, full history from first Sage API call, rebuilt prior two searches. Cold primary-root control. After defence repeat both cap alone and with archive depth minus two."
+}

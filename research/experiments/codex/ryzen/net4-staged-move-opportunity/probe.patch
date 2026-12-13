@@ -1,0 +1,63 @@
+--- a/sage_epyc/zsearch.py
++++ b/sage_epyc/zsearch.py
+@@ -37,7 +37,8 @@
+ 
+ # sinfo layout
+ SI_NODES, SI_STOP, SI_CHECK, SI_ROOT_BEST, SI_ROOT_SCORE, SI_GEN, SI_SELDEPTH, SI_ROOT_DEPTH, SI_ROOT_SIDE, SI_CONTEMPT, SI_AVOID_REVISIT, SI_BEST_NODES = range(12)
+-SI_SIZE = 12
++SI_PROBE_QNODES, SI_PROBE_TT_BOUND_CUTS, SI_PROBE_MOVE_LISTS, SI_PROBE_GENERATED, SI_PROBE_LOOP_CUTS, SI_PROBE_TT_FIRST_CUTS, SI_PROBE_TT_FIRST_OTHER_MOVES, SI_PROBE_ELIGIBLE_TT_HINTS, SI_PROBE_ELIGIBLE_TT_LEGAL, SI_PROBE_ELIGIBLE_TT_CUTS, SI_PROBE_ELIGIBLE_OTHER_MOVES = range(12, 23)
++SI_SIZE = 23
+ 
+ # --- tunable search parameters ------------------------------------------------------------
+ # Defaults below; override with a params.json next to this file ({"NAME": value, ...}) or the
+@@ -488,6 +489,7 @@
+ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphist, sbuf, corr,
+             mode, tbl_mg, tbl_eg, acc, w1, w2, b2):
+     sinfo[SI_NODES] += 1
++    sinfo[SI_PROBE_QNODES] += 1
+     check_time(sinfo, tinfo)
+     if sinfo[SI_STOP]:
+         return 0
+@@ -685,6 +687,7 @@
+             tt_score += ply
+         if not pv_node and tt_depth >= depth:
+             if tt_flag == TT_EXACT or (tt_flag == TT_LOWER and tt_score >= beta) or (tt_flag == TT_UPPER and tt_score <= alpha):
++                sinfo[SI_PROBE_TT_BOUND_CUTS] += 1
+                 return tt_score
+ 
+     # static evaluation (raw net output kept on the stack for the improving heuristic)
+@@ -820,6 +823,11 @@
+     sc = scbuf[ply]
+     n = gen_moves(bd, st, mv, False)
+     score_moves(bd, mv, sc, n, tt_move, killers, history, cont, caphist, ply, prev_pt, prev2_pt, counter_move)
++    sinfo[SI_PROBE_MOVE_LISTS] += 1
++    sinfo[SI_PROBE_GENERATED] += n
++    eligible_hint = tt_move != 0 and not is_root and not pv_node and not incheck and excluded == 0
++    if eligible_hint:
++        sinfo[SI_PROBE_ELIGIBLE_TT_HINTS] += 1
+ 
+     best = -INF
+     best_move = 0
+@@ -868,6 +876,8 @@
+             nn_push(bd, st, m, acc, ply, w1)
+         if not make_move(bd, st, undo, hs, m):
+             continue
++        if eligible_hint and i == 0 and m == tt_move:
++            sinfo[SI_PROBE_ELIGIBLE_TT_LEGAL] += 1
+         if is_root:
+             if sinfo[SI_AVOID_REVISIT] and is_revisit(hs, st[ST_HISTLEN], ply + 1, st[ST_HALF]):
+                 unmake_move(bd, st, undo, m)
+@@ -950,6 +960,13 @@
+                     sinfo[SI_ROOT_SCORE] = score
+                     sinfo[SI_BEST_NODES] = sinfo[SI_NODES] - root_n0
+                 if alpha >= beta:
++                    sinfo[SI_PROBE_LOOP_CUTS] += 1
++                    if i == 0 and m == tt_move:
++                        sinfo[SI_PROBE_TT_FIRST_CUTS] += 1
++                        sinfo[SI_PROBE_TT_FIRST_OTHER_MOVES] += n - 1
++                        if eligible_hint:
++                            sinfo[SI_PROBE_ELIGIBLE_TT_CUTS] += 1
++                            sinfo[SI_PROBE_ELIGIBLE_OTHER_MOVES] += n - 1
+                     bonus = min(HIST_BONUS_MULT * depth - HIST_BONUS_SUB, HIST_BONUS_MAX)
+                     if bonus < 50:
+                         bonus = 50

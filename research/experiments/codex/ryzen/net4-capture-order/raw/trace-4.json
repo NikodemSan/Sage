@@ -1,0 +1,819 @@
+{
+  "cpu": 8,
+  "hashes": {
+    "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+    "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+    "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+    "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+    "zengine.py": "712f30a40d8942af0371a2138aa5ddfb093953a22186a078f12af9cbd64047ac",
+    "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+    "zsearch.py": "840ac11bd61816eaad0457df5b464e008c15633bc2b820da3e3ab1e534d66b97"
+  },
+  "lane": 4,
+  "rows": [
+    {
+      "depth": 18,
+      "game": 283,
+      "iterations": [
+        {
+          "depth": 1,
+          "move": "c4c5",
+          "nodes": 81,
+          "score_cp": 80
+        },
+        {
+          "depth": 2,
+          "move": "c4c5",
+          "nodes": 150,
+          "score_cp": 232
+        },
+        {
+          "depth": 3,
+          "move": "c4c5",
+          "nodes": 232,
+          "score_cp": 100
+        },
+        {
+          "depth": 4,
+          "move": "c4b3",
+          "nodes": 608,
+          "score_cp": -27
+        },
+        {
+          "depth": 5,
+          "move": "e1e4",
+          "nodes": 1443,
+          "score_cp": -120
+        },
+        {
+          "depth": 6,
+          "move": "c4c5",
+          "nodes": 2162,
+          "score_cp": -34
+        },
+        {
+          "depth": 7,
+          "move": "c4c5",
+          "nodes": 2610,
+          "score_cp": -34
+        },
+        {
+          "depth": 8,
+          "move": "c4c5",
+          "nodes": 3236,
+          "score_cp": -34
+        },
+        {
+          "depth": 9,
+          "move": "c4c5",
+          "nodes": 4858,
+          "score_cp": 70
+        },
+        {
+          "depth": 10,
+          "move": "c4c5",
+          "nodes": 12645,
+          "score_cp": -52
+        },
+        {
+          "depth": 11,
+          "move": "c4c5",
+          "nodes": 34760,
+          "score_cp": -136
+        },
+        {
+          "depth": 12,
+          "move": "c4c5",
+          "nodes": 71041,
+          "score_cp": -165
+        },
+        {
+          "depth": 13,
+          "move": "c4b3",
+          "nodes": 122278,
+          "score_cp": -90
+        },
+        {
+          "depth": 14,
+          "move": "c4b3",
+          "nodes": 188727,
+          "score_cp": -165
+        },
+        {
+          "depth": 15,
+          "move": "c4b3",
+          "nodes": 230037,
+          "score_cp": -131
+        },
+        {
+          "depth": 16,
+          "move": "c4b3",
+          "nodes": 388046,
+          "score_cp": -150
+        },
+        {
+          "depth": 17,
+          "move": "c4b3",
+          "nodes": 751735,
+          "score_cp": -187
+        },
+        {
+          "depth": 18,
+          "move": "e1d1",
+          "nodes": 1172038,
+          "score_cp": -175
+        }
+      ],
+      "move": "e1d1",
+      "passes": [
+        {
+          "edges": [
+            {
+              "alpha": 80,
+              "beta": 32000,
+              "child_cut": 1,
+              "child_depth": 0,
+              "code": 139417,
+              "depth": 1,
+              "full_depth": 0,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -25,
+              "stage": 1,
+              "tt_move": 0
+            }
+          ],
+          "iteration": 1,
+          "result": 80,
+          "root_alpha": -32000,
+          "root_beta": 32000,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": 232,
+              "beta": 32000,
+              "child_cut": 1,
+              "child_depth": 1,
+              "code": 139417,
+              "depth": 2,
+              "full_depth": 1,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -25,
+              "stage": 1,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 2,
+          "result": 232,
+          "root_alpha": -31920,
+          "root_beta": 32000,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": 100,
+              "beta": 32000,
+              "child_cut": 1,
+              "child_depth": 1,
+              "code": 139417,
+              "depth": 3,
+              "full_depth": 2,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -25,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 3,
+          "result": 100,
+          "root_alpha": -31768,
+          "root_beta": 32000,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -27,
+              "beta": 32000,
+              "child_cut": 1,
+              "child_depth": 2,
+              "code": 139417,
+              "depth": 4,
+              "full_depth": 3,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -79,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 4,
+          "result": -27,
+          "root_alpha": -31900,
+          "root_beta": 32000,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -52,
+              "beta": -2,
+              "child_cut": 1,
+              "child_depth": 2,
+              "code": 139417,
+              "depth": 5,
+              "full_depth": 4,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -79,
+              "stage": 0,
+              "tt_move": 136501
+            }
+          ],
+          "iteration": 5,
+          "result": -54,
+          "root_alpha": -52,
+          "root_beta": -2,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -120,
+              "beta": -2,
+              "child_cut": 1,
+              "child_depth": 2,
+              "code": 139417,
+              "depth": 5,
+              "full_depth": 4,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -173,
+              "stage": 0,
+              "tt_move": 136501
+            }
+          ],
+          "iteration": 5,
+          "result": -120,
+          "root_alpha": -127,
+          "root_beta": -2,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 6,
+          "result": -51,
+          "root_alpha": -145,
+          "root_beta": -95,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -34,
+              "beta": -20,
+              "child_cut": 1,
+              "child_depth": 3,
+              "code": 139417,
+              "depth": 6,
+              "full_depth": 5,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -174,
+              "stage": 0,
+              "tt_move": 136501
+            }
+          ],
+          "iteration": 6,
+          "result": -34,
+          "root_alpha": -145,
+          "root_beta": -20,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -34,
+              "beta": -9,
+              "child_cut": 1,
+              "child_depth": 4,
+              "code": 139417,
+              "depth": 7,
+              "full_depth": 6,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -170,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 7,
+          "result": -34,
+          "root_alpha": -59,
+          "root_beta": -9,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -34,
+              "beta": -9,
+              "child_cut": 1,
+              "child_depth": 5,
+              "code": 139417,
+              "depth": 8,
+              "full_depth": 7,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -173,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 8,
+          "result": -34,
+          "root_alpha": -59,
+          "root_beta": -9,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 9,
+          "result": -7,
+          "root_alpha": -59,
+          "root_beta": -9,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 9,
+          "result": 69,
+          "root_alpha": -59,
+          "root_beta": 66,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": 70,
+              "beta": 291,
+              "child_cut": 1,
+              "child_depth": 6,
+              "code": 139417,
+              "depth": 9,
+              "full_depth": 8,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -163,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 9,
+          "result": 70,
+          "root_alpha": -59,
+          "root_beta": 291,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": 45,
+              "beta": 95,
+              "child_cut": 1,
+              "child_depth": 7,
+              "code": 139417,
+              "depth": 10,
+              "full_depth": 9,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": 7,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 10,
+          "result": 41,
+          "root_alpha": 45,
+          "root_beta": 95,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -30,
+              "beta": 95,
+              "child_cut": 1,
+              "child_depth": 7,
+              "code": 139417,
+              "depth": 10,
+              "full_depth": 9,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -82,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 10,
+          "result": -30,
+          "root_alpha": -30,
+          "root_beta": 95,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -52,
+              "beta": 95,
+              "child_cut": 1,
+              "child_depth": 7,
+              "code": 139417,
+              "depth": 10,
+              "full_depth": 9,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -82,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 10,
+          "result": -52,
+          "root_alpha": -255,
+          "root_beta": 95,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -77,
+              "beta": -27,
+              "child_cut": 1,
+              "child_depth": 8,
+              "code": 139417,
+              "depth": 11,
+              "full_depth": 10,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -82,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 11,
+          "result": -77,
+          "root_alpha": -77,
+          "root_beta": -27,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -136,
+              "beta": -27,
+              "child_cut": 1,
+              "child_depth": 8,
+              "code": 139417,
+              "depth": 11,
+              "full_depth": 10,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -171,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 11,
+          "result": -136,
+          "root_alpha": -152,
+          "root_beta": -27,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 12,
+          "result": -108,
+          "root_alpha": -161,
+          "root_beta": -111,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -161,
+              "beta": -36,
+              "child_cut": 1,
+              "child_depth": 9,
+              "code": 139417,
+              "depth": 12,
+              "full_depth": 11,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -167,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 12,
+          "result": -161,
+          "root_alpha": -161,
+          "root_beta": -36,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -165,
+              "beta": -36,
+              "child_cut": 1,
+              "child_depth": 9,
+              "code": 139417,
+              "depth": 12,
+              "full_depth": 11,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -167,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 12,
+          "result": -165,
+          "root_alpha": -386,
+          "root_beta": -36,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 13,
+          "result": -140,
+          "root_alpha": -190,
+          "root_beta": -140,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -90,
+              "beta": -65,
+              "child_cut": 1,
+              "child_depth": 10,
+              "code": 139417,
+              "depth": 13,
+              "full_depth": 12,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -113,
+              "stage": 0,
+              "tt_move": 8117
+            }
+          ],
+          "iteration": 13,
+          "result": -90,
+          "root_alpha": -190,
+          "root_beta": -65,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -115,
+              "beta": -65,
+              "child_cut": 1,
+              "child_depth": 10,
+              "code": 139417,
+              "depth": 14,
+              "full_depth": 13,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -127,
+              "stage": 0,
+              "tt_move": 136501
+            }
+          ],
+          "iteration": 14,
+          "result": -115,
+          "root_alpha": -115,
+          "root_beta": -65,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -165,
+              "beta": -65,
+              "child_cut": 1,
+              "child_depth": 10,
+              "code": 139417,
+              "depth": 14,
+              "full_depth": 13,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -167,
+              "stage": 0,
+              "tt_move": 136501
+            }
+          ],
+          "iteration": 14,
+          "result": -165,
+          "root_alpha": -190,
+          "root_beta": -65,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 15,
+          "result": -140,
+          "root_alpha": -190,
+          "root_beta": -140,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -131,
+              "beta": -65,
+              "child_cut": 1,
+              "child_depth": 11,
+              "code": 139417,
+              "depth": 15,
+              "full_depth": 14,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -133,
+              "stage": 0,
+              "tt_move": 136501
+            }
+          ],
+          "iteration": 15,
+          "result": -131,
+          "root_alpha": -190,
+          "root_beta": -65,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -156,
+              "beta": -106,
+              "child_cut": 1,
+              "child_depth": 12,
+              "code": 139417,
+              "depth": 16,
+              "full_depth": 15,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -156,
+              "stage": 0,
+              "tt_move": 136501
+            }
+          ],
+          "iteration": 16,
+          "result": -156,
+          "root_alpha": -156,
+          "root_beta": -106,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -150,
+              "beta": -106,
+              "child_cut": 1,
+              "child_depth": 12,
+              "code": 139417,
+              "depth": 16,
+              "full_depth": 15,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -156,
+              "stage": 0,
+              "tt_move": 136501
+            }
+          ],
+          "iteration": 16,
+          "result": -150,
+          "root_alpha": -231,
+          "root_beta": -106,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -175,
+              "beta": -125,
+              "child_cut": 1,
+              "child_depth": 13,
+              "code": 139417,
+              "depth": 17,
+              "full_depth": 16,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -175,
+              "stage": 0,
+              "tt_move": 136501
+            }
+          ],
+          "iteration": 17,
+          "result": -175,
+          "root_alpha": -175,
+          "root_beta": -125,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -187,
+              "beta": -125,
+              "child_cut": 1,
+              "child_depth": 13,
+              "code": 139417,
+              "depth": 17,
+              "full_depth": 16,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -187,
+              "stage": 0,
+              "tt_move": 136501
+            }
+          ],
+          "iteration": 17,
+          "result": -187,
+          "root_alpha": -250,
+          "root_beta": -125,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 18,
+          "result": -162,
+          "root_alpha": -212,
+          "root_beta": -162,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -175,
+              "beta": -87,
+              "child_cut": 1,
+              "child_depth": 15,
+              "code": 139417,
+              "depth": 18,
+              "full_depth": 17,
+              "move": "e1e5",
+              "move_score": -49967000,
+              "rank": 45,
+              "score": -178,
+              "stage": 0,
+              "tt_move": 3097
+            }
+          ],
+          "iteration": 18,
+          "result": -175,
+          "root_alpha": -212,
+          "root_beta": -87,
+          "stop": 0
+        }
+      ],
+      "score": -175,
+      "total_nodes": 1172038
+    }
+  ],
+  "versions": {
+    "numba": "0.64.0",
+    "numpy": "2.4.3",
+    "python": "3.14.2"
+  }
+}
