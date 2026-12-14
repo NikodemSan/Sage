@@ -1,0 +1,66 @@
+        trace = 0
+        if obs and is_quiet and m != tt_move:
+            for ai in range(4):
+                pos = obs+10+20*ai
+                if sinfo[pos] == m:
+                    trace = pos
+                    break
+        intervene = event and sinfo[18]==m
+        why = 0
+        if is_quiet and not is_root and legal > 0 and best > -MATE_BOUND:
+            lmr_d = max(0, depth-1-LMR[min(depth,63),min(legal+1,63)])
+            if depth <= 8 and legal >= lmp_limit:
+                why = 1
+            elif not incheck and lmr_d <= 8 and static_eval + FUT_BASE + FUT_MULT*lmr_d <= alpha:
+                why = 2
+            elif lmr_d <= 4 and hscore < -HIST_PRUNE*depth:
+                why = 3
+            elif lmr_d <= 8 and not see_ge(bd,m,-SEE_QUIET*lmr_d*lmr_d,sbuf):
+                why = 4
+        if intervene:
+            sinfo[19] += 1
+            sinfo[20] = why
+            sinfo[21] = sinfo[SI_NODES]
+        if trace:
+            sinfo[trace+2] += 1
+            sinfo[trace+3] = why
+            sinfo[trace+4] = legal
+            sinfo[trace+5] = sinfo[SI_NODES]
+            sinfo[trace+6] = hscore
+            sinfo[trace+7] = move_score
+            sinfo[trace+8] = i
+            for level in range(3):
+                if level and sinfo[trace+1]==0 and sinfo[trace+15]<0 and ((key ^ m ^ entry) & 31) != 0:
+                    break
+                bb=bd.copy()
+                bs=st.copy()
+                bu=undo.copy()
+                bh=hs.copy()
+                ba=acc.copy()
+                if mode >= 1:
+                    nn_push(bb,bs,m,ba,ply,w1)
+                if not make_move(bb,bs,bu,bh,m):
+                    raise ValueError("illegal archived move")
+                ss2=ss.copy()
+                ss2[row,SS_PT] = pt
+                ss2[row+1,SS_DEXT] = ss[row,SS_DEXT]
+                info2=sinfo[:12].copy()
+                info2[SI_NODES]=0
+                tt[JBASE]=1
+                val = -negamax(bb,bs,bu,bh,mvbuf,scbuf,depth-1+2*level,-beta,-alpha,info2,tinfo,
+                     tt,killers.copy(),history.copy(),cont.copy(),caphist.copy(),counter.copy(),ss2,sbuf.copy(),corr.copy(),
+                     mode,tbl_mg,tbl_eg,ba,w1,w2,b2,yes,not cut_node)
+                while tt[JBASE]>1:
+                    tt[JBASE]-=3
+                    jj=JBASE+tt[JBASE]
+                    ix=tt[jj]
+                    tt[ix]=tt[jj+1]
+                    tt[ix+1]=tt[jj+2]
+                tt[JBASE]=0
+                if info2[SI_STOP]:
+                    raise ValueError("probe timeout")
+                sinfo[trace+9] += 1
+                sinfo[trace+15+level] = val-beta
+                if level==0:
+                    sinfo[trace+18]=info2[SI_NODES]
+                sinfo[trace+19]+=info2[SI_NODES]

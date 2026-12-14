@@ -1,0 +1,82 @@
+        if audit and quiet0 < 0 and is_quiet and m != tt_move:
+            quiet0 = sinfo[SI_NODES]
+            if not pv_node and not incheck and 1 <= depth <= 5:
+                sinfo[14] += 1
+                if ((key ^ (key >> 27) ^ (entry * 17041) ^ sinfo[15]) & 127) == 0:
+                    si = 32 + 100*sinfo[13]
+                    if si+99 >= REC:
+                        raise ValueError("samples overflow")
+                    sinfo[13] += 1
+                    sinfo[si] = entry
+                    sinfo[si+1] = depth
+                    sinfo[si+2] = beta-static_eval
+                    sinfo[si+3] = legal
+                    sinfo[si+4] = improving
+                    sinfo[si+5] = cut_node
+                    sinfo[si+6] = ply
+                    sinfo[si+7] = key
+                    sinfo[si+8] = beta
+                    am = mv.copy()
+                    asc = sc.copy()
+                    asc[i] = move_score
+                    for ai in range(i,n):
+                        mm = pick_next(bd,am,asc,n,ai,sbuf)
+                        if mm == tt_move or mm & (F_CAPTURE | M_PROMO):
+                            continue
+                        af = mm & M_FROM
+                        at = (mm & M_TO) >> 7
+                        ap = bd[af]
+                        apt = ap*120+at
+                        bb = bd.copy()
+                        bs = st.copy()
+                        bu = undo.copy()
+                        bh = hs.copy()
+                        ba = acc.copy()
+                        if mode >= 1:
+                            nn_push(bb,bs,mm,ba,ply,w1)
+                        if not make_move(bb,bs,bu,bh,mm):
+                            continue
+                        mi = si+10+22*sinfo[si+9]
+                        sinfo[si+9] += 1
+                        sinfo[mi] = mm
+                        sinfo[mi+1] = history[side,af*120+at]
+                        for back in range(1,5):
+                            pre = ss[row-back,SS_PT] if ply >= back else -1
+                            if pre >= 0:
+                                sinfo[mi+1+back] = cont[pre,apt]
+                        sinfo[mi+6] = killers[ply,0] == mm
+                        sinfo[mi+7] = killers[ply,1] == mm
+                        sinfo[mi+8] = counter_move == mm
+                        sinfo[mi+9] = PIECE_TYPE[ap]
+                        sinfo[mi+10] = attacked(bd,af,side ^ 1)
+                        sinfo[mi+11] = attacked(bd,at,side ^ 1)
+                        sinfo[mi+12] = attacked(bb,bs[ST_KSQ_W] if bs[ST_SIDE] == WHITE else bs[ST_KSQ_B],side)
+                        sinfo[mi+13] = see_ge(bd,mm,0,sbuf)
+                        sinfo[mi+14] = (at//10-af//10)*(1 if side == WHITE else -1)
+                        sinfo[mi+15] = asc[ai]
+                        sinfo[mi+16] = (abs(2*(at%10)-9)+abs(2*(at//10)-11))
+                        sinfo[mi+17] = prev2_pt >= 0 and prev2_pt % 120 == af
+                        sinfo[mi+18] = attacked(bd,at,side)
+                        sinfo[mi+19] = ai-i
+                        ss2 = ss.copy()
+                        ss2[row,SS_PT] = apt
+                        ss2[row+1,SS_DEXT] = ss[row,SS_DEXT]
+                        info2 = sinfo[:12].copy()
+                        info2[SI_NODES] = 0
+                        tt[JBASE] = 1
+                        ascore = -negamax(bb,bs,bu,bh,mvbuf,scbuf,depth-1,-beta,-alpha,info2,tinfo,
+                            tt,killers.copy(),history.copy(),cont.copy(),caphist.copy(),counter.copy(),ss2,sbuf,corr.copy(),
+                            mode,tbl_mg,tbl_eg,ba,w1,w2,b2,yes,not cut_node)
+                        while tt[JBASE] > 1:
+                            tt[JBASE] -= 3
+                            jj = JBASE + tt[JBASE]
+                            idx2 = tt[jj]
+                            tt[idx2] = tt[jj+1]
+                            tt[idx2+1] = tt[jj+2]
+                        tt[JBASE] = 0
+                        if info2[SI_STOP]:
+                            raise ValueError("probe timeout")
+                        sinfo[mi+20] = ascore-beta
+                        sinfo[mi+21] = info2[SI_NODES]
+                        if sinfo[si+9] == 4:
+                            break

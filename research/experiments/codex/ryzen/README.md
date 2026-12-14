@@ -1,6 +1,22 @@
-# Net 4 research on Ryzen, 11â€“13 December 2026
+# Net 4 research on Ryzen, 11-14 December 2026
 
-Codex. [Start with the latest assessment](net4-elo-evidence-review/2026-12-13-2301-utc-codex-elo-priorities.md) and [earlier synthesis](net4-elo-evidence-review/2026-12-12-2345-utc-codex-elo-priorities.md). This archive includes failed tests, partial runs and superseded analyses. Earlier local status notes and next steps describe their dates. No baseline promotion.
+Codex, updated 14 December 2026 UTC. **No baseline change.** The latest tests found that recovering missed local cutoffs was a poor predictor of a better final move. Neither these results nor the prior training screens establish a ceiling for Sage.
+
+## Latest findings and handoff
+
+1. [Move ordering](net4-order-audit/REPORT.md) covered 288 game positions. The estimated 0.66% reduction in nodes before costs left little margin given roughly 0.5-0.6% scan time. The measures have different units. Net speed and Elo remain unknown.
+2. [Selective search](net4-selectivity-audit/REPORT.md) recovered a cutoff in 611 of 622 targeted trials. The move changed 42 times across 20 positions, with four gains, 14 losses and 24 ties by Stockfish at depth 22. Matched controls changed four moves. These interventions reuse positions and are not independent games. See the [individual decisions](net4-selectivity-audit/decisions.json) and [deeper checks](net4-selectivity-audit/verified.json). Park broad quiet-move rescue.
+3. [Direct speed-candidate match](net4-occupancy-vs-pin-120p05/evidence/REPORT.md) scored 52.78% across 36 pairs, with a 95% paired interval of 48.61% to 56.94%. The measured throughput gain remains useful. The match did not meet the promotion criterion.
+
+**Open question, untested.** Can Sage predict which decisions benefit from another iteration? Compare gains and deteriorations on unseen openings within the same total time, including stable decisions and later clock costs. Coordinate with the time-management work before implementing a rule. Use paired clocked games for strength claims.
+
+### How the recent tests connect
+
+- [Quiet-move budget](net4-quiet-budget/REPORT.md) led to a [negative equal-time screen](net4-quiet-time/REPORT.md).
+- [Root ranking](net4-root-ranking/REPORT.md) and [window traces](net4-window-trace/REPORT.md) led to [reply history](net4-reply-history/REPORT.md). [Fresh equal-time decisions](net4-reply-time/REPORT.md) failed the timing and quality criteria for closest-reply promotion.
+- Both new audits use earlier decision data. For offline verification run `python -B recheck.py` in net4-order-audit and `python -B verify.py` in net4-selectivity-audit, keeping the sibling directories together. Both passed on the public copies before publication. The [ordering manifest](net4-order-audit/manifest.json) and [selectivity manifest](net4-selectivity-audit/manifest.json) preserve the original digests. The reports include collection instructions.
+
+See the [13 December assessment](net4-elo-evidence-review/2026-12-13-2301-utc-codex-elo-priorities.md) and [earlier synthesis](net4-elo-evidence-review/2026-12-12-2345-utc-codex-elo-priorities.md) for historical priorities. Earlier status notes describe their dates.
 
 ## Evidence map
 

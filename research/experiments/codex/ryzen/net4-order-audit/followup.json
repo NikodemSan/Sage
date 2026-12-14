@@ -1,0 +1,3060 @@
+{
+ "test": {
+  "all": {
+   "n": 21010,
+   "unsafeFirst": 3860,
+   "baselineQuietSearched": 16158,
+   "firstCut": 4160,
+   "cutUnsafe": 67,
+   "any": 6070,
+   "workToCutoffIfFirstUnsafe": 2202,
+   "picker": {
+    "hit": 0.1980009519276535,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 146617,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.20923369823893384,
+    "changed": 3610,
+    "improved": 279,
+    "lost": 43,
+    "gain": 0.011232746311280342,
+    "nodes": 145098,
+    "saved": 1519,
+    "saving": 0.010360326565132305
+   },
+   "check": {
+    "hit": 0.1920514040932889,
+    "changed": 2777,
+    "improved": 236,
+    "lost": 361,
+    "gain": -0.005949547834364588,
+    "nodes": 147493,
+    "saved": -876,
+    "saving": -0.0059747505405238766
+   },
+   "cheap": {
+    "hit": 0.203998096144693,
+    "changed": 2906,
+    "improved": 290,
+    "lost": 164,
+    "gain": 0.005997144217039505,
+    "nodes": 145711,
+    "saved": 906,
+    "saving": 0.006179365285062466
+   },
+   "cheapSee": {
+    "hit": 0.2142313184198001,
+    "changed": 5510,
+    "improved": 503,
+    "lost": 162,
+    "gain": 0.016230366492146597,
+    "nodes": 144295,
+    "saved": 2322,
+    "saving": 0.015837181227279284
+   },
+   "cheapCheck": {
+    "hit": 0.20495002379819133,
+    "changed": 4509,
+    "improved": 439,
+    "lost": 293,
+    "gain": 0.006949071870537839,
+    "nodes": 145775,
+    "saved": 842,
+    "saving": 0.005742853830047023
+   },
+   "tactics": {
+    "hit": 0.2227986673012851,
+    "changed": 7820,
+    "improved": 769,
+    "lost": 248,
+    "gain": 0.024797715373631603,
+    "nodes": 144041,
+    "saved": 2576,
+    "saving": 0.017569586064371756
+   },
+   "noSee": {
+    "hit": 0.20271299381247027,
+    "changed": 7151,
+    "improved": 547,
+    "lost": 448,
+    "gain": 0.004712041884816754,
+    "nodes": 146259,
+    "saved": 358,
+    "saving": 0.002441735951492663
+   },
+   "noCheck": {
+    "hit": 0.21713469776297,
+    "changed": 7338,
+    "improved": 630,
+    "lost": 228,
+    "gain": 0.019133745835316514,
+    "nodes": 144214,
+    "saved": 2403,
+    "saving": 0.016389641037533154
+   },
+   "ideal": {
+    "hit": 0.28891004283674443,
+    "changed": 2565,
+    "improved": 1910,
+    "lost": 0,
+    "gain": 0.09090909090909091,
+    "nodes": 134313,
+    "saved": 12304,
+    "saving": 0.08391932722671991
+   }
+  },
+  "first": {
+   "n": 11544,
+   "unsafeFirst": 1837,
+   "baselineQuietSearched": 11544,
+   "firstCut": 3154,
+   "cutUnsafe": 41,
+   "any": 4506,
+   "workToCutoffIfFirstUnsafe": 1471,
+   "picker": {
+    "hit": 0.2732155232155232,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 74498,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.29088704088704087,
+    "changed": 1750,
+    "improved": 225,
+    "lost": 21,
+    "gain": 0.017671517671517672,
+    "nodes": 73331,
+    "saved": 1167,
+    "saving": 0.01566485006308893
+   },
+   "check": {
+    "hit": 0.2627338877338877,
+    "changed": 1535,
+    "improved": 145,
+    "lost": 266,
+    "gain": -0.010481635481635481,
+    "nodes": 75257,
+    "saved": -759,
+    "saving": -0.010188192971623433
+   },
+   "cheap": {
+    "hit": 0.27997227997227997,
+    "changed": 1613,
+    "improved": 213,
+    "lost": 135,
+    "gain": 0.006756756756756757,
+    "nodes": 74008,
+    "saved": 490,
+    "saving": 0.0065773577814169926
+   },
+   "cheapSee": {
+    "hit": 0.2947851697851698,
+    "changed": 2847,
+    "improved": 374,
+    "lost": 125,
+    "gain": 0.02156964656964657,
+    "nodes": 72916,
+    "saved": 1582,
+    "saving": 0.02123546940857468
+   },
+   "cheapCheck": {
+    "hit": 0.27997227997227997,
+    "changed": 2427,
+    "improved": 303,
+    "lost": 225,
+    "gain": 0.006756756756756757,
+    "nodes": 74188,
+    "saved": 310,
+    "saving": 0.004161185535182188
+   },
+   "tactics": {
+    "hit": 0.30457380457380456,
+    "changed": 4007,
+    "improved": 531,
+    "lost": 169,
+    "gain": 0.03135828135828136,
+    "nodes": 72736,
+    "saved": 1762,
+    "saving": 0.023651641654809485
+   },
+   "noSee": {
+    "hit": 0.27607415107415106,
+    "changed": 3679,
+    "improved": 362,
+    "lost": 329,
+    "gain": 0.002858627858627859,
+    "nodes": 74341,
+    "saved": 157,
+    "saving": 0.0021074391258826264
+   },
+   "noCheck": {
+    "hit": 0.2993762993762994,
+    "changed": 3723,
+    "improved": 454,
+    "lost": 152,
+    "gain": 0.02616077616077616,
+    "nodes": 72747,
+    "saved": 1751,
+    "saving": 0.02350398668420628
+   },
+   "ideal": {
+    "hit": 0.3903326403326403,
+    "changed": 1866,
+    "improved": 1352,
+    "lost": 0,
+    "gain": 0.11711711711711711,
+    "nodes": 66626,
+    "saved": 7872,
+    "saving": 0.10566726623533518
+   }
+  },
+  "later": {
+   "n": 9466,
+   "unsafeFirst": 2023,
+   "baselineQuietSearched": 4614,
+   "firstCut": 1006,
+   "cutUnsafe": 26,
+   "any": 1564,
+   "workToCutoffIfFirstUnsafe": 731,
+   "picker": {
+    "hit": 0.106275089795056,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 72119,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.10965560954996831,
+    "changed": 1860,
+    "improved": 54,
+    "lost": 22,
+    "gain": 0.003380519754912318,
+    "nodes": 71767,
+    "saved": 352,
+    "saving": 0.0048808219747916715
+   },
+   "check": {
+    "hit": 0.10585252482569195,
+    "changed": 1242,
+    "improved": 91,
+    "lost": 95,
+    "gain": -0.0004225649693640397,
+    "nodes": 72236,
+    "saved": -117,
+    "saving": -0.0016223186677575274
+   },
+   "cheap": {
+    "hit": 0.11134586942742447,
+    "changed": 1293,
+    "improved": 77,
+    "lost": 29,
+    "gain": 0.005070779632368476,
+    "nodes": 71703,
+    "saved": 416,
+    "saving": 0.0057682441520264804
+   },
+   "cheapSee": {
+    "hit": 0.1159940840904289,
+    "changed": 2663,
+    "improved": 129,
+    "lost": 37,
+    "gain": 0.009718994295372914,
+    "nodes": 71379,
+    "saved": 740,
+    "saving": 0.010260818924277881
+   },
+   "cheapCheck": {
+    "hit": 0.11345869427424467,
+    "changed": 2082,
+    "improved": 136,
+    "lost": 68,
+    "gain": 0.007183604479188675,
+    "nodes": 71587,
+    "saved": 532,
+    "saving": 0.007376696848264697
+   },
+   "tactics": {
+    "hit": 0.12307204732727657,
+    "changed": 3813,
+    "improved": 238,
+    "lost": 79,
+    "gain": 0.016796957532220578,
+    "nodes": 71305,
+    "saved": 814,
+    "saving": 0.011286900816705692
+   },
+   "noSee": {
+    "hit": 0.11324741178956264,
+    "changed": 3472,
+    "improved": 185,
+    "lost": 119,
+    "gain": 0.006972321994506655,
+    "nodes": 71918,
+    "saved": 201,
+    "saving": 0.002787060275378228
+   },
+   "noCheck": {
+    "hit": 0.11683921402915698,
+    "changed": 3615,
+    "improved": 176,
+    "lost": 76,
+    "gain": 0.010564124234100993,
+    "nodes": 71467,
+    "saved": 652,
+    "saving": 0.009040613430580047
+   },
+   "ideal": {
+    "hit": 0.16522290302133952,
+    "changed": 699,
+    "improved": 558,
+    "lost": 0,
+    "gain": 0.05894781322628354,
+    "nodes": 67687,
+    "saved": 4432,
+    "saving": 0.06145398577351324
+   }
+  },
+  "first12": {
+   "n": 8841,
+   "unsafeFirst": 1387,
+   "baselineQuietSearched": 8841,
+   "firstCut": 2418,
+   "cutUnsafe": 26,
+   "any": 3467,
+   "workToCutoffIfFirstUnsafe": 636,
+   "picker": {
+    "hit": 0.2734984730234136,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 39449,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.2903517701617464,
+    "changed": 1328,
+    "improved": 162,
+    "lost": 13,
+    "gain": 0.01685329713833277,
+    "nodes": 38725,
+    "saved": 724,
+    "saving": 0.018352809957159932
+   },
+   "check": {
+    "hit": 0.2639972853749576,
+    "changed": 1178,
+    "improved": 121,
+    "lost": 205,
+    "gain": -0.009501187648456057,
+    "nodes": 40113,
+    "saved": -664,
+    "saving": -0.01683185885573768
+   },
+   "cheap": {
+    "hit": 0.27994570749915165,
+    "changed": 1192,
+    "improved": 156,
+    "lost": 99,
+    "gain": 0.006447234475738039,
+    "nodes": 39240,
+    "saved": 209,
+    "saving": 0.005297979669953601
+   },
+   "cheapSee": {
+    "hit": 0.2943105983486031,
+    "changed": 2115,
+    "improved": 270,
+    "lost": 86,
+    "gain": 0.02081212532518946,
+    "nodes": 38535,
+    "saved": 914,
+    "saving": 0.023169155111663176
+   },
+   "cheapCheck": {
+    "hit": 0.28028503562945367,
+    "changed": 1838,
+    "improved": 234,
+    "lost": 174,
+    "gain": 0.0067865626060400405,
+    "nodes": 39532,
+    "saved": -83,
+    "saving": -0.0021039823569672933
+   },
+   "tactics": {
+    "hit": 0.30539531727180186,
+    "changed": 3030,
+    "improved": 407,
+    "lost": 125,
+    "gain": 0.03189684424838819,
+    "nodes": 38491,
+    "saved": 958,
+    "saving": 0.024284519252706027
+   },
+   "noSee": {
+    "hit": 0.27643931681936434,
+    "changed": 2812,
+    "improved": 281,
+    "lost": 255,
+    "gain": 0.002940843795950684,
+    "nodes": 39662,
+    "saved": -213,
+    "saving": -0.005399376410048395
+   },
+   "noCheck": {
+    "hit": 0.3000791765637371,
+    "changed": 2799,
+    "improved": 342,
+    "lost": 107,
+    "gain": 0.02658070354032349,
+    "nodes": 38405,
+    "saved": 1044,
+    "saving": 0.02646454916474439
+   },
+   "ideal": {
+    "hit": 0.392150209252347,
+    "changed": 1351,
+    "improved": 1049,
+    "lost": 0,
+    "gain": 0.11865173622893338,
+    "nodes": 35804,
+    "saved": 3645,
+    "saving": 0.09239777941139193
+   }
+  },
+  "first35": {
+   "n": 2703,
+   "unsafeFirst": 450,
+   "baselineQuietSearched": 2703,
+   "firstCut": 736,
+   "cutUnsafe": 15,
+   "any": 1039,
+   "workToCutoffIfFirstUnsafe": 835,
+   "picker": {
+    "hit": 0.2722900480947096,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 35049,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.2926378098409175,
+    "changed": 422,
+    "improved": 63,
+    "lost": 8,
+    "gain": 0.020347761746207917,
+    "nodes": 34606,
+    "saved": 443,
+    "saving": 0.01263944763046021
+   },
+   "check": {
+    "hit": 0.2586015538290788,
+    "changed": 357,
+    "improved": 24,
+    "lost": 61,
+    "gain": -0.01368849426563078,
+    "nodes": 35144,
+    "saved": -95,
+    "saving": -0.002710491026848061
+   },
+   "cheap": {
+    "hit": 0.2800591934887162,
+    "changed": 421,
+    "improved": 57,
+    "lost": 36,
+    "gain": 0.00776914539400666,
+    "nodes": 34768,
+    "saved": 281,
+    "saving": 0.008017347142571851
+   },
+   "cheapSee": {
+    "hit": 0.29633740288568255,
+    "changed": 732,
+    "improved": 104,
+    "lost": 39,
+    "gain": 0.024047354790972992,
+    "nodes": 34381,
+    "saved": 668,
+    "saving": 0.019059031641416313
+   },
+   "cheapCheck": {
+    "hit": 0.27894931557528674,
+    "changed": 589,
+    "improved": 69,
+    "lost": 51,
+    "gain": 0.006659267480577136,
+    "nodes": 34656,
+    "saved": 393,
+    "saving": 0.011212873405803347
+   },
+   "tactics": {
+    "hit": 0.3018867924528302,
+    "changed": 977,
+    "improved": 124,
+    "lost": 44,
+    "gain": 0.029596744358120607,
+    "nodes": 34245,
+    "saved": 804,
+    "saving": 0.02293931353248313
+   },
+   "noSee": {
+    "hit": 0.2748797632260451,
+    "changed": 867,
+    "improved": 81,
+    "lost": 74,
+    "gain": 0.002589715131335553,
+    "nodes": 34679,
+    "saved": 370,
+    "saving": 0.010556649262461137
+   },
+   "noCheck": {
+    "hit": 0.2970773214946356,
+    "changed": 924,
+    "improved": 112,
+    "lost": 45,
+    "gain": 0.024787273399926008,
+    "nodes": 34342,
+    "saved": 707,
+    "saving": 0.020171759536648737
+   },
+   "ideal": {
+    "hit": 0.3843877173510914,
+    "changed": 515,
+    "improved": 303,
+    "lost": 0,
+    "gain": 0.1120976692563818,
+    "nodes": 30822,
+    "saved": 4227,
+    "saving": 0.1206025849524951
+   }
+  },
+  "firstUnsafe": {
+   "n": 1837,
+   "unsafeFirst": 1837,
+   "baselineQuietSearched": 1837,
+   "firstCut": 41,
+   "cutUnsafe": 41,
+   "any": 363,
+   "workToCutoffIfFirstUnsafe": 1471,
+   "picker": {
+    "hit": 0.02231899836690256,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 13237,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.13336962438758845,
+    "changed": 1750,
+    "improved": 225,
+    "lost": 21,
+    "gain": 0.1110506260206859,
+    "nodes": 12262,
+    "saved": 975,
+    "saving": 0.07365717307547026
+   },
+   "check": {
+    "hit": 0.033750680457267285,
+    "changed": 253,
+    "improved": 23,
+    "lost": 2,
+    "gain": 0.011431682090364725,
+    "nodes": 13190,
+    "saved": 47,
+    "saving": 0.003550653471330323
+   },
+   "cheap": {
+    "hit": 0.05389221556886228,
+    "changed": 346,
+    "improved": 59,
+    "lost": 1,
+    "gain": 0.031573217201959713,
+    "nodes": 13048,
+    "saved": 189,
+    "saving": 0.014278159703860371
+   },
+   "cheapSee": {
+    "hit": 0.13228089275993468,
+    "changed": 1755,
+    "improved": 222,
+    "lost": 20,
+    "gain": 0.10996189439303211,
+    "nodes": 12204,
+    "saved": 1033,
+    "saving": 0.07803883055072902
+   },
+   "cheapCheck": {
+    "hit": 0.0587915078933043,
+    "changed": 473,
+    "improved": 69,
+    "lost": 2,
+    "gain": 0.03647250952640174,
+    "nodes": 12958,
+    "saved": 279,
+    "saving": 0.021077283372365363
+   },
+   "tactics": {
+    "hit": 0.14044637996733805,
+    "changed": 1778,
+    "improved": 237,
+    "lost": 20,
+    "gain": 0.1181273816004355,
+    "nodes": 12194,
+    "saved": 1043,
+    "saving": 0.07879428873611849
+   },
+   "noSee": {
+    "hit": 0.059880239520958084,
+    "changed": 596,
+    "improved": 71,
+    "lost": 2,
+    "gain": 0.03756124115405553,
+    "nodes": 13000,
+    "saved": 237,
+    "saving": 0.017904358993729663
+   },
+   "noCheck": {
+    "hit": 0.1360914534567229,
+    "changed": 1770,
+    "improved": 230,
+    "lost": 21,
+    "gain": 0.11377245508982035,
+    "nodes": 12214,
+    "saved": 1023,
+    "saving": 0.07728337236533955
+   },
+   "ideal": {
+    "hit": 0.19760479041916168,
+    "changed": 341,
+    "improved": 322,
+    "lost": 0,
+    "gain": 0.1752857920522591,
+    "nodes": 11689,
+    "saved": 1548,
+    "saving": 0.11694492709828508
+   }
+  },
+  "firstSafe": {
+   "n": 9707,
+   "unsafeFirst": 0,
+   "baselineQuietSearched": 9707,
+   "firstCut": 3113,
+   "cutUnsafe": 0,
+   "any": 4143,
+   "workToCutoffIfFirstUnsafe": 0,
+   "picker": {
+    "hit": 0.3206964046564335,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 61261,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.3206964046564335,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 61069,
+    "saved": 192,
+    "saving": 0.0031341310132058098
+   },
+   "check": {
+    "hit": 0.30606778613371793,
+    "changed": 1282,
+    "improved": 122,
+    "lost": 264,
+    "gain": -0.014628618522715566,
+    "nodes": 62067,
+    "saved": -806,
+    "saving": -0.013156820815853454
+   },
+   "cheap": {
+    "hit": 0.3227567734624498,
+    "changed": 1267,
+    "improved": 154,
+    "lost": 134,
+    "gain": 0.002060368806016277,
+    "nodes": 60960,
+    "saved": 301,
+    "saving": 0.004913403307161168
+   },
+   "cheapSee": {
+    "hit": 0.32553827135057173,
+    "changed": 1092,
+    "improved": 152,
+    "lost": 105,
+    "gain": 0.004841866694138251,
+    "nodes": 60712,
+    "saved": 549,
+    "saving": 0.008961655865885265
+   },
+   "cheapCheck": {
+    "hit": 0.32182960749974243,
+    "changed": 1954,
+    "improved": 234,
+    "lost": 223,
+    "gain": 0.0011332028433089522,
+    "nodes": 61230,
+    "saved": 31,
+    "saving": 0.000506031569840526
+   },
+   "tactics": {
+    "hit": 0.3356340785000515,
+    "changed": 2229,
+    "improved": 294,
+    "lost": 149,
+    "gain": 0.014937673843618007,
+    "nodes": 60542,
+    "saved": 719,
+    "saving": 0.01173666770049464
+   },
+   "noSee": {
+    "hit": 0.3169877408056042,
+    "changed": 3083,
+    "improved": 291,
+    "lost": 327,
+    "gain": -0.0037086638508292986,
+    "nodes": 61341,
+    "saved": -80,
+    "saving": -0.0013058879221690134
+   },
+   "noCheck": {
+    "hit": 0.3302771196044092,
+    "changed": 1953,
+    "improved": 224,
+    "lost": 131,
+    "gain": 0.009580714947975688,
+    "nodes": 60533,
+    "saved": 728,
+    "saving": 0.011883580091738621
+   },
+   "ideal": {
+    "hit": 0.4268053981662718,
+    "changed": 1525,
+    "improved": 1030,
+    "lost": 0,
+    "gain": 0.10610899350983827,
+    "nodes": 54937,
+    "saved": 6324,
+    "saving": 0.10323044024746575
+   }
+  }
+ },
+ "train": {
+  "all": {
+   "n": 30453,
+   "unsafeFirst": 5124,
+   "baselineQuietSearched": 24640,
+   "firstCut": 6354,
+   "cutUnsafe": 123,
+   "any": 9479,
+   "workToCutoffIfFirstUnsafe": 2956,
+   "picker": {
+    "hit": 0.20864939414835976,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 213465,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.22073358946573407,
+    "changed": 4825,
+    "improved": 440,
+    "lost": 72,
+    "gain": 0.012084195317374315,
+    "nodes": 210969,
+    "saved": 2496,
+    "saving": 0.011692783360269798
+   },
+   "check": {
+    "hit": 0.20464322070075197,
+    "changed": 3793,
+    "improved": 378,
+    "lost": 500,
+    "gain": -0.004006173447607789,
+    "nodes": 214564,
+    "saved": -1099,
+    "saving": -0.005148384981144449
+   },
+   "cheap": {
+    "hit": 0.2159721538107904,
+    "changed": 4316,
+    "improved": 487,
+    "lost": 264,
+    "gain": 0.007322759662430631,
+    "nodes": 212131,
+    "saved": 1334,
+    "saving": 0.006249268029887789
+   },
+   "cheapSee": {
+    "hit": 0.2260860998916363,
+    "changed": 7773,
+    "improved": 796,
+    "lost": 265,
+    "gain": 0.017436705743276524,
+    "nodes": 209928,
+    "saved": 3537,
+    "saving": 0.016569461035766953
+   },
+   "cheapCheck": {
+    "hit": 0.21702295340360556,
+    "changed": 6506,
+    "improved": 714,
+    "lost": 459,
+    "gain": 0.008373559255245789,
+    "nodes": 212510,
+    "saved": 955,
+    "saving": 0.004473801325744264
+   },
+   "tactics": {
+    "hit": 0.2343283091977802,
+    "changed": 10942,
+    "improved": 1203,
+    "lost": 421,
+    "gain": 0.02567891504942042,
+    "nodes": 209381,
+    "saved": 4084,
+    "saving": 0.019131942004544045
+   },
+   "noSee": {
+    "hit": 0.2143631169342922,
+    "changed": 10036,
+    "improved": 888,
+    "lost": 714,
+    "gain": 0.005713722785932421,
+    "nodes": 212756,
+    "saved": 709,
+    "saving": 0.003321387581102342
+   },
+   "noCheck": {
+    "hit": 0.23002659836469314,
+    "changed": 10226,
+    "improved": 1019,
+    "lost": 368,
+    "gain": 0.021377204216333365,
+    "nodes": 209290,
+    "saved": 4175,
+    "saving": 0.0195582413978872
+   },
+   "ideal": {
+    "hit": 0.31126654188421504,
+    "changed": 4133,
+    "improved": 3125,
+    "lost": 0,
+    "gain": 0.10261714773585526,
+    "nodes": 193819,
+    "saved": 19646,
+    "saving": 0.09203382287494433
+   }
+  },
+  "first": {
+   "n": 18225,
+   "unsafeFirst": 2592,
+   "baselineQuietSearched": 18225,
+   "firstCut": 5147,
+   "cutUnsafe": 87,
+   "any": 7423,
+   "workToCutoffIfFirstUnsafe": 2019,
+   "picker": {
+    "hit": 0.2824142661179698,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 116784,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.29766803840877915,
+    "changed": 2471,
+    "improved": 325,
+    "lost": 47,
+    "gain": 0.015253772290809329,
+    "nodes": 115070,
+    "saved": 1714,
+    "saving": 0.01467666803671741
+   },
+   "check": {
+    "hit": 0.2753909465020576,
+    "changed": 2336,
+    "improved": 257,
+    "lost": 385,
+    "gain": -0.0070233196159122085,
+    "nodes": 117744,
+    "saved": -960,
+    "saving": -0.008220304151253632
+   },
+   "cheap": {
+    "hit": 0.28982167352537724,
+    "changed": 2590,
+    "improved": 343,
+    "lost": 208,
+    "gain": 0.007407407407407408,
+    "nodes": 116060,
+    "saved": 724,
+    "saving": 0.006199479380737061
+   },
+   "cheapSee": {
+    "hit": 0.30320987654320986,
+    "changed": 4379,
+    "improved": 580,
+    "lost": 201,
+    "gain": 0.020795610425240054,
+    "nodes": 114501,
+    "saved": 2283,
+    "saving": 0.019548910809700004
+   },
+   "cheapCheck": {
+    "hit": 0.28888888888888886,
+    "changed": 3868,
+    "improved": 482,
+    "lost": 364,
+    "gain": 0.0064746227709190675,
+    "nodes": 116479,
+    "saved": 305,
+    "saving": 0.0026116591313878335
+   },
+   "tactics": {
+    "hit": 0.31160493827160496,
+    "changed": 6127,
+    "improved": 852,
+    "lost": 320,
+    "gain": 0.029190672153635116,
+    "nodes": 114201,
+    "saved": 2583,
+    "saving": 0.022117755856966737
+   },
+   "noSee": {
+    "hit": 0.2851028806584362,
+    "changed": 5670,
+    "improved": 607,
+    "lost": 558,
+    "gain": 0.0026886145404663923,
+    "nodes": 116670,
+    "saved": 114,
+    "saving": 0.0009761611179613938
+   },
+   "noCheck": {
+    "hit": 0.3072153635116598,
+    "changed": 5648,
+    "improved": 732,
+    "lost": 280,
+    "gain": 0.024801097393689988,
+    "nodes": 114080,
+    "saved": 2704,
+    "saving": 0.02315385669269765
+   },
+   "ideal": {
+    "hit": 0.4072976680384088,
+    "changed": 3122,
+    "improved": 2276,
+    "lost": 0,
+    "gain": 0.12488340192043895,
+    "nodes": 103362,
+    "saved": 13422,
+    "saving": 0.11493012741471431
+   }
+  },
+  "later": {
+   "n": 12228,
+   "unsafeFirst": 2532,
+   "baselineQuietSearched": 6415,
+   "firstCut": 1207,
+   "cutUnsafe": 36,
+   "any": 2056,
+   "workToCutoffIfFirstUnsafe": 937,
+   "picker": {
+    "hit": 0.09870788354596009,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 96681,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.10606804056264311,
+    "changed": 2354,
+    "improved": 115,
+    "lost": 25,
+    "gain": 0.007360157016683023,
+    "nodes": 95899,
+    "saved": 782,
+    "saving": 0.0080884558496499
+   },
+   "check": {
+    "hit": 0.09919856068040563,
+    "changed": 1457,
+    "improved": 121,
+    "lost": 115,
+    "gain": 0.0004906771344455348,
+    "nodes": 96820,
+    "saved": -139,
+    "saving": -0.0014377178556284065
+   },
+   "cheap": {
+    "hit": 0.10590448151782794,
+    "changed": 1726,
+    "improved": 144,
+    "lost": 56,
+    "gain": 0.007196597971867844,
+    "nodes": 96071,
+    "saved": 610,
+    "saving": 0.00630940929448387
+   },
+   "cheapSee": {
+    "hit": 0.11113837095191365,
+    "changed": 3394,
+    "improved": 216,
+    "lost": 64,
+    "gain": 0.012430487405953549,
+    "nodes": 95427,
+    "saved": 1254,
+    "saving": 0.012970490582430827
+   },
+   "cheapCheck": {
+    "hit": 0.1099116781157998,
+    "changed": 2638,
+    "improved": 232,
+    "lost": 95,
+    "gain": 0.011203794569839711,
+    "nodes": 96031,
+    "saved": 650,
+    "saving": 0.006723141051499293
+   },
+   "tactics": {
+    "hit": 0.11915276414785737,
+    "changed": 4815,
+    "improved": 351,
+    "lost": 101,
+    "gain": 0.020444880601897284,
+    "nodes": 95180,
+    "saved": 1501,
+    "saving": 0.01552528418200061
+   },
+   "noSee": {
+    "hit": 0.10893032384690873,
+    "changed": 4366,
+    "improved": 281,
+    "lost": 156,
+    "gain": 0.010222440300948642,
+    "nodes": 96086,
+    "saved": 595,
+    "saving": 0.006154259885603142
+   },
+   "noCheck": {
+    "hit": 0.11498200850507033,
+    "changed": 4578,
+    "improved": 287,
+    "lost": 88,
+    "gain": 0.01627412495911024,
+    "nodes": 95210,
+    "saved": 1471,
+    "saving": 0.015214985364239042
+   },
+   "ideal": {
+    "hit": 0.16813869807000328,
+    "changed": 1011,
+    "improved": 849,
+    "lost": 0,
+    "gain": 0.06943081452404318,
+    "nodes": 90457,
+    "saved": 6224,
+    "saving": 0.06437666139158682
+   }
+  },
+  "first12": {
+   "n": 14064,
+   "unsafeFirst": 1997,
+   "baselineQuietSearched": 14064,
+   "firstCut": 4033,
+   "cutUnsafe": 68,
+   "any": 5781,
+   "workToCutoffIfFirstUnsafe": 1101,
+   "picker": {
+    "hit": 0.2867605233219568,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 61021,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.3008390216154721,
+    "changed": 1900,
+    "improved": 236,
+    "lost": 38,
+    "gain": 0.014078498293515358,
+    "nodes": 59911,
+    "saved": 1110,
+    "saving": 0.018190459022303762
+   },
+   "check": {
+    "hit": 0.27851251422070533,
+    "changed": 1771,
+    "improved": 198,
+    "lost": 314,
+    "gain": -0.008248009101251423,
+    "nodes": 62077,
+    "saved": -1056,
+    "saving": -0.017305517772570056
+   },
+   "cheap": {
+    "hit": 0.2928754266211604,
+    "changed": 1917,
+    "improved": 252,
+    "lost": 166,
+    "gain": 0.006114903299203641,
+    "nodes": 60754,
+    "saved": 267,
+    "saving": 0.004375542845905467
+   },
+   "cheapSee": {
+    "hit": 0.3053896473265074,
+    "changed": 3301,
+    "improved": 423,
+    "lost": 161,
+    "gain": 0.018629124004550624,
+    "nodes": 59737,
+    "saved": 1284,
+    "saving": 0.021041936382556803
+   },
+   "cheapCheck": {
+    "hit": 0.2917377701934016,
+    "changed": 2912,
+    "improved": 368,
+    "lost": 298,
+    "gain": 0.004977246871444824,
+    "nodes": 61337,
+    "saved": -316,
+    "saving": -0.0051785450910342146
+   },
+   "tactics": {
+    "hit": 0.3139220705346985,
+    "changed": 4693,
+    "improved": 652,
+    "lost": 270,
+    "gain": 0.027161547212741752,
+    "nodes": 59889,
+    "saved": 1132,
+    "saving": 0.018550990642565712
+   },
+   "noSee": {
+    "hit": 0.2876848691695108,
+    "changed": 4349,
+    "improved": 470,
+    "lost": 457,
+    "gain": 0.0009243458475540387,
+    "nodes": 61607,
+    "saved": -586,
+    "saving": -0.009603251339702634
+   },
+   "noCheck": {
+    "hit": 0.30915813424345845,
+    "changed": 4304,
+    "improved": 548,
+    "lost": 233,
+    "gain": 0.022397610921501707,
+    "nodes": 59629,
+    "saved": 1392,
+    "saving": 0.022811818882024215
+   },
+   "ideal": {
+    "hit": 0.4110494880546075,
+    "changed": 2273,
+    "improved": 1748,
+    "lost": 0,
+    "gain": 0.12428896473265073,
+    "nodes": 55021,
+    "saved": 6000,
+    "saving": 0.09832680552596651
+   }
+  },
+  "first35": {
+   "n": 4161,
+   "unsafeFirst": 595,
+   "baselineQuietSearched": 4161,
+   "firstCut": 1114,
+   "cutUnsafe": 19,
+   "any": 1642,
+   "workToCutoffIfFirstUnsafe": 918,
+   "picker": {
+    "hit": 0.2677241047825042,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 55763,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.2869502523431867,
+    "changed": 571,
+    "improved": 89,
+    "lost": 9,
+    "gain": 0.019226147560682527,
+    "nodes": 55159,
+    "saved": 604,
+    "saving": 0.01083155497372812
+   },
+   "check": {
+    "hit": 0.2648401826484018,
+    "changed": 565,
+    "improved": 59,
+    "lost": 71,
+    "gain": -0.002883922134102379,
+    "nodes": 55667,
+    "saved": 96,
+    "saving": 0.0017215716514534796
+   },
+   "cheap": {
+    "hit": 0.27950012016342224,
+    "changed": 673,
+    "improved": 91,
+    "lost": 42,
+    "gain": 0.011776015380918048,
+    "nodes": 55306,
+    "saved": 457,
+    "saving": 0.008195398382439989
+   },
+   "cheapSee": {
+    "hit": 0.2958423455900024,
+    "changed": 1078,
+    "improved": 157,
+    "lost": 40,
+    "gain": 0.028118240807498196,
+    "nodes": 54764,
+    "saved": 999,
+    "saving": 0.017915104997937692
+   },
+   "cheapCheck": {
+    "hit": 0.2792597933189137,
+    "changed": 956,
+    "improved": 114,
+    "lost": 66,
+    "gain": 0.011535688536409516,
+    "nodes": 55142,
+    "saved": 621,
+    "saving": 0.011136416620339706
+   },
+   "tactics": {
+    "hit": 0.30377313145878393,
+    "changed": 1434,
+    "improved": 200,
+    "lost": 50,
+    "gain": 0.03604902667627974,
+    "nodes": 54312,
+    "saved": 1451,
+    "saving": 0.026020838190197848
+   },
+   "noSee": {
+    "hit": 0.27637587118481133,
+    "changed": 1321,
+    "improved": 137,
+    "lost": 101,
+    "gain": 0.008651766402307137,
+    "nodes": 55063,
+    "saved": 700,
+    "saving": 0.012553126625181599
+   },
+   "noCheck": {
+    "hit": 0.300648882480173,
+    "changed": 1344,
+    "improved": 184,
+    "lost": 47,
+    "gain": 0.03292477769766883,
+    "nodes": 54451,
+    "saved": 1312,
+    "saving": 0.023528145903197406
+   },
+   "ideal": {
+    "hit": 0.39461667868300887,
+    "changed": 849,
+    "improved": 528,
+    "lost": 0,
+    "gain": 0.12689257390050468,
+    "nodes": 48341,
+    "saved": 7422,
+    "saving": 0.1330990083029966
+   }
+  },
+  "firstUnsafe": {
+   "n": 2592,
+   "unsafeFirst": 2592,
+   "baselineQuietSearched": 2592,
+   "firstCut": 87,
+   "cutUnsafe": 87,
+   "any": 583,
+   "workToCutoffIfFirstUnsafe": 2019,
+   "picker": {
+    "hit": 0.03356481481481482,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 18269,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.1408179012345679,
+    "changed": 2471,
+    "improved": 325,
+    "lost": 47,
+    "gain": 0.10725308641975309,
+    "nodes": 17040,
+    "saved": 1229,
+    "saving": 0.06727242870436256
+   },
+   "check": {
+    "hit": 0.04976851851851852,
+    "changed": 296,
+    "improved": 46,
+    "lost": 4,
+    "gain": 0.016203703703703703,
+    "nodes": 18330,
+    "saved": -61,
+    "saving": -0.0033389895451310103
+   },
+   "cheap": {
+    "hit": 0.06674382716049383,
+    "changed": 466,
+    "improved": 87,
+    "lost": 1,
+    "gain": 0.033179012345679014,
+    "nodes": 18022,
+    "saved": 247,
+    "saving": 0.013520170781104568
+   },
+   "cheapSee": {
+    "hit": 0.14390432098765432,
+    "changed": 2472,
+    "improved": 329,
+    "lost": 43,
+    "gain": 0.11033950617283951,
+    "nodes": 17034,
+    "saved": 1235,
+    "saving": 0.06760085390552306
+   },
+   "cheapCheck": {
+    "hit": 0.07098765432098765,
+    "changed": 615,
+    "improved": 100,
+    "lost": 3,
+    "gain": 0.03742283950617284,
+    "nodes": 18115,
+    "saved": 154,
+    "saving": 0.0084295801631179
+   },
+   "tactics": {
+    "hit": 0.15007716049382716,
+    "changed": 2497,
+    "improved": 348,
+    "lost": 46,
+    "gain": 0.11651234567901235,
+    "nodes": 17071,
+    "saved": 1198,
+    "saving": 0.06557556516503371
+   },
+   "noSee": {
+    "hit": 0.07330246913580248,
+    "changed": 760,
+    "improved": 107,
+    "lost": 4,
+    "gain": 0.03973765432098766,
+    "nodes": 18105,
+    "saved": 164,
+    "saving": 0.008976955498385286
+   },
+   "noCheck": {
+    "hit": 0.14891975308641975,
+    "changed": 2499,
+    "improved": 346,
+    "lost": 47,
+    "gain": 0.11535493827160494,
+    "nodes": 16999,
+    "saved": 1270,
+    "saving": 0.06951666757895891
+   },
+   "ideal": {
+    "hit": 0.22492283950617284,
+    "changed": 528,
+    "improved": 496,
+    "lost": 0,
+    "gain": 0.19135802469135801,
+    "nodes": 16121,
+    "saved": 2148,
+    "saving": 0.11757622201543594
+   }
+  },
+  "firstSafe": {
+   "n": 15633,
+   "unsafeFirst": 0,
+   "baselineQuietSearched": 15633,
+   "firstCut": 5060,
+   "cutUnsafe": 0,
+   "any": 6840,
+   "workToCutoffIfFirstUnsafe": 0,
+   "picker": {
+    "hit": 0.32367427876927013,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 98515,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.32367427876927013,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 98030,
+    "saved": 485,
+    "saving": 0.004923108156118405
+   },
+   "check": {
+    "hit": 0.3127998464786029,
+    "changed": 2040,
+    "improved": 211,
+    "lost": 381,
+    "gain": -0.010874432290667178,
+    "nodes": 99414,
+    "saved": -899,
+    "saving": -0.009125513881134806
+   },
+   "cheap": {
+    "hit": 0.32680867395893304,
+    "changed": 2124,
+    "improved": 256,
+    "lost": 207,
+    "gain": 0.0031343951896628925,
+    "nodes": 98038,
+    "saved": 477,
+    "saving": 0.004841902248388541
+   },
+   "cheapSee": {
+    "hit": 0.32962323290475276,
+    "changed": 1907,
+    "improved": 251,
+    "lost": 158,
+    "gain": 0.005948954135482633,
+    "nodes": 97467,
+    "saved": 1048,
+    "saving": 0.010637973912602128
+   },
+   "cheapCheck": {
+    "hit": 0.3250175909934114,
+    "changed": 3253,
+    "improved": 382,
+    "lost": 361,
+    "gain": 0.0013433122241412398,
+    "nodes": 98364,
+    "saved": 151,
+    "saving": 0.0015327615083997603
+   },
+   "tactics": {
+    "hit": 0.3383867459860551,
+    "changed": 3630,
+    "improved": 504,
+    "lost": 274,
+    "gain": 0.014712467216785007,
+    "nodes": 97130,
+    "saved": 1385,
+    "saving": 0.01405877277571943
+   },
+   "noSee": {
+    "hit": 0.3202200473357641,
+    "changed": 4910,
+    "improved": 500,
+    "lost": 554,
+    "gain": -0.0034542314335060447,
+    "nodes": 98565,
+    "saved": -50,
+    "saving": -0.0005075369233111804
+   },
+   "noCheck": {
+    "hit": 0.3334612678308706,
+    "changed": 3149,
+    "improved": 386,
+    "lost": 233,
+    "gain": 0.00978698906160046,
+    "nodes": 97081,
+    "saved": 1434,
+    "saving": 0.014556158960564392
+   },
+   "ideal": {
+    "hit": 0.43753598157743234,
+    "changed": 2594,
+    "improved": 1780,
+    "lost": 0,
+    "gain": 0.11386170280816223,
+    "nodes": 87241,
+    "saved": 11274,
+    "saving": 0.11443942546820285
+   }
+  }
+ },
+ "byFamily": {
+  "B4": {
+   "n": 1047,
+   "unsafeFirst": 163,
+   "baselineQuietSearched": 1047,
+   "firstCut": 286,
+   "cutUnsafe": 4,
+   "any": 409,
+   "workToCutoffIfFirstUnsafe": 97,
+   "picker": {
+    "hit": 0.2731614135625597,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 6360,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.2941738299904489,
+    "changed": 156,
+    "improved": 23,
+    "lost": 1,
+    "gain": 0.021012416427889206,
+    "nodes": 6259,
+    "saved": 101,
+    "saving": 0.015880503144654057
+   },
+   "check": {
+    "hit": 0.24641833810888253,
+    "changed": 192,
+    "improved": 19,
+    "lost": 47,
+    "gain": -0.026743075453677174,
+    "nodes": 6519,
+    "saved": -159,
+    "saving": -0.02499999999999991
+   },
+   "cheap": {
+    "hit": 0.2836676217765043,
+    "changed": 153,
+    "improved": 25,
+    "lost": 14,
+    "gain": 0.010506208213944603,
+    "nodes": 6333,
+    "saved": 27,
+    "saving": 0.004245283018867951
+   },
+   "cheapSee": {
+    "hit": 0.3046800382043935,
+    "changed": 252,
+    "improved": 42,
+    "lost": 9,
+    "gain": 0.03151862464183381,
+    "nodes": 6238,
+    "saved": 122,
+    "saving": 0.01918238993710697
+   },
+   "cheapCheck": {
+    "hit": 0.27411652340019105,
+    "changed": 258,
+    "improved": 36,
+    "lost": 35,
+    "gain": 0.0009551098376313276,
+    "nodes": 6413,
+    "saved": -53,
+    "saving": -0.008333333333333304
+   },
+   "tactics": {
+    "hit": 0.30563514804202485,
+    "changed": 359,
+    "improved": 54,
+    "lost": 20,
+    "gain": 0.03247373447946514,
+    "nodes": 6272,
+    "saved": 88,
+    "saving": 0.01383647798742138
+   },
+   "noSee": {
+    "hit": 0.26552053486150906,
+    "changed": 360,
+    "improved": 39,
+    "lost": 47,
+    "gain": -0.007640878701050621,
+    "nodes": 6461,
+    "saved": -101,
+    "saving": -0.015880503144654057
+   },
+   "noCheck": {
+    "hit": 0.3008595988538682,
+    "changed": 319,
+    "improved": 43,
+    "lost": 14,
+    "gain": 0.027698185291308502,
+    "nodes": 6265,
+    "saved": 95,
+    "saving": 0.014937106918239018
+   },
+   "ideal": {
+    "hit": 0.39063992359121297,
+    "changed": 169,
+    "improved": 123,
+    "lost": 0,
+    "gain": 0.1174785100286533,
+    "nodes": 5812,
+    "saved": 548,
+    "saving": 0.0861635220125786
+   }
+  },
+  "A8": {
+   "n": 455,
+   "unsafeFirst": 59,
+   "baselineQuietSearched": 455,
+   "firstCut": 126,
+   "cutUnsafe": 0,
+   "any": 174,
+   "workToCutoffIfFirstUnsafe": 18,
+   "picker": {
+    "hit": 0.27692307692307694,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 2777,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.29010989010989013,
+    "changed": 56,
+    "improved": 6,
+    "lost": 0,
+    "gain": 0.013186813186813187,
+    "nodes": 2751,
+    "saved": 26,
+    "saving": 0.009362621534029558
+   },
+   "check": {
+    "hit": 0.27692307692307694,
+    "changed": 32,
+    "improved": 3,
+    "lost": 3,
+    "gain": 0.0,
+    "nodes": 2795,
+    "saved": -18,
+    "saving": -0.006481814908174233
+   },
+   "cheap": {
+    "hit": 0.29010989010989013,
+    "changed": 62,
+    "improved": 9,
+    "lost": 3,
+    "gain": 0.013186813186813187,
+    "nodes": 2766,
+    "saved": 11,
+    "saving": 0.00396110911055092
+   },
+   "cheapSee": {
+    "hit": 0.2989010989010989,
+    "changed": 102,
+    "improved": 13,
+    "lost": 3,
+    "gain": 0.02197802197802198,
+    "nodes": 2746,
+    "saved": 31,
+    "saving": 0.011163125675189067
+   },
+   "cheapCheck": {
+    "hit": 0.2923076923076923,
+    "changed": 81,
+    "improved": 11,
+    "lost": 4,
+    "gain": 0.015384615384615385,
+    "nodes": 2751,
+    "saved": 26,
+    "saving": 0.009362621534029558
+   },
+   "tactics": {
+    "hit": 0.2989010989010989,
+    "changed": 135,
+    "improved": 14,
+    "lost": 4,
+    "gain": 0.02197802197802198,
+    "nodes": 2713,
+    "saved": 64,
+    "saving": 0.023046453006841938
+   },
+   "noSee": {
+    "hit": 0.29010989010989013,
+    "changed": 119,
+    "improved": 11,
+    "lost": 5,
+    "gain": 0.013186813186813187,
+    "nodes": 2746,
+    "saved": 31,
+    "saving": 0.011163125675189067
+   },
+   "noCheck": {
+    "hit": 0.2945054945054945,
+    "changed": 132,
+    "improved": 12,
+    "lost": 4,
+    "gain": 0.017582417582417582,
+    "nodes": 2728,
+    "saved": 49,
+    "saving": 0.0176449405833633
+   },
+   "ideal": {
+    "hit": 0.3824175824175824,
+    "changed": 61,
+    "improved": 48,
+    "lost": 0,
+    "gain": 0.1054945054945055,
+    "nodes": 2514,
+    "saved": 263,
+    "saving": 0.09470651782499095
+   }
+  },
+  "A4": {
+   "n": 978,
+   "unsafeFirst": 120,
+   "baselineQuietSearched": 978,
+   "firstCut": 285,
+   "cutUnsafe": 2,
+   "any": 389,
+   "workToCutoffIfFirstUnsafe": 59,
+   "picker": {
+    "hit": 0.29141104294478526,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 6278,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.3047034764826176,
+    "changed": 111,
+    "improved": 15,
+    "lost": 2,
+    "gain": 0.013292433537832311,
+    "nodes": 6195,
+    "saved": 83,
+    "saving": 0.013220770946161253
+   },
+   "check": {
+    "hit": 0.28732106339468305,
+    "changed": 82,
+    "improved": 9,
+    "lost": 13,
+    "gain": -0.00408997955010225,
+    "nodes": 6309,
+    "saved": -31,
+    "saving": -0.004937878305192767
+   },
+   "cheap": {
+    "hit": 0.2965235173824131,
+    "changed": 140,
+    "improved": 18,
+    "lost": 13,
+    "gain": 0.005112474437627812,
+    "nodes": 6236,
+    "saved": 42,
+    "saving": 0.00669002867155144
+   },
+   "cheapSee": {
+    "hit": 0.3057259713701431,
+    "changed": 214,
+    "improved": 25,
+    "lost": 11,
+    "gain": 0.014314928425357873,
+    "nodes": 6160,
+    "saved": 118,
+    "saving": 0.01879579483912075
+   },
+   "cheapCheck": {
+    "hit": 0.2985685071574642,
+    "changed": 192,
+    "improved": 26,
+    "lost": 19,
+    "gain": 0.007157464212678937,
+    "nodes": 6252,
+    "saved": 26,
+    "saving": 0.004141446320484188
+   },
+   "tactics": {
+    "hit": 0.3159509202453988,
+    "changed": 322,
+    "improved": 39,
+    "lost": 15,
+    "gain": 0.024539877300613498,
+    "nodes": 6139,
+    "saved": 139,
+    "saving": 0.02214080917489647
+   },
+   "noSee": {
+    "hit": 0.29243353783231085,
+    "changed": 321,
+    "improved": 31,
+    "lost": 30,
+    "gain": 0.0010224948875255625,
+    "nodes": 6203,
+    "saved": 75,
+    "saving": 0.011946479770627572
+   },
+   "noCheck": {
+    "hit": 0.30879345603271985,
+    "changed": 304,
+    "improved": 33,
+    "lost": 16,
+    "gain": 0.017382413087934562,
+    "nodes": 6141,
+    "saved": 137,
+    "saving": 0.021822236381013105
+   },
+   "ideal": {
+    "hit": 0.39775051124744376,
+    "changed": 150,
+    "improved": 104,
+    "lost": 0,
+    "gain": 0.10633946830265849,
+    "nodes": 5620,
+    "saved": 658,
+    "saving": 0.10481044918763938
+   }
+  },
+  "E5": {
+   "n": 469,
+   "unsafeFirst": 55,
+   "baselineQuietSearched": 469,
+   "firstCut": 135,
+   "cutUnsafe": 0,
+   "any": 195,
+   "workToCutoffIfFirstUnsafe": 69,
+   "picker": {
+    "hit": 0.2878464818763326,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 2587,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.302771855010661,
+    "changed": 55,
+    "improved": 7,
+    "lost": 0,
+    "gain": 0.014925373134328358,
+    "nodes": 2547,
+    "saved": 40,
+    "saving": 0.015461925009663702
+   },
+   "check": {
+    "hit": 0.27078891257995735,
+    "changed": 80,
+    "improved": 4,
+    "lost": 12,
+    "gain": -0.017057569296375266,
+    "nodes": 2661,
+    "saved": -74,
+    "saving": -0.028604561267877804
+   },
+   "cheap": {
+    "hit": 0.31130063965884863,
+    "changed": 96,
+    "improved": 19,
+    "lost": 8,
+    "gain": 0.023454157782515993,
+    "nodes": 2505,
+    "saved": 82,
+    "saving": 0.031696946269810566
+   },
+   "cheapSee": {
+    "hit": 0.326226012793177,
+    "changed": 124,
+    "improved": 24,
+    "lost": 6,
+    "gain": 0.03837953091684435,
+    "nodes": 2471,
+    "saved": 116,
+    "saving": 0.04483958252802478
+   },
+   "cheapCheck": {
+    "hit": 0.31130063965884863,
+    "changed": 132,
+    "improved": 21,
+    "lost": 10,
+    "gain": 0.023454157782515993,
+    "nodes": 2523,
+    "saved": 64,
+    "saving": 0.02473908001546188
+   },
+   "tactics": {
+    "hit": 0.31769722814498935,
+    "changed": 177,
+    "improved": 24,
+    "lost": 10,
+    "gain": 0.029850746268656716,
+    "nodes": 2523,
+    "saved": 64,
+    "saving": 0.02473908001546188
+   },
+   "noSee": {
+    "hit": 0.2857142857142857,
+    "changed": 168,
+    "improved": 15,
+    "lost": 16,
+    "gain": -0.0021321961620469083,
+    "nodes": 2584,
+    "saved": 3,
+    "saving": 0.0011596443757247998
+   },
+   "noCheck": {
+    "hit": 0.32196162046908317,
+    "changed": 153,
+    "improved": 23,
+    "lost": 7,
+    "gain": 0.03411513859275053,
+    "nodes": 2496,
+    "saved": 91,
+    "saving": 0.035175879396984966
+   },
+   "ideal": {
+    "hit": 0.4157782515991471,
+    "changed": 83,
+    "improved": 60,
+    "lost": 0,
+    "gain": 0.1279317697228145,
+    "nodes": 2259,
+    "saved": 328,
+    "saving": 0.12678778507924238
+   }
+  },
+  "D0": {
+   "n": 551,
+   "unsafeFirst": 114,
+   "baselineQuietSearched": 551,
+   "firstCut": 145,
+   "cutUnsafe": 6,
+   "any": 204,
+   "workToCutoffIfFirstUnsafe": 133,
+   "picker": {
+    "hit": 0.2631578947368421,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 4043,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.2776769509981851,
+    "changed": 111,
+    "improved": 11,
+    "lost": 3,
+    "gain": 0.014519056261343012,
+    "nodes": 4022,
+    "saved": 21,
+    "saving": 0.005194162750432829
+   },
+   "check": {
+    "hit": 0.2395644283121597,
+    "changed": 91,
+    "improved": 7,
+    "lost": 20,
+    "gain": -0.023593466424682397,
+    "nodes": 4107,
+    "saved": -64,
+    "saving": -0.01582982933465238
+   },
+   "cheap": {
+    "hit": 0.2631578947368421,
+    "changed": 78,
+    "improved": 5,
+    "lost": 5,
+    "gain": 0.0,
+    "nodes": 4027,
+    "saved": 16,
+    "saving": 0.00395745733366315
+   },
+   "cheapSee": {
+    "hit": 0.27223230490018147,
+    "changed": 161,
+    "improved": 12,
+    "lost": 7,
+    "gain": 0.009074410163339383,
+    "nodes": 4021,
+    "saved": 22,
+    "saving": 0.0054415038337868316
+   },
+   "cheapCheck": {
+    "hit": 0.26678765880217786,
+    "changed": 120,
+    "improved": 11,
+    "lost": 9,
+    "gain": 0.003629764065335753,
+    "nodes": 4010,
+    "saved": 33,
+    "saving": 0.008162255750680192
+   },
+   "tactics": {
+    "hit": 0.29038112522686027,
+    "changed": 207,
+    "improved": 23,
+    "lost": 8,
+    "gain": 0.02722323049001815,
+    "nodes": 3991,
+    "saved": 52,
+    "saving": 0.012861736334405127
+   },
+   "noSee": {
+    "hit": 0.27404718693284935,
+    "changed": 187,
+    "improved": 18,
+    "lost": 12,
+    "gain": 0.010889292196007259,
+    "nodes": 3999,
+    "saved": 44,
+    "saving": 0.010883007667573552
+   },
+   "noCheck": {
+    "hit": 0.2849364791288566,
+    "changed": 195,
+    "improved": 19,
+    "lost": 7,
+    "gain": 0.021778584392014518,
+    "nodes": 4029,
+    "saved": 14,
+    "saving": 0.0034627751669552564
+   },
+   "ideal": {
+    "hit": 0.3702359346642468,
+    "changed": 82,
+    "improved": 59,
+    "lost": 0,
+    "gain": 0.10707803992740472,
+    "nodes": 3607,
+    "saved": 436,
+    "saving": 0.10784071234232007
+   }
+  },
+  "C2": {
+   "n": 816,
+   "unsafeFirst": 127,
+   "baselineQuietSearched": 816,
+   "firstCut": 198,
+   "cutUnsafe": 0,
+   "any": 317,
+   "workToCutoffIfFirstUnsafe": 103,
+   "picker": {
+    "hit": 0.2426470588235294,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 5567,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.2549019607843137,
+    "changed": 121,
+    "improved": 10,
+    "lost": 0,
+    "gain": 0.012254901960784314,
+    "nodes": 5471,
+    "saved": 96,
+    "saving": 0.01724447637866
+   },
+   "check": {
+    "hit": 0.23529411764705882,
+    "changed": 124,
+    "improved": 14,
+    "lost": 20,
+    "gain": -0.007352941176470588,
+    "nodes": 5634,
+    "saved": -67,
+    "saving": -0.012035207472606446
+   },
+   "cheap": {
+    "hit": 0.2549019607843137,
+    "changed": 105,
+    "improved": 17,
+    "lost": 7,
+    "gain": 0.012254901960784314,
+    "nodes": 5536,
+    "saved": 31,
+    "saving": 0.0055685288306089875
+   },
+   "cheapSee": {
+    "hit": 0.26838235294117646,
+    "changed": 191,
+    "improved": 25,
+    "lost": 4,
+    "gain": 0.025735294117647058,
+    "nodes": 5440,
+    "saved": 127,
+    "saving": 0.022813005209268877
+   },
+   "cheapCheck": {
+    "hit": 0.2610294117647059,
+    "changed": 170,
+    "improved": 28,
+    "lost": 13,
+    "gain": 0.01838235294117647,
+    "nodes": 5583,
+    "saved": -16,
+    "saving": -0.002874079396443241
+   },
+   "tactics": {
+    "hit": 0.2818627450980392,
+    "changed": 287,
+    "improved": 37,
+    "lost": 5,
+    "gain": 0.0392156862745098,
+    "nodes": 5467,
+    "saved": 100,
+    "saving": 0.017962996227770756
+   },
+   "noSee": {
+    "hit": 0.24387254901960784,
+    "changed": 279,
+    "improved": 23,
+    "lost": 22,
+    "gain": 0.0012254901960784314,
+    "nodes": 5608,
+    "saved": -41,
+    "saving": -0.007364828453386041
+   },
+   "noCheck": {
+    "hit": 0.27205882352941174,
+    "changed": 272,
+    "improved": 28,
+    "lost": 4,
+    "gain": 0.029411764705882353,
+    "nodes": 5461,
+    "saved": 106,
+    "saving": 0.019040776001437054
+   },
+   "ideal": {
+    "hit": 0.38848039215686275,
+    "changed": 159,
+    "improved": 119,
+    "lost": 0,
+    "gain": 0.14583333333333334,
+    "nodes": 4947,
+    "saved": 620,
+    "saving": 0.11137057661217886
+   }
+  },
+  "C5": {
+   "n": 494,
+   "unsafeFirst": 108,
+   "baselineQuietSearched": 494,
+   "firstCut": 139,
+   "cutUnsafe": 2,
+   "any": 190,
+   "workToCutoffIfFirstUnsafe": 60,
+   "picker": {
+    "hit": 0.2813765182186235,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 3370,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.29554655870445345,
+    "changed": 98,
+    "improved": 8,
+    "lost": 1,
+    "gain": 0.01417004048582996,
+    "nodes": 3323,
+    "saved": 47,
+    "saving": 0.013946587537091992
+   },
+   "check": {
+    "hit": 0.26720647773279355,
+    "changed": 106,
+    "improved": 12,
+    "lost": 19,
+    "gain": -0.01417004048582996,
+    "nodes": 3384,
+    "saved": -14,
+    "saving": -0.004154302670623222
+   },
+   "cheap": {
+    "hit": 0.2793522267206478,
+    "changed": 62,
+    "improved": 5,
+    "lost": 6,
+    "gain": -0.0020242914979757085,
+    "nodes": 3328,
+    "saved": 42,
+    "saving": 0.012462908011869445
+   },
+   "cheapSee": {
+    "hit": 0.2935222672064777,
+    "changed": 135,
+    "improved": 12,
+    "lost": 6,
+    "gain": 0.012145748987854251,
+    "nodes": 3283,
+    "saved": 87,
+    "saving": 0.025816023738872373
+   },
+   "cheapCheck": {
+    "hit": 0.2773279352226721,
+    "changed": 122,
+    "improved": 12,
+    "lost": 14,
+    "gain": -0.004048582995951417,
+    "nodes": 3330,
+    "saved": 40,
+    "saving": 0.011869436201780381
+   },
+   "tactics": {
+    "hit": 0.3157894736842105,
+    "changed": 193,
+    "improved": 26,
+    "lost": 9,
+    "gain": 0.03441295546558704,
+    "nodes": 3274,
+    "saved": 96,
+    "saving": 0.028486646884273048
+   },
+   "noSee": {
+    "hit": 0.2834008097165992,
+    "changed": 168,
+    "improved": 20,
+    "lost": 19,
+    "gain": 0.0020242914979757085,
+    "nodes": 3351,
+    "saved": 19,
+    "saving": 0.005637982195845659
+   },
+   "noCheck": {
+    "hit": 0.3076923076923077,
+    "changed": 172,
+    "improved": 20,
+    "lost": 7,
+    "gain": 0.02631578947368421,
+    "nodes": 3290,
+    "saved": 80,
+    "saving": 0.023738872403560873
+   },
+   "ideal": {
+    "hit": 0.38461538461538464,
+    "changed": 77,
+    "improved": 51,
+    "lost": 0,
+    "gain": 0.10323886639676114,
+    "nodes": 3051,
+    "saved": 319,
+    "saving": 0.09465875370919885
+   }
+  },
+  "A0": {
+   "n": 1733,
+   "unsafeFirst": 283,
+   "baselineQuietSearched": 1733,
+   "firstCut": 461,
+   "cutUnsafe": 4,
+   "any": 676,
+   "workToCutoffIfFirstUnsafe": 219,
+   "picker": {
+    "hit": 0.2660126947489902,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 10287,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.28851702250432776,
+    "changed": 271,
+    "improved": 41,
+    "lost": 2,
+    "gain": 0.022504327755337564,
+    "nodes": 10059,
+    "saved": 228,
+    "saving": 0.022163896179644205
+   },
+   "check": {
+    "hit": 0.25620311598384304,
+    "changed": 190,
+    "improved": 16,
+    "lost": 33,
+    "gain": -0.009809578765147143,
+    "nodes": 10344,
+    "saved": -57,
+    "saving": -0.005540974044911051
+   },
+   "cheap": {
+    "hit": 0.28216964800923255,
+    "changed": 226,
+    "improved": 37,
+    "lost": 9,
+    "gain": 0.016156953260242354,
+    "nodes": 10211,
+    "saved": 76,
+    "saving": 0.007387965393214735
+   },
+   "cheapSee": {
+    "hit": 0.2983266012694749,
+    "changed": 427,
+    "improved": 66,
+    "lost": 10,
+    "gain": 0.03231390652048471,
+    "nodes": 10010,
+    "saved": 277,
+    "saving": 0.026927189656848483
+   },
+   "cheapCheck": {
+    "hit": 0.2787074437391806,
+    "changed": 331,
+    "improved": 45,
+    "lost": 23,
+    "gain": 0.012694748990190421,
+    "nodes": 10218,
+    "saved": 69,
+    "saving": 0.006707494896471267
+   },
+   "tactics": {
+    "hit": 0.309867282169648,
+    "changed": 612,
+    "improved": 94,
+    "lost": 18,
+    "gain": 0.04385458742065782,
+    "nodes": 9974,
+    "saved": 313,
+    "saving": 0.03042675221152913
+   },
+   "noSee": {
+    "hit": 0.2827466820542412,
+    "changed": 555,
+    "improved": 64,
+    "lost": 35,
+    "gain": 0.01673398730525101,
+    "nodes": 10249,
+    "saved": 38,
+    "saving": 0.0036939826966073674
+   },
+   "noCheck": {
+    "hit": 0.3046739757645701,
+    "changed": 576,
+    "improved": 84,
+    "lost": 17,
+    "gain": 0.03866128101557992,
+    "nodes": 9997,
+    "saved": 290,
+    "saving": 0.028190920579372003
+   },
+   "ideal": {
+    "hit": 0.39007501442585113,
+    "changed": 284,
+    "improved": 215,
+    "lost": 0,
+    "gain": 0.12406231967686093,
+    "nodes": 9187,
+    "saved": 1100,
+    "saving": 0.10693107805968693
+   }
+  },
+  "A1": {
+   "n": 1002,
+   "unsafeFirst": 175,
+   "baselineQuietSearched": 1002,
+   "firstCut": 256,
+   "cutUnsafe": 8,
+   "any": 358,
+   "workToCutoffIfFirstUnsafe": 174,
+   "picker": {
+    "hit": 0.2554890219560878,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 6553,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.2714570858283433,
+    "changed": 170,
+    "improved": 19,
+    "lost": 3,
+    "gain": 0.015968063872255488,
+    "nodes": 6412,
+    "saved": 141,
+    "saving": 0.0215168625057226
+   },
+   "check": {
+    "hit": 0.249500998003992,
+    "changed": 156,
+    "improved": 13,
+    "lost": 19,
+    "gain": -0.005988023952095809,
+    "nodes": 6608,
+    "saved": -55,
+    "saving": -0.008393102395849228
+   },
+   "cheap": {
+    "hit": 0.24850299401197604,
+    "changed": 129,
+    "improved": 9,
+    "lost": 16,
+    "gain": -0.006986027944111776,
+    "nodes": 6601,
+    "saved": -48,
+    "saving": -0.007324889363650167
+   },
+   "cheapSee": {
+    "hit": 0.26147704590818366,
+    "changed": 254,
+    "improved": 22,
+    "lost": 16,
+    "gain": 0.005988023952095809,
+    "nodes": 6464,
+    "saved": 89,
+    "saving": 0.013581565695101494
+   },
+   "cheapCheck": {
+    "hit": 0.24850299401197604,
+    "changed": 200,
+    "improved": 16,
+    "lost": 23,
+    "gain": -0.006986027944111776,
+    "nodes": 6619,
+    "saved": -66,
+    "saving": -0.010071722875019118
+   },
+   "tactics": {
+    "hit": 0.27245508982035926,
+    "changed": 346,
+    "improved": 33,
+    "lost": 16,
+    "gain": 0.016966067864271458,
+    "nodes": 6448,
+    "saved": 105,
+    "saving": 0.01602319548298492
+   },
+   "noSee": {
+    "hit": 0.24850299401197604,
+    "changed": 301,
+    "improved": 24,
+    "lost": 31,
+    "gain": -0.006986027944111776,
+    "nodes": 6636,
+    "saved": -83,
+    "saving": -0.012665954524645251
+   },
+   "noCheck": {
+    "hit": 0.2694610778443114,
+    "changed": 315,
+    "improved": 29,
+    "lost": 15,
+    "gain": 0.013972055888223553,
+    "nodes": 6403,
+    "saved": 150,
+    "saving": 0.022890279261406965
+   },
+   "ideal": {
+    "hit": 0.35728542914171657,
+    "changed": 148,
+    "improved": 102,
+    "lost": 0,
+    "gain": 0.10179640718562874,
+    "nodes": 5910,
+    "saved": 643,
+    "saving": 0.0981229971005646
+   }
+  },
+  "C7": {
+   "n": 724,
+   "unsafeFirst": 131,
+   "baselineQuietSearched": 724,
+   "firstCut": 207,
+   "cutUnsafe": 2,
+   "any": 290,
+   "workToCutoffIfFirstUnsafe": 108,
+   "picker": {
+    "hit": 0.28591160220994477,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 4836,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.31629834254143646,
+    "changed": 125,
+    "improved": 23,
+    "lost": 1,
+    "gain": 0.03038674033149171,
+    "nodes": 4738,
+    "saved": 98,
+    "saving": 0.02026468155500416
+   },
+   "check": {
+    "hit": 0.28314917127071826,
+    "changed": 56,
+    "improved": 7,
+    "lost": 9,
+    "gain": -0.0027624309392265192,
+    "nodes": 4868,
+    "saved": -32,
+    "saving": -0.006617038875103454
+   },
+   "cheap": {
+    "hit": 0.2941988950276243,
+    "changed": 106,
+    "improved": 14,
+    "lost": 8,
+    "gain": 0.008287292817679558,
+    "nodes": 4799,
+    "saved": 37,
+    "saving": 0.0076509511993383406
+   },
+   "cheapSee": {
+    "hit": 0.32044198895027626,
+    "changed": 192,
+    "improved": 31,
+    "lost": 6,
+    "gain": 0.034530386740331494,
+    "nodes": 4704,
+    "saved": 132,
+    "saving": 0.027295285359801524
+   },
+   "cheapCheck": {
+    "hit": 0.2955801104972376,
+    "changed": 132,
+    "improved": 17,
+    "lost": 10,
+    "gain": 0.009668508287292817,
+    "nodes": 4810,
+    "saved": 26,
+    "saving": 0.005376344086021501
+   },
+   "tactics": {
+    "hit": 0.319060773480663,
+    "changed": 244,
+    "improved": 37,
+    "lost": 13,
+    "gain": 0.03314917127071823,
+    "nodes": 4693,
+    "saved": 143,
+    "saving": 0.029569892473118253
+   },
+   "noSee": {
+    "hit": 0.27624309392265195,
+    "changed": 195,
+    "improved": 17,
+    "lost": 24,
+    "gain": -0.009668508287292817,
+    "nodes": 4829,
+    "saved": 7,
+    "saving": 0.0014474772539289082
+   },
+   "noCheck": {
+    "hit": 0.31215469613259667,
+    "changed": 232,
+    "improved": 32,
+    "lost": 13,
+    "gain": 0.026243093922651933,
+    "nodes": 4693,
+    "saved": 143,
+    "saving": 0.029569892473118253
+   },
+   "ideal": {
+    "hit": 0.4005524861878453,
+    "changed": 113,
+    "improved": 83,
+    "lost": 0,
+    "gain": 0.11464088397790055,
+    "nodes": 4395,
+    "saved": 441,
+    "saving": 0.09119106699751856
+   }
+  },
+  "A2": {
+   "n": 1099,
+   "unsafeFirst": 174,
+   "baselineQuietSearched": 1099,
+   "firstCut": 306,
+   "cutUnsafe": 1,
+   "any": 446,
+   "workToCutoffIfFirstUnsafe": 172,
+   "picker": {
+    "hit": 0.278434940855323,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 7373,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.3002729754322111,
+    "changed": 166,
+    "improved": 25,
+    "lost": 1,
+    "gain": 0.02183803457688808,
+    "nodes": 7234,
+    "saved": 139,
+    "saving": 0.018852570188525708
+   },
+   "check": {
+    "hit": 0.2656960873521383,
+    "changed": 191,
+    "improved": 19,
+    "lost": 33,
+    "gain": -0.012738853503184714,
+    "nodes": 7497,
+    "saved": -124,
+    "saving": -0.016818120168181183
+   },
+   "cheap": {
+    "hit": 0.28116469517743403,
+    "changed": 182,
+    "improved": 25,
+    "lost": 22,
+    "gain": 0.00272975432211101,
+    "nodes": 7247,
+    "saved": 126,
+    "saving": 0.017089380170893786
+   },
+   "cheapSee": {
+    "hit": 0.30118289353958144,
+    "changed": 287,
+    "improved": 44,
+    "lost": 19,
+    "gain": 0.022747952684258416,
+    "nodes": 7100,
+    "saved": 273,
+    "saving": 0.03702699037026991
+   },
+   "cheapCheck": {
+    "hit": 0.2875341219290264,
+    "changed": 278,
+    "improved": 37,
+    "lost": 27,
+    "gain": 0.009099181073703366,
+    "nodes": 7244,
+    "saved": 129,
+    "saving": 0.01749627017496269
+   },
+   "tactics": {
+    "hit": 0.31938125568698816,
+    "changed": 424,
+    "improved": 64,
+    "lost": 19,
+    "gain": 0.04094631483166515,
+    "nodes": 7025,
+    "saved": 348,
+    "saving": 0.04719924047199242
+   },
+   "noSee": {
+    "hit": 0.2829845313921747,
+    "changed": 408,
+    "improved": 44,
+    "lost": 39,
+    "gain": 0.004549590536851683,
+    "nodes": 7249,
+    "saved": 124,
+    "saving": 0.016818120168181183
+   },
+   "noCheck": {
+    "hit": 0.3111919927206551,
+    "changed": 391,
+    "improved": 54,
+    "lost": 18,
+    "gain": 0.03275705186533212,
+    "nodes": 7058,
+    "saved": 315,
+    "saving": 0.042723450427234466
+   },
+   "ideal": {
+    "hit": 0.40582347588717016,
+    "changed": 187,
+    "improved": 140,
+    "lost": 0,
+    "gain": 0.12738853503184713,
+    "nodes": 6450,
+    "saved": 923,
+    "saving": 0.12518649125186487
+   }
+  },
+  "E4": {
+   "n": 772,
+   "unsafeFirst": 126,
+   "baselineQuietSearched": 772,
+   "firstCut": 207,
+   "cutUnsafe": 5,
+   "any": 316,
+   "workToCutoffIfFirstUnsafe": 186,
+   "picker": {
+    "hit": 0.26813471502590674,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 5576,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.2823834196891192,
+    "changed": 122,
+    "improved": 14,
+    "lost": 3,
+    "gain": 0.014248704663212436,
+    "nodes": 5413,
+    "saved": 163,
+    "saving": 0.029232424677187896
+   },
+   "check": {
+    "hit": 0.266839378238342,
+    "changed": 100,
+    "improved": 12,
+    "lost": 13,
+    "gain": -0.0012953367875647669,
+    "nodes": 5573,
+    "saved": 3,
+    "saving": 0.0005380200860831685
+   },
+   "cheap": {
+    "hit": 0.2655440414507772,
+    "changed": 85,
+    "improved": 8,
+    "lost": 10,
+    "gain": -0.0025906735751295338,
+    "nodes": 5585,
+    "saved": -9,
+    "saving": -0.0016140602582497277
+   },
+   "cheapSee": {
+    "hit": 0.27979274611398963,
+    "changed": 186,
+    "improved": 20,
+    "lost": 11,
+    "gain": 0.011658031088082901,
+    "nodes": 5413,
+    "saved": 163,
+    "saving": 0.029232424677187896
+   },
+   "cheapCheck": {
+    "hit": 0.2707253886010363,
+    "changed": 150,
+    "improved": 17,
+    "lost": 15,
+    "gain": 0.0025906735751295338,
+    "nodes": 5550,
+    "saved": 26,
+    "saving": 0.004662840746054497
+   },
+   "tactics": {
+    "hit": 0.2979274611398964,
+    "changed": 258,
+    "improved": 37,
+    "lost": 14,
+    "gain": 0.029792746113989636,
+    "nodes": 5338,
+    "saved": 238,
+    "saving": 0.04268292682926833
+   },
+   "noSee": {
+    "hit": 0.27331606217616583,
+    "changed": 225,
+    "improved": 25,
+    "lost": 21,
+    "gain": 0.0051813471502590676,
+    "nodes": 5532,
+    "saved": 44,
+    "saving": 0.007890961262553842
+   },
+   "noCheck": {
+    "hit": 0.28886010362694303,
+    "changed": 239,
+    "improved": 29,
+    "lost": 13,
+    "gain": 0.02072538860103627,
+    "nodes": 5332,
+    "saved": 244,
+    "saving": 0.04375896700143467
+   },
+   "ideal": {
+    "hit": 0.40932642487046633,
+    "changed": 140,
+    "improved": 109,
+    "lost": 0,
+    "gain": 0.1411917098445596,
+    "nodes": 4791,
+    "saved": 785,
+    "saving": 0.14078192252510757
+   }
+  },
+  "D4": {
+   "n": 421,
+   "unsafeFirst": 41,
+   "baselineQuietSearched": 421,
+   "firstCut": 154,
+   "cutUnsafe": 2,
+   "any": 193,
+   "workToCutoffIfFirstUnsafe": 21,
+   "picker": {
+    "hit": 0.3657957244655582,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 2960,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.3847980997624703,
+    "changed": 40,
+    "improved": 9,
+    "lost": 1,
+    "gain": 0.019002375296912115,
+    "nodes": 2942,
+    "saved": 18,
+    "saving": 0.0060810810810810745
+   },
+   "check": {
+    "hit": 0.35391923990498814,
+    "changed": 14,
+    "improved": 0,
+    "lost": 5,
+    "gain": -0.011876484560570071,
+    "nodes": 2971,
+    "saved": -11,
+    "saving": -0.003716216216216317
+   },
+   "cheap": {
+    "hit": 0.3752969121140142,
+    "changed": 61,
+    "improved": 10,
+    "lost": 6,
+    "gain": 0.009501187648456057,
+    "nodes": 2949,
+    "saved": 11,
+    "saving": 0.003716216216216206
+   },
+   "cheapSee": {
+    "hit": 0.3824228028503563,
+    "changed": 91,
+    "improved": 14,
+    "lost": 7,
+    "gain": 0.0166270783847981,
+    "nodes": 2938,
+    "saved": 22,
+    "saving": 0.007432432432432412
+   },
+   "cheapCheck": {
+    "hit": 0.37292161520190026,
+    "changed": 67,
+    "improved": 10,
+    "lost": 7,
+    "gain": 0.007125890736342043,
+    "nodes": 2950,
+    "saved": 10,
+    "saving": 0.0033783783783783994
+   },
+   "tactics": {
+    "hit": 0.38954869358669836,
+    "changed": 118,
+    "improved": 14,
+    "lost": 4,
+    "gain": 0.023752969121140142,
+    "nodes": 2926,
+    "saved": 34,
+    "saving": 0.011486486486486536
+   },
+   "noSee": {
+    "hit": 0.3681710213776722,
+    "changed": 97,
+    "improved": 8,
+    "lost": 7,
+    "gain": 0.0023752969121140144,
+    "nodes": 2957,
+    "saved": 3,
+    "saving": 0.001013513513513531
+   },
+   "noCheck": {
+    "hit": 0.38717339667458434,
+    "changed": 115,
+    "improved": 14,
+    "lost": 5,
+    "gain": 0.021377672209026127,
+    "nodes": 2929,
+    "saved": 31,
+    "saving": 0.010472972972973005
+   },
+   "ideal": {
+    "hit": 0.4584323040380047,
+    "changed": 69,
+    "improved": 39,
+    "lost": 0,
+    "gain": 0.09263657957244656,
+    "nodes": 2710,
+    "saved": 250,
+    "saving": 0.08445945945945943
+   }
+  },
+  "B1": {
+   "n": 983,
+   "unsafeFirst": 161,
+   "baselineQuietSearched": 983,
+   "firstCut": 249,
+   "cutUnsafe": 5,
+   "any": 349,
+   "workToCutoffIfFirstUnsafe": 52,
+   "picker": {
+    "hit": 0.2533062054933876,
+    "changed": 0,
+    "improved": 0,
+    "lost": 0,
+    "gain": 0.0,
+    "nodes": 5931,
+    "saved": 0,
+    "saving": 0.0
+   },
+   "safe": {
+    "hit": 0.2644964394710071,
+    "changed": 148,
+    "improved": 14,
+    "lost": 3,
+    "gain": 0.011190233977619531,
+    "nodes": 5965,
+    "saved": -34,
+    "saving": -0.005732591468555093
+   },
+   "check": {
+    "hit": 0.24313326551373346,
+    "changed": 121,
+    "improved": 10,
+    "lost": 20,
+    "gain": -0.01017293997965412,
+    "nodes": 5987,
+    "saved": -56,
+    "saving": -0.009441915359972963
+   },
+   "cheap": {
+    "hit": 0.25737538148524924,
+    "changed": 128,
+    "improved": 12,
+    "lost": 8,
+    "gain": 0.004069175991861648,
+    "nodes": 5885,
+    "saved": 46,
+    "saving": 0.007755859045692093
+   },
+   "cheapSee": {
+    "hit": 0.26754832146490337,
+    "changed": 231,
+    "improved": 24,
+    "lost": 10,
+    "gain": 0.014242115971515769,
+    "nodes": 5928,
+    "saved": 3,
+    "saving": 0.0005058168942843055
+   },
+   "cheapCheck": {
+    "hit": 0.2533062054933876,
+    "changed": 194,
+    "improved": 16,
+    "lost": 16,
+    "gain": 0.0,
+    "nodes": 5935,
+    "saved": -4,
+    "saving": -0.0006744225257122594
+   },
+   "tactics": {
+    "hit": 0.2746693794506612,
+    "changed": 325,
+    "improved": 35,
+    "lost": 14,
+    "gain": 0.021363173957273652,
+    "nodes": 5953,
+    "saved": -22,
+    "saving": -0.0037093238914178706
+   },
+   "noSee": {
+    "hit": 0.25534079348931843,
+    "changed": 296,
+    "improved": 23,
+    "lost": 21,
+    "gain": 0.002034587995930824,
+    "nodes": 5937,
+    "saved": -6,
+    "saving": -0.001011633788568611
+   },
+   "noCheck": {
+    "hit": 0.27568667344862663,
+    "changed": 308,
+    "improved": 34,
+    "lost": 12,
+    "gain": 0.022380467955239063,
+    "nodes": 5925,
+    "saved": 6,
+    "saving": 0.0010116337885685
+   },
+   "ideal": {
+    "hit": 0.3550356052899288,
+    "changed": 144,
+    "improved": 100,
+    "lost": 0,
+    "gain": 0.1017293997965412,
+    "nodes": 5373,
+    "saved": 558,
+    "saving": 0.09408194233687406
+   }
+  }
+ }
+}

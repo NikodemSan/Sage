@@ -1,0 +1,68 @@
+        if i == 0 and fork and sinfo[18] != 0:
+            for aj in range(1,n):
+                if mv[aj] == sinfo[18]:
+                    mv[0],mv[aj] = mv[aj],mv[0]
+                    sc[0],sc[aj] = sc[aj],sc[0]
+                    m = mv[0]
+                    break
+        if (i==0 and len(sinfo)>100 and not is_root and not pv_node and not incheck
+            and excluded==0 and 1<=depth<=5 and m!=tt_move and not (m & (F_CAPTURE|M_PROMO))):
+            sinfo[12] += 1
+            if not see_ge(bd,m,0,sbuf):
+                sinfo[13] += 1
+                am = mv.copy()
+                asc = sc.copy()
+                for ai in range(1,min(4,n)):
+                    alt = pick_next(bd,am,asc,n,ai,sbuf)
+                    if alt & (F_CAPTURE|M_PROMO):
+                        break
+                    sinfo[14] += 1
+                    if not see_ge(bd,alt,0,sbuf):
+                        continue
+                    sinfo[15] += 1
+                    if not make_move(bd.copy(),st.copy(),undo.copy(),hs.copy(),m):
+                        break
+                    if not make_move(bd.copy(),st.copy(),undo.copy(),hs.copy(),alt):
+                        break
+                    sinfo[16] += 1
+                    if ((key ^ (key >> 27) ^ (entry*17041)) & 15) != 0:
+                        break
+                    record = 32 + 14*sinfo[17]
+                    if record+13 >= len(sinfo):
+                        raise ValueError("overflow")
+                    sinfo[17] += 1
+                    sinfo[record] = entry
+                    sinfo[record+1] = depth
+                    sinfo[record+2] = m
+                    sinfo[record+3] = alt
+                    sinfo[record+4] = ai
+                    for variant in range(2):
+                        new = np.zeros(24,dtype=np.int64)
+                        new[:12] = sinfo[:12]
+                        new[SI_NODES] = 0
+                        new[12] = ply
+                        new[13] = tt_move
+                        new[14] = static_eval
+                        new[15] = improving
+                        new[16] = raw
+                        new[17] = pkey
+                        new[18] = alt if variant else 0
+                        tt[JBASE] = 1
+                        val = negamax(bd.copy(),st.copy(),undo.copy(),hs.copy(),mvbuf.copy(),scbuf.copy(),
+                             depth,alpha,beta,new,tinfo,tt,killers.copy(),history.copy(),cont.copy(),
+                             caphist.copy(),counter.copy(),ss.copy(),sbuf.copy(),corr.copy(),
+                             mode,tbl_mg,tbl_eg,acc.copy(),w1,w2,b2,can_null,cut_node)
+                        while tt[JBASE] > 1:
+                            tt[JBASE] -= 3
+                            jj = JBASE+tt[JBASE]
+                            ix = tt[jj]
+                            tt[ix] = tt[jj+1]
+                            tt[ix+1] = tt[jj+2]
+                        tt[JBASE] = 0
+                        if new[SI_STOP]:
+                            raise ValueError("fork timeout")
+                        col = record+5+3*variant
+                        sinfo[col] = val-beta
+                        sinfo[col+1] = new[SI_NODES]
+                        sinfo[col+2] = new[19]
+                    break
