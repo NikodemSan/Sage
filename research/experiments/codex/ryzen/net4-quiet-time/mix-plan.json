@@ -1,0 +1,71 @@
+{
+  "tasks": [
+    {
+      "index": 7,
+      "depth": 17,
+      "forced": []
+    },
+    {
+      "index": 10,
+      "depth": 18,
+      "forced": [
+        "c8h3",
+        "c8f5"
+      ]
+    },
+    {
+      "index": 61,
+      "depth": 19,
+      "forced": [
+        "b7a8",
+        "c5b4"
+      ]
+    },
+    {
+      "index": 77,
+      "depth": 18,
+      "forced": []
+    },
+    {
+      "index": 78,
+      "depth": 18,
+      "forced": []
+    },
+    {
+      "index": 92,
+      "depth": 19,
+      "forced": []
+    },
+    {
+      "index": 107,
+      "depth": 21,
+      "forced": []
+    }
+  ],
+  "script": "bc011dcda0fc93221a4fd9dedbfdf754258e989c670a57b4e1e1c1cb4ba2b6f3",
+  "prior": "bcd6110867bc63e33738134daf7435835383f32884967db4154158d336c5ddcf",
+  "groups": [
+    [
+      "tt"
+    ],
+    [
+      "history",
+      "cont",
+      "caphist",
+      "counter"
+    ],
+    [
+      "corr"
+    ]
+  ],
+  "inputs": {
+    "7": "9bff54497e6793edfeacc7e929ba164cde9323ace81dc2c935c8e46395ce8d1c",
+    "10": "4f0a7e7adff45af8a98c958f51c2fe7599b53afb0d3936a7e898da9552f11bad",
+    "61": "abf84e04fe811b487bee4b32637a3597a5a9d3e99682a458611ff7d309572616",
+    "77": "f5a56596f16720657eec89fdd30ab186adee95964ce0374b4006a7ab8176cc14",
+    "78": "0249f8de0c9bae82359ec07f0ded8ec42a146ffa4bae04018709b0c3fb2dac00",
+    "92": "9e791f549e3617c014b145405b1020fd474fa0e4fde1336bd752af8e0e4e6ca9",
+    "107": "aace703f1f4f405cf350fe43e9c1fee45b28fe8aac5694cf185f28f38a1db075"
+  },
+  "design": "Diagnostic hybrids only. Independently take the prior TT, ordering bundle and correction history from either D8 prime, then use either LMP rule. Common depth and one extra. Reproduce all four pure-state runs per root exactly."
+}

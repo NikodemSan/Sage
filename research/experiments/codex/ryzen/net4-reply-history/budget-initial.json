@@ -1,0 +1,228 @@
+{
+ "script": "4698b88c7c7db5efe0aca4b8e530bd2d4d8989452ca7fe016a02bec9a259ef68",
+ "live": "b215e3171043ac03c1c571ae726bcc5b14e4e9c2af80e2c880faea44545d54b7",
+ "jobs": [
+  {
+   "faster": [
+    "g22"
+   ],
+   "pawn-key": [
+    "g23",
+    "g1"
+   ],
+   "pin": [
+    "t39",
+    "t72",
+    "t120",
+    "t135"
+   ]
+  },
+  {
+   "pin": [
+    "g14",
+    "g15",
+    "g3",
+    "t14",
+    "t64",
+    "t77",
+    "t125"
+   ]
+  },
+  {
+   "pin": [
+    "g27",
+    "g0",
+    "t7",
+    "t83",
+    "t115",
+    "t138",
+    "t18"
+   ],
+   "pawn-key": [
+    "g2"
+   ]
+  },
+  {
+   "faster": [
+    "g21",
+    "g9"
+   ],
+   "pawn-key": [
+    "g24"
+   ],
+   "pin": [
+    "t89",
+    "t130",
+    "t92",
+    "t78",
+    "t123",
+    "t69"
+   ]
+  },
+  {
+   "pin": [
+    "g26",
+    "g25",
+    "g18"
+   ]
+  },
+  {
+   "faster": [
+    "g6"
+   ],
+   "pin": [
+    "g8"
+   ],
+   "pawn-key": [
+    "g4"
+   ]
+  }
+ ],
+ "loads": [
+  95227953,
+  94565800,
+  95151716,
+  95208130,
+  101732945,
+  100537692
+ ],
+ "arms": {
+  "g0": [
+   "first"
+  ],
+  "g1": [
+   "first"
+  ],
+  "g2": [
+   "near",
+   "first"
+  ],
+  "g3": [
+   "near",
+   "first"
+  ],
+  "g4": [
+   "near",
+   "first"
+  ],
+  "g6": [
+   "first"
+  ],
+  "g8": [
+   "former"
+  ],
+  "g9": [
+   "near"
+  ],
+  "g14": [
+   "near",
+   "first"
+  ],
+  "g15": [
+   "near"
+  ],
+  "g18": [
+   "near",
+   "first"
+  ],
+  "t115": [
+   "near",
+   "first"
+  ],
+  "t120": [
+   "near",
+   "first"
+  ],
+  "t123": [
+   "first"
+  ],
+  "t125": [
+   "first"
+  ],
+  "t130": [
+   "near",
+   "first"
+  ],
+  "t135": [
+   "former"
+  ],
+  "t138": [
+   "former"
+  ],
+  "t14": [
+   "near",
+   "first",
+   "former"
+  ],
+  "t18": [
+   "near"
+  ],
+  "t39": [
+   "near",
+   "first"
+  ],
+  "t64": [
+   "near",
+   "first"
+  ],
+  "t69": [
+   "near"
+  ],
+  "t7": [
+   "near",
+   "first",
+   "former"
+  ],
+  "t72": [
+   "near",
+   "first"
+  ],
+  "t77": [
+   "near",
+   "first"
+  ],
+  "t78": [
+   "near",
+   "former"
+  ],
+  "t83": [
+   "near",
+   "first"
+  ],
+  "t89": [
+   "near",
+   "first"
+  ],
+  "t92": [
+   "near",
+   "first"
+  ],
+  "g21": [
+   "first"
+  ],
+  "g22": [
+   "near",
+   "former"
+  ],
+  "g23": [
+   "near",
+   "first"
+  ],
+  "g24": [
+   "near",
+   "first"
+  ],
+  "g25": [
+   "former"
+  ],
+  "g26": [
+   "near",
+   "first"
+  ],
+  "g27": [
+   "near",
+   "first"
+  ]
+ },
+ "design": "Post hoc sensitivity after seeing results. Remove depth ceiling for all active arms with nodes left, exact completed prefix required and stop at N+1. Unchanged grading including partial choices."
+}

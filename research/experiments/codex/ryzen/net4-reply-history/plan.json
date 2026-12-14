@@ -1,0 +1,140 @@
+{
+ "jobs": [
+  {
+   "pin": [
+    "g16",
+    "g10",
+    "t10",
+    "t120",
+    "t138",
+    "t38",
+    "t64",
+    "t78"
+   ],
+   "pawn-key": [
+    "g12"
+   ]
+  },
+  {
+   "pin": [
+    "g5",
+    "t103",
+    "t123",
+    "t14",
+    "t39",
+    "t69",
+    "t83"
+   ],
+   "pawn-key": [
+    "g13",
+    "g2"
+   ]
+  },
+  {
+   "pin": [
+    "g14",
+    "t107",
+    "t125",
+    "t18",
+    "t43",
+    "t7",
+    "t89"
+   ],
+   "pawn-key": [
+    "g4",
+    "g1"
+   ]
+  },
+  {
+   "pin": [
+    "g17",
+    "g0",
+    "g11",
+    "g3",
+    "t113",
+    "t130",
+    "t19",
+    "t53",
+    "t72",
+    "t92"
+   ]
+  },
+  {
+   "faster": [
+    "g6",
+    "g9"
+   ],
+   "pawn-key": [
+    "g7"
+   ],
+   "pin": [
+    "t114",
+    "t135",
+    "t30",
+    "t55",
+    "t74"
+   ]
+  },
+  {
+   "pin": [
+    "g8",
+    "g15",
+    "g18",
+    "t115",
+    "t137",
+    "t36",
+    "t61",
+    "t77"
+   ]
+  }
+ ],
+ "fields": [
+  "move",
+  "rank",
+  "depth",
+  "stage",
+  "red",
+  "alpha",
+  "beta",
+  "full",
+  "actual",
+  "lo",
+  "hi",
+  "cut",
+  "before",
+  "after",
+  "score",
+  "reply",
+  "exit",
+  "ttm",
+  "ttd",
+  "tts",
+  "flag",
+  "childdepth",
+  "incumbent",
+  "history",
+  "movescore"
+ ],
+ "state": [
+  "tt",
+  "history",
+  "cont",
+  "caphist",
+  "counter",
+  "corr",
+  "sinfo"
+ ],
+ "files": {
+  "cases.json": "b4bc25c56dbb7bb27ea5308f381952b868d88e5f18240c8dcbe1babda2173804",
+  "prepare.py": "bce05324eb2d363e788391ff985956eff227f000ea585005f7e49e2be6c607cb",
+  "make.json": "1c674bb293ac5edf9a2e81943bee55bcea44a1bf28ed7c1be89b33c7cf0ef0f7",
+  "collect.py": "a63081d47178d83bcbbe248e564e3da4517f6778c27e6a139f7bb9ef7dc9b03b"
+ },
+ "parent": {
+  "prime.py": "e5580d9d53f3734892abd901bb9871588792a4f5d2356d4374ca85c00e99d95d",
+  "archive.py": "f22e53f2767c92f3503e22365d3b9520c78784e728f9ab6d2ad9d59b7e5771ce",
+  "probe.py": "5a75dda9f7e425d16fb752758b9f388b062bf7ad60d07a19183c3508da2f526e",
+  "build.py": "04e59b31c681c33ee248d6e6dac08d6e9545c69ba3f85db1f58f4ecb2397b553"
+ },
+ "design": "Trace every main search reply to the played move across aspiration attempts including dropped lines. Focus on five previously graded misses g0 g1 g5 g7 g8. Other six failures and eight intended controls with fresh unrestricted reference checks. Separate transfer check on first pin completed depth for all previously graded TWIC disagreements except t93, whose partial move differed from its last completed iteration and lacked a grade for that iteration. Compare latest accepted, preceding four and earlier depths. Test prior best response, demoted prior best, and closest full-depth miss within 10 cp. Never use future results to nominate. Distinguish recognition from ability to help the root."
+}

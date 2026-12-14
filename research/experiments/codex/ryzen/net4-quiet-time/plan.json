@@ -1,0 +1,68 @@
+{
+  "archives": {
+    "net4-occupancy-v9-120p05": "7b42056aa7f29d2752519c930a881f2215ca1b6d5fbfdedce45b43312457a67b",
+    "net4-occupancy-vs-pin-120p05": "445a59076c018db5d07a9643d10188b385df6739a55fc15ab67b787d64262cfb",
+    "net4-pawn-key-v9-120p05": "a0399cc176661dd90e1d18bf60d1fd0a8ae4a834d31a1dd2ec2864f1cc08e402"
+  },
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "decision": "Compare forced Stockfish grades at D20/D22 on every disagreement plus unrestricted reference. Primary outcome is mean signed 40cp gain/loss at BOTH depths, per opening averaged over two runs. Also report clipped +/-100 cp differences, both repeats and bootstrap by ECO. For further testing require >=3 net opening equivalents, positive net in each repeat, positive clipped mean each depth and no major timing imbalance. No Elo claim.",
+  "depths": [
+    20,
+    22
+  ],
+  "design": "12 prior regression decisions at D14 for identical clean versus traced work. Then 144 fresh games, one per ECO. Sample by game headers, ply and overlap only. Reconstruct all history and search the last three same-side turns at D8. Six lanes. ABBA on even and BAAB on odd lanes. Reverse case order in second half. No early stopping or timing retries.",
+  "engines": {
+    "candidate": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "3027eeb26607fb631f230cf1e98fc2e29de024d3b308cd1422d8035e8fb8eb17"
+    },
+    "pin": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "62dac1e350ea5092615f406612733fc39bf520cf63bfc72ff573a2712ba205cf"
+    },
+    "trace": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+      "zengine.py": "49b40f5960d9075f287e262b6d7bf265d97c4e20e7f2537590918c9917d3d196",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "d0b99623bd860040670cf404d3009dde03fa2d81dcfc2512ca8b5717d8578003"
+    }
+  },
+  "fixed_cases_sha256": "6719bf2a4b04c094013299b6bfbbdd5972e14ab7d906e8dd9ed44caf728c7762",
+  "grade_engine": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "hard_ms": 1500,
+  "hash_mib": 64,
+  "input_hash": "b45f7e7937a2137e11bb88d875c6ccfc013838e23312e2eefa72d557892d6346",
+  "net": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+  "scripts": {
+    "bench.py": "b4096b5fdce57e2ae5c1c26a6203209d32cee0d35d7abe2e9adfaf10991ed151",
+    "candidate.patch": "d12b3260985c763993ce6265e237bc743a01fdbb62717e9687339f2ee8b269aa",
+    "grade.py": "a9a9497d17738a1d676d9ee37d6fc095825d0989a3eed05c4da7a400863b40be",
+    "prepare.py": "b0b1e4a2f42bcbd8d3717dd25c7c4abd2f48cf0f1b4a8a861e4ba44443302e77"
+  },
+  "soft_ms": 15000,
+  "source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+  "source_url": "https://theweekinchess.com/zips/twic1600g.zip",
+  "threads": 1,
+  "timed_cases_sha256": "fac689c607cac40fe28175d2cb5e326df69932497a47437ddbe733c9cb8a06ec",
+  "timing": "Flag CPU/wall below 90% or absolute deadline miss >30ms in any arm for sensitivity, retain all primary. No advance if either build median CPU/wall differs by >2 percentage points, >10% flagged openings, or clean-subset direction reverses."
+}

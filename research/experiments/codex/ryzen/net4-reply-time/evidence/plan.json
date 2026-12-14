@@ -1,0 +1,124 @@
+{
+ "arms": [
+  "pin",
+  "near",
+  "first"
+ ],
+ "source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+ "net": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+ "engines": {
+  "pin": {
+   "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+   "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+   "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+   "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+   "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+   "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+   "zsearch.py": "62dac1e350ea5092615f406612733fc39bf520cf63bfc72ff573a2712ba205cf"
+  },
+  "near": {
+   "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+   "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+   "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+   "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+   "zengine.py": "b857697073069c3ae7800df68e7bf90f0c6555b4acb5c9d083caa722d3daaed9",
+   "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+   "zsearch.py": "13a2439f1c7f0c999d64dbe6d1ed64b43cc8d069d02ed4ad6e7cc5e24c083d3b"
+  },
+  "first": {
+   "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+   "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+   "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+   "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+   "zengine.py": "b857697073069c3ae7800df68e7bf90f0c6555b4acb5c9d083caa722d3daaed9",
+   "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+   "zsearch.py": "0385016ec2b1aec13c0d6aafcfb69d4e4cca609f2046380b06a11c3f4266f72f"
+  }
+ },
+ "files": {
+  "sample.py": "9d8a11b4355ca5546f96686bc9a5ac36c1f32366fa9459b421cc05196cd805c4",
+  "build.py": "decdb11ec15ce09c6e8c244362651418232ca09ad66c8c9ad71e48f745ab4333",
+  "runner.py": "dde614442be40502eb9fd32545ded9b669d6d1491642eb1ec972a510401f9a0e",
+  "analysis.py": "9394bc454bb5ee0ad223ad5ec3e11502d66831f77cad2dbfde604777f549d7bb",
+  "freeze.py": "bbe52acfaec0dde6b073d7c2595eb2ee39ca8db376ccec667a7cda1b6b710fc7",
+  "timed-cases.json": "66b99b1e0fe15ec90167cc2a11594bebd9b5cda9ba908afb61ff31e437756da5",
+  "inputs.json": "c75803d01334154264bd0bbf96357ecd2b6306692e8b4087723537872644a65d",
+  "build.json": "f927ddf3820530a0fb4a91171a531459fc1b09359fa20b378557bce475b4913f",
+  "near.patch": "de8526fe48f7b853f27d4a615d303db4cd0525a1b7d5941f0fa7d941b5f94e30",
+  "first.patch": "1813e0f88ce498878b6c5e547f2de2df94a6a8864fba8a0d5cd2cf60d7dbeabc",
+  "check-pin.json": "3b292aad898f8051df6a7729736cdc9e33273ffed46a6d787e3a6806b523164f",
+  "check-near.json": "ad38d61c07208ac6a16bc0d861d41fba4c9577404364bfdcca9a3b34107249c1",
+  "check-first.json": "3cb4b82af10823f677cc792aebf4f996b51163c3257a85225d44a5cfd07c9976"
+ },
+ "cpus": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10
+ ],
+ "lanes": {
+  "0": [
+   "pin",
+   "near",
+   "first",
+   "first",
+   "near",
+   "pin"
+  ],
+  "2": [
+   "pin",
+   "first",
+   "near",
+   "near",
+   "first",
+   "pin"
+  ],
+  "4": [
+   "near",
+   "pin",
+   "first",
+   "first",
+   "pin",
+   "near"
+  ],
+  "6": [
+   "near",
+   "first",
+   "pin",
+   "pin",
+   "first",
+   "near"
+  ],
+  "8": [
+   "first",
+   "pin",
+   "near",
+   "near",
+   "pin",
+   "first"
+  ],
+  "10": [
+   "first",
+   "near",
+   "pin",
+   "pin",
+   "near",
+   "first"
+  ]
+ },
+ "sf": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+ "hard_ms": 1500,
+ "soft_ms": 15000,
+ "hash_mib": 64,
+ "threads": 1,
+ "depths": [
+  20,
+  22
+ ],
+ "design": "144 fresh games, ECO unique. Seed 160014. Full prefix and D8 for previous three own turns. Rescue off. Six single-thread workers, one per physical Ryzen core. All permutations across lanes, reverse phase and within-lane order for second pass. No early stopping, no timing retries. 864 timed decisions. Keep partial moves. No paired game match.",
+ "primary": "Forced Stockfish 18 AVX2 UCI_ShowWDL with cleared hash for every distinct move on any disagreement, mover view. Expected score (wins + draws/2)/1000. Primary mean paired difference D22 across all games averaging both passes, agreements zero, D20 sensitivity. Opening bootstrap 10000 draws seed 141260. Material +/-40 cp at both depths. Counts by pass. Close abs comparator <=100 cp D22, competitive <=200. D20 and D22 correlated.",
+ "gate": "Advance only to review if near beats BOTH pin and first in mean D22 on each pass, positive mean D20 and positive D22 on unflagged, repeat-stable and competitive subsets. No excess material losses in close positions. Otherwise park or report timing inconclusive. No Elo claim. No automatic follow-up.",
+ "timing": "Flag any decision CPU/wall <90%, >1530 ms or stopped below 1470 ms. Keep all primary. More than 14 affected games or median CPU share spread >2 percentage points invalidates advancement."
+}

@@ -1,0 +1,44 @@
+{
+ "jobs": [
+  [
+   "t61-4-15",
+   "t61-4-19"
+  ],
+  [
+   "g0"
+  ],
+  [
+   "g1"
+  ],
+  [
+   "g5"
+  ],
+  [
+   "g7"
+  ],
+  [
+   "g8"
+  ]
+ ],
+ "scripts": {
+  "child_build.py": "2dcf42463ff863e1e05da7580c28320ca07139fb64b142b9a1ea0eb0b8dae18d",
+  "child-build.json": "ef6b46de737d33d04506ef5e21bb061d8135c14be917c16641aefa7d28ffab1d",
+  "child.py": "ece8b0f9cf7c6ca67e5a148abaf18866380f5950e77219ba7645eba1000e1fcf",
+  "prime.py": "e5580d9d53f3734892abd901bb9871588792a4f5d2356d4374ca85c00e99d95d",
+  "archive.py": "f22e53f2767c92f3503e22365d3b9520c78784e728f9ab6d2ad9d59b7e5771ce",
+  "build.py": "04e59b31c681c33ee248d6e6dac08d6e9545c69ba3f85db1f58f4ecb2397b553",
+  "probe.py": "5a75dda9f7e425d16fb752758b9f388b062bf7ad60d07a19183c3508da2f526e",
+  "plan.json": "d28e44d81980604004f4cb1f3cad5278996838c080c2d3ce185d6631b7a92639",
+  "cases.json": "f0038ca96731e4a07e58bae61942fe100dc0b513dd6d7b5121cbe4fd698242c1"
+ },
+ "prior": {
+  "t61-4-15": "ace37cb9e40002cdf1fb3035305e9b447db4f26bd1c512f23932d84186e94f28",
+  "t61-4-19": "fd0fe87cf2ce65de8a4e5b802543e76ab818b1638f978b02c0cc28d653ce8bb1",
+  "g0": "0d5ba7eaf1764c7e3122fa1d317c5b22a1b35a0754ce8847a385aaef194a2399",
+  "g1": "d9163d687eee16cf1e9facb56f868dcea5ac4635ffb4b318f714fe37e3b462e5",
+  "g5": "863e169b80d38cf66b5fab243fa25764ed28f17076dc69fb78c905f8c94f8f56",
+  "g7": "6ad512650fb3004459e0cc52e116f684824290e6697045fbdd6b57b83156006b",
+  "g8": "8f452453b336205e151f6d1bc04d9ec41ee7186eb4998e21a6ebe3ec9279959d"
+ },
+ "design": "Post hoc. Test all five material reply disagreements on the archived played moves plus the C00 counter at D15 and D19. Replay to the first actual search of the reference reply below the incumbent in the final accepted root call. 0 control, 1 depth only, 3 unrestricted wide PV at full depth, 6 normal available PV window at full depth, 9 same as 6 then finish root call. Report all cases including any missing reply, cutoff or aspiration failure. No match inference."
+}

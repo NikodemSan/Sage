@@ -1,0 +1,28 @@
+--- a/zsearch.py
++++ b/zsearch.py
+@@ -825,6 +825,7 @@
+     best_move = 0
+     alpha_orig = alpha
+     legal = 0
++    quiet_legal = 0
+     lmp_limit = (LMP_BASE + depth * depth) // (1 if improving else 2)
+ 
+     for i in range(n):
+@@ -853,7 +854,7 @@
+                 lmr_d = depth - 1 - LMR[min(depth, 63), min(legal + 1, 63)]
+                 if lmr_d < 0:
+                     lmr_d = 0
+-                if depth <= 8 and legal >= lmp_limit:
++                if depth <= 8 and quiet_legal >= lmp_limit:
+                     continue
+                 if not incheck and lmr_d <= 8 and static_eval + FUT_BASE + FUT_MULT * lmr_d <= alpha:
+                     continue
+@@ -875,6 +876,8 @@
+             sinfo[SI_ROOT_DEPTH] = legal + 1
+         root_n0 = sinfo[SI_NODES]
+         legal += 1
++        if is_quiet:
++            quiet_legal += 1
+         sc[i] = SC_TRIED
+         ss[row, SS_PT] = pt
+         nksq = st[ST_KSQ_W] if st[ST_SIDE] == WHITE else st[ST_KSQ_B]

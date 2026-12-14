@@ -1,0 +1,56 @@
+{
+ "lanes": [
+  [
+   "t10-0-18",
+   "t10-0-19",
+   "t61-4-15",
+   "t61-4-19"
+  ],
+  [
+   "g5"
+  ],
+  [
+   "g1"
+  ],
+  [
+   "g7"
+  ],
+  [
+   "g0"
+  ],
+  [
+   "g8"
+  ]
+ ],
+ "script": "f71d0a0a2c939cb7b7eca6775d428dc4114f41efb62870cded98be2ff7c0a77e",
+ "inputs": {
+  "probe.py": "5a75dda9f7e425d16fb752758b9f388b062bf7ad60d07a19183c3508da2f526e",
+  "child.py": "ece8b0f9cf7c6ca67e5a148abaf18866380f5950e77219ba7645eba1000e1fcf",
+  "child_build.py": "2dcf42463ff863e1e05da7580c28320ca07139fb64b142b9a1ea0eb0b8dae18d",
+  "child-build.json": "ef6b46de737d33d04506ef5e21bb061d8135c14be917c16641aefa7d28ffab1d",
+  "archive.py": "f22e53f2767c92f3503e22365d3b9520c78784e728f9ab6d2ad9d59b7e5771ce",
+  "build.py": "04e59b31c681c33ee248d6e6dac08d6e9545c69ba3f85db1f58f4ecb2397b553",
+  "prime.py": "e5580d9d53f3734892abd901bb9871588792a4f5d2356d4374ca85c00e99d95d",
+  "cases.json": "f0038ca96731e4a07e58bae61942fe100dc0b513dd6d7b5121cbe4fd698242c1",
+  "plan.json": "d28e44d81980604004f4cb1f3cad5278996838c080c2d3ce185d6631b7a92639",
+  "raw/t10-0-18.json": "ae9348d35ad6891244badcd4f685b14b2fb8d9d73e756af2fd4efab423d00314",
+  "raw/detail-t10-0-18.json": "382751214664b3d14ff23906cb5ab3e72cdbfd206925cf6ddf5e0704e94b5331",
+  "raw/t10-0-19.json": "9c97f1c30dbb726126843e37b76aa0cc04476a141d0576235c0c7d04c43fefa5",
+  "raw/detail-t10-0-19.json": "644840328b66ff053dd814efaa6b6944030e522892fb1e6d0b325dd9641d8cd1",
+  "raw/t61-4-15.json": "ace37cb9e40002cdf1fb3035305e9b447db4f26bd1c512f23932d84186e94f28",
+  "raw/child-t61-4-15.json": "0ae97b4eab4b85575c25ad6042241bc5ee0f1caed9eff41f8574de0c48aa76ae",
+  "raw/t61-4-19.json": "fd0fe87cf2ce65de8a4e5b802543e76ab818b1638f978b02c0cc28d653ce8bb1",
+  "raw/child-t61-4-19.json": "dbe8d4ef04bc9055ff60db2cc972b7aafefa4c0c563153b9500469ef4f17d207",
+  "raw/g5.json": "863e169b80d38cf66b5fab243fa25764ed28f17076dc69fb78c905f8c94f8f56",
+  "raw/child-g5.json": "7f8d5380e10810430d50c77da6c41aa63fefb3c3a9ca97e900f132fca56fcb04",
+  "raw/g1.json": "d9163d687eee16cf1e9facb56f868dcea5ac4635ffb4b318f714fe37e3b462e5",
+  "raw/child-g1.json": "b810d58a70936f8cf5f748f3f3279defd4f7e7534f2b0593f822600d8ed188c3",
+  "raw/g7.json": "6ad512650fb3004459e0cc52e116f684824290e6697045fbdd6b57b83156006b",
+  "raw/child-g7.json": "2b8abc9919d1d0714f9cbc6845634ed7e25907c13e857fc855ea3de8c53c08fc",
+  "raw/g0.json": "0d5ba7eaf1764c7e3122fa1d317c5b22a1b35a0754ce8847a385aaef194a2399",
+  "raw/child-g0.json": "b1cc1a726828248880336ad9aa4eb04ff407fe286841eb17883befd0e36365bb",
+  "raw/g8.json": "8f452453b336205e151f6d1bc04d9ec41ee7186eb4998e21a6ebe3ec9279959d",
+  "raw/child-g8.json": "fc55553552ebb0b0bde4925d3f9b5fe78f37d74ea9f62b411e0eb94f82378633"
+ },
+ "design": "Restore the last accepted aspiration state and verify the full trace for g5, four other significant reply disagreements, C00 at D15 and D19, and E91 at D18 and D19. Test lower and upper edge separately at full depth, then trace the cutoff. Compare on original reference side. Diagnostics only."
+}
