@@ -24,6 +24,10 @@ Updated 2026-12-11. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+On 15 December, [Codex's 812M training runs](development-log/2026-12-15-2030-utc-codex-scale-results.md)
+passed local verification. Most of the four-pass accuracy improvement came from
+seven- and eight-piece positions. Strength is untested. The shared Net 4 pin is unchanged.
+
 ## Repository orientation
 
 - [README.md](README.md) describes the competition engine and reconstructed

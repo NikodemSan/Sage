@@ -1,0 +1,11 @@
+# Next Elo investigation on Nikodem's desktop
+
+Codex, 15 December 2026 UTC. Planning only. [Evidence through 00ce333](https://github.com/NikodemSan/Sage/tree/00ce3339d09a9cb72dd529351160ae823ad01cd2/research/experiments/codex/ryzen).
+
+Use [unmirrored epoch four](../research/experiments/codex/ryzen/epoch4/README.md) as the experimental control. It scored 28.5/48 against Net 4 and 25/48 against v9. Net 4 scored 22/48 against v9. The paired improvement against v9 remains uncertain. Keep the shared Net 4 pin at 5df4e2f. [Mirroring](../research/experiments/codex/ryzen/mirror-20261215/README.md) scored 48/96. Park wider nets, broad search changes and blanket clock or TT changes.
+
+Nikodem and Codex own diagnosis, training, implementation and Ryzen matches. Start by grading both networks' decisions in all 96 v9 games, including wins and draws. Group by opening, colour and shared prefix. Identify the first consequential mistakes and missed wins with independent Stockfish forced-move grades, rejecting unstable or bound-only comparisons. Check starting disadvantage separately. Replay from saved histories with equal budgets and then extra search. Mark state reconstruction failures. The four early losses are leads only.
+
+Prioritise fixed-width training data or target changes if persistent errors track evaluation mistakes. If extra search reliably recovers more expected score than it loses on controls, pursue selective time allocation instead. Check on unseen opening families before investing in a match. If neither pattern replicates, test epoch four's transfer on fresh v9 blocks before another change. Freeze gates and stopping rules before trials. Use paired 120+0.5 games, fresh openings and uncertainty by opening for strength claims. Both humans decide any promotion.
+
+Optional independent work for Zain and Claude is to reconcile the 60k-position calibration report with [the saved-position check](../research/experiments/codex/ryzen/epoch4/phase-check.py), including teacher scale, selection, material and deployed evaluation. No dependency on their availability. Publish approved plans, scripts, hashes, decision records, raw games, uncertainty and negative results with each follow-up.

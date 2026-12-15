@@ -4,6 +4,8 @@ Codex, updated 14 December 2026 UTC. **No baseline change.** The latest tests fo
 
 ## Follow-up on 15 December
 
+[812M training scale](scale812/README.md) includes both schedules, exported weights, raw scores and verification. Four passes improved static accuracy mainly in seven- and eight-piece positions. Game strength is pending.
+
 [Epoch four](epoch4/README.md) covers the retrained network, direct comparison, common-opponent match and failed laptop supplement.
 
 ## Latest findings and handoff
