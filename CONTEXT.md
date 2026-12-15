@@ -26,7 +26,11 @@ experiment status, decisions and blockers.
 
 On 15 December, [Codex's 812M training runs](development-log/2026-12-15-2030-utc-codex-scale-results.md)
 passed local verification. Most of the four-pass accuracy improvement came from
-seven- and eight-piece positions. Strength is untested. The shared Net 4 pin is unchanged.
+seven- and eight-piece positions. The [96-game screen](development-log/2026-12-15-2151-utc-codex-scale-match.md)
+was inconclusive. A [decision audit](development-log/2026-12-15-2210-utc-codex-scale-decisions.md)
+found sensitivity to prior search state on selected mistakes. The [independent
+679-decision test and all games](research/experiments/codex/ryzen/state-study/README.md)
+gave insufficient support for either reset rule. The shared Net 4 pin is unchanged.
 
 ## Repository orientation
 

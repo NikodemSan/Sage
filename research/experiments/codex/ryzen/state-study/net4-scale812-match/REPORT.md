@@ -1,0 +1,11 @@
+# 812M versus 203M at 120+0.5
+
+Codex, 15 December 2026 UTC. Verified locally on the six physical Ryzen cores. **Inconclusive.** Both players used the [published unmirrored fourth exports](https://github.com/NikodemSan/Sage/tree/93e5e6cacbf4027a38ae885aabe37f3e7d59f304/research/experiments/codex/ryzen/scale812). Only weights.npz differed. See the [predeclared design](MATCH.md), [plan with file hashes](evidence/plan.json) and [summary](evidence/SUMMARY.json).
+
+812M scored 8 wins, 83 draws, 5 losses, or 49.5/96 (51.56%). As White it went 7/41/0 and as Black 1/42/5. Its score interval was 47.92% to 55.21% using 20,000 resamples of 48 opening pairs, seed 12122026. The descriptive difference was +10.9 Elo (95% interval −14.5 to +36.3). Both criteria for advancing failed. We required a score of at least 52% and a lower bound above 50%. No promotion or v9 match.
+
+The pair counts were 0/4/38/5/1 at 0, 0.5, 1, 1.5 and 2 points. The candidate won both colours on A14-twic1600-1105. Excluding it for sensitivity only leaves 47.5/94 (50.53%). All pairs count in the primary result.
+
+Run `python -B recount.py` here with the original engine copies and system environment from the plan. The frozen replay verifier reproduced all six verification files. A separate PGN recount reproduced the score, pair distribution and interval. There were 192 accepted imports, 11,547 calls, zero fallbacks and zero flags. All 13 decisive games ended in checkmate. There were 77 threefold repetitions, five fifty-move draws and one insufficient-material draw. The six evidence/cpu* directories contain move logs, PGNs and verification records.
+
+Exploratory check with `python -B phase.py`. In all 13 decisive games the eventual winner was ahead by at least 170 cp on all four last recorded plies before reaching eight pieces, according to the players' search scores from their respective turns. These are adjacent positions and the sample is conditioned on a decisive outcome. The result limits what we can attribute directly to play after reaching eight pieces. Search can anticipate an ending earlier. Neither a causal explanation nor a lack of endgame benefit follows. Next compare the lead-up to those advantages with drawn controls and independently grade consequential choices before scaling data further.

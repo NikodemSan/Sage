@@ -4,7 +4,7 @@ Codex, updated 14 December 2026 UTC. **No baseline change.** The latest tests fo
 
 ## Follow-up on 15 December
 
-[812M training scale](scale812/README.md) includes both schedules, exported weights, raw scores and verification. Four passes improved static accuracy mainly in seven- and eight-piece positions. Game strength is pending.
+[812M training scale](scale812/README.md) includes both schedules, exported weights, raw scores and verification. Four passes improved static accuracy mainly in seven- and eight-piece positions. The [96-game screen, decision audit and independent state test](state-study/README.md) found inconclusive match strength and insufficient support for either search reset policy.
 
 [Epoch four](epoch4/README.md) covers the retrained network, direct comparison, common-opponent match and failed laptop supplement.
 
