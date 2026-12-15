@@ -1,0 +1,1090 @@
+{
+  "dependencies": {
+    "chess": "1.11.2",
+    "numba": "0.64.0",
+    "numpy": "2.4.3",
+    "platform": "win32",
+    "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "diagnostics": {
+    "deltas.json": "7e8ab23199ea36f83bb89ac70486a0e7460a8ff298d4930e514aa44d322fe382",
+    "run-check.json": "7c3fda9297ace1fda1e6f50d711883cdd78b89c97595b3d932411123f98ec6fb",
+    "search.json": "98807948e37d1f41b2096cb87c884a7e2ff0a6e708edb07798ee9f6b9b84a7c0"
+  },
+  "files": {
+    "control": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "provenance.json": "812ce3eecad839fdc7c8e51e0c0ae5f1b3bb65738444ed26638e6323a79244ae",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "syzygy/KBBvK.rtbw": "3afa74fcfd6100df851c3b18ca255acd9d68c31c7c74cb02b2d5236ffd610ed6",
+      "syzygy/KBBvK.rtbz": "d3786ba13d73b1ed61b8be4fd301ceed56b9af5e7c4fbf4a252ef77d2ea3d3db",
+      "syzygy/KBNvK.rtbw": "76958da65bc243f2f0a16ceb83f1c00cbc4fb6d6e2f43d052c2f9d65bf16fee8",
+      "syzygy/KBNvK.rtbz": "cad874516a2327e63754b3faababc7dece1b949305f2944b2b5a3b137f92ecd3",
+      "syzygy/KBPvK.rtbw": "4714e6844d18eea21b9e7be3c8b2f5b04739638d74416ae18ab86e1fb4a12e4c",
+      "syzygy/KBPvK.rtbz": "0360472b5800b9c5fbecf4717b0ef582e503bcdee16f57ee8e187234a80a5581",
+      "syzygy/KBvK.rtbw": "bc0d8ab3560de9038460f0e8f61e3b7efd3e3d0327d19ae0387c0da7ddeb244d",
+      "syzygy/KBvK.rtbz": "6246c8a5c643eec9d4758d55ed843e31cc28a9b82a6f630c1c950d8b7755975b",
+      "syzygy/KBvKB.rtbw": "f0bfff470a9775c0f6693d7c1b73a0879cfed64f9b50cb56872cc15dbe8336ad",
+      "syzygy/KBvKB.rtbz": "104404c12c01bbeef4e9095a65cf1f98da6def2e106880b555371f3a8c7f54b6",
+      "syzygy/KBvKN.rtbw": "1d0c01bfb86b5167103f5e46eaa9cfda8b614424cd7749b5e02539c850594bda",
+      "syzygy/KBvKN.rtbz": "268eecbf84f5371a860707ef55a7c53fc55e7c5d29379ec70d6b7ff253d48d2e",
+      "syzygy/KBvKP.rtbw": "7ea5491c17771a47cb558bf3ac3d6fe6a85e2075daa34f8ec4fa91b4319c1fe5",
+      "syzygy/KBvKP.rtbz": "929287a203a8f371f2418cfcbd4b05638a7dc7d2146b87df07a6259b653aebee",
+      "syzygy/KNNvK.rtbw": "8b5195abd7f1d4be7aa4b4dca669e9075d61d1c6b02dec8b71f5e9ea21d9eced",
+      "syzygy/KNNvK.rtbz": "9b2f7f8046cc7911c82a6d51abfa405dfd1c35f118f9a0705e69bd9f81db12ce",
+      "syzygy/KNPvK.rtbw": "27ce7e0ea8f585dfbbb29e2cc1e04ac547818d547c17ad9b053b05eca6f5b479",
+      "syzygy/KNPvK.rtbz": "b2543f1e060eb800cb5f3dc8968c6c57141a87819039d29d681ab3cd2386c57c",
+      "syzygy/KNvK.rtbw": "9d3518b12df3d2006441df758bce31e961346e70a11920aaad75c647003bb6e7",
+      "syzygy/KNvK.rtbz": "0e49a0f2810a131c32fc14872e83044aa9810ce2c86df071851512077291fc25",
+      "syzygy/KNvKN.rtbw": "290b5d295f531ac680e35a3295ff265e89da864fc0363b5d7aca928c8e38faf6",
+      "syzygy/KNvKN.rtbz": "540abbc141be6619646d1ad9cd3080c97e52eb599e3a5832974f93d2d5114f9d",
+      "syzygy/KNvKP.rtbw": "f21332cc4b380764847d6c32511dee16cbf56e65604596ca24e784f8e4c13bdb",
+      "syzygy/KNvKP.rtbz": "f5540325bc8bb6b2a9c99b9e1f4672aa06291fd2d8a4d2fa1fbd9453c90774b4",
+      "syzygy/KPPvK.rtbw": "55aa91c460bc5eea322b8a6cde4f94d2e0a244b6fc14f6aca17e6ccfb2e56ef6",
+      "syzygy/KPPvK.rtbz": "a56cb0a0fd1baa54a47f14b383a8bb0e74051832fbd7f12a0a47f09e5e68b370",
+      "syzygy/KPvK.rtbw": "02fd2bdcd92821c869458f019f63524def1c9e7a2862ca8d2b16dc7712b16183",
+      "syzygy/KPvK.rtbz": "ad01af2076183c90ccee662ca6c5d74da3222ff1fee47c01b5d4e56ed01938de",
+      "syzygy/KPvKP.rtbw": "6d21860e47a91d00841ccf63a657dc09b78f602e0ec005f925470e2449e1ae05",
+      "syzygy/KPvKP.rtbz": "2967707c971ec847c5ef3fe6f1934166aeb10c8cc151a1ae9d7c922c5aed1fc3",
+      "syzygy/KQBvK.rtbw": "55948e960dcdf6b4f02ebae87b1a1a7d14bff085aea17e6e6d4b7f75a2306493",
+      "syzygy/KQBvK.rtbz": "27b12f2c8083962b502704af7fd01d7424bfbe724c2bbfd6962f227c7fe91732",
+      "syzygy/KQNvK.rtbw": "cd807df1b6f5966ddc9f481e01bd58b4653d67c77d9d450d348c9bca827b51b8",
+      "syzygy/KQNvK.rtbz": "a86a0900d84c4c95bb85845b88f3ff77ef50383593fa27383ed2e585e8d8139c",
+      "syzygy/KQPvK.rtbw": "e7cd0729a1b2662f289d423bf788634d60a0fb86e11b0b791da9ab88a36a8e6f",
+      "syzygy/KQPvK.rtbz": "b8a0ddb251a9368c4a97f7add8647b050fb0257ed6bea5cf1dc3a720994082c4",
+      "syzygy/KQQvK.rtbw": "b1c0d3eabf1226440b950fd468c4f30a13ea69ce38194bc65e07bd6b617226e0",
+      "syzygy/KQQvK.rtbz": "0d8e14a93ba2fd578b904746c5b0d0c93eb7084aff654c72a0476cab00ba6f94",
+      "syzygy/KQRvK.rtbw": "b018ece9cc195618981b027268f9cca929a1ed4c0bdd739874b7846640ef479a",
+      "syzygy/KQRvK.rtbz": "9766d3e684582297943583e1981154609655034cea2aa78a5494cc01c8c6bcee",
+      "syzygy/KQvK.rtbw": "517667dff787162dbb1ed9d5d6484d30ee854e686ee0675c08d99ecf045d2d50",
+      "syzygy/KQvK.rtbz": "71ea9444fa5bd42897d781a0c356975ea6f23e0f65a4254e470897031c161c8c",
+      "syzygy/KQvKB.rtbw": "0c18bbcaec0e7c161d56392ff57a39258dd93acd0321e3bbb32f7c05636abeac",
+      "syzygy/KQvKB.rtbz": "a63befd64dbd1aab4e8b290da558fa1ccae21d7aebad81966a7cdd6ac8432554",
+      "syzygy/KQvKN.rtbw": "ba07bd47c6eaa20904b595f43e171c6fc70fcc056cb33696fe12ed254c546100",
+      "syzygy/KQvKN.rtbz": "0e99385bbd903975f8511751379079aa3b6663dd093f43b9ac951a97bd938371",
+      "syzygy/KQvKP.rtbw": "2f92788170e8a5c05608f44a47fd42f3f4fff372d0af64633c56bd081039d8f9",
+      "syzygy/KQvKP.rtbz": "faedb2db23be6619a57cd21c1291582bba9ddae30c5a394f5d4a7ab834a3940f",
+      "syzygy/KQvKQ.rtbw": "571a85d86e635e48567997ea648fd1e90dde39c9b413b2fe968f5e7faeacfbb0",
+      "syzygy/KQvKQ.rtbz": "98327247ba50c403199faec4df4a5f21e333c5c51b6ea2649ef9fd71264f8344",
+      "syzygy/KQvKR.rtbw": "8cdbe3c8e098037875de5854c656f8afeadb8327c85b5b7b1cac81719afd3e2c",
+      "syzygy/KQvKR.rtbz": "0c15a2aaa3bdef39da4c26932006b5d38b55b8e3ad13e8a44815d63f84738618",
+      "syzygy/KRBvK.rtbw": "9e6eced11a37cad71b4fc1a4f62a15e191e58883b51ce8c4c45f341051c6ae8e",
+      "syzygy/KRBvK.rtbz": "e3bb6fbd54a57a154136ecee763a8e9862d8ab3f57b2f55387df70bdbff1b140",
+      "syzygy/KRNvK.rtbw": "4f96cab9fc0005f2679eacb92cec32edf9c932db7bb29b5dc7659be0012d6c35",
+      "syzygy/KRNvK.rtbz": "150b85874a78474a38d0f36f1ab39d387f524a1c2092ad92d3d0945d96c17d16",
+      "syzygy/KRPvK.rtbw": "6bc2aa9db5ee7fcc287e6c3b006ab6cfc2be4dff4ae7ca4a524a78520eea61db",
+      "syzygy/KRPvK.rtbz": "5c89c9ef70c144bb2d6d823a41668ccf2f79b486b6bc128ff01aadb5485c06a9",
+      "syzygy/KRRvK.rtbw": "4c05ec32e6e43b690d235307de75432a3ceecdbc3d2659d8101ed15b48b8445d",
+      "syzygy/KRRvK.rtbz": "e68314e00bf9f16122005a06f7d42bc0f6c682f30e8ca50532ba44444f3b96ce",
+      "syzygy/KRvK.rtbw": "386fbde73308e49a4207836922c68b30b664e83c5a37f7fa37305a15cd16f2f1",
+      "syzygy/KRvK.rtbz": "cab59f42e75c2a25da3939231850a79fa838593fff5c28d7772da92062ed965a",
+      "syzygy/KRvKB.rtbw": "69b247cb390ffcd729cf5fe5c40f8a24803190bf67b108b8f05b8b08b26a6a72",
+      "syzygy/KRvKB.rtbz": "4fa644478a516e1425b22a740ddefc4d54e51298250b8208d26073df3638630b",
+      "syzygy/KRvKN.rtbw": "a8cde902b010bf6c8763c97d19b5430b422e74db9cb8e9d5e67fa07373c13c5b",
+      "syzygy/KRvKN.rtbz": "c0df57d0b066cdd7be5bdf9b14745f6ead1fd8e9fba2b77fe0f3cb56ebef7ae0",
+      "syzygy/KRvKP.rtbw": "3968c2bfced3a5ecfbb54166ec13d4e7b70f3b03c495af4ae87cad2ec75a0749",
+      "syzygy/KRvKP.rtbz": "6d4b1389832854119df815ff89ed2cb0786e8887f000009f0db3484457f7f6ff",
+      "syzygy/KRvKR.rtbw": "797081b5b3fbac20c4baa5453d68bdae1425b63895f5c9a5ac5c68ea63a97712",
+      "syzygy/KRvKR.rtbz": "c23fa5a0209204b847232ed49e079c099cf603b43d6ace9e27257793b1839850",
+      "weights.npz": "e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194",
+      "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "62dac1e350ea5092615f406612733fc39bf520cf63bfc72ff573a2712ba205cf"
+    },
+    "mirror": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "provenance.json": "812ce3eecad839fdc7c8e51e0c0ae5f1b3bb65738444ed26638e6323a79244ae",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "syzygy/KBBvK.rtbw": "3afa74fcfd6100df851c3b18ca255acd9d68c31c7c74cb02b2d5236ffd610ed6",
+      "syzygy/KBBvK.rtbz": "d3786ba13d73b1ed61b8be4fd301ceed56b9af5e7c4fbf4a252ef77d2ea3d3db",
+      "syzygy/KBNvK.rtbw": "76958da65bc243f2f0a16ceb83f1c00cbc4fb6d6e2f43d052c2f9d65bf16fee8",
+      "syzygy/KBNvK.rtbz": "cad874516a2327e63754b3faababc7dece1b949305f2944b2b5a3b137f92ecd3",
+      "syzygy/KBPvK.rtbw": "4714e6844d18eea21b9e7be3c8b2f5b04739638d74416ae18ab86e1fb4a12e4c",
+      "syzygy/KBPvK.rtbz": "0360472b5800b9c5fbecf4717b0ef582e503bcdee16f57ee8e187234a80a5581",
+      "syzygy/KBvK.rtbw": "bc0d8ab3560de9038460f0e8f61e3b7efd3e3d0327d19ae0387c0da7ddeb244d",
+      "syzygy/KBvK.rtbz": "6246c8a5c643eec9d4758d55ed843e31cc28a9b82a6f630c1c950d8b7755975b",
+      "syzygy/KBvKB.rtbw": "f0bfff470a9775c0f6693d7c1b73a0879cfed64f9b50cb56872cc15dbe8336ad",
+      "syzygy/KBvKB.rtbz": "104404c12c01bbeef4e9095a65cf1f98da6def2e106880b555371f3a8c7f54b6",
+      "syzygy/KBvKN.rtbw": "1d0c01bfb86b5167103f5e46eaa9cfda8b614424cd7749b5e02539c850594bda",
+      "syzygy/KBvKN.rtbz": "268eecbf84f5371a860707ef55a7c53fc55e7c5d29379ec70d6b7ff253d48d2e",
+      "syzygy/KBvKP.rtbw": "7ea5491c17771a47cb558bf3ac3d6fe6a85e2075daa34f8ec4fa91b4319c1fe5",
+      "syzygy/KBvKP.rtbz": "929287a203a8f371f2418cfcbd4b05638a7dc7d2146b87df07a6259b653aebee",
+      "syzygy/KNNvK.rtbw": "8b5195abd7f1d4be7aa4b4dca669e9075d61d1c6b02dec8b71f5e9ea21d9eced",
+      "syzygy/KNNvK.rtbz": "9b2f7f8046cc7911c82a6d51abfa405dfd1c35f118f9a0705e69bd9f81db12ce",
+      "syzygy/KNPvK.rtbw": "27ce7e0ea8f585dfbbb29e2cc1e04ac547818d547c17ad9b053b05eca6f5b479",
+      "syzygy/KNPvK.rtbz": "b2543f1e060eb800cb5f3dc8968c6c57141a87819039d29d681ab3cd2386c57c",
+      "syzygy/KNvK.rtbw": "9d3518b12df3d2006441df758bce31e961346e70a11920aaad75c647003bb6e7",
+      "syzygy/KNvK.rtbz": "0e49a0f2810a131c32fc14872e83044aa9810ce2c86df071851512077291fc25",
+      "syzygy/KNvKN.rtbw": "290b5d295f531ac680e35a3295ff265e89da864fc0363b5d7aca928c8e38faf6",
+      "syzygy/KNvKN.rtbz": "540abbc141be6619646d1ad9cd3080c97e52eb599e3a5832974f93d2d5114f9d",
+      "syzygy/KNvKP.rtbw": "f21332cc4b380764847d6c32511dee16cbf56e65604596ca24e784f8e4c13bdb",
+      "syzygy/KNvKP.rtbz": "f5540325bc8bb6b2a9c99b9e1f4672aa06291fd2d8a4d2fa1fbd9453c90774b4",
+      "syzygy/KPPvK.rtbw": "55aa91c460bc5eea322b8a6cde4f94d2e0a244b6fc14f6aca17e6ccfb2e56ef6",
+      "syzygy/KPPvK.rtbz": "a56cb0a0fd1baa54a47f14b383a8bb0e74051832fbd7f12a0a47f09e5e68b370",
+      "syzygy/KPvK.rtbw": "02fd2bdcd92821c869458f019f63524def1c9e7a2862ca8d2b16dc7712b16183",
+      "syzygy/KPvK.rtbz": "ad01af2076183c90ccee662ca6c5d74da3222ff1fee47c01b5d4e56ed01938de",
+      "syzygy/KPvKP.rtbw": "6d21860e47a91d00841ccf63a657dc09b78f602e0ec005f925470e2449e1ae05",
+      "syzygy/KPvKP.rtbz": "2967707c971ec847c5ef3fe6f1934166aeb10c8cc151a1ae9d7c922c5aed1fc3",
+      "syzygy/KQBvK.rtbw": "55948e960dcdf6b4f02ebae87b1a1a7d14bff085aea17e6e6d4b7f75a2306493",
+      "syzygy/KQBvK.rtbz": "27b12f2c8083962b502704af7fd01d7424bfbe724c2bbfd6962f227c7fe91732",
+      "syzygy/KQNvK.rtbw": "cd807df1b6f5966ddc9f481e01bd58b4653d67c77d9d450d348c9bca827b51b8",
+      "syzygy/KQNvK.rtbz": "a86a0900d84c4c95bb85845b88f3ff77ef50383593fa27383ed2e585e8d8139c",
+      "syzygy/KQPvK.rtbw": "e7cd0729a1b2662f289d423bf788634d60a0fb86e11b0b791da9ab88a36a8e6f",
+      "syzygy/KQPvK.rtbz": "b8a0ddb251a9368c4a97f7add8647b050fb0257ed6bea5cf1dc3a720994082c4",
+      "syzygy/KQQvK.rtbw": "b1c0d3eabf1226440b950fd468c4f30a13ea69ce38194bc65e07bd6b617226e0",
+      "syzygy/KQQvK.rtbz": "0d8e14a93ba2fd578b904746c5b0d0c93eb7084aff654c72a0476cab00ba6f94",
+      "syzygy/KQRvK.rtbw": "b018ece9cc195618981b027268f9cca929a1ed4c0bdd739874b7846640ef479a",
+      "syzygy/KQRvK.rtbz": "9766d3e684582297943583e1981154609655034cea2aa78a5494cc01c8c6bcee",
+      "syzygy/KQvK.rtbw": "517667dff787162dbb1ed9d5d6484d30ee854e686ee0675c08d99ecf045d2d50",
+      "syzygy/KQvK.rtbz": "71ea9444fa5bd42897d781a0c356975ea6f23e0f65a4254e470897031c161c8c",
+      "syzygy/KQvKB.rtbw": "0c18bbcaec0e7c161d56392ff57a39258dd93acd0321e3bbb32f7c05636abeac",
+      "syzygy/KQvKB.rtbz": "a63befd64dbd1aab4e8b290da558fa1ccae21d7aebad81966a7cdd6ac8432554",
+      "syzygy/KQvKN.rtbw": "ba07bd47c6eaa20904b595f43e171c6fc70fcc056cb33696fe12ed254c546100",
+      "syzygy/KQvKN.rtbz": "0e99385bbd903975f8511751379079aa3b6663dd093f43b9ac951a97bd938371",
+      "syzygy/KQvKP.rtbw": "2f92788170e8a5c05608f44a47fd42f3f4fff372d0af64633c56bd081039d8f9",
+      "syzygy/KQvKP.rtbz": "faedb2db23be6619a57cd21c1291582bba9ddae30c5a394f5d4a7ab834a3940f",
+      "syzygy/KQvKQ.rtbw": "571a85d86e635e48567997ea648fd1e90dde39c9b413b2fe968f5e7faeacfbb0",
+      "syzygy/KQvKQ.rtbz": "98327247ba50c403199faec4df4a5f21e333c5c51b6ea2649ef9fd71264f8344",
+      "syzygy/KQvKR.rtbw": "8cdbe3c8e098037875de5854c656f8afeadb8327c85b5b7b1cac81719afd3e2c",
+      "syzygy/KQvKR.rtbz": "0c15a2aaa3bdef39da4c26932006b5d38b55b8e3ad13e8a44815d63f84738618",
+      "syzygy/KRBvK.rtbw": "9e6eced11a37cad71b4fc1a4f62a15e191e58883b51ce8c4c45f341051c6ae8e",
+      "syzygy/KRBvK.rtbz": "e3bb6fbd54a57a154136ecee763a8e9862d8ab3f57b2f55387df70bdbff1b140",
+      "syzygy/KRNvK.rtbw": "4f96cab9fc0005f2679eacb92cec32edf9c932db7bb29b5dc7659be0012d6c35",
+      "syzygy/KRNvK.rtbz": "150b85874a78474a38d0f36f1ab39d387f524a1c2092ad92d3d0945d96c17d16",
+      "syzygy/KRPvK.rtbw": "6bc2aa9db5ee7fcc287e6c3b006ab6cfc2be4dff4ae7ca4a524a78520eea61db",
+      "syzygy/KRPvK.rtbz": "5c89c9ef70c144bb2d6d823a41668ccf2f79b486b6bc128ff01aadb5485c06a9",
+      "syzygy/KRRvK.rtbw": "4c05ec32e6e43b690d235307de75432a3ceecdbc3d2659d8101ed15b48b8445d",
+      "syzygy/KRRvK.rtbz": "e68314e00bf9f16122005a06f7d42bc0f6c682f30e8ca50532ba44444f3b96ce",
+      "syzygy/KRvK.rtbw": "386fbde73308e49a4207836922c68b30b664e83c5a37f7fa37305a15cd16f2f1",
+      "syzygy/KRvK.rtbz": "cab59f42e75c2a25da3939231850a79fa838593fff5c28d7772da92062ed965a",
+      "syzygy/KRvKB.rtbw": "69b247cb390ffcd729cf5fe5c40f8a24803190bf67b108b8f05b8b08b26a6a72",
+      "syzygy/KRvKB.rtbz": "4fa644478a516e1425b22a740ddefc4d54e51298250b8208d26073df3638630b",
+      "syzygy/KRvKN.rtbw": "a8cde902b010bf6c8763c97d19b5430b422e74db9cb8e9d5e67fa07373c13c5b",
+      "syzygy/KRvKN.rtbz": "c0df57d0b066cdd7be5bdf9b14745f6ead1fd8e9fba2b77fe0f3cb56ebef7ae0",
+      "syzygy/KRvKP.rtbw": "3968c2bfced3a5ecfbb54166ec13d4e7b70f3b03c495af4ae87cad2ec75a0749",
+      "syzygy/KRvKP.rtbz": "6d4b1389832854119df815ff89ed2cb0786e8887f000009f0db3484457f7f6ff",
+      "syzygy/KRvKR.rtbw": "797081b5b3fbac20c4baa5453d68bdae1425b63895f5c9a5ac5c68ea63a97712",
+      "syzygy/KRvKR.rtbz": "c23fa5a0209204b847232ed49e079c099cf603b43d6ace9e27257793b1839850",
+      "weights.npz": "8691d8f0199f7fdf3db6fb6f8a33b70b50cb0168791bf6fa88c4f64aaae4c906",
+      "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "62dac1e350ea5092615f406612733fc39bf520cf63bfc72ff573a2712ba205cf"
+    }
+  },
+  "games_planned": 96,
+  "harness": {
+    "opening-audit.json": "73ab657f191c85ab2d31399d3373357ed83d63dd2d724e06981535e55bbe2ffa",
+    "openings.py": "e3840460af912ae436312de64086617ab0a519360e38cd7e821d50dc6f232772",
+    "referee.py": "c72ae5c5fd1bb7d7025c39df15faf45e30d697663e168692ba48780b68a403a2",
+    "runner.py": "d1c51922b91b08dd25640b3d2bd285110d49d12a8c70444c8ae0e797fe226b5b"
+  },
+  "import_limit_ms": 30000,
+  "lanes": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "machine": "Local Windows, Ryzen 5 5600XT, 16 GB. Six separate physical cores. No competition container.",
+  "openings_count": 48,
+  "question": "Does king-relative left-right folding improve Sage over unmirrored epoch four at 120+0.5?",
+  "referee": "Public FEN-plus-time API. No evaluation adjudication. Threefold, 50-move, 600 absolute plies. Workers restart for each game. Standard one-thread libraries and no Sage disk JIT cache.",
+  "report": "All outcomes and forfeits, mirror WDL and direct score, 20,000 fixed-seed bootstrap resamples over opening blocks. Any illegal, malformed or exceptional reply, init failure or wire failure invalidates this strength screen. Clock flags remain reported outcomes. Recommend extending evaluation if the mirror score is at least 52% and the paired lower 95% bound exceeds 50%. Otherwise treat intervals crossing 50% as inconclusive. No automatic promotion.",
+  "schedule": {
+    "0": [
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bqk2r/bpp2pp1/2np1n1p/p3p3/2B1P3/2PP1N1P/PP3PP1/RNBQR1K1 w kq - 0 9",
+        "opening": "C50-twic1600-2097",
+        "round": 1,
+        "san": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O a5 c3 Ba7 Re1 d6 h3 h6",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bqk2r/bpp2pp1/2np1n1p/p3p3/2B1P3/2PP1N1P/PP3PP1/RNBQR1K1 w kq - 0 9",
+        "opening": "C50-twic1600-2097",
+        "round": 2,
+        "san": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O a5 c3 Ba7 Re1 d6 h3 h6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/2NB4/PPP1NPPP/R1BQ1RK1 w - - 4 9",
+        "opening": "B90-twic1600-1508",
+        "round": 13,
+        "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bd3 e5 Nde2 Be7 O-O O-O",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/2NB4/PPP1NPPP/R1BQ1RK1 w - - 4 9",
+        "opening": "B90-twic1600-1508",
+        "round": 14,
+        "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bd3 e5 Nde2 Be7 O-O O-O",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bq1rk1/1pp1bppp/p1n1pn2/8/P1pP4/5NP1/1PQ1PPBP/RNB2RK1 w - - 1 9",
+        "opening": "E06-twic1600-8889",
+        "round": 25,
+        "san": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Nc6",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bq1rk1/1pp1bppp/p1n1pn2/8/P1pP4/5NP1/1PQ1PPBP/RNB2RK1 w - - 1 9",
+        "opening": "E06-twic1600-8889",
+        "round": 26,
+        "san": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Nc6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnbq1rk1/pp2bppp/3pp3/3nP3/2BP4/5N2/PP3PPP/RNBQ1RK1 w - - 3 9",
+        "opening": "B22-twic1600-3689",
+        "round": 37,
+        "san": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 e6 Bc4 d6 cxd4 Be7 O-O O-O",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnbq1rk1/pp2bppp/3pp3/3nP3/2BP4/5N2/PP3PPP/RNBQ1RK1 w - - 3 9",
+        "opening": "B22-twic1600-3689",
+        "round": 38,
+        "san": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 e6 Bc4 d6 cxd4 Be7 O-O O-O",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bqr1k1/pppn1ppp/2p5/4p3/1b2P3/3P1N2/PPP1NPPP/R1BQ1RK1 w - - 3 9",
+        "opening": "C49-twic1600-2214",
+        "round": 49,
+        "san": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O Bxc6 dxc6 d3 Nd7 Ne2 Re8",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bqr1k1/pppn1ppp/2p5/4p3/1b2P3/3P1N2/PPP1NPPP/R1BQ1RK1 w - - 3 9",
+        "opening": "C49-twic1600-2214",
+        "round": 50,
+        "san": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O Bxc6 dxc6 d3 Nd7 Ne2 Re8",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bqk2r/1p2ppbp/p2p2pn/2p1P3/3n4/2NB1N2/PPPP1PPP/R1BQR1K1 w kq - 0 9",
+        "opening": "B23-twic1600-3107",
+        "round": 61,
+        "san": "e4 c5 Nc3 Nc6 Bb5 Nd4 Nf3 a6 Bd3 g6 O-O Bg7 Re1 Nh6 e5 d6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bqk2r/1p2ppbp/p2p2pn/2p1P3/3n4/2NB1N2/PPPP1PPP/R1BQR1K1 w kq - 0 9",
+        "opening": "B23-twic1600-3107",
+        "round": 62,
+        "san": "e4 c5 Nc3 Nc6 Bb5 Nd4 Nf3 a6 Bd3 g6 O-O Bg7 Re1 Nh6 e5 d6",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bq1rk1/1pp2pbp/p1np1np1/4p3/B3P3/2PP1N2/PP3PPP/RNBQR1K1 w - - 4 9",
+        "opening": "C77-twic1600-3690",
+        "round": 73,
+        "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 d3 d6 c3 g6 O-O Bg7 Re1 O-O",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bq1rk1/1pp2pbp/p1np1np1/4p3/B3P3/2PP1N2/PP3PPP/RNBQR1K1 w - - 4 9",
+        "opening": "C77-twic1600-3690",
+        "round": 74,
+        "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 d3 d6 c3 g6 O-O Bg7 Re1 O-O",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnbqrbk1/p1p2ppp/1p2pn2/3p4/2PP4/P1NBP3/1P2NPPP/R1BQ1RK1 w - - 1 9",
+        "opening": "E47-twic1600-2772",
+        "round": 85,
+        "san": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 Re8 Ne2 d5 O-O b6 a3 Bf8",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnbqrbk1/p1p2ppp/1p2pn2/3p4/2PP4/P1NBP3/1P2NPPP/R1BQ1RK1 w - - 1 9",
+        "opening": "E47-twic1600-2772",
+        "round": 86,
+        "san": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 Re8 Ne2 d5 O-O b6 a3 Bf8",
+        "white": "mirror"
+      }
+    ],
+    "10": [
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bq1rk1/pp2bppp/2n1p3/2pn4/8/1PN2NP1/P2PPPBP/R1BQ1RK1 w - - 2 9",
+        "opening": "A14-twic1600-6",
+        "round": 11,
+        "san": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 cxd5 Nxd5 Nc3 Nc6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bq1rk1/pp2bppp/2n1p3/2pn4/8/1PN2NP1/P2PPPBP/R1BQ1RK1 w - - 2 9",
+        "opening": "A14-twic1600-6",
+        "round": 12,
+        "san": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 cxd5 Nxd5 Nc3 Nc6",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1RK1 w - - 4 9",
+        "opening": "B92-twic1600-36",
+        "round": 23,
+        "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1RK1 w - - 4 9",
+        "opening": "B92-twic1600-36",
+        "round": 24,
+        "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bqk2r/1pp1b1pp/2n5/p2npp2/8/PP1PPN2/4BPPP/RNBQK2R w KQkq - 0 9",
+        "opening": "A20-twic1600-81",
+        "round": 35,
+        "san": "c4 e5 d3 Nf6 Nf3 Nc6 a3 d5 cxd5 Nxd5 e3 Be7 Be2 a5 b3 f5",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bqk2r/1pp1b1pp/2n5/p2npp2/8/PP1PPN2/4BPPP/RNBQK2R w KQkq - 0 9",
+        "opening": "A20-twic1600-81",
+        "round": 36,
+        "san": "c4 e5 d3 Nf6 Nf3 Nc6 a3 d5 cxd5 Nxd5 e3 Be7 Be2 a5 b3 f5",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r3kbnr/p1qb1ppp/2p1p3/3p4/4P3/3B4/PPPN1PPP/R1BQK2R w KQkq - 2 9",
+        "opening": "C07-twic1600-1399",
+        "round": 47,
+        "san": "e4 e6 d4 d5 Nd2 c5 Ngf3 cxd4 Nxd4 Nc6 Bb5 Bd7 Nxc6 bxc6 Bd3 Qc7",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r3kbnr/p1qb1ppp/2p1p3/3p4/4P3/3B4/PPPN1PPP/R1BQK2R w KQkq - 2 9",
+        "opening": "C07-twic1600-1399",
+        "round": 48,
+        "san": "e4 e6 d4 d5 Nd2 c5 Ngf3 cxd4 Nxd4 Nc6 Bb5 Bd7 Nxc6 bxc6 Bd3 Qc7",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnbq1rk1/2p2ppp/1p3n2/p2p4/1b1P4/2N1PN2/PP1B1PPP/2RQKB1R w K - 0 9",
+        "opening": "E11-twic1600-1793",
+        "round": 59,
+        "san": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 a5 Nc3 d5 e3 O-O Rc1 b6 cxd5 exd5",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnbq1rk1/2p2ppp/1p3n2/p2p4/1b1P4/2N1PN2/PP1B1PPP/2RQKB1R w K - 0 9",
+        "opening": "E11-twic1600-1793",
+        "round": 60,
+        "san": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 a5 Nc3 d5 e3 O-O Rc1 b6 cxd5 exd5",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rn1qk2r/pp1bppbp/6p1/1Bp5/P7/2P1PN2/3P1PPP/R1BQK2R w KQkq - 1 9",
+        "opening": "A34-twic1600-3749",
+        "round": 71,
+        "san": "c4 Nf6 Nc3 c5 Nf3 d5 cxd5 Nxd5 e3 Nxc3 bxc3 g6 Bb5+ Bd7 a4 Bg7",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rn1qk2r/pp1bppbp/6p1/1Bp5/P7/2P1PN2/3P1PPP/R1BQK2R w KQkq - 1 9",
+        "opening": "A34-twic1600-3749",
+        "round": 72,
+        "san": "c4 Nf6 Nc3 c5 Nf3 d5 cxd5 Nxd5 e3 Nxc3 bxc3 g6 Bb5+ Bd7 a4 Bg7",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnb4r/pp2kppp/2pb1p2/8/2BP4/8/PPP2PPP/R1B1K1NR w KQ - 0 9",
+        "opening": "B15-twic1600-5876",
+        "round": 83,
+        "san": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 Bc4 Bd6 Qe2+ Qe7 Qxe7+ Kxe7",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnb4r/pp2kppp/2pb1p2/8/2BP4/8/PPP2PPP/R1B1K1NR w KQ - 0 9",
+        "opening": "B15-twic1600-5876",
+        "round": 84,
+        "san": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 Bc4 Bd6 Qe2+ Qe7 Qxe7+ Kxe7",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1b2rk1/pp1nqppp/2pbpn2/3p4/2P5/1PN1PN2/PBQPBPPP/R3K2R w KQ - 7 9",
+        "opening": "A15-twic1600-3119",
+        "round": 95,
+        "san": "Nf3 Nf6 c4 e6 b3 d5 Bb2 c6 e3 Nbd7 Be2 Bd6 Nc3 O-O Qc2 Qe7",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1b2rk1/pp1nqppp/2pbpn2/3p4/2P5/1PN1PN2/PBQPBPPP/R3K2R w KQ - 7 9",
+        "opening": "A15-twic1600-3119",
+        "round": 96,
+        "san": "Nf3 Nf6 c4 e6 b3 d5 Bb2 c6 e3 Nbd7 Be2 Bd6 Nc3 O-O Qc2 Qe7",
+        "white": "control"
+      }
+    ],
+    "2": [
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1b1kb1r/1p3ppp/p1n1p3/q1pp2P1/3PnB2/2N1PN2/PPP2PBP/R2QK2R w KQkq - 1 9",
+        "opening": "D00-twic1600-8428",
+        "round": 3,
+        "san": "d4 d5 Nc3 e6 Bf4 c5 e3 a6 g4 Nc6 Nf3 Qa5 Bg2 Nf6 g5 Ne4",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1b1kb1r/1p3ppp/p1n1p3/q1pp2P1/3PnB2/2N1PN2/PPP2PBP/R2QK2R w KQkq - 1 9",
+        "opening": "D00-twic1600-8428",
+        "round": 4,
+        "san": "d4 d5 Nc3 e6 Bf4 c5 e3 a6 g4 Nc6 Nf3 Qa5 Bg2 Nf6 g5 Ne4",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bq1rk1/pp2ppbp/2n2np1/3p4/2PN4/N5P1/PP2PPBP/R1BQ1RK1 w - - 2 9",
+        "opening": "A30-twic1600-1458",
+        "round": 15,
+        "san": "c4 c5 Nf3 Nf6 g3 g6 Bg2 Bg7 d4 cxd4 Nxd4 O-O O-O d5 Na3 Nc6",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bq1rk1/pp2ppbp/2n2np1/3p4/2PN4/N5P1/PP2PPBP/R1BQ1RK1 w - - 2 9",
+        "opening": "A30-twic1600-1458",
+        "round": 16,
+        "san": "c4 c5 Nf3 Nf6 g3 g6 Bg2 Bg7 d4 cxd4 Nxd4 O-O O-O d5 Na3 Nc6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnb2rk1/ppp1bppp/5n2/3p4/3P4/1P1B1N2/P1P2PPP/RNB1K2R w KQ - 1 9",
+        "opening": "C01-twic1600-3541",
+        "round": 27,
+        "san": "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 Qe2+ Qe7 Qxe7+ Bxe7 b3 O-O",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnb2rk1/ppp1bppp/5n2/3p4/3P4/1P1B1N2/P1P2PPP/RNB1K2R w KQ - 1 9",
+        "opening": "C01-twic1600-3541",
+        "round": 28,
+        "san": "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 Qe2+ Qe7 Qxe7+ Bxe7 b3 O-O",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnbqkb1r/pp3ppp/4p3/2pP4/2P2P2/4nN2/PP2Q1PP/RN2KB1R w KQkq - 0 9",
+        "opening": "A02-twic1600-7922",
+        "round": 39,
+        "san": "f4 Nh6 Nf3 d5 c4 d4 e4 dxe3 d4 Ng4 Qe2 c5 d5 e6 Bxe3 Nxe3",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnbqkb1r/pp3ppp/4p3/2pP4/2P2P2/4nN2/PP2Q1PP/RN2KB1R w KQkq - 0 9",
+        "opening": "A02-twic1600-7922",
+        "round": 40,
+        "san": "f4 Nh6 Nf3 d5 c4 d4 e4 dxe3 d4 Ng4 Qe2 c5 d5 e6 Bxe3 Nxe3",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r3kbnr/pp1q1ppp/4p3/3p1b2/8/1Q4P1/PP1PPPBP/RNB1K2R w KQkq - 0 9",
+        "opening": "A07-twic1600-8727",
+        "round": 51,
+        "san": "Nf3 d5 g3 Bg4 Ne5 Bf5 c4 Nd7 Nxd7 Qxd7 Bg2 c6 cxd5 cxd5 Qb3 e6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r3kbnr/pp1q1ppp/4p3/3p1b2/8/1Q4P1/PP1PPPBP/RNB1K2R w KQkq - 0 9",
+        "opening": "A07-twic1600-8727",
+        "round": 52,
+        "san": "Nf3 d5 g3 Bg4 Ne5 Bf5 c4 Nd7 Nxd7 Qxd7 Bg2 c6 cxd5 cxd5 Qb3 e6",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bqkb1r/1p2pppp/p1n5/8/3P4/1Qn2N2/PP3PPP/R1B1KB1R w KQkq - 0 9",
+        "opening": "B13-twic1600-6230",
+        "round": 63,
+        "san": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Nf3 a6 cxd5 Nxd5 Qb3 Nxc3",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bqkb1r/1p2pppp/p1n5/8/3P4/1Qn2N2/PP3PPP/R1B1KB1R w KQkq - 0 9",
+        "opening": "B13-twic1600-6230",
+        "round": 64,
+        "san": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Nf3 a6 cxd5 Nxd5 Qb3 Nxc3",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rn2k2r/ppq1bppp/2bp1n2/2p1p3/4P3/2PP1N2/PPQ1BPPP/RNB1R1K1 w kq - 4 9",
+        "opening": "B50-twic1600-5274",
+        "round": 75,
+        "san": "e4 c5 Nf3 d6 c3 Nf6 Be2 Bd7 Qc2 Bc6 d3 e5 O-O Be7 Re1 Qc7",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rn2k2r/ppq1bppp/2bp1n2/2p1p3/4P3/2PP1N2/PPQ1BPPP/RNB1R1K1 w kq - 4 9",
+        "opening": "B50-twic1600-5274",
+        "round": 76,
+        "san": "e4 c5 Nf3 d6 c3 Nf6 Be2 Bd7 Qc2 Bc6 d3 e5 O-O Be7 Re1 Qc7",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rn1q1rk1/ppp2pp1/5n1p/3p1b2/1b1P3B/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 9",
+        "opening": "D38-twic1600-6311",
+        "round": 87,
+        "san": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Bb4 cxd5 exd5 Bg5 h6 Bh4 O-O e3 Bf5",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rn1q1rk1/ppp2pp1/5n1p/3p1b2/1b1P3B/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 9",
+        "opening": "D38-twic1600-6311",
+        "round": 88,
+        "san": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Bb4 cxd5 exd5 Bg5 h6 Bh4 O-O e3 Bf5",
+        "white": "control"
+      }
+    ],
+    "4": [
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bqkbnr/5pp1/p1p1p3/3p3p/4P3/2N3Q1/PPP2PPP/R1B1KB1R w KQkq - 0 9",
+        "opening": "B46-twic1600-1048",
+        "round": 5,
+        "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Nxc6 bxc6 Qd3 d5 Qg3 h5",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bqkbnr/5pp1/p1p1p3/3p3p/4P3/2N3Q1/PPP2PPP/R1B1KB1R w KQkq - 0 9",
+        "opening": "B46-twic1600-1048",
+        "round": 6,
+        "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Nxc6 bxc6 Qd3 d5 Qg3 h5",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bq1rk1/1pp2ppp/2nb1n2/p2pp3/8/PP1P1NP1/1BP1PPBP/RN1Q1RK1 w - - 0 9",
+        "opening": "A01-twic1600-7487",
+        "round": 17,
+        "san": "b3 d5 Bb2 e6 Nf3 Nf6 g3 a5 a3 Bd6 Bg2 O-O O-O Nc6 d3 e5",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bq1rk1/1pp2ppp/2nb1n2/p2pp3/8/PP1P1NP1/1BP1PPBP/RN1Q1RK1 w - - 0 9",
+        "opening": "A01-twic1600-7487",
+        "round": 18,
+        "san": "b3 d5 Bb2 e6 Nf3 Nf6 g3 a5 a3 Bd6 Bg2 O-O O-O Nc6 d3 e5",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rn1qk2r/pp2bppp/2p1bn2/3p4/3P1B1N/2N1P3/PP3PPP/R2QKB1R w KQkq - 3 9",
+        "opening": "D37-twic1600-1795",
+        "round": 29,
+        "san": "Nf3 d5 d4 Nf6 c4 e6 Nc3 Be7 cxd5 exd5 Bf4 c6 e3 Bf5 Nh4 Be6",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rn1qk2r/pp2bppp/2p1bn2/3p4/3P1B1N/2N1P3/PP3PPP/R2QKB1R w KQkq - 3 9",
+        "opening": "D37-twic1600-1795",
+        "round": 30,
+        "san": "Nf3 d5 d4 Nf6 c4 e6 Nc3 Be7 cxd5 exd5 Bf4 c6 e3 Bf5 Nh4 Be6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rn1q1rk1/1p2ppbp/2p2np1/p2p1b2/2PP4/1PN2NP1/P3PPBP/R1BQ1RK1 w - - 2 9",
+        "opening": "D78-twic1600-1531",
+        "round": 41,
+        "san": "Nf3 d5 g3 g6 Bg2 Bg7 d4 Nf6 O-O O-O c4 c6 b3 a5 Nc3 Bf5",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rn1q1rk1/1p2ppbp/2p2np1/p2p1b2/2PP4/1PN2NP1/P3PPBP/R1BQ1RK1 w - - 2 9",
+        "opening": "D78-twic1600-1531",
+        "round": 42,
+        "san": "Nf3 d5 g3 g6 Bg2 Bg7 d4 Nf6 O-O O-O c4 c6 b3 a5 Nc3 Bf5",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rn1qkbnr/pp3ppb/2p1p2p/8/3P1N1P/6N1/PPP2PP1/R1BQKB1R w KQkq - 2 9",
+        "opening": "B18-twic1600-5094",
+        "round": 53,
+        "san": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nh3 e6 Nf4 Bh7",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rn1qkbnr/pp3ppb/2p1p2p/8/3P1N1P/6N1/PPP2PP1/R1BQKB1R w KQkq - 2 9",
+        "opening": "B18-twic1600-5094",
+        "round": 54,
+        "san": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nh3 e6 Nf4 Bh7",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r2qk2r/pp1n1pbp/3ppnp1/2p5/4P3/1PP2N2/P2PQPPP/RNB2RK1 w kq - 1 9",
+        "opening": "B52-twic1600-3740",
+        "round": 65,
+        "san": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Nxd7 O-O Ngf6 Qe2 e6 b3 g6 c3 Bg7",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r2qk2r/pp1n1pbp/3ppnp1/2p5/4P3/1PP2N2/P2PQPPP/RNB2RK1 w kq - 1 9",
+        "opening": "B52-twic1600-3740",
+        "round": 66,
+        "san": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Nxd7 O-O Ngf6 Qe2 e6 b3 g6 c3 Bg7",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnbq1rk1/pp3pbp/3p1np1/2pp4/2P1P3/2N2PN1/PP4PP/R1BQKB1R w KQ - 0 9",
+        "opening": "E81-twic1600-3726",
+        "round": 77,
+        "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Nge2 c5 d5 e6 Ng3 exd5",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnbq1rk1/pp3pbp/3p1np1/2pp4/2P1P3/2N2PN1/PP4PP/R1BQKB1R w KQ - 0 9",
+        "opening": "E81-twic1600-3726",
+        "round": 78,
+        "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Nge2 c5 d5 e6 Ng3 exd5",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bq1rk1/pp3ppp/2n1pn2/2b5/2Pp4/3P1NP1/PB2PPBP/RN1QK2R w KQ - 1 9",
+        "opening": "A09-twic1600-883",
+        "round": 89,
+        "san": "Nf3 d5 c4 d4 b4 c5 Bb2 Nf6 g3 e6 bxc5 Nc6 Bg2 Bxc5 d3 O-O",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bq1rk1/pp3ppp/2n1pn2/2b5/2Pp4/3P1NP1/PB2PPBP/RN1QK2R w KQ - 1 9",
+        "opening": "A09-twic1600-883",
+        "round": 90,
+        "san": "Nf3 d5 c4 d4 b4 c5 Bb2 Nf6 g3 e6 bxc5 Nc6 Bg2 Bxc5 d3 O-O",
+        "white": "mirror"
+      }
+    ],
+    "6": [
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/5NP1/PPQBPPBP/RN3RK1 w - - 2 9",
+        "opening": "D02-twic1600-3115",
+        "round": 7,
+        "san": "d4 Nf6 Nf3 d5 c4 e6 g3 Bb4+ Bd2 Be7 Bg2 Nbd7 Qc2 c6 O-O O-O",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/5NP1/PPQBPPBP/RN3RK1 w - - 2 9",
+        "opening": "D02-twic1600-3115",
+        "round": 8,
+        "san": "d4 Nf6 Nf3 d5 c4 e6 g3 Bb4+ Bd2 Be7 Bg2 Nbd7 Qc2 c6 O-O O-O",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnbq1rk1/pp2ppbp/6p1/2p5/3PP3/2P2N2/P4PPP/1RBQKB1R w K - 2 9",
+        "opening": "D85-twic1600-2194",
+        "round": 19,
+        "san": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnbq1rk1/pp2ppbp/6p1/2p5/3PP3/2P2N2/P4PPP/1RBQKB1R w K - 2 9",
+        "opening": "D85-twic1600-2194",
+        "round": 20,
+        "san": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rn1q1rk1/pbp2ppp/1p2pn2/3p4/2PP1P2/5N2/PP2PPBP/RN1Q1RK1 w - - 1 9",
+        "opening": "E15-twic1600-5393",
+        "round": 31,
+        "san": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 d5 O-O Bd6 Bf4 Bxf4 gxf4 O-O",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rn1q1rk1/pbp2ppp/1p2pn2/3p4/2PP1P2/5N2/PP2PPBP/RN1Q1RK1 w - - 1 9",
+        "opening": "E15-twic1600-5393",
+        "round": 32,
+        "san": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 d5 O-O Bd6 Bf4 Bxf4 gxf4 O-O",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bq1rk1/p3ppbp/1pn2np1/2pp4/3P4/1P1BPN2/PBPN1PPP/R2Q1RK1 w - - 2 9",
+        "opening": "A06-twic1600-8203",
+        "round": 43,
+        "san": "Nf3 d5 e3 Nf6 b3 g6 Bb2 Bg7 d4 O-O Bd3 b6 Nbd2 c5 O-O Nc6",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bq1rk1/p3ppbp/1pn2np1/2pp4/3P4/1P1BPN2/PBPN1PPP/R2Q1RK1 w - - 2 9",
+        "opening": "A06-twic1600-8203",
+        "round": 44,
+        "san": "Nf3 d5 e3 Nf6 b3 g6 Bb2 Bg7 d4 O-O Bd3 b6 Nbd2 c5 O-O Nc6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bq1rk1/pp1n1pbp/2pp1np1/4p3/3PP1P1/2P1B2P/PP2NPB1/RN1QK2R w KQ - 2 9",
+        "opening": "A00-twic1600-6305",
+        "round": 55,
+        "san": "g4 d6 Bg2 c6 h3 g6 d4 Bg7 c3 Nf6 e4 Nbd7 Be3 e5 Ne2 O-O",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bq1rk1/pp1n1pbp/2pp1np1/4p3/3PP1P1/2P1B2P/PP2NPB1/RN1QK2R w KQ - 2 9",
+        "opening": "A00-twic1600-6305",
+        "round": 56,
+        "san": "g4 d6 Bg2 c6 h3 g6 d4 Bg7 c3 Nf6 e4 Nbd7 Be3 e5 Ne2 O-O",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnbq1rk1/p3ppbp/3p1np1/2pP4/2p5/1P3NP1/PB2PPBP/RN1QK2R w KQ - 0 9",
+        "opening": "A05-twic1600-3760",
+        "round": 67,
+        "san": "Nf3 Nf6 b3 g6 Bb2 Bg7 g3 d6 d4 c5 d5 O-O c4 b5 Bg2 bxc4",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnbq1rk1/p3ppbp/3p1np1/2pP4/2p5/1P3NP1/PB2PPBP/RN1QK2R w KQ - 0 9",
+        "opening": "A05-twic1600-3760",
+        "round": 68,
+        "san": "Nf3 Nf6 b3 g6 Bb2 Bg7 g3 d6 d4 c5 d5 O-O c4 b5 Bg2 bxc4",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r2qkb1r/pp1n1ppp/2b1pn2/2p5/2Q5/2N2NP1/PP1PPPBP/R1B2RK1 w kq - 4 9",
+        "opening": "A13-twic1600-2466",
+        "round": 79,
+        "san": "c4 e6 g3 Nf6 Bg2 d5 Nf3 dxc4 Qa4+ Bd7 Qxc4 c5 Nc3 Bc6 O-O Nbd7",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r2qkb1r/pp1n1ppp/2b1pn2/2p5/2Q5/2N2NP1/PP1PPPBP/R1B2RK1 w kq - 4 9",
+        "opening": "A13-twic1600-2466",
+        "round": 80,
+        "san": "c4 e6 g3 Nf6 Bg2 d5 Nf3 dxc4 Qa4+ Bd7 Qxc4 c5 Nc3 Bc6 O-O Nbd7",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bqk2r/pp2bppp/2n1pn2/8/2Pp4/3P1NP1/PP3PBP/RNBQ1RK1 w kq - 0 9",
+        "opening": "A08-twic1600-7324",
+        "round": 91,
+        "san": "Nf3 d5 g3 c5 Bg2 Nf6 O-O e6 c4 d4 d3 Nc6 e3 Be7 exd4 cxd4",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bqk2r/pp2bppp/2n1pn2/8/2Pp4/3P1NP1/PP3PBP/RNBQ1RK1 w kq - 0 9",
+        "opening": "A08-twic1600-7324",
+        "round": 92,
+        "san": "Nf3 d5 g3 c5 Bg2 Nf6 O-O e6 c4 d4 d3 Nc6 e3 Be7 exd4 cxd4",
+        "white": "control"
+      }
+    ],
+    "8": [
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bq1rk1/1p1nppbp/p2p1np1/P1p5/4P3/2N2N2/1PPPBPPP/R1BQ1RK1 w - - 1 9",
+        "opening": "B51-twic1600-7351",
+        "round": 9,
+        "san": "e4 c5 Nf3 d6 Bb5+ Nd7 a4 a6 Be2 Ngf6 Nc3 g6 O-O Bg7 a5 O-O",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bq1rk1/1p1nppbp/p2p1np1/P1p5/4P3/2N2N2/1PPPBPPP/R1BQ1RK1 w - - 1 9",
+        "opening": "B51-twic1600-7351",
+        "round": 10,
+        "san": "e4 c5 Nf3 d6 Bb5+ Nd7 a4 a6 Be2 Ngf6 Nc3 g6 O-O Bg7 a5 O-O",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r1bqk2r/1p2bppp/p1np1n2/2p1p3/P1B1P3/1PN2N2/1BPP1PPP/R2Q1RK1 w kq - 1 9",
+        "opening": "B40-twic1600-7926",
+        "round": 21,
+        "san": "e4 c5 Nf3 e6 b3 d6 Bb2 e5 Nc3 Nf6 Bc4 Be7 O-O a6 a4 Nc6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r1bqk2r/1p2bppp/p1np1n2/2p1p3/P1B1P3/1PN2N2/1BPP1PPP/R2Q1RK1 w kq - 1 9",
+        "opening": "B40-twic1600-7926",
+        "round": 22,
+        "san": "e4 c5 Nf3 e6 b3 d6 Bb2 e5 Nc3 Nf6 Bc4 Be7 O-O a6 a4 Nc6",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rnbqk2r/1pp1bp1p/p3p3/5p2/3P4/2N2N2/PPP2PPP/R2QKB1R w KQkq - 0 9",
+        "opening": "C11-twic1600-1662",
+        "round": 33,
+        "san": "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6 Nf3 f5 Nc3 a6",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rnbqk2r/1pp1bp1p/p3p3/5p2/3P4/2N2N2/PPP2PPP/R2QKB1R w KQkq - 0 9",
+        "opening": "C11-twic1600-1662",
+        "round": 34,
+        "san": "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6 Nf3 f5 Nc3 a6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r2qk2r/1bpn1ppp/p2bpn2/1p1pN3/1P1P1B2/P1N1P3/2P2PPP/R2QKB1R w KQkq - 3 9",
+        "opening": "A45-twic1600-7506",
+        "round": 45,
+        "san": "d4 Nf6 Nc3 d5 Bf4 a6 e3 b5 a3 Bb7 Nf3 e6 b4 Bd6 Ne5 Nbd7",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r2qk2r/1bpn1ppp/p2bpn2/1p1pN3/1P1P1B2/P1N1P3/2P2PPP/R2QKB1R w KQkq - 3 9",
+        "opening": "A45-twic1600-7506",
+        "round": 46,
+        "san": "d4 Nf6 Nc3 d5 Bf4 a6 e3 b5 a3 Bb7 Nf3 e6 b4 Bd6 Ne5 Nbd7",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r2qk2r/pbpn1ppp/1p1bp3/3p4/2PPn3/3BPN2/PP1NQPPP/R1B2RK1 w kq - 8 9",
+        "opening": "E10-twic1600-7161",
+        "round": 57,
+        "san": "d4 Nf6 c4 e6 Nf3 d5 e3 b6 Nbd2 Bb7 Bd3 Nbd7 O-O Bd6 Qe2 Ne4",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r2qk2r/pbpn1ppp/1p1bp3/3p4/2PPn3/3BPN2/PP1NQPPP/R1B2RK1 w kq - 8 9",
+        "opening": "E10-twic1600-7161",
+        "round": 58,
+        "san": "d4 Nf6 c4 e6 Nf3 d5 e3 b6 Nbd2 Bb7 Bd3 Nbd7 O-O Bd6 Qe2 Ne4",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rn2k2r/ppp2ppp/3q1n2/3p4/3Pb3/2N1PQ2/PP3PPP/R3KBNR w KQkq - 3 9",
+        "opening": "D35-twic1600-6681",
+        "round": 69,
+        "san": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bf4 Bd6 Bxd6 Qxd6 e3 Bf5 Qf3 Be4",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rn2k2r/ppp2ppp/3q1n2/3p4/3Pb3/2N1PQ2/PP3PPP/R3KBNR w KQkq - 3 9",
+        "opening": "D35-twic1600-6681",
+        "round": 70,
+        "san": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bf4 Bd6 Bxd6 Qxd6 e3 Bf5 Qf3 Be4",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "r2qkb1r/1p3ppp/p1npbn2/4p3/4P3/N1N5/PPP1BPPP/R1BQK2R w KQkq - 2 9",
+        "opening": "B33-twic1600-120",
+        "round": 81,
+        "san": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Be2 a6 Na3 Be6",
+        "white": "mirror"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "r2qkb1r/1p3ppp/p1npbn2/4p3/4P3/N1N5/PPP1BPPP/R1BQK2R w KQkq - 2 9",
+        "opening": "B33-twic1600-120",
+        "round": 82,
+        "san": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Be2 a6 Na3 Be6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "mirror",
+        "fen": "rn2k2r/ppp2ppp/3bbn2/4p3/2B1P3/2N2N2/PPP2PPP/R1B2RK1 w - - 6 9",
+        "opening": "B07-twic1600-982",
+        "round": 93,
+        "san": "e4 d6 d4 Nf6 Nc3 e5 dxe5 dxe5 Qxd8+ Kxd8 Bc4 Ke8 Nf3 Bd6 O-O Be6",
+        "white": "control"
+      },
+      {
+        "arm": "mirror",
+        "black": "control",
+        "fen": "rn2k2r/ppp2ppp/3bbn2/4p3/2B1P3/2N2N2/PPP2PPP/R1B2RK1 w - - 6 9",
+        "opening": "B07-twic1600-982",
+        "round": 94,
+        "san": "e4 d6 d4 Nf6 Nc3 e5 dxe5 dxe5 Qxd8+ Kxd8 Bc4 Ke8 Nf3 Bd6 O-O Be6",
+        "white": "mirror"
+      }
+    ]
+  },
+  "source": {
+    "sage_epyc": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+    "training_lock": "0af40842f9daaec93f5504d7b732e12c0d9329448ceaf1ba333b67635e17b188"
+  },
+  "stop": "Fixed 96 games with no result-based early stop, unless a verified harness or infrastructure fault requires it.",
+  "threads": 1,
+  "timing": {
+    "increment_ms": 500,
+    "initial_ms": 120000,
+    "max_ply": 600
+  },
+  "weights": {
+    "control": "e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194",
+    "mirror": "8691d8f0199f7fdf3db6fb6f8a33b70b50cb0168791bf6fa88c4f64aaae4c906"
+  }
+}
