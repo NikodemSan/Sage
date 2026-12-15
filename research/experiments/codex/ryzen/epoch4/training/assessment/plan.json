@@ -1,0 +1,27 @@
+{
+  "pin": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+  "files": {
+    "agent.py": "0288add27b5706df18dde1eafaa40fd1edfcb5f7fed691fa83d603c7a67dc8e0",
+    "sl_spec.py": "b1d2c314d56a04937975e1ba6fcc5259d96510f3c2913c48d370b1e5e176cc8b",
+    "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+    "zboard.py": "c97dab780c1e9c41e6c5740695fd5f3f4cfde7d19d4264e16da5cfc015aed92b",
+    "zengine.py": "0ee61797105789aeec98fdf50c14a43885d7c9924c1cef3e7b22ad7f7ab3e025",
+    "zeval.py": "0ad318039934f0561a2a5006a98c869c172aa97e20c89b6100487cda112ed56e",
+    "zsearch.py": "46dcb6d93d6cb5c42d6a6bf787246ecb45f7a4cf98d8a4c86f53737a794c0b57"
+  },
+  "test": "bc4ee21d3f80346a2cfe179212eb1bd0413b5d24d40b89c063f1bbaa0984e2f9",
+  "candidate": "epoch-4.npz",
+  "depth": 12,
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "teacher": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "judge_nodes": 60000,
+  "primary": "Mean paired score of candidate choice minus pin choice from moving side, clipped to +/-500cp per move, zero for same move. Cluster bootstrap by archived pair. Secondary: W/D/L by >20cp, SF top choice agreement and search cost. All 837. Diagnostic only.",
+  "controls": "Fresh state per FEN with no prior history, no tablebases, defaults, depth 12 both, swap order by position within lane, Stockfish 18 forced root with fresh hash for each choice and 1 thread 32 MiB. No selection by earlier epoch or judgement. See PLAN.md."
+}

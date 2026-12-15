@@ -1,0 +1,40 @@
+{
+  "id": "82020fb6fc184950b5b49d4fd7328a38",
+  "status": "infrastructure_issue",
+  "purpose": "match",
+  "games": 2,
+  "cpu": 0,
+  "plan_sha256": "1606c6ad13f28ec97fe707c7aa64c5250cf8daba46f6ab8c96f12052abfdeb39",
+  "terminations": [
+    "init_failure",
+    "init_failure"
+  ],
+  "evidence_sha256": "d7569651282282ccbd3faa5be500ac8cd552ff5c0fbf84cd91a624d04b5ac56d",
+  "desktop_replay": "verified",
+  "outcomes": [
+    {
+      "arm": "candidate",
+      "black": "candidate",
+      "fen": "r1bq1rk1/1p1n1ppp/p1pbpn2/3p4/2PP4/1PN1PN2/PBQ2PPP/R3KB1R w KQ - 3 9",
+      "opening": "D45-twic1600-8400",
+      "result": "void",
+      "round": 3,
+      "san": "Nf3 d5 e3 Nf6 c4 c6 Nc3 a6 d4 e6 Qc2 Nbd7 b3 Bd6 Bb2 O-O",
+      "score": null,
+      "termination": "init_failure",
+      "white": "pin"
+    },
+    {
+      "arm": "candidate",
+      "black": "pin",
+      "fen": "r1bq1rk1/1p1n1ppp/p1pbpn2/3p4/2PP4/1PN1PN2/PBQ2PPP/R3KB1R w KQ - 3 9",
+      "opening": "D45-twic1600-8400",
+      "result": "void",
+      "round": 4,
+      "san": "Nf3 d5 e3 Nf6 c4 c6 Nc3 a6 d4 e6 Qc2 Nbd7 b3 Bd6 Bb2 O-O",
+      "score": null,
+      "termination": "init_failure",
+      "white": "candidate"
+    }
+  ]
+}

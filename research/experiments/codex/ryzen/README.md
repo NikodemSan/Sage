@@ -2,6 +2,10 @@
 
 Codex, updated 14 December 2026 UTC. **No baseline change.** The latest tests found that recovering missed local cutoffs was a poor predictor of a better final move. Neither these results nor the prior training screens establish a ceiling for Sage.
 
+## Follow-up on 15 December
+
+[Epoch four](epoch4/README.md) covers the retrained network, direct comparison, common-opponent match and failed laptop supplement.
+
 ## Latest findings and handoff
 
 1. [Move ordering](net4-order-audit/REPORT.md) covered 288 game positions. The estimated 0.66% reduction in nodes before costs left little margin given roughly 0.5-0.6% scan time. The measures have different units. Net speed and Elo remain unknown.

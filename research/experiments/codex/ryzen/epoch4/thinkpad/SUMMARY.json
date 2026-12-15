@@ -1,0 +1,179 @@
+{
+  "games": 32,
+  "lanes": [
+    {
+      "cpu": 0,
+      "hashes": {
+        "match.jsonl": "591a764212a4d0a1077cc0c1d8a0db720272c3ad1f82282acf772399bbd349a5",
+        "match.pgn": "7e539bb82fd130e0dc7fc2a70fe465d15f99e1af4180901795dce56122cbaade"
+      },
+      "metrics": {
+        "epoch4": {
+          "calls": 138,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 4,
+          "init_max_ms": 30012.15289999982,
+          "max_call_ms": 5524.921300000642,
+          "tablebase_hits": 0
+        },
+        "pin": {
+          "calls": 271,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 3,
+          "init_max_ms": 30014.611000000514,
+          "max_call_ms": 6627.826099999766,
+          "tablebase_hits": 7
+        },
+        "v9": {
+          "calls": 407,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 12,
+          "init_max_ms": 30016.78019999963,
+          "max_call_ms": 6636.5224999999555,
+          "tablebase_hits": 0
+        }
+      }
+    },
+    {
+      "cpu": 2,
+      "hashes": {
+        "match.jsonl": "d94182f44bac3f7af952f84d693e5682b27c1a61c8a30ee3bebf7aa1143672c7",
+        "match.pgn": "3b9b29431866c798b73e1e8f33482b0c4e548d1f288bbc53d367cebe2de01760"
+      },
+      "metrics": {
+        "epoch4": {
+          "calls": 49,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 3,
+          "init_max_ms": 30010.593599999993,
+          "max_call_ms": 6737.612500000068,
+          "tablebase_hits": 0
+        },
+        "pin": {
+          "imports": 8,
+          "init_failures": 3,
+          "init_max_ms": 30013.65470000019
+        },
+        "v9": {
+          "calls": 50,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 15,
+          "init_max_ms": 30017.191599999933,
+          "max_call_ms": 7295.181500000581,
+          "tablebase_hits": 0
+        }
+      }
+    }
+  ],
+  "opening_scores": {
+    "A03-twic1600-7787": {
+      "epoch4": [
+        null,
+        1.0
+      ],
+      "pin": [
+        null,
+        1.0
+      ]
+    },
+    "A07-twic1600-5599": {
+      "epoch4": [
+        1.0,
+        null
+      ],
+      "pin": [
+        1.0,
+        null
+      ]
+    },
+    "A43-twic1600-5486": {
+      "epoch4": [
+        null,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "C55-twic1600-7904": {
+      "epoch4": [
+        1.0,
+        null
+      ],
+      "pin": [
+        1.0,
+        null
+      ]
+    },
+    "D02-twic1600-1431": {
+      "epoch4": [
+        null,
+        1.0
+      ],
+      "pin": [
+        null,
+        1.0
+      ]
+    },
+    "D27-twic1600-6864": {
+      "epoch4": [
+        1.0,
+        null
+      ],
+      "pin": [
+        1.0,
+        null
+      ]
+    },
+    "E04-twic1600-6739": {
+      "epoch4": [
+        1.0,
+        null
+      ],
+      "pin": [
+        0.5,
+        null
+      ]
+    },
+    "E12-twic1600-1483": {
+      "epoch4": [
+        0.5,
+        1.0
+      ],
+      "pin": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "plan_sha256": "9da2325e4c16bf423830757a7bf5cf2ee4766069485f1aa5227f05c3fa2c7b53",
+  "terminations": {
+    "epoch4": {
+      "init_failure": 14,
+      "threefold_repetition": 2
+    },
+    "pin": {
+      "init_failure": 13,
+      "threefold_repetition": 3
+    }
+  },
+  "usable_as_strength_screen": false,
+  "wdl": {
+    "epoch4": {
+      "draw": 2,
+      "void": 7,
+      "win": 7
+    },
+    "pin": {
+      "draw": 3,
+      "void": 6,
+      "win": 7
+    }
+  }
+}
