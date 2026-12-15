@@ -1,0 +1,509 @@
+{
+  "new_hits": [],
+  "nominations": {
+    "archive": {
+      "capture": 9,
+      "demotable": 2
+    },
+    "fresh": {
+      "capture": 10,
+      "demotable": 3
+    }
+  },
+  "opportunity_gate_met": false,
+  "rows": [
+    {
+      "analogous": false,
+      "archived": true,
+      "delta_cp": [
+        0,
+        0
+      ],
+      "demotable": false,
+      "earlier_lead_depths": [
+        12,
+        14,
+        15
+      ],
+      "final_iteration_stages": {
+        "1": 1,
+        "2": 1
+      },
+      "fresh": true,
+      "game": 172,
+      "last": [
+        {
+          "alpha": -25,
+          "beta": 100,
+          "bucket": "ordinary",
+          "child_cut": 1,
+          "child_depth": 17,
+          "code": 140872,
+          "depth": 18,
+          "full_depth": 17,
+          "move": "b6f6",
+          "move_score": 100006982,
+          "rank": 2,
+          "score": -24,
+          "stage": 1,
+          "tt_move": 136766
+        },
+        {
+          "alpha": -25,
+          "beta": 100,
+          "bucket": "ordinary",
+          "child_cut": 0,
+          "child_depth": 17,
+          "code": 140872,
+          "depth": 18,
+          "full_depth": 17,
+          "move": "b6f6",
+          "move_score": 100006982,
+          "rank": 2,
+          "score": 0,
+          "stage": 2,
+          "tt_move": 136766
+        }
+      ],
+      "legal_count": 43,
+      "nominated": "b6f6",
+      "nominated_cp": null,
+      "only_reduced": false,
+      "ordinary_depth": 18,
+      "ordinary_move": "b6f6",
+      "play_from_archive": "b5c4",
+      "san": "Qxf6",
+      "see_threshold": 100
+    },
+    {
+      "analogous": false,
+      "archived": true,
+      "delta_cp": [
+        0,
+        0
+      ],
+      "demotable": false,
+      "earlier_lead_depths": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "final_iteration_stages": {
+        "2": 1
+      },
+      "fresh": true,
+      "game": 178,
+      "last": [
+        {
+          "alpha": -118,
+          "beta": -68,
+          "bucket": "hash",
+          "child_cut": 0,
+          "child_depth": 17,
+          "code": 138285,
+          "depth": 18,
+          "full_depth": 17,
+          "move": "e3f4",
+          "move_score": 1073741824,
+          "rank": 1,
+          "score": -99,
+          "stage": 2,
+          "tt_move": 138285
+        }
+      ],
+      "legal_count": 35,
+      "nominated": "e3f4",
+      "nominated_cp": null,
+      "only_reduced": false,
+      "ordinary_depth": 18,
+      "ordinary_move": "e3f4",
+      "play_from_archive": "e3e4",
+      "san": "exf4",
+      "see_threshold": 100
+    },
+    {
+      "analogous": false,
+      "archived": false,
+      "delta_cp": [
+        27,
+        39
+      ],
+      "demotable": true,
+      "earlier_lead_depths": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "final_iteration_stages": {
+        "0": 1
+      },
+      "fresh": true,
+      "game": 20,
+      "last": [
+        {
+          "alpha": -28,
+          "beta": -8,
+          "bucket": "demoted",
+          "child_cut": 1,
+          "child_depth": 15,
+          "code": 140342,
+          "depth": 18,
+          "full_depth": 17,
+          "move": "d4b6",
+          "move_score": -49968000,
+          "rank": 36,
+          "score": -67,
+          "stage": 0,
+          "tt_move": 5279
+        }
+      ],
+      "legal_count": 37,
+      "nominated": "d4b6",
+      "nominated_cp": [
+        -21,
+        -10
+      ],
+      "only_reduced": true,
+      "ordinary_depth": 18,
+      "ordinary_move": "a2a3",
+      "play_from_archive": "d2b3",
+      "san": "Bxb6",
+      "see_threshold": -10
+    },
+    {
+      "analogous": false,
+      "archived": true,
+      "delta_cp": [
+        33,
+        58
+      ],
+      "demotable": false,
+      "earlier_lead_depths": [
+        9,
+        11,
+        12,
+        13
+      ],
+      "final_iteration_stages": {
+        "1": 1
+      },
+      "fresh": true,
+      "game": 210,
+      "last": [
+        {
+          "alpha": -93,
+          "beta": -18,
+          "bucket": "ordinary",
+          "child_cut": 1,
+          "child_depth": 17,
+          "code": 138008,
+          "depth": 18,
+          "full_depth": 17,
+          "move": "d1d4",
+          "move_score": 100011296,
+          "rank": 2,
+          "score": -93,
+          "stage": 1,
+          "tt_move": 4507
+        }
+      ],
+      "legal_count": 39,
+      "nominated": "d1d4",
+      "nominated_cp": [
+        -92,
+        -85
+      ],
+      "only_reduced": false,
+      "ordinary_depth": 18,
+      "ordinary_move": "g1e2",
+      "play_from_archive": "d1h5",
+      "san": "Qxd4",
+      "see_threshold": 100
+    },
+    {
+      "analogous": true,
+      "archived": true,
+      "delta_cp": [
+        248,
+        240
+      ],
+      "demotable": true,
+      "earlier_lead_depths": [],
+      "final_iteration_stages": {
+        "0": 1
+      },
+      "fresh": true,
+      "game": 283,
+      "last": [
+        {
+          "alpha": -175,
+          "beta": -87,
+          "bucket": "demoted",
+          "child_cut": 1,
+          "child_depth": 15,
+          "code": 139417,
+          "depth": 18,
+          "full_depth": 17,
+          "move": "e1e5",
+          "move_score": -49967000,
+          "rank": 45,
+          "score": -178,
+          "stage": 0,
+          "tt_move": 3097
+        }
+      ],
+      "legal_count": 48,
+      "nominated": "e1e5",
+      "nominated_cp": [
+        -5,
+        -4
+      ],
+      "only_reduced": true,
+      "ordinary_depth": 18,
+      "ordinary_move": "e1d1",
+      "play_from_archive": "c4b5",
+      "san": "Rxe5",
+      "see_threshold": -170
+    },
+    {
+      "analogous": false,
+      "archived": true,
+      "delta_cp": [
+        46,
+        45
+      ],
+      "demotable": false,
+      "earlier_lead_depths": [],
+      "final_iteration_stages": {
+        "1": 1
+      },
+      "fresh": true,
+      "game": 289,
+      "last": [
+        {
+          "alpha": 0,
+          "beta": 30,
+          "bucket": "ordinary",
+          "child_cut": 1,
+          "child_depth": 17,
+          "code": 139466,
+          "depth": 18,
+          "full_depth": 17,
+          "move": "d6e5",
+          "move_score": 100035627,
+          "rank": 2,
+          "score": 0,
+          "stage": 1,
+          "tt_move": 10718
+        }
+      ],
+      "legal_count": 44,
+      "nominated": "d6e5",
+      "nominated_cp": [
+        36,
+        33
+      ],
+      "only_reduced": false,
+      "ordinary_depth": 18,
+      "ordinary_move": "d8c7",
+      "play_from_archive": "b8b4",
+      "san": "Bxe5",
+      "see_threshold": 90
+    },
+    {
+      "analogous": false,
+      "archived": true,
+      "delta_cp": [
+        117,
+        126
+      ],
+      "demotable": false,
+      "earlier_lead_depths": [],
+      "final_iteration_stages": {
+        "1": 2
+      },
+      "fresh": true,
+      "game": 291,
+      "last": [
+        {
+          "alpha": -95,
+          "beta": -62,
+          "bucket": "ordinary",
+          "child_cut": 1,
+          "child_depth": 17,
+          "code": 137143,
+          "depth": 18,
+          "full_depth": 17,
+          "move": "e4g3",
+          "move_score": 100031952,
+          "rank": 2,
+          "score": -112,
+          "stage": 1,
+          "tt_move": 5785
+        }
+      ],
+      "legal_count": 37,
+      "nominated": "e4g3",
+      "nominated_cp": [
+        -38,
+        -20
+      ],
+      "only_reduced": false,
+      "ordinary_depth": 18,
+      "ordinary_move": "e1e3",
+      "play_from_archive": "e1e3",
+      "san": "Nxg3",
+      "see_threshold": 10
+    },
+    {
+      "analogous": false,
+      "archived": true,
+      "delta_cp": [
+        187,
+        202
+      ],
+      "demotable": false,
+      "earlier_lead_depths": [
+        1,
+        2
+      ],
+      "final_iteration_stages": {
+        "1": 1
+      },
+      "fresh": true,
+      "game": 86,
+      "last": [
+        {
+          "alpha": -30,
+          "beta": -8,
+          "bucket": "ordinary",
+          "child_cut": 1,
+          "child_depth": 17,
+          "code": 139577,
+          "depth": 18,
+          "full_depth": 17,
+          "move": "g4f5",
+          "move_score": 100021590,
+          "rank": 2,
+          "score": -33,
+          "stage": 1,
+          "tt_move": 2712
+        }
+      ],
+      "legal_count": 28,
+      "nominated": "g4f5",
+      "nominated_cp": [
+        0,
+        0
+      ],
+      "only_reduced": false,
+      "ordinary_depth": 18,
+      "ordinary_move": "d1a1",
+      "play_from_archive": "d1a1",
+      "san": "gxf5",
+      "see_threshold": 0
+    },
+    {
+      "analogous": false,
+      "archived": true,
+      "delta_cp": [
+        0,
+        0
+      ],
+      "demotable": true,
+      "earlier_lead_depths": [
+        17
+      ],
+      "final_iteration_stages": {
+        "2": 2
+      },
+      "fresh": true,
+      "game": 89,
+      "last": [
+        {
+          "alpha": -188,
+          "beta": -63,
+          "bucket": "hash",
+          "child_cut": 0,
+          "child_depth": 17,
+          "code": 139466,
+          "depth": 18,
+          "full_depth": 17,
+          "move": "d6e5",
+          "move_score": 1073741824,
+          "rank": 1,
+          "score": -77,
+          "stage": 2,
+          "tt_move": 139466
+        }
+      ],
+      "legal_count": 29,
+      "nominated": "d6e5",
+      "nominated_cp": null,
+      "only_reduced": false,
+      "ordinary_depth": 18,
+      "ordinary_move": "d6e5",
+      "play_from_archive": "b7b6",
+      "san": "Bxe5",
+      "see_threshold": -10
+    },
+    {
+      "analogous": false,
+      "archived": true,
+      "delta_cp": [
+        0,
+        0
+      ],
+      "demotable": false,
+      "earlier_lead_depths": [
+        15,
+        16,
+        17
+      ],
+      "final_iteration_stages": {
+        "2": 1
+      },
+      "fresh": true,
+      "game": 93,
+      "last": [
+        {
+          "alpha": -159,
+          "beta": -109,
+          "bucket": "hash",
+          "child_cut": 0,
+          "child_depth": 17,
+          "code": 143257,
+          "depth": 18,
+          "full_depth": 17,
+          "move": "e1e8",
+          "move_score": 1073741824,
+          "rank": 1,
+          "score": -136,
+          "stage": 2,
+          "tt_move": 143257
+        }
+      ],
+      "legal_count": 38,
+      "nominated": "e1e8",
+      "nominated_cp": null,
+      "only_reduced": false,
+      "ordinary_depth": 18,
+      "ordinary_move": "e1e8",
+      "play_from_archive": "f6e7",
+      "san": "Rxe8",
+      "see_threshold": 0
+    }
+  ],
+  "total_case_count": 54,
+  "verified_trace_matches": 10
+}

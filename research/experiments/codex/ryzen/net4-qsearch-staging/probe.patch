@@ -1,0 +1,134 @@
+--- a/sage_epyc/zsearch.py
++++ b/sage_epyc/zsearch.py
+@@ -37,7 +37,28 @@
+ 
+ # sinfo layout
+ SI_NODES, SI_STOP, SI_CHECK, SI_ROOT_BEST, SI_ROOT_SCORE, SI_GEN, SI_SELDEPTH, SI_ROOT_DEPTH, SI_ROOT_SIDE, SI_CONTEMPT, SI_AVOID_REVISIT, SI_BEST_NODES = range(12)
+-SI_SIZE = 12
++P_QNODES = 12
++P_Q_TT_BOUNDS = 13
++P_Q_STAND_PAT_CUTS = 14
++P_Q_EVASION_LISTS = 15
++P_Q_TACTICAL_LISTS = 16
++P_Q_TACTICAL_CANDIDATES = 17
++P_Q_EMPTY_TACTICAL_LISTS = 18
++P_Q_PAWN_KEYS = 19
++P_MAIN_PAWN_KEYS = 20
++P_Q_NULL_LISTS = 21
++P_Q_FIRST_CACHED_CAPTURE = 22
++P_Q_CACHED_CAPTURE_ATTEMPTS = 23
++P_Q_LEGAL_CACHED_CAPTURE = 24
++P_Q_CUTOFFS = 25
++P_Q_OTHER_CANDIDATES = 26
++P_Q_SINGLE_CANDIDATE_CUTOFFS = 27
++P_Q_CUTOFFS_WIDE = 28
++P_Q_OTHER_CANDIDATES_WIDE = 29
++P_Q_SPECIAL_CAPTURE_CUTOFFS = 30
++P_Q_PLAYED_MOVES = 31
++P_MAIN_PLAYED_MOVES = 32
++SI_SIZE = 33
+ 
+ # --- tunable search parameters ------------------------------------------------------------
+ # Defaults below; override with a params.json next to this file ({"NAME": value, ...}) or the
+@@ -487,6 +508,7 @@
+              int64, int32[:, ::1], int32[:, ::1], int32[:, :, ::1], int16[:, ::1], float64[::1], int32))
+ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphist, sbuf, corr,
+             mode, tbl_mg, tbl_eg, acc, w1, w2, b2):
++    sinfo[P_QNODES] += 1
+     sinfo[SI_NODES] += 1
+     check_time(sinfo, tinfo)
+     if sinfo[SI_STOP]:
+@@ -524,6 +546,7 @@
+             tt_score += ply
+         if not pv_node:
+             if tt_flag == TT_EXACT or (tt_flag == TT_LOWER and tt_score >= beta) or (tt_flag == TT_UPPER and tt_score <= alpha):
++                sinfo[P_Q_TT_BOUNDS] += 1
+                 return tt_score
+ 
+     mv = mvbuf[ply]
+@@ -531,20 +554,27 @@
+     if incheck:
+         stand = -INF
+         raw = EVAL_NONE
++        sinfo[P_Q_EVASION_LISTS] += 1
+         n = gen_moves(bd, st, mv, False)
+     else:
+         if raw == EVAL_NONE:
+             raw = evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
++        sinfo[P_Q_PAWN_KEYS] += 1
+         stand = corrected(corr, side, pawn_key(bd), raw)
+         if tt_hit and ((tt_flag == TT_LOWER and tt_score > stand) or (tt_flag == TT_UPPER and tt_score < stand) or tt_flag == TT_EXACT):
+             stand = tt_score
+         if stand >= beta:
++            sinfo[P_Q_STAND_PAT_CUTS] += 1
+             if not tt_hit:
+                 tt_store(tt, key, 0, stand, 0, TT_LOWER, ply, sinfo[SI_GEN], raw)
+             return stand
+         if stand > alpha:
+             alpha = stand
+         n = gen_moves(bd, st, mv, True)
++        sinfo[P_Q_TACTICAL_LISTS] += 1
++        sinfo[P_Q_TACTICAL_CANDIDATES] += n
++        sinfo[P_Q_EMPTY_TACTICAL_LISTS] += n == 0
++        sinfo[P_Q_NULL_LISTS] += not pv_node
+     for i in range(n):
+         m = mv[i]
+         if m == tt_move:
+@@ -566,6 +596,10 @@
+     fut_base = stand + QS_FUTILITY
+     for i in range(n):
+         m = pick_next(bd, mv, sc, n, i, sbuf)
++        cached_capture = not incheck and i == 0 and m == tt_move and (m & F_CAPTURE) != 0
++        ordinary_capture = cached_capture and (m & (F_EP | M_PROMO)) == 0
++        eligible = ordinary_capture and not pv_node
++        sinfo[P_Q_FIRST_CACHED_CAPTURE] += eligible
+         if not incheck:
+             promo = (m & M_PROMO) >> 14
+             if promo != 0 and promo != 5:
+@@ -583,11 +617,14 @@
+             # once an evasion is known, quiet evasions are rarely needed in qsearch
+             if legal >= 2:
+                 continue
++        sinfo[P_Q_CACHED_CAPTURE_ATTEMPTS] += eligible
+         if mode >= 1:
+             nn_push(bd, st, m, acc, ply, w1)
+         if not make_move(bd, st, undo, hs, m):
+             continue
+         legal += 1
++        sinfo[P_Q_PLAYED_MOVES] += 1
++        sinfo[P_Q_LEGAL_CACHED_CAPTURE] += eligible
+         score = -qsearch(bd, st, undo, hs, mvbuf, scbuf, -beta, -alpha, sinfo, tinfo, tt, caphist, sbuf, corr,
+                          mode, tbl_mg, tbl_eg, acc, w1, w2, b2)
+         unmake_move(bd, st, undo, m)
+@@ -599,6 +636,15 @@
+                 best_move = m
+                 alpha = score
+                 if alpha >= beta:
++                    if eligible:
++                        sinfo[P_Q_CUTOFFS] += 1
++                        sinfo[P_Q_OTHER_CANDIDATES] += n - 1
++                        sinfo[P_Q_SINGLE_CANDIDATE_CUTOFFS] += n == 1
++                    elif ordinary_capture:
++                        sinfo[P_Q_CUTOFFS_WIDE] += 1
++                        sinfo[P_Q_OTHER_CANDIDATES_WIDE] += n - 1
++                    elif cached_capture:
++                        sinfo[P_Q_SPECIAL_CAPTURE_CUTOFFS] += 1
+                     break
+     if incheck and legal == 0:
+         return -MATE + ply
+@@ -697,6 +743,7 @@
+     else:
+         if raw == EVAL_NONE:
+             raw = evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
++        sinfo[P_MAIN_PAWN_KEYS] += 1
+         pkey = pawn_key(bd)
+         static_eval = corrected(corr, side, pkey, raw)
+         ss[row, SS_EVAL] = static_eval
+@@ -875,6 +922,7 @@
+             sinfo[SI_ROOT_DEPTH] = legal + 1
+         root_n0 = sinfo[SI_NODES]
+         legal += 1
++        sinfo[P_MAIN_PLAYED_MOVES] += 1
+         sc[i] = SC_TRIED
+         ss[row, SS_PT] = pt
+         nksq = st[ST_KSQ_W] if st[ST_SIDE] == WHITE else st[ST_KSQ_B]

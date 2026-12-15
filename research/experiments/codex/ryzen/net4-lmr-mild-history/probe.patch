@@ -1,0 +1,31 @@
+--- a/sage_epyc/zsearch.py
++++ b/sage_epyc/zsearch.py
+@@ -37,7 +37,8 @@
+ 
+ # sinfo layout
+ SI_NODES, SI_STOP, SI_CHECK, SI_ROOT_BEST, SI_ROOT_SCORE, SI_GEN, SI_SELDEPTH, SI_ROOT_DEPTH, SI_ROOT_SIDE, SI_CONTEMPT, SI_AVOID_REVISIT, SI_BEST_NODES = range(12)
+-SI_SIZE = 12
++SI_LMR_QUIET, SI_LMR_MILD, SI_LMR_EXTRA = range(12, 15)
++SI_SIZE = 15
+ 
+ # --- tunable search parameters ------------------------------------------------------------
+ # Defaults below; override with a params.json next to this file ({"NAME": value, ...}) or the
+@@ -886,6 +887,7 @@
+         if legal > 1 and depth >= 3 and (is_quiet or move_score < SC_GOOD_CAP):
+             red = LMR[min(depth, 63), min(legal, 63)]
+             if is_quiet:
++                sinfo[SI_LMR_QUIET] += 1
+                 red -= hscore // LMR_HIST_DIV
+                 if move_score >= SC_COUNTER:
+                     red -= 1
+@@ -901,6 +903,10 @@
+                 red -= 1
+             if tt_noisy:
+                 red += 1
++            if is_quiet and -LMR_HIST_DIV < hscore < 0:
++                sinfo[SI_LMR_MILD] += 1
++                if 0 < red <= new_depth - 1:
++                    sinfo[SI_LMR_EXTRA] += 1
+             if red < 0:
+                 red = 0
+             if red > new_depth - 1:

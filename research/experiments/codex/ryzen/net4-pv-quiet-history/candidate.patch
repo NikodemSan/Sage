@@ -1,0 +1,20 @@
+--- a/sage_epyc/zsearch.py
++++ b/sage_epyc/zsearch.py
+@@ -1001,6 +1001,17 @@
+ 
+     if excluded == 0:
+         flag = TT_EXACT if best > alpha_orig and best < beta else (TT_LOWER if best >= beta else TT_UPPER)
++        # Quiet PV moves proved useful even though they did not cut off.
++        if flag == TT_EXACT and not is_root and depth >= 3 and (best_move & (F_CAPTURE | M_PROMO)) == 0:
++            fr = best_move & M_FROM
++            to = (best_move & M_TO) >> 7
++            pt = bd[fr] * 120 + to
++            bonus = max(50, min(HIST_BONUS_MULT * depth - HIST_BONUS_SUB, HIST_BONUS_MAX)) // 2
++            hist_update(history, side, fr * 120 + to, bonus)
++            if prev_pt >= 0:
++                hist_update(cont, prev_pt, pt, bonus)
++            if prev2_pt >= 0:
++                hist_update(cont, prev2_pt, pt, bonus)
+         tt_store(tt, key, best_move, best, depth, flag, ply, sinfo[SI_GEN], raw)
+         if (not incheck and raw != EVAL_NONE and abs(best) < MATE_BOUND
+                 and (best_move == 0 or ((best_move & F_CAPTURE) == 0 and (best_move & M_PROMO) == 0))

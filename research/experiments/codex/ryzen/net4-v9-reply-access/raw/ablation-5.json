@@ -1,0 +1,1203 @@
+{
+  "plan": "4e617c708d1c7cd816d40079a0277b61597f672935a6a8f135095b4e0f82e528",
+  "row": {
+    "id": 5,
+    "case": {
+      "round": 35,
+      "opening": "sicilian-taimanov",
+      "arm": "pin",
+      "score": 0.0,
+      "archive": "earlier",
+      "control": false,
+      "turn": 1,
+      "ply": 19,
+      "grades": {
+        "20": {
+          "best": {
+            "move": "b7b5",
+            "cp": -55,
+            "depth": 20,
+            "nodes": 1038159,
+            "pv": [
+              "b7b5",
+              "g4g5",
+              "f6h5",
+              "c1b1",
+              "b4c3",
+              "d2c3",
+              "c7c3",
+              "b2c3",
+              "c8b7",
+              "d4b3",
+              "b7c6",
+              "b3a5",
+              "f7f6",
+              "g5f6",
+              "h5f6",
+              "f1e2",
+              "e8g8",
+              "e3f4",
+              "e5g6",
+              "f4d6",
+              "f8f7",
+              "c3c4",
+              "e6e5",
+              "d6b4",
+              "g6f4",
+              "e2f1",
+              "f6e8",
+              "a5c6",
+              "d7c6"
+            ],
+            "bounded": false
+          },
+          "played": {
+            "move": "e5g4",
+            "cp": -130,
+            "depth": 20,
+            "nodes": 388504,
+            "pv": [
+              "e5g4",
+              "f3g4",
+              "f6e4",
+              "d2d3",
+              "e4c3",
+              "b2c3",
+              "b4c3",
+              "d4b3",
+              "d7d5",
+              "e3b6",
+              "c7b6",
+              "d3c3",
+              "e8g8",
+              "g4g5",
+              "c8d7",
+              "c3c5",
+              "b6c5",
+              "b3c5",
+              "d7c6",
+              "h1g1"
+            ],
+            "bounded": false
+          }
+        },
+        "22": {
+          "best": {
+            "move": "b7b5",
+            "cp": -50,
+            "depth": 22,
+            "nodes": 2284846,
+            "pv": [
+              "b7b5",
+              "g4g5",
+              "f6h5",
+              "d2e1",
+              "b4c3",
+              "e1c3",
+              "c7c3",
+              "b2c3",
+              "c8b7",
+              "d4b3",
+              "b7c6",
+              "c1b2",
+              "a8c8",
+              "f1e2",
+              "e5g6",
+              "b3c5",
+              "h5f4",
+              "e2f1",
+              "a6a5",
+              "c5d3",
+              "f4d3",
+              "c2d3",
+              "g6h4",
+              "f1e2"
+            ],
+            "bounded": false
+          },
+          "played": {
+            "move": "e5g4",
+            "cp": -134,
+            "depth": 22,
+            "nodes": 686688,
+            "pv": [
+              "e5g4",
+              "f3g4",
+              "f6e4",
+              "d2d3",
+              "e4c3",
+              "b2c3",
+              "b4c3",
+              "e3d2",
+              "c3d2",
+              "d1d2",
+              "e8g8",
+              "h2h4",
+              "d7d5",
+              "h4h5",
+              "h7h6",
+              "g4g5",
+              "h6g5",
+              "h5h6",
+              "g7g6",
+              "d4f3",
+              "c7f4",
+              "h1g1",
+              "c8d7",
+              "f3g5",
+              "a8c8",
+              "d3d4",
+              "f4d4",
+              "d2d4",
+              "f7f6",
+              "g5f3",
+              "g8h7"
+            ],
+            "bounded": false
+          }
+        }
+      },
+      "fen": "r1b1k2r/1pqp1ppp/p3pn2/4n3/1b1NP1P1/2N1BP2/PPPQ3P/2KR1B1R b kq - 0 10",
+      "prefix": [
+        "g2g4"
+      ],
+      "logged": {
+        "after_ms": 117860.6964999999,
+        "before_ms": 120000.0,
+        "elapsed_ms": 2639.3035000000964,
+        "engine": "pin",
+        "event": "move",
+        "failure": null,
+        "pair": 35,
+        "ply": 19,
+        "request": {
+          "fen": "r1b1k2r/1pqp1ppp/p3pn2/4n3/1b1NP1P1/2N1BP2/PPPQ3P/2KR1B1R b kq - 0 10",
+          "time_left_ms": 120000
+        },
+        "response": {
+          "depth": 21,
+          "fallback": false,
+          "move": "e5g4",
+          "nodes": 2085519,
+          "score_cp": -67,
+          "tablebase": false
+        },
+        "side": "black",
+        "white": "v9"
+      },
+      "confirmed": true
+    },
+    "reply": "f3g4",
+    "prime": [],
+    "ordinary": {
+      "move": "e5g4",
+      "score": -67,
+      "depth": 21,
+      "info": {
+        "depth": 21,
+        "score_cp": -67,
+        "forced_move": false,
+        "fallback": false,
+        "iterations": [
+          {
+            "depth": 1,
+            "move": "b7b5",
+            "score_cp": -5,
+            "nodes": 60,
+            "ms": 0.231
+          },
+          {
+            "depth": 2,
+            "move": "d7d5",
+            "score_cp": 51,
+            "nodes": 142,
+            "ms": 0.337
+          },
+          {
+            "depth": 3,
+            "move": "d7d5",
+            "score_cp": 23,
+            "nodes": 254,
+            "ms": 0.447
+          },
+          {
+            "depth": 4,
+            "move": "d7d5",
+            "score_cp": 76,
+            "nodes": 399,
+            "ms": 0.604
+          },
+          {
+            "depth": 5,
+            "move": "d7d5",
+            "score_cp": 49,
+            "nodes": 850,
+            "ms": 1.104
+          },
+          {
+            "depth": 6,
+            "move": "d7d5",
+            "score_cp": 49,
+            "nodes": 1091,
+            "ms": 1.375
+          },
+          {
+            "depth": 7,
+            "move": "d7d5",
+            "score_cp": 50,
+            "nodes": 1566,
+            "ms": 1.902
+          },
+          {
+            "depth": 8,
+            "move": "d7d5",
+            "score_cp": -34,
+            "nodes": 7931,
+            "ms": 9.292
+          },
+          {
+            "depth": 9,
+            "move": "h7h6",
+            "score_cp": -16,
+            "nodes": 10783,
+            "ms": 12.596
+          },
+          {
+            "depth": 10,
+            "move": "h7h6",
+            "score_cp": -45,
+            "nodes": 34563,
+            "ms": 41.723
+          },
+          {
+            "depth": 11,
+            "move": "e5g4",
+            "score_cp": -18,
+            "nodes": 51609,
+            "ms": 62.274
+          },
+          {
+            "depth": 12,
+            "move": "e5g4",
+            "score_cp": -31,
+            "nodes": 60221,
+            "ms": 74.42
+          },
+          {
+            "depth": 13,
+            "move": "e5g4",
+            "score_cp": -62,
+            "nodes": 71167,
+            "ms": 87.404
+          },
+          {
+            "depth": 14,
+            "move": "h7h6",
+            "score_cp": -44,
+            "nodes": 116059,
+            "ms": 140.219
+          },
+          {
+            "depth": 15,
+            "move": "h7h6",
+            "score_cp": -38,
+            "nodes": 134849,
+            "ms": 161.236
+          },
+          {
+            "depth": 16,
+            "move": "h7h6",
+            "score_cp": -30,
+            "nodes": 318046,
+            "ms": 382.128
+          },
+          {
+            "depth": 17,
+            "move": "e5g4",
+            "score_cp": -69,
+            "nodes": 507893,
+            "ms": 613.42
+          },
+          {
+            "depth": 18,
+            "move": "e5g4",
+            "score_cp": -56,
+            "nodes": 561627,
+            "ms": 676.026
+          },
+          {
+            "depth": 19,
+            "move": "e5g4",
+            "score_cp": -61,
+            "nodes": 638792,
+            "ms": 765.92
+          },
+          {
+            "depth": 20,
+            "move": "e5g4",
+            "score_cp": -73,
+            "nodes": 1993712,
+            "ms": 2374.98
+          },
+          {
+            "depth": 21,
+            "move": "e5g4",
+            "score_cp": -67,
+            "nodes": 2085519,
+            "ms": 2480.558
+          }
+        ],
+        "partial_iteration_used": false,
+        "stats": {
+          "nodes": 2085519,
+          "stop": 0,
+          "seldepth": 38
+        },
+        "anti_repeat": {
+          "triggered": false,
+          "accepted": false
+        }
+      },
+      "watch": {
+        "main": 35,
+        "qs": 1,
+        "tt": 11,
+        "list": 22,
+        "picked": 22,
+        "searched": 22,
+        "reduced": 0,
+        "full": 22,
+        "depth": 20,
+        "alpha": 48,
+        "beta": 98,
+        "result": 67
+      },
+      "pv": [
+        "e5g4",
+        "f3g4",
+        "f6e4",
+        "d2d3",
+        "e4c3",
+        "b2c3",
+        "b4c3",
+        "d4e2",
+        "c3e5",
+        "e3d4",
+        "d7d5",
+        "d4e5",
+        "c7e5",
+        "d3d4"
+      ]
+    },
+    "archive_exact": true,
+    "analyses": {
+      "priority": {
+        "move": "e5g4",
+        "score": -67,
+        "depth": 21,
+        "info": {
+          "depth": 21,
+          "score_cp": -67,
+          "forced_move": false,
+          "fallback": false,
+          "iterations": [
+            {
+              "depth": 1,
+              "move": "b7b5",
+              "score_cp": -5,
+              "nodes": 60,
+              "ms": 0.219
+            },
+            {
+              "depth": 2,
+              "move": "d7d5",
+              "score_cp": 51,
+              "nodes": 142,
+              "ms": 0.313
+            },
+            {
+              "depth": 3,
+              "move": "d7d5",
+              "score_cp": 23,
+              "nodes": 254,
+              "ms": 0.423
+            },
+            {
+              "depth": 4,
+              "move": "d7d5",
+              "score_cp": 76,
+              "nodes": 399,
+              "ms": 0.581
+            },
+            {
+              "depth": 5,
+              "move": "d7d5",
+              "score_cp": 49,
+              "nodes": 850,
+              "ms": 1.082
+            },
+            {
+              "depth": 6,
+              "move": "d7d5",
+              "score_cp": 49,
+              "nodes": 1091,
+              "ms": 1.353
+            },
+            {
+              "depth": 7,
+              "move": "d7d5",
+              "score_cp": 50,
+              "nodes": 1566,
+              "ms": 1.868
+            },
+            {
+              "depth": 8,
+              "move": "d7d5",
+              "score_cp": -34,
+              "nodes": 7931,
+              "ms": 9.313
+            },
+            {
+              "depth": 9,
+              "move": "h7h6",
+              "score_cp": -16,
+              "nodes": 10783,
+              "ms": 12.612
+            },
+            {
+              "depth": 10,
+              "move": "h7h6",
+              "score_cp": -45,
+              "nodes": 34563,
+              "ms": 41.21
+            },
+            {
+              "depth": 11,
+              "move": "e5g4",
+              "score_cp": -18,
+              "nodes": 51609,
+              "ms": 61.243
+            },
+            {
+              "depth": 12,
+              "move": "e5g4",
+              "score_cp": -31,
+              "nodes": 60221,
+              "ms": 71.633
+            },
+            {
+              "depth": 13,
+              "move": "e5g4",
+              "score_cp": -62,
+              "nodes": 71167,
+              "ms": 83.543
+            },
+            {
+              "depth": 14,
+              "move": "h7h6",
+              "score_cp": -44,
+              "nodes": 116059,
+              "ms": 137.392
+            },
+            {
+              "depth": 15,
+              "move": "h7h6",
+              "score_cp": -38,
+              "nodes": 134849,
+              "ms": 161.141
+            },
+            {
+              "depth": 16,
+              "move": "h7h6",
+              "score_cp": -30,
+              "nodes": 318046,
+              "ms": 382.549
+            },
+            {
+              "depth": 17,
+              "move": "e5g4",
+              "score_cp": -69,
+              "nodes": 507893,
+              "ms": 613.032
+            },
+            {
+              "depth": 18,
+              "move": "e5g4",
+              "score_cp": -56,
+              "nodes": 561627,
+              "ms": 676.814
+            },
+            {
+              "depth": 19,
+              "move": "e5g4",
+              "score_cp": -61,
+              "nodes": 638792,
+              "ms": 765.477
+            },
+            {
+              "depth": 20,
+              "move": "e5g4",
+              "score_cp": -73,
+              "nodes": 1993712,
+              "ms": 2373.228
+            },
+            {
+              "depth": 21,
+              "move": "e5g4",
+              "score_cp": -67,
+              "nodes": 2085519,
+              "ms": 2478.67
+            }
+          ],
+          "partial_iteration_used": false,
+          "stats": {
+            "nodes": 2085519,
+            "stop": 0,
+            "seldepth": 38
+          },
+          "anti_repeat": {
+            "triggered": false,
+            "accepted": false
+          }
+        },
+        "watch": {
+          "main": 35,
+          "qs": 1,
+          "tt": 11,
+          "list": 22,
+          "picked": 22,
+          "searched": 22,
+          "reduced": 0,
+          "full": 22,
+          "depth": 20,
+          "alpha": 48,
+          "beta": 98,
+          "result": 67
+        },
+        "pv": [
+          "e5g4",
+          "f3g4",
+          "f6e4",
+          "d2d3",
+          "e4c3",
+          "b2c3",
+          "b4c3",
+          "d4e2",
+          "c3e5",
+          "e3d4",
+          "d7d5",
+          "d4e5",
+          "c7e5",
+          "d3d4"
+        ]
+      },
+      "extra": {
+        "move": "e5g4",
+        "score": -67,
+        "depth": 22,
+        "info": {
+          "depth": 22,
+          "score_cp": -67,
+          "forced_move": false,
+          "fallback": false,
+          "iterations": [
+            {
+              "depth": 1,
+              "move": "b7b5",
+              "score_cp": -5,
+              "nodes": 60,
+              "ms": 0.217
+            },
+            {
+              "depth": 2,
+              "move": "d7d5",
+              "score_cp": 51,
+              "nodes": 142,
+              "ms": 0.311
+            },
+            {
+              "depth": 3,
+              "move": "d7d5",
+              "score_cp": 23,
+              "nodes": 254,
+              "ms": 0.421
+            },
+            {
+              "depth": 4,
+              "move": "d7d5",
+              "score_cp": 76,
+              "nodes": 399,
+              "ms": 0.58
+            },
+            {
+              "depth": 5,
+              "move": "d7d5",
+              "score_cp": 49,
+              "nodes": 850,
+              "ms": 1.078
+            },
+            {
+              "depth": 6,
+              "move": "d7d5",
+              "score_cp": 49,
+              "nodes": 1091,
+              "ms": 1.357
+            },
+            {
+              "depth": 7,
+              "move": "d7d5",
+              "score_cp": 50,
+              "nodes": 1566,
+              "ms": 1.876
+            },
+            {
+              "depth": 8,
+              "move": "d7d5",
+              "score_cp": -34,
+              "nodes": 7931,
+              "ms": 9.154
+            },
+            {
+              "depth": 9,
+              "move": "h7h6",
+              "score_cp": -16,
+              "nodes": 10783,
+              "ms": 12.41
+            },
+            {
+              "depth": 10,
+              "move": "h7h6",
+              "score_cp": -45,
+              "nodes": 34563,
+              "ms": 45.947
+            },
+            {
+              "depth": 11,
+              "move": "e5g4",
+              "score_cp": -18,
+              "nodes": 51609,
+              "ms": 76.598
+            },
+            {
+              "depth": 12,
+              "move": "e5g4",
+              "score_cp": -31,
+              "nodes": 60221,
+              "ms": 91.614
+            },
+            {
+              "depth": 13,
+              "move": "e5g4",
+              "score_cp": -62,
+              "nodes": 71167,
+              "ms": 107.65
+            },
+            {
+              "depth": 14,
+              "move": "h7h6",
+              "score_cp": -44,
+              "nodes": 116059,
+              "ms": 172.053
+            },
+            {
+              "depth": 15,
+              "move": "h7h6",
+              "score_cp": -38,
+              "nodes": 134849,
+              "ms": 193.522
+            },
+            {
+              "depth": 16,
+              "move": "h7h6",
+              "score_cp": -30,
+              "nodes": 318046,
+              "ms": 429.305
+            },
+            {
+              "depth": 17,
+              "move": "e5g4",
+              "score_cp": -69,
+              "nodes": 507893,
+              "ms": 663.384
+            },
+            {
+              "depth": 18,
+              "move": "e5g4",
+              "score_cp": -56,
+              "nodes": 561627,
+              "ms": 726.084
+            },
+            {
+              "depth": 19,
+              "move": "e5g4",
+              "score_cp": -61,
+              "nodes": 638792,
+              "ms": 816.16
+            },
+            {
+              "depth": 20,
+              "move": "e5g4",
+              "score_cp": -73,
+              "nodes": 1993712,
+              "ms": 2428.513
+            },
+            {
+              "depth": 21,
+              "move": "e5g4",
+              "score_cp": -67,
+              "nodes": 2085519,
+              "ms": 2534.201
+            },
+            {
+              "depth": 22,
+              "move": "e5g4",
+              "score_cp": -67,
+              "nodes": 2135578,
+              "ms": 2592.073
+            }
+          ],
+          "partial_iteration_used": false,
+          "stats": {
+            "nodes": 2135578,
+            "stop": 0,
+            "seldepth": 38
+          },
+          "anti_repeat": {
+            "triggered": false,
+            "accepted": false
+          }
+        },
+        "watch": {
+          "main": 36,
+          "qs": 1,
+          "tt": 11,
+          "list": 23,
+          "picked": 23,
+          "searched": 23,
+          "reduced": 0,
+          "full": 23,
+          "depth": 21,
+          "alpha": 42,
+          "beta": 92,
+          "result": 67
+        },
+        "pv": [
+          "e5g4",
+          "f3g4",
+          "f6e4",
+          "d2d3",
+          "e4c3",
+          "b2c3",
+          "b4c3",
+          "d4e2",
+          "c3e5",
+          "e3d4",
+          "d7d5",
+          "d4e5",
+          "c7e5",
+          "d3d4"
+        ]
+      },
+      "played_only": {
+        "move": "e5g4",
+        "score": -66,
+        "depth": 21,
+        "info": {
+          "depth": 21,
+          "score_cp": -66,
+          "forced_move": false,
+          "fallback": false,
+          "iterations": [
+            {
+              "depth": 1,
+              "move": "e5g4",
+              "score_cp": -202,
+              "nodes": 4,
+              "ms": 0.189
+            },
+            {
+              "depth": 2,
+              "move": "e5g4",
+              "score_cp": -202,
+              "nodes": 8,
+              "ms": 0.212
+            },
+            {
+              "depth": 3,
+              "move": "e5g4",
+              "score_cp": -241,
+              "nodes": 30,
+              "ms": 0.253
+            },
+            {
+              "depth": 4,
+              "move": "e5g4",
+              "score_cp": -241,
+              "nodes": 59,
+              "ms": 0.301
+            },
+            {
+              "depth": 5,
+              "move": "e5g4",
+              "score_cp": 26,
+              "nodes": 242,
+              "ms": 0.512
+            },
+            {
+              "depth": 6,
+              "move": "e5g4",
+              "score_cp": -52,
+              "nodes": 356,
+              "ms": 0.655
+            },
+            {
+              "depth": 7,
+              "move": "e5g4",
+              "score_cp": -96,
+              "nodes": 769,
+              "ms": 1.178
+            },
+            {
+              "depth": 8,
+              "move": "e5g4",
+              "score_cp": -81,
+              "nodes": 2284,
+              "ms": 3.038
+            },
+            {
+              "depth": 9,
+              "move": "e5g4",
+              "score_cp": -33,
+              "nodes": 4535,
+              "ms": 5.596
+            },
+            {
+              "depth": 10,
+              "move": "e5g4",
+              "score_cp": -81,
+              "nodes": 8957,
+              "ms": 10.767
+            },
+            {
+              "depth": 11,
+              "move": "e5g4",
+              "score_cp": -117,
+              "nodes": 14695,
+              "ms": 17.445
+            },
+            {
+              "depth": 12,
+              "move": "e5g4",
+              "score_cp": -76,
+              "nodes": 18544,
+              "ms": 21.81
+            },
+            {
+              "depth": 13,
+              "move": "e5g4",
+              "score_cp": -66,
+              "nodes": 31288,
+              "ms": 36.768
+            },
+            {
+              "depth": 14,
+              "move": "e5g4",
+              "score_cp": -27,
+              "nodes": 44965,
+              "ms": 52.913
+            },
+            {
+              "depth": 15,
+              "move": "e5g4",
+              "score_cp": -55,
+              "nodes": 67720,
+              "ms": 79.104
+            },
+            {
+              "depth": 16,
+              "move": "e5g4",
+              "score_cp": -76,
+              "nodes": 113629,
+              "ms": 136.246
+            },
+            {
+              "depth": 17,
+              "move": "e5g4",
+              "score_cp": -52,
+              "nodes": 166497,
+              "ms": 204.027
+            },
+            {
+              "depth": 18,
+              "move": "e5g4",
+              "score_cp": -22,
+              "nodes": 320825,
+              "ms": 394.01
+            },
+            {
+              "depth": 19,
+              "move": "e5g4",
+              "score_cp": -66,
+              "nodes": 507116,
+              "ms": 626.347
+            },
+            {
+              "depth": 20,
+              "move": "e5g4",
+              "score_cp": -54,
+              "nodes": 580421,
+              "ms": 710.892
+            },
+            {
+              "depth": 21,
+              "move": "e5g4",
+              "score_cp": -66,
+              "nodes": 850420,
+              "ms": 1031.97
+            }
+          ],
+          "partial_iteration_used": false,
+          "stats": {
+            "nodes": 850420,
+            "stop": 0,
+            "seldepth": 37
+          },
+          "anti_repeat": {
+            "triggered": false,
+            "accepted": false
+          }
+        },
+        "watch": {
+          "main": 39,
+          "qs": 1,
+          "tt": 0,
+          "list": 39,
+          "picked": 39,
+          "searched": 39,
+          "reduced": 0,
+          "full": 39,
+          "depth": 20,
+          "alpha": 29,
+          "beta": 154,
+          "result": 66
+        },
+        "pv": [
+          "e5g4",
+          "f3g4",
+          "f6e4",
+          "d2d3",
+          "e4c3",
+          "b2c3",
+          "b4c3",
+          "d4e2",
+          "c3e5",
+          "e3d4",
+          "d7d5",
+          "d4e5",
+          "c7e5",
+          "d3d4"
+        ]
+      },
+      "preferred_only": {
+        "move": "b7b5",
+        "score": -99,
+        "depth": 21,
+        "info": {
+          "depth": 21,
+          "score_cp": -99,
+          "forced_move": false,
+          "fallback": false,
+          "iterations": [
+            {
+              "depth": 1,
+              "move": "b7b5",
+              "score_cp": -5,
+              "nodes": 2,
+              "ms": 0.186
+            },
+            {
+              "depth": 2,
+              "move": "b7b5",
+              "score_cp": 43,
+              "nodes": 7,
+              "ms": 0.211
+            },
+            {
+              "depth": 3,
+              "move": "b7b5",
+              "score_cp": -34,
+              "nodes": 37,
+              "ms": 0.266
+            },
+            {
+              "depth": 4,
+              "move": "b7b5",
+              "score_cp": 13,
+              "nodes": 114,
+              "ms": 0.373
+            },
+            {
+              "depth": 5,
+              "move": "b7b5",
+              "score_cp": -34,
+              "nodes": 323,
+              "ms": 0.679
+            },
+            {
+              "depth": 6,
+              "move": "b7b5",
+              "score_cp": -56,
+              "nodes": 1582,
+              "ms": 2.285
+            },
+            {
+              "depth": 7,
+              "move": "b7b5",
+              "score_cp": -63,
+              "nodes": 2163,
+              "ms": 2.979
+            },
+            {
+              "depth": 8,
+              "move": "b7b5",
+              "score_cp": -111,
+              "nodes": 4984,
+              "ms": 6.379
+            },
+            {
+              "depth": 9,
+              "move": "b7b5",
+              "score_cp": -125,
+              "nodes": 10021,
+              "ms": 12.234
+            },
+            {
+              "depth": 10,
+              "move": "b7b5",
+              "score_cp": -99,
+              "nodes": 18603,
+              "ms": 22.522
+            },
+            {
+              "depth": 11,
+              "move": "b7b5",
+              "score_cp": -75,
+              "nodes": 31787,
+              "ms": 38.438
+            },
+            {
+              "depth": 12,
+              "move": "b7b5",
+              "score_cp": -53,
+              "nodes": 60677,
+              "ms": 73.464
+            },
+            {
+              "depth": 13,
+              "move": "b7b5",
+              "score_cp": -55,
+              "nodes": 70411,
+              "ms": 84.765
+            },
+            {
+              "depth": 14,
+              "move": "b7b5",
+              "score_cp": -55,
+              "nodes": 124956,
+              "ms": 150.19
+            },
+            {
+              "depth": 15,
+              "move": "b7b5",
+              "score_cp": -39,
+              "nodes": 147925,
+              "ms": 175.78
+            },
+            {
+              "depth": 16,
+              "move": "b7b5",
+              "score_cp": -40,
+              "nodes": 192010,
+              "ms": 226.59
+            },
+            {
+              "depth": 17,
+              "move": "b7b5",
+              "score_cp": -62,
+              "nodes": 222073,
+              "ms": 259.711
+            },
+            {
+              "depth": 18,
+              "move": "b7b5",
+              "score_cp": -56,
+              "nodes": 292269,
+              "ms": 348.941
+            },
+            {
+              "depth": 19,
+              "move": "b7b5",
+              "score_cp": -79,
+              "nodes": 415343,
+              "ms": 491.975
+            },
+            {
+              "depth": 20,
+              "move": "b7b5",
+              "score_cp": -82,
+              "nodes": 739362,
+              "ms": 870.713
+            },
+            {
+              "depth": 21,
+              "move": "b7b5",
+              "score_cp": -99,
+              "nodes": 1008002,
+              "ms": 1180.636
+            }
+          ],
+          "partial_iteration_used": false,
+          "stats": {
+            "nodes": 1008002,
+            "stop": 0,
+            "seldepth": 38
+          },
+          "anti_repeat": {
+            "triggered": false,
+            "accepted": false
+          }
+        },
+        "watch": {
+          "main": 0,
+          "qs": 0,
+          "tt": 0,
+          "list": 0,
+          "picked": 0,
+          "searched": 0,
+          "reduced": 0,
+          "full": 0,
+          "depth": 0,
+          "alpha": 0,
+          "beta": 0,
+          "result": 0
+        },
+        "pv": [
+          "b7b5",
+          "g4g5",
+          "f6h5",
+          "c1b1",
+          "b4c3",
+          "d2c3",
+          "c7c3",
+          "b2c3",
+          "c8b7",
+          "d4b3",
+          "b7c6",
+          "b3a5",
+          "f7f6",
+          "g5f6"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "cases_sha256": "e7d5cc58d5e8f8aa1bc4de37faed432df13d62be2222bab8951c5a5eab3f1906",
+  "core_cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "corpus": {
+    "games_summary.csv": "f443add4d83c3d13829864a720d927a5b3e04224dff72b6adfbb41dc50c41632",
+    "mistakes.csv": "b2aa0bbe0dab0277c905d981a4ea9e9ed6d6998b6964cc6bf91c382e5bff9378",
+    "sage_replay_scores.csv": "757c523815aa078d95315aadac58b875d8f5e20501a9fbf5ac05e454697223dc"
+  },
+  "engine_source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+  "engines": {
+    "net4": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "62dac1e350ea5092615f406612733fc39bf520cf63bfc72ff573a2712ba205cf"
+    },
+    "net5a": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "cbc633d83d9c128cbafb6ea0174e99b2735d1382fc7e3af0517e7d0b7c8c28d5",
+      "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "62dac1e350ea5092615f406612733fc39bf520cf63bfc72ff573a2712ba205cf"
+    }
+  },
+  "evidence_threshold_cp": 30,
+  "large_error_cp": 100,
+  "net5_source": "1718bd3e7233e1e9eb5f25dffdef54ca2924baf1",
+  "sage_depths": [
+    12,
+    18
+  ],
+  "sage_timeout_ms": 60000,
+  "seed": 512018,
+  "stockfish_depths": [
+    20,
+    22
+  ],
+  "stockfish_hash_mib": 64,
+  "stockfish_sha256": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "stockfish_threads": 1
+}

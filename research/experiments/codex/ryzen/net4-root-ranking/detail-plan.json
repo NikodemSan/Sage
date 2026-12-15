@@ -1,0 +1,68 @@
+{
+ "lanes": [
+  [
+   "t61-4-15",
+   "t10-4-19",
+   "t10-0-18",
+   "g5"
+  ],
+  [
+   "t61-4-19",
+   "t61-0-15",
+   "t10-0-19",
+   "g8",
+   "g3"
+  ],
+  [
+   "t61-0-19",
+   "t10-4-18",
+   "g0",
+   "g10"
+  ],
+  [
+   "g6"
+  ],
+  [
+   "g9"
+  ],
+  [
+   "g1",
+   "g2",
+   "g4",
+   "g7"
+  ]
+ ],
+ "prior": {
+  "g0": "0d5ba7eaf1764c7e3122fa1d317c5b22a1b35a0754ce8847a385aaef194a2399",
+  "g1": "d9163d687eee16cf1e9facb56f868dcea5ac4635ffb4b318f714fe37e3b462e5",
+  "g2": "8200c61a9ad25666445e574e0ba7cd3fc949a768e7fdcc36910b44b03fe2bede",
+  "g3": "0cbac34cbe009898e6f82f3dd4a84fa450a0c2e4434db8f6bec5626d92387304",
+  "g4": "92298bdc65aacd9d1202dd0144a1dbb36bdbcfe32567cd2e350774e3d2db06bd",
+  "g5": "863e169b80d38cf66b5fab243fa25764ed28f17076dc69fb78c905f8c94f8f56",
+  "g6": "04628eb05f42b09d132f07bc8fd268545fac5d6018b33a96d62b18f8656432c6",
+  "g7": "6ad512650fb3004459e0cc52e116f684824290e6697045fbdd6b57b83156006b",
+  "g8": "8f452453b336205e151f6d1bc04d9ec41ee7186eb4998e21a6ebe3ec9279959d",
+  "g9": "b0d8db2763fa7ce445a71e1bd881bf9352f1f3016b8d2ed91b4cb4315067faf0",
+  "g10": "c77c7ad4c792116183a17da82e4be42953257fd89af6cffb7347959b6601152f",
+  "t10-0-18": "ae9348d35ad6891244badcd4f685b14b2fb8d9d73e756af2fd4efab423d00314",
+  "t10-0-19": "9c97f1c30dbb726126843e37b76aa0cc04476a141d0576235c0c7d04c43fefa5",
+  "t10-4-18": "2e217aa37679420c2a077f612c4d670a65e9fd2dbe174f77b8dcfc282e2a65b2",
+  "t10-4-19": "3a5bccf4a134b07a1068bc1fd63e999f0206dd9befb873b2cf3eb83d161b00da",
+  "t61-0-15": "460ed2b9d055897abf4ca4ded7cc7e7c486ec6759e8a6a009dd3b728732fee9e",
+  "t61-0-19": "d1e04dce3a38451c37279d932dccc98688d6992faf421b39d94402090da4701b",
+  "t61-4-15": "ace37cb9e40002cdf1fb3035305e9b447db4f26bd1c512f23932d84186e94f28",
+  "t61-4-19": "fd0fe87cf2ce65de8a4e5b802543e76ab818b1638f978b02c0cc28d653ce8bb1"
+ },
+ "scripts": {
+  "detail_build.py": "fd630cc3b51888a4836fcaba854e66198d97e131a54fbcd9b0bc8b1830199551",
+  "detail-build.json": "5af1935fe736472fba7fa0e4464b8deb6053f6c0b818b463578da0f7ec4aaacc",
+  "detail.py": "3835c7729652a8b4e61eee0370db8f00aa40fb78ef3229953700571ed6fb1de7",
+  "archive.py": "f22e53f2767c92f3503e22365d3b9520c78784e728f9ab6d2ad9d59b7e5771ce",
+  "probe.py": "5a75dda9f7e425d16fb752758b9f388b062bf7ad60d07a19183c3508da2f526e",
+  "build.py": "04e59b31c681c33ee248d6e6dac08d6e9545c69ba3f85db1f58f4ecb2397b553",
+  "cases.json": "f0038ca96731e4a07e58bae61942fe100dc0b513dd6d7b5121cbe4fd698242c1",
+  "prime.py": "e5580d9d53f3734892abd901bb9871588792a4f5d2356d4374ca85c00e99d95d",
+  "plan.json": "d28e44d81980604004f4cb1f3cad5278996838c080c2d3ce185d6631b7a92639"
+ },
+ "method": "For the first stage of the reference alternative in all eleven original errors, a5a4 in E91 and b7a8 in C00, verify the full trace then test finite PV windows at full depth. 5 bypasses only the child TT score cutoff for a one-node return. 6 uses current alpha and beta. 7 uses alpha to alpha+2. 8 uses alpha-25 to beta. 9 continues the same aspiration call after 6, without a second re-search. 0, 1 and 3 repeat the earlier controls with line tracing. Extra node budget, no strength inference."
+}

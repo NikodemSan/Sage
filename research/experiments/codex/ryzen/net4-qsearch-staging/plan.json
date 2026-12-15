@@ -1,0 +1,30 @@
+{
+  "source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+  "weights_sha256": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+  "depth": 16,
+  "tt_mib": 128,
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "threads": 1,
+  "prime_depth": 8,
+  "prime_own_turns": 3,
+  "allow_rescue": false,
+  "cases_sha256": "04391ed7b1d91e41bc0b35f9b1cc8e68c89823c5c0dc9f0398a4d01ac037c48c",
+  "control_sha256": "0e2806557db638420ff3a8a8506e85a4220c94041ead0b6bbad9f2e848d89db9",
+  "engine_sha256": {
+    "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+    "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+    "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+    "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+    "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+    "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+    "zsearch.py": "cf90f07c741194740d6769725725f2fd279a7332b185015b2c0d6e69151efe4e"
+  },
+  "gate": "Consider a qsearch staging build only if the conservative path can skip lists at a median of at least 5% of all counted nodes and at least 10% of non-check qsearch lists across the ordinary positions. Coverage alone does not establish a latency or Elo gain."
+}

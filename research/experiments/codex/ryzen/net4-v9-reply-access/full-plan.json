@@ -1,0 +1,41 @@
+{
+  "harness": "59e5a63bf83fc46a63218cf19cb340dba0c50d3bda722987319847ed101023c7",
+  "initial_plan": "4362a499d4eef02e3506cf1177a79bd8a46ec8d9728a1f832790b9e65aac026b",
+  "schedule": [
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      6
+    ]
+  ],
+  "selection": "All previously frozen loss cases",
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8
+  ],
+  "state": [
+    "tt",
+    "history",
+    "cont",
+    "caphist",
+    "counter",
+    "corr",
+    "sinfo"
+  ],
+  "budget": "Every prior searchable own turn at its archived cap; compare both isolated candidates at the same depth and node limits."
+}

@@ -1,0 +1,131 @@
+--- a/sage_epyc/zboard.py
++++ b/sage_epyc/zboard.py
+@@ -384,6 +384,66 @@
+     return n
+ 
+ 
++@fixed((int8[::1], int32[::1], int32))
++def stageable_move(bd, st, move):
++    """Check ordinary cached moves before make_move checks king safety."""
++    if move <= 0 or move >> 21 or move & (M_PROMO | F_EP | F_CASTLE):
++        return False
++    fr = move & M_FROM
++    to = (move & M_TO) >> 7
++    if fr >= 120 or to >= 120:
++        return False
++    piece = bd[fr]
++    target = bd[to]
++    side = st[ST_SIDE]
++    if piece <= EMPTY or PIECE_COLOR[piece] != side or target == OFF:
++        return False
++    capture = move & F_CAPTURE != 0
++    if capture:
++        if target == EMPTY or PIECE_COLOR[target] == side or PIECE_TYPE[target] == 6:
++            return False
++    elif target != EMPTY:
++        return False
++
++    kind = PIECE_TYPE[piece]
++    double = move & F_DOUBLE != 0
++    if kind == 1:
++        if to < 31 or to > 88:
++            return False
++        step = 10 if side == WHITE else -10
++        distance = to - fr
++        if double:
++            home = 3 if side == WHITE else 8
++            return not capture and fr // 10 == home and distance == 2 * step and bd[fr + step] == EMPTY
++        if capture:
++            return abs(distance - step) == 1
++        return distance == step
++    if double:
++        return False
++
++    files = to % 10 - fr % 10
++    ranks = to // 10 - fr // 10
++    if kind == 2:
++        return abs(files) * abs(ranks) == 2
++    if kind == 6:
++        return abs(files) <= 1 and abs(ranks) <= 1
++
++    if files == 0 and kind != 3:
++        step = 10 if ranks > 0 else -10
++    elif ranks == 0 and kind != 3:
++        step = 1 if files > 0 else -1
++    elif abs(files) == abs(ranks) and kind != 4:
++        step = (10 if ranks > 0 else -10) + (1 if files > 0 else -1)
++    else:
++        return False
++    sq = fr + step
++    while sq != to:
++        if bd[sq] != EMPTY:
++            return False
++        sq += step
++    return True
++
++
+ # --- make / unmake ---------------------------------------------------------------------------------
+ @fixed((int8[::1], int32[::1], int32[:, ::1], int32))
+ def unmake_move(bd, st, undo, m):
+--- a/sage_epyc/zsearch.py
++++ b/sage_epyc/zsearch.py
+@@ -17,7 +17,7 @@
+ from zboard import (
+     fixed,    BK, BP, EMPTY, OFF, F_CAPTURE, F_CASTLE, F_EP, M_FROM, M_PROMO, M_TO, PIECE_TYPE, PIECE_VAL, SQ120, ST_HALF,
+     ST_HISTLEN, ST_KSQ_B, ST_KSQ_W, ST_PLY, ST_SIDE, WHITE, WK, WN, WP, attacked, gen_moves,
+-    make_move, make_null, unmake_move, unmake_null, K_OFF, N_OFF, PIECE_COLOR, SQ64, Z_PIECE,
++    make_move, stageable_move, make_null, unmake_move, unmake_null, K_OFF, N_OFF, PIECE_COLOR, SQ64, Z_PIECE,
+ )
+ from zeval import evaluate, nn_push
+ 
+@@ -26,7 +26,7 @@
+ INF = 32000
+ DRAW = 0
+ EVAL_NONE = -32001
+-STAGED_TT = False
++STAGED_TT = True
+ FAST_LEGAL = os.environ.get('SAGE_STAGE3_FAST_LEGAL','1') == '1'
+ CORRECTIONS = os.environ.get('SAGE_STAGE3_CORRECTIONS','1') == '1'
+ 
+@@ -818,8 +818,9 @@
+ 
+     mv = mvbuf[ply]
+     sc = scbuf[ply]
+-    n = gen_moves(bd, st, mv, False)
+-    score_moves(bd, mv, sc, n, tt_move, killers, history, cont, caphist, ply, prev_pt, prev2_pt, counter_move)
++    staged = (STAGED_TT and tt_move != 0 and not is_root and beta - alpha == 1
++              and not incheck and excluded == 0 and stageable_move(bd, st, tt_move))
++    n = -1
+ 
+     best = -INF
+     best_move = 0
+@@ -827,9 +828,26 @@
+     legal = 0
+     lmp_limit = (LMP_BASE + depth * depth) // (1 if improving else 2)
+ 
+-    for i in range(n):
+-        m = pick_next(bd, mv, sc, n, i, sbuf)
+-        move_score = sc[i]
++    i = -1
++    while True:
++        i += 1
++        if staged and i == 0:
++            m = tt_move
++            move_score = SC_TT
++        else:
++            if n < 0:
++                n = gen_moves(bd, st, mv, False)
++                score_moves(bd, mv, sc, n, tt_move, killers, history, cont, caphist, ply,
++                            prev_pt, prev2_pt, counter_move)
++                if staged:
++                    # Put the cached move into the same slot as the eager picker.
++                    # Preserve its tried status for history penalties after a later cutoff.
++                    pick_next(bd, mv, sc, n, 0, sbuf)
++                    sc[0] = SC_TRIED if legal else SC_SKIPPED
++            if i >= n:
++                break
++            m = pick_next(bd, mv, sc, n, i, sbuf)
++            move_score = sc[i]
+         sc[i] = SC_SKIPPED
+         if m == excluded:
+             continue

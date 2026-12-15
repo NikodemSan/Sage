@@ -1,0 +1,37 @@
+--- candidate/zsearch.py
++++ fallback-probe/zsearch.py
+@@ -37,7 +37,8 @@
+ 
+ # sinfo layout
+ SI_NODES, SI_STOP, SI_CHECK, SI_ROOT_BEST, SI_ROOT_SCORE, SI_GEN, SI_SELDEPTH, SI_ROOT_DEPTH, SI_ROOT_SIDE, SI_CONTEMPT, SI_AVOID_REVISIT, SI_BEST_NODES = range(12)
+-SI_SIZE = 12
++SI_FALLBACK, SI_NEW_SECOND = range(12, 14)
++SI_SIZE = 14
+ 
+ # --- tunable search parameters ------------------------------------------------------------
+ # Defaults below; override with a params.json next to this file ({"NAME": value, ...}) or the
+@@ -820,6 +821,14 @@
+     sc = scbuf[ply]
+     staged = (STAGED_TT and tt_move != 0 and not is_root and beta - alpha == 1
+               and not incheck and excluded == 0 and stageable_move(bd, st, tt_move))
++    eager_second = 0
++    if staged:
++        pre_n = gen_moves(bd, st, mv, False)
++        score_moves(bd, mv, sc, pre_n, tt_move, killers, history, cont, caphist, ply,
++                    prev_pt, prev2_pt, counter_move)
++        pick_next(bd, mv, sc, pre_n, 0, sbuf)
++        if pre_n > 1:
++            eager_second = pick_next(bd, mv, sc, pre_n, 1, sbuf)
+     n = -1
+ 
+     best = -INF
+@@ -848,6 +857,9 @@
+                 break
+             m = pick_next(bd, mv, sc, n, i, sbuf)
+             move_score = sc[i]
++            if staged and i == 1 and legal == 1:
++                sinfo[SI_FALLBACK] += 1
++                sinfo[SI_NEW_SECOND] += int(m != eager_second)
+         sc[i] = SC_SKIPPED
+         if m == excluded:
+             continue

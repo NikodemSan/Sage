@@ -1,0 +1,72 @@
+{
+  "advance": "At least 3 losses improved by >=30 cp at both oracle depths in both repetitions, no case regressed by >=30 cp in both repetitions, and at least two more wins than losses across the holdout in each repetition.",
+  "allow_rescue": false,
+  "cases_sha256": "3cb176c6b88642ebb0501cfc5cefbfcad57a4f3899e626a21ca801495c6b2e12",
+  "controls": {
+    "cpu0": "eba43982551654a9f82368d79ffde0203f56c87a908951f842f4e786bea2a270",
+    "cpu2": "ef89b7494906aa44043b4af38a1ec8c7f3590626bf051eda9eb90e71fafec09e",
+    "cpu4": "9afce3a6f7c5eaf817e6816765bf48593937adcc5611044d82ccf402f82c0d03",
+    "cpu6": "88a97cc3ed21dd36f0e879acafa31db534e371c9c8d39c7792f5c774ed35db1f"
+  },
+  "corpus": {
+    "cases.json": "e7d5cc58d5e8f8aa1bc4de37faed432df13d62be2222bab8951c5a5eab3f1906",
+    "games_summary.csv": "f443add4d83c3d13829864a720d927a5b3e04224dff72b6adfbb41dc50c41632",
+    "mistakes.csv": "b2aa0bbe0dab0277c905d981a4ea9e9ed6d6998b6964cc6bf91c382e5bff9378",
+    "sage_replay_scores.csv": "757c523815aa078d95315aadac58b875d8f5e20501a9fbf5ac05e454697223dc"
+  },
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "engine_threads": 1,
+  "engines": {
+    "candidate": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "8b73a5f4f20275a288c22ee17cb9913aa7a7439b4007483fa4b8a51372955bc9"
+    },
+    "pin": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "62dac1e350ea5092615f406612733fc39bf520cf63bfc72ff573a2712ba205cf"
+    },
+    "probe": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "7e841c8ab5234fea671cf73f3359f56946d95335273b5e4b9284f60066b31a6a"
+    }
+  },
+  "hard_ms": 1500,
+  "history_prime_depth": 8,
+  "history_prime_last_own_turns": 3,
+  "net": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+  "oracle_depths": [
+    20,
+    22
+  ],
+  "oracle_hash_mib": 64,
+  "oracle_threads": 1,
+  "probe_depth": 14,
+  "repetitions": 2,
+  "schedule": "four phases, ABBA on even lanes and BAAB on odd lanes; rotate positions",
+  "seed": 121126,
+  "soft_ms": 15000,
+  "source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+  "stockfish_sha256": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911"
+}

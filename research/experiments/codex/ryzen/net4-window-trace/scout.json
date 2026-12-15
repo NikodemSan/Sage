@@ -1,0 +1,21 @@
+{
+ "script": "7282c0d81cd41e845a15e3fea52c360e63871a252022a9c390ed0824a7bca5b5",
+ "jobs": [
+  [
+   "g0"
+  ],
+  [
+   "g1"
+  ],
+  [
+   "g5"
+  ],
+  [
+   "g7"
+  ],
+  [
+   "g8"
+  ]
+ ],
+ "design": "From natural last root call replay with scout and subsequent normal PVS enabled. Skip immediate TT cutoff only where present. Widen only nominated scout window keeping its depth and cut flag as diagnostic. At g5 fxe3 also bypass TT with either neutral Qf3 depth or both interventions, finite, lower and wide windows. Trace root result and fail status."
+}

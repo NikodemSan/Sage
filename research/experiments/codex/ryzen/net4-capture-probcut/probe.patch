@@ -1,0 +1,57 @@
+--- a/sage_epyc/zsearch.py
++++ b/sage_epyc/zsearch.py
+@@ -37,7 +37,8 @@
+ 
+ # sinfo layout
+ SI_NODES, SI_STOP, SI_CHECK, SI_ROOT_BEST, SI_ROOT_SCORE, SI_GEN, SI_SELDEPTH, SI_ROOT_DEPTH, SI_ROOT_SIDE, SI_CONTEMPT, SI_AVOID_REVISIT, SI_BEST_NODES = range(12)
+-SI_SIZE = 12
++SI_PC_TRIES, SI_PC_QPASSED, SI_PC_CUTS = range(12, 15)
++SI_SIZE = 15
+ 
+ # --- tunable search parameters ------------------------------------------------------------
+ # Defaults below; override with a params.json next to this file ({"NAME": value, ...}) or the
+@@ -821,6 +822,44 @@
+     sc = scbuf[ply]
+     n = gen_moves(bd, st, mv, False)
+     score_moves(bd, mv, sc, n, tt_move, killers, history, cont, caphist, ply, prev_pt, prev2_pt, counter_move)
++
++    # Test the highest-ranked credible capture with a wider margin before committing to the full node.
++    prob_beta = beta + 235
++    if (not pv_node and not is_root and not incheck and excluded == 0 and 5 <= depth <= 9
++            and -MATE_BOUND < beta and prob_beta < MATE_BOUND
++            and not (tt_hit and tt_depth >= depth - 3 and tt_flag != TT_LOWER and tt_score < prob_beta)):
++        capture = np.int32(0)
++        capture_score = SC_GOOD_CAP - 1
++        required_gain = max(0, prob_beta - static_eval)
++        for j in range(n):
++            move = mv[j]
++            if sc[j] > capture_score and (move & F_CAPTURE) and (move & M_PROMO) == 0:
++                if see_ge(bd, move, required_gain, sbuf):
++                    capture = move
++                    capture_score = sc[j]
++        if capture:
++            if mode >= 1:
++                nn_push(bd, st, capture, acc, ply, w1)
++            capture_pt = bd[capture & M_FROM] * 120 + ((capture & M_TO) >> 7)
++            if make_move(bd, st, undo, hs, capture):
++                sinfo[SI_PC_TRIES] += 1
++                saved_pt = ss[row, SS_PT]
++                ss[row, SS_PT] = capture_pt
++                ss[row + 1, SS_DEXT] = ss[row, SS_DEXT]
++                result = -qsearch(bd, st, undo, hs, mvbuf, scbuf, -prob_beta, 1 - prob_beta,
++                                  sinfo, tinfo, tt, caphist, sbuf, corr, mode, tbl_mg, tbl_eg, acc, w1, w2, b2)
++                if not sinfo[SI_STOP] and result >= prob_beta:
++                    sinfo[SI_PC_QPASSED] += 1
++                    result = -negamax(bd, st, undo, hs, mvbuf, scbuf, depth - 4, -prob_beta, 1 - prob_beta,
++                                      sinfo, tinfo, tt, killers, history, cont, caphist, counter, ss, sbuf, corr,
++                                      mode, tbl_mg, tbl_eg, acc, w1, w2, b2, yes, not cut_node)
++                unmake_move(bd, st, undo, capture)
++                ss[row, SS_PT] = saved_pt
++                if sinfo[SI_STOP]:
++                    return 0
++                if result >= prob_beta:
++                    sinfo[SI_PC_CUTS] += 1
++                    return beta
+ 
+     best = -INF
+     best_move = 0

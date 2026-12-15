@@ -1,0 +1,90 @@
+{
+  "build": "f0b34834091a3ac864af3086cc9fef7bc90e75cab2b76f2959d67d870a337bce",
+  "cohort": "8f8bbf3a6cb86e634002173bd484103005e86a22736b6d2bd0345493247a5439",
+  "code": "42f27bdceb0a5708d23d08f44d895a34e4d165822b87051fcb32eb4e66f1d7bb",
+  "state": [
+    "tt",
+    "history",
+    "cont",
+    "caphist",
+    "counter",
+    "corr",
+    "sinfo"
+  ],
+  "lanes": [
+    {
+      "pin": [
+        16,
+        10
+      ],
+      "pawn-key": [
+        12
+      ]
+    },
+    {
+      "pin": [
+        5
+      ],
+      "pawn-key": [
+        13,
+        2
+      ]
+    },
+    {
+      "pin": [
+        14
+      ],
+      "pawn-key": [
+        4,
+        1
+      ]
+    },
+    {
+      "pin": [
+        17,
+        0,
+        11,
+        3
+      ]
+    },
+    {
+      "faster": [
+        6,
+        9
+      ],
+      "pawn-key": [
+        7
+      ]
+    },
+    {
+      "pin": [
+        8,
+        15,
+        18
+      ]
+    }
+  ],
+  "loads": [
+    123984142,
+    123253499,
+    128374857,
+    121990299,
+    136146817,
+    125213464
+  ],
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "script": "70988e681fe38fd05dfc5e8ae63006896f94b8e534617f5fd534c7dbf276d8c9",
+  "arms": {
+    "quiet_count": "Count only legal quiet moves for LMP at all eligible nodes. Normal LMR rank and other pruning.",
+    "reply_full": "Oracle control. No LMR for agreed opponent response to logged move at ply one.",
+    "alternate_full": "Oracle control. No LMR for alternative at root."
+  },
+  "comparison": "One matched prior state. All arms get the same iteration limit and node cutoff as replay. A completed recorded search trips the stop at N+1, an interrupted one at N. Require exact original root, depth, score and nodes plus exact prior replays. Separate fewer completed iterations. Grade every changed root at 20 and 22 with full history. Count gain/loss at 40 cp both depths. No promotion on position tests."
+}

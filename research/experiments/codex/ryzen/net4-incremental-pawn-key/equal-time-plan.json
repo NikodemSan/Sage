@@ -1,0 +1,13 @@
+{
+  "sample": "24 previously frozen non-overlapping positions, 12 saved losses and 12 win/draw controls",
+  "hard_ms_per_move": 1500,
+  "soft_stop": "disabled for this search-only screen",
+  "stopping_rule": "one same-lane pair for every position, complete the sample regardless of the result",
+  "stockfish_sha256": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "stockfish_depths": [20, 22],
+  "stockfish_hash_mib": 64,
+  "stockfish_threads": 1,
+  "meaningful_cp": 30,
+  "scoring": "For changed moves, grade each separately with the same reconstructed game prefix and cleared hash. Count a directional result only with a gap of at least 30 cp in that direction at both depths. Keep unchanged and inconclusive positions in the totals.",
+  "interpretation": "Node throughput and move-quality screen on this Ryzen. Game-level Elo and competition time management remain unmeasured."
+}

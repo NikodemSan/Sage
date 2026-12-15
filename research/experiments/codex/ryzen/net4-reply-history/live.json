@@ -1,0 +1,114 @@
+{
+ "script": "b215e3171043ac03c1c571ae726bcc5b14e4e9c2af80e2c880faea44545d54b7",
+ "jobs": [
+  {
+   "faster": [
+    "g20",
+    "g6"
+   ],
+   "pawn-key": [
+    "g4",
+    "g12"
+   ],
+   "pin": [
+    "t53",
+    "t125",
+    "t38",
+    "t69",
+    "t103",
+    "t14"
+   ]
+  },
+  {
+   "pin": [
+    "g16",
+    "g8",
+    "g18",
+    "t138",
+    "t30",
+    "t61",
+    "t19",
+    "t74",
+    "t43"
+   ],
+   "pawn-key": [
+    "g23"
+   ]
+  },
+  {
+   "pin": [
+    "g5",
+    "g17",
+    "g15",
+    "g10",
+    "t92",
+    "t72",
+    "t7",
+    "t137",
+    "t18"
+   ],
+   "pawn-key": [
+    "g1",
+    "g24"
+   ]
+  },
+  {
+   "pin": [
+    "g27",
+    "g26",
+    "g19",
+    "t89",
+    "t83",
+    "t115",
+    "t78",
+    "t113",
+    "t10"
+   ],
+   "faster": [
+    "g9"
+   ]
+  },
+  {
+   "pin": [
+    "g14",
+    "g25",
+    "g0",
+    "g11",
+    "g3",
+    "t123",
+    "t130",
+    "t64",
+    "t55",
+    "t36",
+    "t120"
+   ]
+  },
+  {
+   "faster": [
+    "g22",
+    "g21"
+   ],
+   "pawn-key": [
+    "g13",
+    "g7",
+    "g2"
+   ],
+   "pin": [
+    "t135",
+    "t39",
+    "t107",
+    "t77",
+    "t114"
+   ]
+  }
+ ],
+ "loads": [
+  181840883,
+  181847259,
+  181626660,
+  181712646,
+  181356767,
+  180617989
+ ],
+ "design": "Exploratory live test after viewing discovery traces. Same histories, completed depth ceiling and N+1 stop per position, allow natural partial move. From D12 promote at ply one for the prior winning root only. Near uses the closest failed full-depth scout within 10 of the final reply score, tie by rank. First chooses the first nonwinner on the same opportunity criterion. Former chooses the latest other winning reply to that root from four depths before the previous iteration. All aspiration attempts use the same nominee until accepted. Pilot only. Grade all changed choices under identical forced D20/22 conditions. A gain or loss needs 40 cp both depths. Require positive net in archive and TWIC, no material control losses and advantage over first as evidence for near."
+}

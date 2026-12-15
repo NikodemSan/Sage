@@ -1,0 +1,63 @@
+{
+ "script": "aa7bcd8b0146c1a547a21702e5b87f85de88156e73a2dcc692b27fcb970054c7",
+ "packages": {
+  "pin": {
+   "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+   "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+   "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+   "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+   "zengine.py": "49b40f5960d9075f287e262b6d7bf265d97c4e20e7f2537590918c9917d3d196",
+   "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+   "zsearch.py": "3e97e2f4df60598fcfda381fc51c1f77b79c102fea39823561f9a723192574b9"
+  },
+  "pawn-key": {
+   "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+   "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+   "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+   "zboard.py": "c3dfb028a25f81f3562b3550cf1c8f8101915e89ce6b732c1d9f02fa25a39886",
+   "zengine.py": "49b40f5960d9075f287e262b6d7bf265d97c4e20e7f2537590918c9917d3d196",
+   "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+   "zsearch.py": "ab1f502b38f2d65c15029533ea308eaea37b678f2642e0da4b14430e89286593"
+  }
+ },
+ "columns": [
+  "parent",
+  "ply",
+  "key",
+  "type",
+  "depth",
+  "alpha",
+  "beta",
+  "cut",
+  "move",
+  "stage",
+  "rank",
+  "red",
+  "n0",
+  "n1",
+  "result",
+  "reason",
+  "ttmove",
+  "ttd",
+  "tts",
+  "flag",
+  "static",
+  "best",
+  "end"
+ ],
+ "reasons": [
+  "stop/draw",
+  "tt",
+  "rfp",
+  "null",
+  "verified",
+  "singular",
+  "stand",
+  "moves",
+  "mate",
+  "alpha",
+  "q",
+  "eval",
+  "draw"
+ ]
+}

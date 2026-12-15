@@ -1,0 +1,1489 @@
+{
+  "cpu": 6,
+  "hashes": {
+    "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+    "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+    "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+    "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+    "zengine.py": "712f30a40d8942af0371a2138aa5ddfb093953a22186a078f12af9cbd64047ac",
+    "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+    "zsearch.py": "840ac11bd61816eaad0457df5b464e008c15633bc2b820da3e3ab1e534d66b97"
+  },
+  "lane": 3,
+  "rows": [
+    {
+      "depth": 18,
+      "game": 210,
+      "iterations": [
+        {
+          "depth": 1,
+          "move": "c3d4",
+          "nodes": 62,
+          "score_cp": 69
+        },
+        {
+          "depth": 2,
+          "move": "c3d4",
+          "nodes": 113,
+          "score_cp": 131
+        },
+        {
+          "depth": 3,
+          "move": "c3d4",
+          "nodes": 174,
+          "score_cp": 115
+        },
+        {
+          "depth": 4,
+          "move": "c3d4",
+          "nodes": 365,
+          "score_cp": 101
+        },
+        {
+          "depth": 5,
+          "move": "d1h5",
+          "nodes": 1208,
+          "score_cp": 70
+        },
+        {
+          "depth": 6,
+          "move": "d1h5",
+          "nodes": 1714,
+          "score_cp": 75
+        },
+        {
+          "depth": 7,
+          "move": "d1h5",
+          "nodes": 4251,
+          "score_cp": -41
+        },
+        {
+          "depth": 8,
+          "move": "d1h5",
+          "nodes": 7775,
+          "score_cp": -60
+        },
+        {
+          "depth": 9,
+          "move": "d1d4",
+          "nodes": 16894,
+          "score_cp": -84
+        },
+        {
+          "depth": 10,
+          "move": "f1b5",
+          "nodes": 29146,
+          "score_cp": -52
+        },
+        {
+          "depth": 11,
+          "move": "d1d4",
+          "nodes": 101435,
+          "score_cp": -112
+        },
+        {
+          "depth": 12,
+          "move": "d1d4",
+          "nodes": 126573,
+          "score_cp": -98
+        },
+        {
+          "depth": 13,
+          "move": "d1d4",
+          "nodes": 149362,
+          "score_cp": -103
+        },
+        {
+          "depth": 14,
+          "move": "g1e2",
+          "nodes": 238140,
+          "score_cp": -95
+        },
+        {
+          "depth": 15,
+          "move": "g1e2",
+          "nodes": 291400,
+          "score_cp": -106
+        },
+        {
+          "depth": 16,
+          "move": "g1e2",
+          "nodes": 441047,
+          "score_cp": -74
+        },
+        {
+          "depth": 17,
+          "move": "g1e2",
+          "nodes": 703177,
+          "score_cp": -118
+        },
+        {
+          "depth": 18,
+          "move": "g1e2",
+          "nodes": 808228,
+          "score_cp": -93
+        }
+      ],
+      "move": "g1e2",
+      "passes": [
+        {
+          "edges": [
+            {
+              "alpha": -32000,
+              "beta": 32000,
+              "child_cut": 0,
+              "child_depth": 0,
+              "code": 138008,
+              "depth": 1,
+              "full_depth": 0,
+              "move": "d1d4",
+              "move_score": 100010000,
+              "rank": 1,
+              "score": 11,
+              "stage": 2,
+              "tt_move": 0
+            }
+          ],
+          "iteration": 1,
+          "result": 69,
+          "root_alpha": -32000,
+          "root_beta": 32000,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": 131,
+              "beta": 32000,
+              "child_cut": 1,
+              "child_depth": 1,
+              "code": 138008,
+              "depth": 2,
+              "full_depth": 1,
+              "move": "d1d4",
+              "move_score": 100010000,
+              "rank": 2,
+              "score": 11,
+              "stage": 1,
+              "tt_move": 138027
+            }
+          ],
+          "iteration": 2,
+          "result": 131,
+          "root_alpha": -31931,
+          "root_beta": 32000,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": 115,
+              "beta": 32000,
+              "child_cut": 1,
+              "child_depth": 2,
+              "code": 138008,
+              "depth": 3,
+              "full_depth": 2,
+              "move": "d1d4",
+              "move_score": 100010000,
+              "rank": 2,
+              "score": 57,
+              "stage": 1,
+              "tt_move": 138027
+            }
+          ],
+          "iteration": 3,
+          "result": 115,
+          "root_alpha": -31869,
+          "root_beta": 32000,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": 101,
+              "beta": 32000,
+              "child_cut": 1,
+              "child_depth": 3,
+              "code": 138008,
+              "depth": 4,
+              "full_depth": 3,
+              "move": "d1d4",
+              "move_score": 100010000,
+              "rank": 2,
+              "score": 126,
+              "stage": 1,
+              "tt_move": 138027
+            },
+            {
+              "alpha": 101,
+              "beta": 32000,
+              "child_cut": 0,
+              "child_depth": 3,
+              "code": 138008,
+              "depth": 4,
+              "full_depth": 3,
+              "move": "d1d4",
+              "move_score": 100010000,
+              "rank": 2,
+              "score": 91,
+              "stage": 2,
+              "tt_move": 138027
+            }
+          ],
+          "iteration": 4,
+          "result": 101,
+          "root_alpha": -31885,
+          "root_beta": 32000,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 5,
+          "result": 132,
+          "root_alpha": 76,
+          "root_beta": 126,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": 76,
+              "beta": 201,
+              "child_cut": 1,
+              "child_depth": 4,
+              "code": 138008,
+              "depth": 5,
+              "full_depth": 4,
+              "move": "d1d4",
+              "move_score": 100010100,
+              "rank": 2,
+              "score": 57,
+              "stage": 1,
+              "tt_move": 138027
+            }
+          ],
+          "iteration": 5,
+          "result": 63,
+          "root_alpha": 76,
+          "root_beta": 201,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": 26,
+              "beta": 201,
+              "child_cut": 1,
+              "child_depth": 4,
+              "code": 138008,
+              "depth": 5,
+              "full_depth": 4,
+              "move": "d1d4",
+              "move_score": 100010100,
+              "rank": 2,
+              "score": 34,
+              "stage": 1,
+              "tt_move": 138027
+            },
+            {
+              "alpha": 26,
+              "beta": 201,
+              "child_cut": 0,
+              "child_depth": 4,
+              "code": 138008,
+              "depth": 5,
+              "full_depth": 4,
+              "move": "d1d4",
+              "move_score": 100010100,
+              "rank": 2,
+              "score": 34,
+              "stage": 2,
+              "tt_move": 138027
+            }
+          ],
+          "iteration": 5,
+          "result": 70,
+          "root_alpha": -149,
+          "root_beta": 201,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": 75,
+              "beta": 95,
+              "child_cut": 1,
+              "child_depth": 5,
+              "code": 138008,
+              "depth": 6,
+              "full_depth": 5,
+              "move": "d1d4",
+              "move_score": 100010100,
+              "rank": 2,
+              "score": 59,
+              "stage": 1,
+              "tt_move": 8728
+            }
+          ],
+          "iteration": 6,
+          "result": 75,
+          "root_alpha": 45,
+          "root_beta": 95,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": 50,
+              "beta": 100,
+              "child_cut": 1,
+              "child_depth": 6,
+              "code": 138008,
+              "depth": 7,
+              "full_depth": 6,
+              "move": "d1d4",
+              "move_score": 100010100,
+              "rank": 2,
+              "score": 4,
+              "stage": 1,
+              "tt_move": 8728
+            }
+          ],
+          "iteration": 7,
+          "result": 39,
+          "root_alpha": 50,
+          "root_beta": 100,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -25,
+              "beta": 100,
+              "child_cut": 1,
+              "child_depth": 6,
+              "code": 138008,
+              "depth": 7,
+              "full_depth": 6,
+              "move": "d1d4",
+              "move_score": 100010100,
+              "rank": 2,
+              "score": -37,
+              "stage": 1,
+              "tt_move": 8728
+            }
+          ],
+          "iteration": 7,
+          "result": -31,
+          "root_alpha": -25,
+          "root_beta": 100,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -41,
+              "beta": 100,
+              "child_cut": 1,
+              "child_depth": 6,
+              "code": 138008,
+              "depth": 7,
+              "full_depth": 6,
+              "move": "d1d4",
+              "move_score": 100010647,
+              "rank": 2,
+              "score": -64,
+              "stage": 1,
+              "tt_move": 8728
+            }
+          ],
+          "iteration": 7,
+          "result": -41,
+          "root_alpha": -250,
+          "root_beta": 100,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -66,
+              "beta": -16,
+              "child_cut": 1,
+              "child_depth": 7,
+              "code": 138008,
+              "depth": 8,
+              "full_depth": 7,
+              "move": "d1d4",
+              "move_score": 100010647,
+              "rank": 2,
+              "score": -73,
+              "stage": 1,
+              "tt_move": 8728
+            }
+          ],
+          "iteration": 8,
+          "result": -66,
+          "root_alpha": -66,
+          "root_beta": -16,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -60,
+              "beta": -16,
+              "child_cut": 1,
+              "child_depth": 7,
+              "code": 138008,
+              "depth": 8,
+              "full_depth": 7,
+              "move": "d1d4",
+              "move_score": 100010647,
+              "rank": 2,
+              "score": -73,
+              "stage": 1,
+              "tt_move": 8728
+            }
+          ],
+          "iteration": 8,
+          "result": -60,
+          "root_alpha": -141,
+          "root_beta": -16,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -85,
+              "beta": -35,
+              "child_cut": 1,
+              "child_depth": 8,
+              "code": 138008,
+              "depth": 9,
+              "full_depth": 8,
+              "move": "d1d4",
+              "move_score": 100010647,
+              "rank": 2,
+              "score": -81,
+              "stage": 1,
+              "tt_move": 8728
+            },
+            {
+              "alpha": -85,
+              "beta": -35,
+              "child_cut": 0,
+              "child_depth": 8,
+              "code": 138008,
+              "depth": 9,
+              "full_depth": 8,
+              "move": "d1d4",
+              "move_score": 100010647,
+              "rank": 2,
+              "score": -84,
+              "stage": 2,
+              "tt_move": 8728
+            }
+          ],
+          "iteration": 9,
+          "result": -84,
+          "root_alpha": -85,
+          "root_beta": -35,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -109,
+              "beta": -59,
+              "child_cut": 0,
+              "child_depth": 9,
+              "code": 138008,
+              "depth": 10,
+              "full_depth": 9,
+              "move": "d1d4",
+              "move_score": 1073741824,
+              "rank": 1,
+              "score": -85,
+              "stage": 2,
+              "tt_move": 138008
+            }
+          ],
+          "iteration": 10,
+          "result": -58,
+          "root_alpha": -109,
+          "root_beta": -59,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -52,
+              "beta": 16,
+              "child_cut": 1,
+              "child_depth": 9,
+              "code": 138008,
+              "depth": 10,
+              "full_depth": 9,
+              "move": "d1d4",
+              "move_score": 100006095,
+              "rank": 3,
+              "score": -85,
+              "stage": 1,
+              "tt_move": 7962
+            }
+          ],
+          "iteration": 10,
+          "result": -52,
+          "root_alpha": -109,
+          "root_beta": 16,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -77,
+              "beta": -27,
+              "child_cut": 1,
+              "child_depth": 10,
+              "code": 138008,
+              "depth": 11,
+              "full_depth": 10,
+              "move": "d1d4",
+              "move_score": 100007137,
+              "rank": 3,
+              "score": -73,
+              "stage": 1,
+              "tt_move": 7962
+            },
+            {
+              "alpha": -77,
+              "beta": -27,
+              "child_cut": 0,
+              "child_depth": 10,
+              "code": 138008,
+              "depth": 11,
+              "full_depth": 10,
+              "move": "d1d4",
+              "move_score": 100007137,
+              "rank": 3,
+              "score": -77,
+              "stage": 2,
+              "tt_move": 7962
+            }
+          ],
+          "iteration": 11,
+          "result": -77,
+          "root_alpha": -77,
+          "root_beta": -27,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -152,
+              "beta": -27,
+              "child_cut": 1,
+              "child_depth": 10,
+              "code": 138008,
+              "depth": 11,
+              "full_depth": 10,
+              "move": "d1d4",
+              "move_score": 100011218,
+              "rank": 2,
+              "score": -142,
+              "stage": 1,
+              "tt_move": 7962
+            },
+            {
+              "alpha": -152,
+              "beta": -27,
+              "child_cut": 0,
+              "child_depth": 10,
+              "code": 138008,
+              "depth": 11,
+              "full_depth": 10,
+              "move": "d1d4",
+              "move_score": 100011218,
+              "rank": 2,
+              "score": -112,
+              "stage": 2,
+              "tt_move": 7962
+            }
+          ],
+          "iteration": 11,
+          "result": -112,
+          "root_alpha": -152,
+          "root_beta": -27,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -137,
+              "beta": -87,
+              "child_cut": 0,
+              "child_depth": 11,
+              "code": 138008,
+              "depth": 12,
+              "full_depth": 11,
+              "move": "d1d4",
+              "move_score": 1073741824,
+              "rank": 1,
+              "score": -98,
+              "stage": 2,
+              "tt_move": 138008
+            }
+          ],
+          "iteration": 12,
+          "result": -98,
+          "root_alpha": -137,
+          "root_beta": -87,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -123,
+              "beta": -73,
+              "child_cut": 0,
+              "child_depth": 12,
+              "code": 138008,
+              "depth": 13,
+              "full_depth": 12,
+              "move": "d1d4",
+              "move_score": 1073741824,
+              "rank": 1,
+              "score": -103,
+              "stage": 2,
+              "tt_move": 138008
+            }
+          ],
+          "iteration": 13,
+          "result": -103,
+          "root_alpha": -123,
+          "root_beta": -73,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -128,
+              "beta": -78,
+              "child_cut": 0,
+              "child_depth": 13,
+              "code": 138008,
+              "depth": 14,
+              "full_depth": 13,
+              "move": "d1d4",
+              "move_score": 1073741824,
+              "rank": 1,
+              "score": -128,
+              "stage": 2,
+              "tt_move": 138008
+            }
+          ],
+          "iteration": 14,
+          "result": -95,
+          "root_alpha": -128,
+          "root_beta": -78,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -106,
+              "beta": -70,
+              "child_cut": 1,
+              "child_depth": 14,
+              "code": 138008,
+              "depth": 15,
+              "full_depth": 14,
+              "move": "d1d4",
+              "move_score": 100016615,
+              "rank": 2,
+              "score": -106,
+              "stage": 1,
+              "tt_move": 4507
+            }
+          ],
+          "iteration": 15,
+          "result": -106,
+          "root_alpha": -120,
+          "root_beta": -70,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 16,
+          "result": -81,
+          "root_alpha": -131,
+          "root_beta": -81,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -74,
+              "beta": -6,
+              "child_cut": 1,
+              "child_depth": 15,
+              "code": 138008,
+              "depth": 16,
+              "full_depth": 15,
+              "move": "d1d4",
+              "move_score": 100015398,
+              "rank": 2,
+              "score": -74,
+              "stage": 1,
+              "tt_move": 4507
+            }
+          ],
+          "iteration": 16,
+          "result": -74,
+          "root_alpha": -131,
+          "root_beta": -6,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -99,
+              "beta": -49,
+              "child_cut": 1,
+              "child_depth": 16,
+              "code": 138008,
+              "depth": 17,
+              "full_depth": 16,
+              "move": "d1d4",
+              "move_score": 100013224,
+              "rank": 3,
+              "score": -99,
+              "stage": 1,
+              "tt_move": 4507
+            }
+          ],
+          "iteration": 17,
+          "result": -99,
+          "root_alpha": -99,
+          "root_beta": -49,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -118,
+              "beta": -49,
+              "child_cut": 1,
+              "child_depth": 16,
+              "code": 138008,
+              "depth": 17,
+              "full_depth": 16,
+              "move": "d1d4",
+              "move_score": 100010771,
+              "rank": 3,
+              "score": -117,
+              "stage": 1,
+              "tt_move": 4507
+            },
+            {
+              "alpha": -118,
+              "beta": -49,
+              "child_cut": 0,
+              "child_depth": 16,
+              "code": 138008,
+              "depth": 17,
+              "full_depth": 16,
+              "move": "d1d4",
+              "move_score": 100010771,
+              "rank": 3,
+              "score": -118,
+              "stage": 2,
+              "tt_move": 4507
+            }
+          ],
+          "iteration": 17,
+          "result": -118,
+          "root_alpha": -174,
+          "root_beta": -49,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 18,
+          "result": -93,
+          "root_alpha": -143,
+          "root_beta": -93,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -93,
+              "beta": -18,
+              "child_cut": 1,
+              "child_depth": 17,
+              "code": 138008,
+              "depth": 18,
+              "full_depth": 17,
+              "move": "d1d4",
+              "move_score": 100011296,
+              "rank": 2,
+              "score": -93,
+              "stage": 1,
+              "tt_move": 4507
+            }
+          ],
+          "iteration": 18,
+          "result": -93,
+          "root_alpha": -143,
+          "root_beta": -18,
+          "stop": 0
+        }
+      ],
+      "score": -93,
+      "total_nodes": 808228
+    },
+    {
+      "depth": 18,
+      "game": 93,
+      "iterations": [
+        {
+          "depth": 1,
+          "move": "f6b2",
+          "nodes": 77,
+          "score_cp": -79
+        },
+        {
+          "depth": 2,
+          "move": "f6b2",
+          "nodes": 172,
+          "score_cp": -76
+        },
+        {
+          "depth": 3,
+          "move": "f6b2",
+          "nodes": 262,
+          "score_cp": -116
+        },
+        {
+          "depth": 4,
+          "move": "f6b2",
+          "nodes": 342,
+          "score_cp": -106
+        },
+        {
+          "depth": 5,
+          "move": "f6b2",
+          "nodes": 484,
+          "score_cp": -106
+        },
+        {
+          "depth": 6,
+          "move": "f6b2",
+          "nodes": 928,
+          "score_cp": -99
+        },
+        {
+          "depth": 7,
+          "move": "h2h3",
+          "nodes": 5177,
+          "score_cp": -110
+        },
+        {
+          "depth": 8,
+          "move": "h2h4",
+          "nodes": 9268,
+          "score_cp": -111
+        },
+        {
+          "depth": 9,
+          "move": "h2h4",
+          "nodes": 12391,
+          "score_cp": -126
+        },
+        {
+          "depth": 10,
+          "move": "h2h4",
+          "nodes": 16099,
+          "score_cp": -103
+        },
+        {
+          "depth": 11,
+          "move": "h2h4",
+          "nodes": 19840,
+          "score_cp": -106
+        },
+        {
+          "depth": 12,
+          "move": "h2h4",
+          "nodes": 31592,
+          "score_cp": -124
+        },
+        {
+          "depth": 13,
+          "move": "h2h4",
+          "nodes": 61335,
+          "score_cp": -106
+        },
+        {
+          "depth": 14,
+          "move": "h2h4",
+          "nodes": 78924,
+          "score_cp": -114
+        },
+        {
+          "depth": 15,
+          "move": "e1e8",
+          "nodes": 139971,
+          "score_cp": -126
+        },
+        {
+          "depth": 16,
+          "move": "e1e8",
+          "nodes": 227289,
+          "score_cp": -128
+        },
+        {
+          "depth": 17,
+          "move": "e1e8",
+          "nodes": 379515,
+          "score_cp": -134
+        },
+        {
+          "depth": 18,
+          "move": "e1e8",
+          "nodes": 627851,
+          "score_cp": -136
+        }
+      ],
+      "move": "e1e8",
+      "passes": [
+        {
+          "edges": [
+            {
+              "alpha": -32000,
+              "beta": 32000,
+              "child_cut": 0,
+              "child_depth": 0,
+              "code": 143257,
+              "depth": 1,
+              "full_depth": 0,
+              "move": "e1e8",
+              "move_score": 100050000,
+              "rank": 1,
+              "score": -118,
+              "stage": 2,
+              "tt_move": 0
+            }
+          ],
+          "iteration": 1,
+          "result": -79,
+          "root_alpha": -32000,
+          "root_beta": 32000,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -76,
+              "beta": 31921,
+              "child_cut": 1,
+              "child_depth": 1,
+              "code": 143257,
+              "depth": 2,
+              "full_depth": 1,
+              "move": "e1e8",
+              "move_score": 100050000,
+              "rank": 2,
+              "score": -118,
+              "stage": 1,
+              "tt_move": 4172
+            }
+          ],
+          "iteration": 2,
+          "result": -76,
+          "root_alpha": -32000,
+          "root_beta": 31921,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -116,
+              "beta": 31924,
+              "child_cut": 1,
+              "child_depth": 2,
+              "code": 143257,
+              "depth": 3,
+              "full_depth": 2,
+              "move": "e1e8",
+              "move_score": 100050000,
+              "rank": 2,
+              "score": -143,
+              "stage": 1,
+              "tt_move": 4172
+            }
+          ],
+          "iteration": 3,
+          "result": -116,
+          "root_alpha": -32000,
+          "root_beta": 31924,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -106,
+              "beta": 31884,
+              "child_cut": 1,
+              "child_depth": 3,
+              "code": 143257,
+              "depth": 4,
+              "full_depth": 3,
+              "move": "e1e8",
+              "move_score": 100050000,
+              "rank": 2,
+              "score": -136,
+              "stage": 1,
+              "tt_move": 4172
+            }
+          ],
+          "iteration": 4,
+          "result": -106,
+          "root_alpha": -32000,
+          "root_beta": 31884,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -106,
+              "beta": -81,
+              "child_cut": 1,
+              "child_depth": 4,
+              "code": 143257,
+              "depth": 5,
+              "full_depth": 4,
+              "move": "e1e8",
+              "move_score": 100050300,
+              "rank": 2,
+              "score": -127,
+              "stage": 1,
+              "tt_move": 4172
+            }
+          ],
+          "iteration": 5,
+          "result": -106,
+          "root_alpha": -131,
+          "root_beta": -81,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -99,
+              "beta": -81,
+              "child_cut": 1,
+              "child_depth": 5,
+              "code": 143257,
+              "depth": 6,
+              "full_depth": 5,
+              "move": "e1e8",
+              "move_score": 100051169,
+              "rank": 2,
+              "score": -127,
+              "stage": 1,
+              "tt_move": 4172
+            }
+          ],
+          "iteration": 6,
+          "result": -99,
+          "root_alpha": -131,
+          "root_beta": -81,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -124,
+              "beta": -74,
+              "child_cut": 1,
+              "child_depth": 6,
+              "code": 143257,
+              "depth": 7,
+              "full_depth": 6,
+              "move": "e1e8",
+              "move_score": 100052606,
+              "rank": 2,
+              "score": -124,
+              "stage": 1,
+              "tt_move": 4172
+            }
+          ],
+          "iteration": 7,
+          "result": -124,
+          "root_alpha": -124,
+          "root_beta": -74,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -167,
+              "beta": -74,
+              "child_cut": 1,
+              "child_depth": 6,
+              "code": 143257,
+              "depth": 7,
+              "full_depth": 6,
+              "move": "e1e8",
+              "move_score": 100052634,
+              "rank": 2,
+              "score": -164,
+              "stage": 1,
+              "tt_move": 4172
+            },
+            {
+              "alpha": -167,
+              "beta": -74,
+              "child_cut": 0,
+              "child_depth": 6,
+              "code": 143257,
+              "depth": 7,
+              "full_depth": 6,
+              "move": "e1e8",
+              "move_score": 100052634,
+              "rank": 2,
+              "score": -170,
+              "stage": 2,
+              "tt_move": 4172
+            }
+          ],
+          "iteration": 7,
+          "result": -110,
+          "root_alpha": -199,
+          "root_beta": -74,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -130,
+              "beta": -85,
+              "child_cut": 1,
+              "child_depth": 7,
+              "code": 143257,
+              "depth": 8,
+              "full_depth": 7,
+              "move": "e1e8",
+              "move_score": 100052635,
+              "rank": 2,
+              "score": -124,
+              "stage": 1,
+              "tt_move": 6182
+            },
+            {
+              "alpha": -130,
+              "beta": -85,
+              "child_cut": 0,
+              "child_depth": 7,
+              "code": 143257,
+              "depth": 8,
+              "full_depth": 7,
+              "move": "e1e8",
+              "move_score": 100052635,
+              "rank": 2,
+              "score": -126,
+              "stage": 2,
+              "tt_move": 6182
+            }
+          ],
+          "iteration": 8,
+          "result": -111,
+          "root_alpha": -135,
+          "root_beta": -85,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -126,
+              "beta": -86,
+              "child_cut": 1,
+              "child_depth": 8,
+              "code": 143257,
+              "depth": 9,
+              "full_depth": 8,
+              "move": "e1e8",
+              "move_score": 100058279,
+              "rank": 2,
+              "score": -126,
+              "stage": 1,
+              "tt_move": 1056038
+            }
+          ],
+          "iteration": 9,
+          "result": -126,
+          "root_alpha": -136,
+          "root_beta": -86,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 10,
+          "result": -101,
+          "root_alpha": -151,
+          "root_beta": -101,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -103,
+              "beta": -26,
+              "child_cut": 1,
+              "child_depth": 9,
+              "code": 143257,
+              "depth": 10,
+              "full_depth": 9,
+              "move": "e1e8",
+              "move_score": 100060006,
+              "rank": 2,
+              "score": -103,
+              "stage": 1,
+              "tt_move": 1056038
+            }
+          ],
+          "iteration": 10,
+          "result": -103,
+          "root_alpha": -151,
+          "root_beta": -26,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -106,
+              "beta": -78,
+              "child_cut": 1,
+              "child_depth": 10,
+              "code": 143257,
+              "depth": 11,
+              "full_depth": 10,
+              "move": "e1e8",
+              "move_score": 100059698,
+              "rank": 2,
+              "score": -109,
+              "stage": 1,
+              "tt_move": 1056038
+            }
+          ],
+          "iteration": 11,
+          "result": -106,
+          "root_alpha": -128,
+          "root_beta": -78,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -124,
+              "beta": -81,
+              "child_cut": 1,
+              "child_depth": 11,
+              "code": 143257,
+              "depth": 12,
+              "full_depth": 11,
+              "move": "e1e8",
+              "move_score": 100054459,
+              "rank": 2,
+              "score": -124,
+              "stage": 1,
+              "tt_move": 1056038
+            }
+          ],
+          "iteration": 12,
+          "result": -124,
+          "root_alpha": -131,
+          "root_beta": -81,
+          "stop": 0
+        },
+        {
+          "edges": [],
+          "iteration": 13,
+          "result": -99,
+          "root_alpha": -149,
+          "root_beta": -99,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -106,
+              "beta": -24,
+              "child_cut": 1,
+              "child_depth": 12,
+              "code": 143257,
+              "depth": 13,
+              "full_depth": 12,
+              "move": "e1e8",
+              "move_score": 100054143,
+              "rank": 2,
+              "score": -124,
+              "stage": 1,
+              "tt_move": 1056038
+            }
+          ],
+          "iteration": 13,
+          "result": -106,
+          "root_alpha": -149,
+          "root_beta": -24,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -114,
+              "beta": -81,
+              "child_cut": 1,
+              "child_depth": 13,
+              "code": 143257,
+              "depth": 14,
+              "full_depth": 13,
+              "move": "e1e8",
+              "move_score": 100050121,
+              "rank": 2,
+              "score": -114,
+              "stage": 1,
+              "tt_move": 1056038
+            }
+          ],
+          "iteration": 14,
+          "result": -114,
+          "root_alpha": -131,
+          "root_beta": -81,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -139,
+              "beta": -89,
+              "child_cut": 1,
+              "child_depth": 14,
+              "code": 143257,
+              "depth": 15,
+              "full_depth": 14,
+              "move": "e1e8",
+              "move_score": 100056427,
+              "rank": 2,
+              "score": -138,
+              "stage": 1,
+              "tt_move": 1056038
+            },
+            {
+              "alpha": -139,
+              "beta": -89,
+              "child_cut": 0,
+              "child_depth": 14,
+              "code": 143257,
+              "depth": 15,
+              "full_depth": 14,
+              "move": "e1e8",
+              "move_score": 100056427,
+              "rank": 2,
+              "score": -126,
+              "stage": 2,
+              "tt_move": 1056038
+            }
+          ],
+          "iteration": 15,
+          "result": -126,
+          "root_alpha": -139,
+          "root_beta": -89,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -151,
+              "beta": -101,
+              "child_cut": 0,
+              "child_depth": 15,
+              "code": 143257,
+              "depth": 16,
+              "full_depth": 15,
+              "move": "e1e8",
+              "move_score": 1073741824,
+              "rank": 1,
+              "score": -128,
+              "stage": 2,
+              "tt_move": 143257
+            }
+          ],
+          "iteration": 16,
+          "result": -128,
+          "root_alpha": -151,
+          "root_beta": -101,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -153,
+              "beta": -103,
+              "child_cut": 0,
+              "child_depth": 16,
+              "code": 143257,
+              "depth": 17,
+              "full_depth": 16,
+              "move": "e1e8",
+              "move_score": 1073741824,
+              "rank": 1,
+              "score": -134,
+              "stage": 2,
+              "tt_move": 143257
+            }
+          ],
+          "iteration": 17,
+          "result": -134,
+          "root_alpha": -153,
+          "root_beta": -103,
+          "stop": 0
+        },
+        {
+          "edges": [
+            {
+              "alpha": -159,
+              "beta": -109,
+              "child_cut": 0,
+              "child_depth": 17,
+              "code": 143257,
+              "depth": 18,
+              "full_depth": 17,
+              "move": "e1e8",
+              "move_score": 1073741824,
+              "rank": 1,
+              "score": -136,
+              "stage": 2,
+              "tt_move": 143257
+            }
+          ],
+          "iteration": 18,
+          "result": -136,
+          "root_alpha": -159,
+          "root_beta": -109,
+          "stop": 0
+        }
+      ],
+      "score": -136,
+      "total_nodes": 627851
+    }
+  ],
+  "versions": {
+    "numba": "0.64.0",
+    "numpy": "2.4.3",
+    "python": "3.14.2"
+  }
+}

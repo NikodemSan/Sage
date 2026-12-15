@@ -1,0 +1,62 @@
+--- a/sage_epyc/zsearch.py
++++ b/sage_epyc/zsearch.py
+@@ -37,7 +37,8 @@
+ 
+ # sinfo layout
+ SI_NODES, SI_STOP, SI_CHECK, SI_ROOT_BEST, SI_ROOT_SCORE, SI_GEN, SI_SELDEPTH, SI_ROOT_DEPTH, SI_ROOT_SIDE, SI_CONTEMPT, SI_AVOID_REVISIT, SI_BEST_NODES = range(12)
+-SI_SIZE = 12
++SI_TRACE_FIRST, SI_TRACE_SECOND = 12, 13
++SI_SIZE = 14
+ 
+ # --- tunable search parameters ------------------------------------------------------------
+ # Defaults below; override with a params.json next to this file ({"NAME": value, ...}) or the
+@@ -929,6 +930,8 @@
+             score = -negamax(bd, st, undo, hs, mvbuf, scbuf, c_depth, c_alpha, c_beta, sinfo, tinfo,
+                              tt, killers, history, cont, caphist, counter, ss, sbuf, corr,
+                              mode, tbl_mg, tbl_eg, acc, w1, w2, b2, yes, c_cut)
++            if is_root and excluded == 0 and (m == sinfo[SI_TRACE_FIRST] or m == sinfo[SI_TRACE_SECOND]):
++                print("edge", depth, m, legal, stage, c_depth, new_depth, alpha, beta, score, move_score, tt_move, int(c_cut))
+             if sinfo[SI_STOP] or score <= alpha:
+                 break
+             if stage == 0:
+--- a/sage_epyc/zengine.py
++++ b/sage_epyc/zengine.py
+@@ -131,7 +131,7 @@
+ 
+     # --- search --------------------------------------------------------------------------------
+     def search(self, fen: str, soft_ms: float, hard_ms: float, max_depth: int = 64, verbose: bool = False,
+-               avoid_revisit: bool = False, allow_rescue: bool = True) -> tuple[str, int, int]:
++               avoid_revisit: bool = False, allow_rescue: bool = True, trace_root: tuple = ()) -> tuple[str, int, int]:
+         t0 = time.perf_counter()
+         if self.abort:
+             raise RuntimeError("aborted")
+@@ -157,6 +157,11 @@
+             self.last_info={'depth':0,'score_cp':None,'forced_move':True,'fallback':False,
+                             'iterations':[],'stats':{'nodes':int(self.sinfo[0]),'stop':0}}
+             return zb.move_to_uci(legal[0]), 0, 1
++        if trace_root:
++            codes = {zb.move_to_uci(m): m for m in legal}
++            self.sinfo[zs.SI_TRACE_FIRST] = codes[trace_root[0]]
++            if len(trace_root) == 2:
++                self.sinfo[zs.SI_TRACE_SECOND] = codes[trace_root[1]]
+         best_move = legal[0]
+         prev_best = 0
+         stable = 0
+@@ -171,6 +176,8 @@
+             alpha = max(-zs.INF, prev_score - window)
+             beta = min(zs.INF, prev_score + window)
+             while True:
++                if trace_root:
++                    print("start", depth, alpha, beta)
+                 self.sinfo[zs.SI_ROOT_BEST] = 0
+                 self.sinfo[zs.SI_BEST_NODES] = 0
+                 self.st[zb.ST_PLY] = 0
+@@ -179,6 +186,8 @@
+                                    self.sinfo, self.tinfo, self.tt, self.killers,
+                                    self.history, self.cont, self.caphist, self.counter, self.ss, self.sbuf, self.corr,
+                                    self.mode, self.tbl_mg, self.tbl_eg, self.acc, self.w1, self.w2, self.b2, True, False)
++                if trace_root:
++                    print("end", score, int(self.sinfo[zs.SI_STOP]))
+                 if self.sinfo[zs.SI_STOP]:
+                     break
+                 if score <= alpha:

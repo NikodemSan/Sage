@@ -1,0 +1,28 @@
+{
+ "script": "be4451c7c4163cb58f23ca10828aff82bf4f4e78c8541dc48d6b503b1a6d0bae",
+ "build": "179e0b9462be6b5b55e988073d45b2c6764e633e22ba0b83262b82d58d004250",
+ "jobs": [
+  [
+   "t10-0-18",
+   "t10-0-19",
+   "t61-4-15",
+   "t61-4-19"
+  ],
+  [
+   "g5"
+  ],
+  [
+   "g1"
+  ],
+  [
+   "g7"
+  ],
+  [
+   "g0"
+  ],
+  [
+   "g8"
+  ]
+ ],
+ "design": "From saved last aspiration call test neutral depth after failed singular verification, neutral instead of multi-cut, and both, for PV nodes only. Also isolate the first occurrence of either or both specific g5 keys irrespective of PV. Natural root is primary, also diagnostic forced full-PV reply. Count failed aspirations, missed triggers and prefix differences. No retry."
+}

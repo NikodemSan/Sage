@@ -1,0 +1,2468 @@
+{
+  "arm_stats": {
+    "candidate": {
+      "best_from_partial": 8,
+      "hard_stops": 48,
+      "longest_wall_ms": 1501.204,
+      "median_depth": 19.5,
+      "median_nodes": 1107584.0,
+      "median_wall_ms": 1500.2714999999998,
+      "minimum_cpu_wall_fraction": 0.9679730403063141
+    },
+    "pin": {
+      "best_from_partial": 6,
+      "hard_stops": 48,
+      "longest_wall_ms": 1500.959,
+      "median_depth": 21.0,
+      "median_nodes": 1153536.0,
+      "median_wall_ms": 1500.246,
+      "minimum_cpu_wall_fraction": 0.9165670663787868
+    }
+  },
+  "case_results": [
+    {
+      "case": 0,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 0,
+              "cpu_ms": 1500.0,
+              "depth": 17,
+              "move": "h8h7",
+              "score": -137,
+              "wall_ms": 1500.338
+            },
+            "pin": {
+              "case": 0,
+              "cpu_ms": 1468.75,
+              "depth": 19,
+              "move": "d8g8",
+              "score": -122,
+              "wall_ms": 1500.358
+            }
+          },
+          "deltas_cp": [
+            74,
+            147
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 17,
+              "move": "h8h7",
+              "ms": 1359.568,
+              "nodes": 937961,
+              "score_cp": -137
+            },
+            "pin": {
+              "depth": 19,
+              "move": "d8g8",
+              "ms": 1441.684,
+              "nodes": 1047355,
+              "score_cp": -122
+            }
+          },
+          "replicate": 0,
+          "result": "better"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 0,
+              "cpu_ms": 1500.0,
+              "depth": 17,
+              "move": "h8h7",
+              "score": -137,
+              "wall_ms": 1500.274
+            },
+            "pin": {
+              "case": 0,
+              "cpu_ms": 1390.625,
+              "depth": 19,
+              "move": "d8g8",
+              "score": -122,
+              "wall_ms": 1500.141
+            }
+          },
+          "deltas_cp": [
+            74,
+            147
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 17,
+              "move": "h8h7",
+              "ms": 1349.794,
+              "nodes": 937961,
+              "score_cp": -137
+            },
+            "pin": {
+              "depth": 19,
+              "move": "d8g8",
+              "ms": 1435.828,
+              "nodes": 1047355,
+              "score_cp": -122
+            }
+          },
+          "replicate": 1,
+          "result": "better"
+        }
+      ],
+      "game": "azure-net4-36",
+      "group": "loss",
+      "prefix_plies": 0,
+      "probe": {
+        "depth": 14,
+        "extra": 23390,
+        "mild": 47812,
+        "quiet": 76888
+      },
+      "repeat_result": "better"
+    },
+    {
+      "case": 1,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 1,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "f3g4",
+              "score": -9,
+              "wall_ms": 1500.743
+            },
+            "pin": {
+              "case": 1,
+              "cpu_ms": 1406.25,
+              "depth": 19,
+              "move": "e1d2",
+              "score": -18,
+              "wall_ms": 1500.255
+            }
+          },
+          "deltas_cp": [
+            10,
+            61
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 19,
+              "move": "f3g4",
+              "ms": 745.538,
+              "nodes": 535897,
+              "score_cp": -9
+            },
+            "pin": {
+              "depth": 19,
+              "move": "e1d2",
+              "ms": 558.533,
+              "nodes": 396382,
+              "score_cp": 33
+            }
+          },
+          "replicate": 0,
+          "result": "unclear"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 1,
+              "cpu_ms": 1453.125,
+              "depth": 19,
+              "move": "f3g4",
+              "score": -9,
+              "wall_ms": 1500.224
+            },
+            "pin": {
+              "case": 1,
+              "cpu_ms": 1453.125,
+              "depth": 19,
+              "move": "e1d2",
+              "score": -18,
+              "wall_ms": 1500.463
+            }
+          },
+          "deltas_cp": [
+            10,
+            61
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 19,
+              "move": "f3g4",
+              "ms": 769.588,
+              "nodes": 535897,
+              "score_cp": -9
+            },
+            "pin": {
+              "depth": 19,
+              "move": "e1d2",
+              "ms": 549.203,
+              "nodes": 396382,
+              "score_cp": 33
+            }
+          },
+          "replicate": 1,
+          "result": "unclear"
+        }
+      ],
+      "game": "azure-net4-213",
+      "group": "loss",
+      "prefix_plies": 0,
+      "probe": {
+        "depth": 14,
+        "extra": 9339,
+        "mild": 18923,
+        "quiet": 28976
+      },
+      "repeat_result": "unclear"
+    },
+    {
+      "case": 2,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 2,
+              "cpu_ms": 1500.0,
+              "depth": 23,
+              "move": "d4d5",
+              "score": 139,
+              "wall_ms": 1500.529
+            },
+            "pin": {
+              "case": 2,
+              "cpu_ms": 1375.0,
+              "depth": 21,
+              "move": "d4d5",
+              "score": 142,
+              "wall_ms": 1500.163
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 23,
+              "move": "d4d5",
+              "ms": 1451.646,
+              "nodes": 1195282,
+              "score_cp": 139
+            },
+            "pin": {
+              "depth": 21,
+              "move": "d4d5",
+              "ms": 1159.581,
+              "nodes": 955349,
+              "score_cp": 144
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 2,
+              "cpu_ms": 1484.375,
+              "depth": 23,
+              "move": "d4d5",
+              "score": 139,
+              "wall_ms": 1500.751
+            },
+            "pin": {
+              "case": 2,
+              "cpu_ms": 1468.75,
+              "depth": 22,
+              "move": "d4d5",
+              "score": 142,
+              "wall_ms": 1500.318
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 23,
+              "move": "d4d5",
+              "ms": 1492.278,
+              "nodes": 1195282,
+              "score_cp": 139
+            },
+            "pin": {
+              "depth": 22,
+              "move": "d4d5",
+              "ms": 1465.381,
+              "nodes": 1238564,
+              "score_cp": 142
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "cpu2-pgn-8",
+      "group": "control",
+      "prefix_plies": 42,
+      "probe": {
+        "depth": 14,
+        "extra": 7424,
+        "mild": 15776,
+        "quiet": 27834
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 3,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 3,
+              "cpu_ms": 1484.375,
+              "depth": 18,
+              "move": "f3f4",
+              "score": 28,
+              "wall_ms": 1500.284
+            },
+            "pin": {
+              "case": 3,
+              "cpu_ms": 1390.625,
+              "depth": 19,
+              "move": "e2d4",
+              "score": 25,
+              "wall_ms": 1500.083
+            }
+          },
+          "deltas_cp": [
+            3,
+            5
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 18,
+              "move": "f3f4",
+              "ms": 1335.188,
+              "nodes": 1043322,
+              "score_cp": 28
+            },
+            "pin": {
+              "depth": 19,
+              "move": "e2d4",
+              "ms": 842.037,
+              "nodes": 654257,
+              "score_cp": 25
+            }
+          },
+          "replicate": 0,
+          "result": "unclear"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 3,
+              "cpu_ms": 1453.125,
+              "depth": 18,
+              "move": "f3f4",
+              "score": 28,
+              "wall_ms": 1501.204
+            },
+            "pin": {
+              "case": 3,
+              "cpu_ms": 1484.375,
+              "depth": 19,
+              "move": "e2d4",
+              "score": 25,
+              "wall_ms": 1500.365
+            }
+          },
+          "deltas_cp": [
+            3,
+            5
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 18,
+              "move": "f3f4",
+              "ms": 1393.972,
+              "nodes": 1043322,
+              "score_cp": 28
+            },
+            "pin": {
+              "depth": 19,
+              "move": "e2d4",
+              "ms": 848.425,
+              "nodes": 654257,
+              "score_cp": 25
+            }
+          },
+          "replicate": 1,
+          "result": "unclear"
+        }
+      ],
+      "game": "cpu2-pgn-5",
+      "group": "control",
+      "prefix_plies": 48,
+      "probe": {
+        "depth": 14,
+        "extra": 12300,
+        "mild": 31081,
+        "quiet": 53197
+      },
+      "repeat_result": "unclear"
+    },
+    {
+      "case": 4,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 4,
+              "cpu_ms": 1484.375,
+              "depth": 18,
+              "move": "g1e2",
+              "score": -70,
+              "wall_ms": 1500.32
+            },
+            "pin": {
+              "case": 4,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "g1e2",
+              "score": -106,
+              "wall_ms": 1500.444
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 18,
+              "move": "g1e2",
+              "ms": 1223.929,
+              "nodes": 824718,
+              "score_cp": -70
+            },
+            "pin": {
+              "depth": 19,
+              "move": "g1e2",
+              "ms": 1424.497,
+              "nodes": 1012370,
+              "score_cp": -106
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 4,
+              "cpu_ms": 1500.0,
+              "depth": 18,
+              "move": "g1e2",
+              "score": -70,
+              "wall_ms": 1500.269
+            },
+            "pin": {
+              "case": 4,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "g1e2",
+              "score": -106,
+              "wall_ms": 1500.329
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 18,
+              "move": "g1e2",
+              "ms": 1222.697,
+              "nodes": 824718,
+              "score_cp": -70
+            },
+            "pin": {
+              "depth": 19,
+              "move": "g1e2",
+              "ms": 1419.472,
+              "nodes": 1012370,
+              "score_cp": -106
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "azure-net4-210",
+      "group": "loss",
+      "prefix_plies": 0,
+      "probe": {
+        "depth": 14,
+        "extra": 26031,
+        "mild": 53090,
+        "quiet": 86988
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 5,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 5,
+              "cpu_ms": 1500.0,
+              "depth": 20,
+              "move": "d1a4",
+              "score": -92,
+              "wall_ms": 1500.357
+            },
+            "pin": {
+              "case": 5,
+              "cpu_ms": 1484.375,
+              "depth": 26,
+              "move": "g2g4",
+              "score": -18,
+              "wall_ms": 1500.208
+            }
+          },
+          "deltas_cp": [
+            -111,
+            -91
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 20,
+              "move": "d1a4",
+              "ms": 1244.297,
+              "nodes": 963150,
+              "score_cp": -75
+            },
+            "pin": {
+              "depth": 26,
+              "move": "g2g4",
+              "ms": 1480.802,
+              "nodes": 1227490,
+              "score_cp": -18
+            }
+          },
+          "replicate": 0,
+          "result": "worse"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 5,
+              "cpu_ms": 1500.0,
+              "depth": 20,
+              "move": "d1a4",
+              "score": -92,
+              "wall_ms": 1500.23
+            },
+            "pin": {
+              "case": 5,
+              "cpu_ms": 1500.0,
+              "depth": 25,
+              "move": "g2g4",
+              "score": 0,
+              "wall_ms": 1500.214
+            }
+          },
+          "deltas_cp": [
+            -111,
+            -91
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 20,
+              "move": "d1a4",
+              "ms": 1236.928,
+              "nodes": 963150,
+              "score_cp": -75
+            },
+            "pin": {
+              "depth": 25,
+              "move": "g2g4",
+              "ms": 1243.482,
+              "nodes": 1004549,
+              "score_cp": 0
+            }
+          },
+          "replicate": 1,
+          "result": "worse"
+        }
+      ],
+      "game": "azure-net4-31",
+      "group": "loss",
+      "prefix_plies": 62,
+      "probe": {
+        "depth": 14,
+        "extra": 15600,
+        "mild": 34442,
+        "quiet": 59818
+      },
+      "repeat_result": "worse"
+    },
+    {
+      "case": 6,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 6,
+              "cpu_ms": 1484.375,
+              "depth": 29,
+              "move": "f2e2",
+              "score": 0,
+              "wall_ms": 1500.102
+            },
+            "pin": {
+              "case": 6,
+              "cpu_ms": 1484.375,
+              "depth": 29,
+              "move": "f2g3",
+              "score": 0,
+              "wall_ms": 1500.086
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 29,
+              "move": "f2e2",
+              "ms": 1382.612,
+              "nodes": 1316352,
+              "score_cp": 0
+            },
+            "pin": {
+              "depth": 29,
+              "move": "f2g3",
+              "ms": 1325.166,
+              "nodes": 1377798,
+              "score_cp": 0
+            }
+          },
+          "replicate": 0,
+          "result": "unclear"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 6,
+              "cpu_ms": 1500.0,
+              "depth": 29,
+              "move": "f2e2",
+              "score": 0,
+              "wall_ms": 1500.198
+            },
+            "pin": {
+              "case": 6,
+              "cpu_ms": 1500.0,
+              "depth": 29,
+              "move": "f2g3",
+              "score": 0,
+              "wall_ms": 1500.173
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 29,
+              "move": "f2e2",
+              "ms": 1366.403,
+              "nodes": 1316352,
+              "score_cp": 0
+            },
+            "pin": {
+              "depth": 29,
+              "move": "f2g3",
+              "ms": 1353.912,
+              "nodes": 1377798,
+              "score_cp": 0
+            }
+          },
+          "replicate": 1,
+          "result": "unclear"
+        }
+      ],
+      "game": "cpu6-pgn-4",
+      "group": "control",
+      "prefix_plies": 49,
+      "probe": {
+        "depth": 14,
+        "extra": 2927,
+        "mild": 5780,
+        "quiet": 13708
+      },
+      "repeat_result": "unclear"
+    },
+    {
+      "case": 7,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 7,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "a5c7",
+              "score": -90,
+              "wall_ms": 1500.372
+            },
+            "pin": {
+              "case": 7,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "a5c7",
+              "score": -86,
+              "wall_ms": 1500.149
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 19,
+              "move": "a5c7",
+              "ms": 1005.575,
+              "nodes": 733938,
+              "score_cp": -90
+            },
+            "pin": {
+              "depth": 21,
+              "move": "a5c7",
+              "ms": 1405.84,
+              "nodes": 1112352,
+              "score_cp": -86
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 7,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "a5c7",
+              "score": -90,
+              "wall_ms": 1500.348
+            },
+            "pin": {
+              "case": 7,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "a5c7",
+              "score": -86,
+              "wall_ms": 1500.122
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 19,
+              "move": "a5c7",
+              "ms": 1032.83,
+              "nodes": 733938,
+              "score_cp": -90
+            },
+            "pin": {
+              "depth": 21,
+              "move": "a5c7",
+              "ms": 1440.805,
+              "nodes": 1112352,
+              "score_cp": -86
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "cpu2-pgn-10",
+      "group": "control",
+      "prefix_plies": 32,
+      "probe": {
+        "depth": 14,
+        "extra": 11584,
+        "mild": 21897,
+        "quiet": 32018
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 8,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 8,
+              "cpu_ms": 1500.0,
+              "depth": 18,
+              "move": "e8d8",
+              "score": -123,
+              "wall_ms": 1500.336
+            },
+            "pin": {
+              "case": 8,
+              "cpu_ms": 1484.375,
+              "depth": 19,
+              "move": "e8d8",
+              "score": -101,
+              "wall_ms": 1500.552
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 18,
+              "move": "e8d8",
+              "ms": 1203.855,
+              "nodes": 861519,
+              "score_cp": -123
+            },
+            "pin": {
+              "depth": 19,
+              "move": "e8d8",
+              "ms": 1246.798,
+              "nodes": 932012,
+              "score_cp": -101
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 8,
+              "cpu_ms": 1500.0,
+              "depth": 18,
+              "move": "e8d8",
+              "score": -123,
+              "wall_ms": 1500.288
+            },
+            "pin": {
+              "case": 8,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "e8d8",
+              "score": -101,
+              "wall_ms": 1500.216
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 18,
+              "move": "e8d8",
+              "ms": 1171.498,
+              "nodes": 861519,
+              "score_cp": -123
+            },
+            "pin": {
+              "depth": 19,
+              "move": "e8d8",
+              "ms": 1224.582,
+              "nodes": 932012,
+              "score_cp": -101
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "azure-net4-242",
+      "group": "loss",
+      "prefix_plies": 0,
+      "probe": {
+        "depth": 14,
+        "extra": 18278,
+        "mild": 38545,
+        "quiet": 74666
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 9,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 9,
+              "cpu_ms": 1500.0,
+              "depth": 26,
+              "move": "h7g8",
+              "score": -153,
+              "wall_ms": 1500.777
+            },
+            "pin": {
+              "case": 9,
+              "cpu_ms": 1500.0,
+              "depth": 27,
+              "move": "h7g8",
+              "score": -105,
+              "wall_ms": 1500.156
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 26,
+              "move": "h7g8",
+              "ms": 1396.413,
+              "nodes": 1335187,
+              "score_cp": -153
+            },
+            "pin": {
+              "depth": 27,
+              "move": "h7g8",
+              "ms": 1416.077,
+              "nodes": 1479655,
+              "score_cp": -105
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 9,
+              "cpu_ms": 1500.0,
+              "depth": 26,
+              "move": "h7g8",
+              "score": -153,
+              "wall_ms": 1500.188
+            },
+            "pin": {
+              "case": 9,
+              "cpu_ms": 1500.0,
+              "depth": 27,
+              "move": "h7g8",
+              "score": -105,
+              "wall_ms": 1500.123
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 26,
+              "move": "h7g8",
+              "ms": 1390.376,
+              "nodes": 1335187,
+              "score_cp": -153
+            },
+            "pin": {
+              "depth": 27,
+              "move": "h7g8",
+              "ms": 1412.945,
+              "nodes": 1479655,
+              "score_cp": -105
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "azure-net4-16",
+      "group": "loss",
+      "prefix_plies": 88,
+      "probe": {
+        "depth": 14,
+        "extra": 12406,
+        "mild": 23977,
+        "quiet": 48620
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 10,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 10,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "a1c1",
+              "score": 100,
+              "wall_ms": 1500.053
+            },
+            "pin": {
+              "case": 10,
+              "cpu_ms": 1468.75,
+              "depth": 19,
+              "move": "a1c1",
+              "score": 104,
+              "wall_ms": 1500.067
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 19,
+              "move": "a1c1",
+              "ms": 1038.101,
+              "nodes": 729482,
+              "score_cp": 100
+            },
+            "pin": {
+              "depth": 19,
+              "move": "a1c1",
+              "ms": 1377.58,
+              "nodes": 1018822,
+              "score_cp": 104
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 10,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "a1c1",
+              "score": 100,
+              "wall_ms": 1500.39
+            },
+            "pin": {
+              "case": 10,
+              "cpu_ms": 1484.375,
+              "depth": 19,
+              "move": "a1c1",
+              "score": 105,
+              "wall_ms": 1500.959
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 19,
+              "move": "a1c1",
+              "ms": 1029.067,
+              "nodes": 729482,
+              "score_cp": 100
+            },
+            "pin": {
+              "depth": 19,
+              "move": "a1c1",
+              "ms": 1366.711,
+              "nodes": 1018822,
+              "score_cp": 104
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "cpu4-pgn-9",
+      "group": "control",
+      "prefix_plies": 24,
+      "probe": {
+        "depth": 14,
+        "extra": 11795,
+        "mild": 23234,
+        "quiet": 36145
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 11,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 11,
+              "cpu_ms": 1484.375,
+              "depth": 33,
+              "move": "c8b8",
+              "score": 0,
+              "wall_ms": 1500.154
+            },
+            "pin": {
+              "case": 11,
+              "cpu_ms": 1500.0,
+              "depth": 34,
+              "move": "c8b8",
+              "score": 0,
+              "wall_ms": 1500.352
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 33,
+              "move": "c8b8",
+              "ms": 1313.381,
+              "nodes": 943991,
+              "score_cp": 0
+            },
+            "pin": {
+              "depth": 34,
+              "move": "c8b8",
+              "ms": 1249.128,
+              "nodes": 958520,
+              "score_cp": 0
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 11,
+              "cpu_ms": 1500.0,
+              "depth": 33,
+              "move": "c8b8",
+              "score": 0,
+              "wall_ms": 1500.389
+            },
+            "pin": {
+              "case": 11,
+              "cpu_ms": 1500.0,
+              "depth": 34,
+              "move": "c8b8",
+              "score": 0,
+              "wall_ms": 1500.329
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 33,
+              "move": "c8b8",
+              "ms": 1312.54,
+              "nodes": 943991,
+              "score_cp": 0
+            },
+            "pin": {
+              "depth": 34,
+              "move": "c8b8",
+              "ms": 1274.249,
+              "nodes": 958520,
+              "score_cp": 0
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "cpu2-pgn-3",
+      "group": "control",
+      "prefix_plies": 25,
+      "probe": {
+        "depth": 14,
+        "extra": 1248,
+        "mild": 1909,
+        "quiet": 3497
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 12,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 12,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "a1g1",
+              "score": -63,
+              "wall_ms": 1500.282
+            },
+            "pin": {
+              "case": 12,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "a1g1",
+              "score": 0,
+              "wall_ms": 1500.083
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 21,
+              "move": "a1g1",
+              "ms": 870.936,
+              "nodes": 689816,
+              "score_cp": -49
+            },
+            "pin": {
+              "depth": 21,
+              "move": "a1g1",
+              "ms": 1338.844,
+              "nodes": 906084,
+              "score_cp": 0
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 12,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "a1g1",
+              "score": -63,
+              "wall_ms": 1500.38
+            },
+            "pin": {
+              "case": 12,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "a1g1",
+              "score": 0,
+              "wall_ms": 1500.251
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 21,
+              "move": "a1g1",
+              "ms": 875.52,
+              "nodes": 689816,
+              "score_cp": -49
+            },
+            "pin": {
+              "depth": 21,
+              "move": "a1g1",
+              "ms": 1099.054,
+              "nodes": 906084,
+              "score_cp": 0
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "azure-net4-173",
+      "group": "loss",
+      "prefix_plies": 0,
+      "probe": {
+        "depth": 14,
+        "extra": 8617,
+        "mild": 17967,
+        "quiet": 30385
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 13,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 13,
+              "cpu_ms": 1484.375,
+              "depth": 20,
+              "move": "c3b3",
+              "score": -132,
+              "wall_ms": 1500.114
+            },
+            "pin": {
+              "case": 13,
+              "cpu_ms": 1500.0,
+              "depth": 20,
+              "move": "c3b3",
+              "score": -136,
+              "wall_ms": 1500.31
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 20,
+              "move": "c3b3",
+              "ms": 1041.317,
+              "nodes": 785720,
+              "score_cp": -132
+            },
+            "pin": {
+              "depth": 20,
+              "move": "c3b3",
+              "ms": 1442.119,
+              "nodes": 1102301,
+              "score_cp": -136
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 13,
+              "cpu_ms": 1484.375,
+              "depth": 20,
+              "move": "c3b3",
+              "score": -132,
+              "wall_ms": 1500.159
+            },
+            "pin": {
+              "case": 13,
+              "cpu_ms": 1500.0,
+              "depth": 20,
+              "move": "c3b3",
+              "score": -136,
+              "wall_ms": 1500.088
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 20,
+              "move": "c3b3",
+              "ms": 1056.292,
+              "nodes": 785720,
+              "score_cp": -132
+            },
+            "pin": {
+              "depth": 20,
+              "move": "c3b3",
+              "ms": 1417.751,
+              "nodes": 1102301,
+              "score_cp": -136
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "azure-net4-95",
+      "group": "loss",
+      "prefix_plies": 34,
+      "probe": {
+        "depth": 14,
+        "extra": 8716,
+        "mild": 17728,
+        "quiet": 27869
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 14,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 14,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "e5e8",
+              "score": -39,
+              "wall_ms": 1500.314
+            },
+            "pin": {
+              "case": 14,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "e5e8",
+              "score": -35,
+              "wall_ms": 1500.635
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 21,
+              "move": "e5f5",
+              "ms": 968.568,
+              "nodes": 735884,
+              "score_cp": -39
+            },
+            "pin": {
+              "depth": 21,
+              "move": "e5e8",
+              "ms": 1132.131,
+              "nodes": 910384,
+              "score_cp": -25
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 14,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "e5e8",
+              "score": -39,
+              "wall_ms": 1500.129
+            },
+            "pin": {
+              "case": 14,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "e5e8",
+              "score": -35,
+              "wall_ms": 1500.475
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 21,
+              "move": "e5f5",
+              "ms": 965.363,
+              "nodes": 735884,
+              "score_cp": -39
+            },
+            "pin": {
+              "depth": 21,
+              "move": "e5e8",
+              "ms": 1116.887,
+              "nodes": 910384,
+              "score_cp": -25
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "cpu0-pgn-10",
+      "group": "control",
+      "prefix_plies": 41,
+      "probe": {
+        "depth": 14,
+        "extra": 8874,
+        "mild": 18665,
+        "quiet": 29378
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 15,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 15,
+              "cpu_ms": 1500.0,
+              "depth": 18,
+              "move": "e2d1",
+              "score": 14,
+              "wall_ms": 1500.263
+            },
+            "pin": {
+              "case": 15,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "e2f3",
+              "score": 36,
+              "wall_ms": 1500.147
+            }
+          },
+          "deltas_cp": [
+            14,
+            17
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 18,
+              "move": "e2d1",
+              "ms": 1246.842,
+              "nodes": 963510,
+              "score_cp": 14
+            },
+            "pin": {
+              "depth": 21,
+              "move": "e2f3",
+              "ms": 1387.484,
+              "nodes": 1123694,
+              "score_cp": 36
+            }
+          },
+          "replicate": 0,
+          "result": "unclear"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 15,
+              "cpu_ms": 1500.0,
+              "depth": 18,
+              "move": "e2d1",
+              "score": 14,
+              "wall_ms": 1500.296
+            },
+            "pin": {
+              "case": 15,
+              "cpu_ms": 1500.0,
+              "depth": 20,
+              "move": "e2f3",
+              "score": 30,
+              "wall_ms": 1500.275
+            }
+          },
+          "deltas_cp": [
+            14,
+            17
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 18,
+              "move": "e2d1",
+              "ms": 1344.793,
+              "nodes": 963510,
+              "score_cp": 14
+            },
+            "pin": {
+              "depth": 20,
+              "move": "e2f3",
+              "ms": 1340.154,
+              "nodes": 941909,
+              "score_cp": 30
+            }
+          },
+          "replicate": 1,
+          "result": "unclear"
+        }
+      ],
+      "game": "cpu0-pgn-8",
+      "group": "control",
+      "prefix_plies": 58,
+      "probe": {
+        "depth": 14,
+        "extra": 14737,
+        "mild": 29144,
+        "quiet": 46981
+      },
+      "repeat_result": "unclear"
+    },
+    {
+      "case": 16,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 16,
+              "cpu_ms": 1500.0,
+              "depth": 17,
+              "move": "b1f1",
+              "score": -102,
+              "wall_ms": 1500.163
+            },
+            "pin": {
+              "case": 16,
+              "cpu_ms": 1484.375,
+              "depth": 18,
+              "move": "b1f1",
+              "score": -140,
+              "wall_ms": 1500.063
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 17,
+              "move": "b1f1",
+              "ms": 1375.946,
+              "nodes": 944564,
+              "score_cp": -102
+            },
+            "pin": {
+              "depth": 18,
+              "move": "b1f1",
+              "ms": 1044.822,
+              "nodes": 762966,
+              "score_cp": -140
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 16,
+              "cpu_ms": 1484.375,
+              "depth": 17,
+              "move": "b1f1",
+              "score": -102,
+              "wall_ms": 1500.1
+            },
+            "pin": {
+              "case": 16,
+              "cpu_ms": 1500.0,
+              "depth": 18,
+              "move": "b1f1",
+              "score": -140,
+              "wall_ms": 1500.123
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 17,
+              "move": "b1f1",
+              "ms": 1326.149,
+              "nodes": 944564,
+              "score_cp": -102
+            },
+            "pin": {
+              "depth": 18,
+              "move": "b1f1",
+              "ms": 1036.363,
+              "nodes": 762966,
+              "score_cp": -140
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "azure-net4-296",
+      "group": "loss",
+      "prefix_plies": 0,
+      "probe": {
+        "depth": 14,
+        "extra": 24466,
+        "mild": 52171,
+        "quiet": 80984
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 17,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 17,
+              "cpu_ms": 1500.0,
+              "depth": 20,
+              "move": "d6e5",
+              "score": -109,
+              "wall_ms": 1500.342
+            },
+            "pin": {
+              "case": 17,
+              "cpu_ms": 1500.0,
+              "depth": 22,
+              "move": "d6e5",
+              "score": -86,
+              "wall_ms": 1500.27
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 20,
+              "move": "d6e5",
+              "ms": 866.657,
+              "nodes": 702986,
+              "score_cp": -69
+            },
+            "pin": {
+              "depth": 22,
+              "move": "d6e5",
+              "ms": 1353.511,
+              "nodes": 1125187,
+              "score_cp": -86
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 17,
+              "cpu_ms": 1484.375,
+              "depth": 20,
+              "move": "d6e5",
+              "score": -109,
+              "wall_ms": 1500.151
+            },
+            "pin": {
+              "case": 17,
+              "cpu_ms": 1500.0,
+              "depth": 22,
+              "move": "d6e5",
+              "score": -86,
+              "wall_ms": 1500.149
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 20,
+              "move": "d6e5",
+              "ms": 855.13,
+              "nodes": 702986,
+              "score_cp": -69
+            },
+            "pin": {
+              "depth": 22,
+              "move": "d6e5",
+              "ms": 1362.657,
+              "nodes": 1125187,
+              "score_cp": -86
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "azure-net4-89",
+      "group": "loss",
+      "prefix_plies": 0,
+      "probe": {
+        "depth": 14,
+        "extra": 13007,
+        "mild": 27273,
+        "quiet": 39228
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 18,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 18,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "c2c4",
+              "score": 351,
+              "wall_ms": 1500.186
+            },
+            "pin": {
+              "case": 18,
+              "cpu_ms": 1500.0,
+              "depth": 22,
+              "move": "d7e6",
+              "score": 369,
+              "wall_ms": 1500.394
+            }
+          },
+          "deltas_cp": [
+            -129,
+            -151
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 19,
+              "move": "c2c4",
+              "ms": 911.139,
+              "nodes": 711022,
+              "score_cp": 351
+            },
+            "pin": {
+              "depth": 22,
+              "move": "d7e6",
+              "ms": 1437.321,
+              "nodes": 1204501,
+              "score_cp": 369
+            }
+          },
+          "replicate": 0,
+          "result": "worse"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 18,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "c2c4",
+              "score": 351,
+              "wall_ms": 1500.278
+            },
+            "pin": {
+              "case": 18,
+              "cpu_ms": 1484.375,
+              "depth": 22,
+              "move": "d7e6",
+              "score": 369,
+              "wall_ms": 1500.168
+            }
+          },
+          "deltas_cp": [
+            -129,
+            -151
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 19,
+              "move": "c2c4",
+              "ms": 892.555,
+              "nodes": 711022,
+              "score_cp": 351
+            },
+            "pin": {
+              "depth": 22,
+              "move": "d7e6",
+              "ms": 1444.371,
+              "nodes": 1204501,
+              "score_cp": 369
+            }
+          },
+          "replicate": 1,
+          "result": "worse"
+        }
+      ],
+      "game": "cpu4-pgn-4",
+      "group": "control",
+      "prefix_plies": 50,
+      "probe": {
+        "depth": 14,
+        "extra": 11523,
+        "mild": 24114,
+        "quiet": 41289
+      },
+      "repeat_result": "worse"
+    },
+    {
+      "case": 19,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 19,
+              "cpu_ms": 1484.375,
+              "depth": 19,
+              "move": "b4e4",
+              "score": 0,
+              "wall_ms": 1500.178
+            },
+            "pin": {
+              "case": 19,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "b4e4",
+              "score": 0,
+              "wall_ms": 1500.051
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 19,
+              "move": "b4e4",
+              "ms": 1247.966,
+              "nodes": 937261,
+              "score_cp": 0
+            },
+            "pin": {
+              "depth": 21,
+              "move": "b4e4",
+              "ms": 1430.926,
+              "nodes": 1102576,
+              "score_cp": 0
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 19,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "b4e4",
+              "score": 0,
+              "wall_ms": 1500.284
+            },
+            "pin": {
+              "case": 19,
+              "cpu_ms": 1500.0,
+              "depth": 21,
+              "move": "b4e4",
+              "score": 0,
+              "wall_ms": 1500.248
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 19,
+              "move": "b4e4",
+              "ms": 1256.979,
+              "nodes": 937261,
+              "score_cp": 0
+            },
+            "pin": {
+              "depth": 21,
+              "move": "b4e4",
+              "ms": 1471.885,
+              "nodes": 1102576,
+              "score_cp": 0
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "cpu0-pgn-11",
+      "group": "control",
+      "prefix_plies": 61,
+      "probe": {
+        "depth": 14,
+        "extra": 18256,
+        "mild": 34289,
+        "quiet": 53810
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 20,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 20,
+              "cpu_ms": 1484.375,
+              "depth": 20,
+              "move": "b6c7",
+              "score": -73,
+              "wall_ms": 1500.256
+            },
+            "pin": {
+              "case": 20,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "b6c7",
+              "score": -82,
+              "wall_ms": 1500.643
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 20,
+              "move": "b6c7",
+              "ms": 1429.693,
+              "nodes": 972624,
+              "score_cp": -73
+            },
+            "pin": {
+              "depth": 19,
+              "move": "b6c7",
+              "ms": 1028.183,
+              "nodes": 709748,
+              "score_cp": -82
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 20,
+              "cpu_ms": 1500.0,
+              "depth": 20,
+              "move": "b6c7",
+              "score": -73,
+              "wall_ms": 1500.142
+            },
+            "pin": {
+              "case": 20,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "b6c7",
+              "score": -82,
+              "wall_ms": 1500.17
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 20,
+              "move": "b6c7",
+              "ms": 1458.25,
+              "nodes": 972624,
+              "score_cp": -73
+            },
+            "pin": {
+              "depth": 19,
+              "move": "b6c7",
+              "ms": 1006.35,
+              "nodes": 709748,
+              "score_cp": -82
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "azure-net4-282",
+      "group": "loss",
+      "prefix_plies": 0,
+      "probe": {
+        "depth": 14,
+        "extra": 15679,
+        "mild": 32298,
+        "quiet": 52646
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 21,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 21,
+              "cpu_ms": 1500.0,
+              "depth": 18,
+              "move": "g5h7",
+              "score": -49,
+              "wall_ms": 1500.205
+            },
+            "pin": {
+              "case": 21,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "e1c1",
+              "score": -13,
+              "wall_ms": 1500.159
+            }
+          },
+          "deltas_cp": [
+            -102,
+            -103
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 18,
+              "move": "g5h7",
+              "ms": 1047.65,
+              "nodes": 675654,
+              "score_cp": -49
+            },
+            "pin": {
+              "depth": 19,
+              "move": "e1c1",
+              "ms": 894.51,
+              "nodes": 595179,
+              "score_cp": -13
+            }
+          },
+          "replicate": 0,
+          "result": "worse"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 21,
+              "cpu_ms": 1500.0,
+              "depth": 18,
+              "move": "g5h7",
+              "score": -49,
+              "wall_ms": 1500.249
+            },
+            "pin": {
+              "case": 21,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "e1c1",
+              "score": -13,
+              "wall_ms": 1500.385
+            }
+          },
+          "deltas_cp": [
+            -102,
+            -103
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 18,
+              "move": "g5h7",
+              "ms": 1046.397,
+              "nodes": 675654,
+              "score_cp": -49
+            },
+            "pin": {
+              "depth": 19,
+              "move": "e1c1",
+              "ms": 906.469,
+              "nodes": 595179,
+              "score_cp": -13
+            }
+          },
+          "replicate": 1,
+          "result": "worse"
+        }
+      ],
+      "game": "azure-net4-107",
+      "group": "loss",
+      "prefix_plies": 0,
+      "probe": {
+        "depth": 14,
+        "extra": 16082,
+        "mild": 28618,
+        "quiet": 42736
+      },
+      "repeat_result": "worse"
+    },
+    {
+      "case": 22,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 22,
+              "cpu_ms": 1500.0,
+              "depth": 22,
+              "move": "d3g6",
+              "score": -41,
+              "wall_ms": 1500.159
+            },
+            "pin": {
+              "case": 22,
+              "cpu_ms": 1484.375,
+              "depth": 24,
+              "move": "d3g6",
+              "score": -32,
+              "wall_ms": 1500.275
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 22,
+              "move": "d3g6",
+              "ms": 1367.129,
+              "nodes": 1093405,
+              "score_cp": -41
+            },
+            "pin": {
+              "depth": 24,
+              "move": "d3g6",
+              "ms": 1439.93,
+              "nodes": 1233244,
+              "score_cp": -32
+            }
+          },
+          "replicate": 0,
+          "result": "same"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 22,
+              "cpu_ms": 1515.625,
+              "depth": 22,
+              "move": "d3g6",
+              "score": -41,
+              "wall_ms": 1500.691
+            },
+            "pin": {
+              "case": 22,
+              "cpu_ms": 1500.0,
+              "depth": 24,
+              "move": "d3g6",
+              "score": -32,
+              "wall_ms": 1500.244
+            }
+          },
+          "deltas_cp": [
+            0,
+            0
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 22,
+              "move": "d3g6",
+              "ms": 1383.788,
+              "nodes": 1093405,
+              "score_cp": -41
+            },
+            "pin": {
+              "depth": 24,
+              "move": "d3g6",
+              "ms": 1457.25,
+              "nodes": 1233244,
+              "score_cp": -32
+            }
+          },
+          "replicate": 1,
+          "result": "same"
+        }
+      ],
+      "game": "cpu6-pgn-7",
+      "group": "control",
+      "prefix_plies": 26,
+      "probe": {
+        "depth": 14,
+        "extra": 11175,
+        "mild": 22598,
+        "quiet": 34905
+      },
+      "repeat_result": "same"
+    },
+    {
+      "case": 23,
+      "comparisons": [
+        {
+          "arms": {
+            "candidate": {
+              "case": 23,
+              "cpu_ms": 1500.0,
+              "depth": 20,
+              "move": "g8g7",
+              "score": 0,
+              "wall_ms": 1500.222
+            },
+            "pin": {
+              "case": 23,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "g5g6",
+              "score": 0,
+              "wall_ms": 1500.392
+            }
+          },
+          "deltas_cp": [
+            -57,
+            -80
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 20,
+              "move": "g8g7",
+              "ms": 1335.438,
+              "nodes": 952210,
+              "score_cp": 0
+            },
+            "pin": {
+              "depth": 19,
+              "move": "g5g6",
+              "ms": 1220.653,
+              "nodes": 911303,
+              "score_cp": 0
+            }
+          },
+          "replicate": 0,
+          "result": "worse"
+        },
+        {
+          "arms": {
+            "candidate": {
+              "case": 23,
+              "cpu_ms": 1500.0,
+              "depth": 20,
+              "move": "g8g7",
+              "score": 0,
+              "wall_ms": 1500.173
+            },
+            "pin": {
+              "case": 23,
+              "cpu_ms": 1500.0,
+              "depth": 19,
+              "move": "g5g6",
+              "score": 0,
+              "wall_ms": 1500.458
+            }
+          },
+          "deltas_cp": [
+            -57,
+            -80
+          ],
+          "last_full_iteration": {
+            "candidate": {
+              "depth": 20,
+              "move": "g8g7",
+              "ms": 1387.425,
+              "nodes": 952210,
+              "score_cp": 0
+            },
+            "pin": {
+              "depth": 19,
+              "move": "g5g6",
+              "ms": 1244.954,
+              "nodes": 911303,
+              "score_cp": 0
+            }
+          },
+          "replicate": 1,
+          "result": "worse"
+        }
+      ],
+      "game": "cpu4-pgn-11",
+      "group": "control",
+      "prefix_plies": 49,
+      "probe": {
+        "depth": 14,
+        "extra": 23097,
+        "mild": 44243,
+        "quiet": 71517
+      },
+      "repeat_result": "worse"
+    }
+  ],
+  "d14_median_nodes_pct": 13.062813898991365,
+  "d14_shared_count": 48,
+  "deadlines_over_1550ms": [],
+  "dynamically_affected_case_count": 24,
+  "early_mates": [],
+  "grade_counts": {
+    "control": [
+      {
+        "same": 7,
+        "unclear": 3,
+        "worse": 2
+      },
+      {
+        "same": 7,
+        "unclear": 3,
+        "worse": 2
+      }
+    ],
+    "loss": [
+      {
+        "better": 1,
+        "same": 8,
+        "unclear": 1,
+        "worse": 2
+      },
+      {
+        "better": 1,
+        "same": 8,
+        "unclear": 1,
+        "worse": 2
+      }
+    ]
+  },
+  "net_meaningful_by_replicate": [
+    -3,
+    -3
+  ],
+  "paired_depth_distribution": {
+    "-6": 1,
+    "-5": 1,
+    "-3": 3,
+    "-2": 11,
+    "-1": 14,
+    "0": 12,
+    "1": 5,
+    "2": 1
+  },
+  "probe_counts": {
+    "extra": 326551,
+    "mild": 665574,
+    "quiet": 1094083
+  },
+  "provisional_threshold_met": false,
+  "repeated_grade_counts": {
+    "control": {
+      "same": 7,
+      "unclear": 3,
+      "worse": 2
+    },
+    "loss": {
+      "better": 1,
+      "same": 8,
+      "unclear": 1,
+      "worse": 2
+    }
+  },
+  "timed_median_paired_nodes_pct": -4.8408921110157985,
+  "verified_probe_iteration_matches": 672
+}

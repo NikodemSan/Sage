@@ -24,6 +24,10 @@ Updated 2026-12-11. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+On 15 December, [Codex's 812M training runs](development-log/2026-12-15-2030-utc-codex-scale-results.md)
+passed local verification. Most of the four-pass accuracy improvement came from
+seven- and eight-piece positions. Strength is untested. The shared Net 4 pin is unchanged.
+
 ## Repository orientation
 
 - [README.md](README.md) describes the competition engine and reconstructed
@@ -58,6 +62,9 @@ Evidence locations checked on 2026-12-11. See each record for validation status.
 | Codex terminal scoring | [Correctness report](https://github.com/NikodemSan/Sage/blob/685eb777d57cc6eb152823a519e67742d19dbba2/research/experiments/codex/terminal-scoring/REPORT.md) and [performance follow-up](https://github.com/NikodemSan/Sage/blob/12b143725a8b1acacd49faffd251a9a90bae7a26/research/experiments/codex/terminal-scoring/optimization/REPORT.md). Verified locally, unpromoted. |
 | Codex quiescence repetition | [Report and raw evidence](https://github.com/NikodemSan/Sage/blob/20de47766de7f9e70ff6b63b6442323b7eb9e5bd/research/experiments/codex/qsearch-repetition/REPORT.md). Verified locally on a separate branch from the same pinned baseline, unpromoted. |
 | Codex correctness integration | [Public-API screen and raw evidence](https://github.com/NikodemSan/Sage/blob/b4bedaff5d681f7513b32fe93fb221793172c3de/research/experiments/codex/api-integration/REPORT.md) for the combined API-history, legal-EP hashing and quiescence-repetition patches. Unpromoted. |
+| Codex Net 4 search scaling | [Fixed-depth screen and reply traces](https://github.com/NikodemSan/Sage/blob/97ccb5b51387628f4105f481e463a5c1232d802f/research/experiments/codex/search-scaling/REPORT.md), with [matched-state game 283 diagnosis and reproducible evidence](https://github.com/NikodemSan/Sage/blob/9cee0ac7da20f4ddc835fe39914117127b8adfaf/research/experiments/codex/search-scaling/MATCHED-STATE.md). The two-entry TT transplant enabled singular extensions at `…Kg8` and `Qg3+`; how the isolated search earned those entries remains open. |
+| Codex fresh network, 15 December | [Epoch four weights, training and match evidence](research/experiments/codex/ryzen/epoch4/README.md). Scored 28.5/48 directly against Net 4. Against v9 the paired gain was 6.25 percentage points with an interval spanning zero. Challenger only. |
+| Codex Ryzen Net 4 research | [Evidence index](research/experiments/codex/ryzen/README.md) covering clocked games, reply ordering, move ordering and selective search. Restoring local cutoffs failed the decision screen. No promotion. |
 | Archived verification and rejected experiments | [Astra build report](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/BUILD_REPORT.md>), adjacent `tests/` and `reports/`; [Fable notes](archive/fable/v6/NOTES.md). Historical results; harnesses need adaptation for the final root engine and Windows. |
 
 ## Open decisions

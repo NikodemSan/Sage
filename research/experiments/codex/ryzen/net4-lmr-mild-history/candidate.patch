@@ -1,0 +1,12 @@
+--- a/sage_epyc/zsearch.py
++++ b/sage_epyc/zsearch.py
+@@ -886,7 +886,8 @@
+         if legal > 1 and depth >= 3 and (is_quiet or move_score < SC_GOOD_CAP):
+             red = LMR[min(depth, 63), min(legal, 63)]
+             if is_quiet:
+-                red -= hscore // LMR_HIST_DIV
++                if not -LMR_HIST_DIV < hscore < 0:
++                    red -= hscore // LMR_HIST_DIV
+                 if move_score >= SC_COUNTER:
+                     red -= 1
+             else:

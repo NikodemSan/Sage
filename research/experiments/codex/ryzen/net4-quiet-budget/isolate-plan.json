@@ -1,0 +1,142 @@
+{
+  "cohort": "8f8bbf3a6cb86e634002173bd484103005e86a22736b6d2bd0345493247a5439",
+  "trace": "14040d9f752f474fcd017dbe44d2798070d18488f57fa3f03357418239ace79c",
+  "script": "29ea396be7e78523f46e95bc2ffa766fe64eb03514150b0076249d77acb67485",
+  "history": "9e0245941ae4ce545d46156e4421806d5c7c89914d093bb72245fed14f3d4a68",
+  "sources": {
+    "pin": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+      "zengine.py": "49b40f5960d9075f287e262b6d7bf265d97c4e20e7f2537590918c9917d3d196",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "d2f546d3522a9b8eaa7ab0ff18f1810a9f56dbd8fd3cf688d53411c581c23885"
+    },
+    "faster": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
+      "zengine.py": "49b40f5960d9075f287e262b6d7bf265d97c4e20e7f2537590918c9917d3d196",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "bd92820028fe128a6aca08caccb773e646044aca1d832abe4107012d2f991672"
+    },
+    "pawn-key": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "c3dfb028a25f81f3562b3550cf1c8f8101915e89ce6b732c1d9f02fa25a39886",
+      "zengine.py": "49b40f5960d9075f287e262b6d7bf265d97c4e20e7f2537590918c9917d3d196",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "bd92820028fe128a6aca08caccb773e646044aca1d832abe4107012d2f991672"
+    }
+  },
+  "state": [
+    "tt",
+    "history",
+    "cont",
+    "caphist",
+    "counter",
+    "corr",
+    "sinfo"
+  ],
+  "targets": {
+    "0": {
+      "quiet_count": false,
+      "alternate_full": false
+    },
+    "1": {
+      "quiet_count": false,
+      "alternate_full": false
+    },
+    "2": {
+      "quiet_count": false,
+      "alternate_full": false
+    },
+    "3": {
+      "quiet_count": false,
+      "alternate_full": false
+    },
+    "4": {
+      "quiet_count": false,
+      "alternate_full": false
+    },
+    "5": {
+      "quiet_count": true,
+      "alternate_full": true
+    },
+    "6": {
+      "quiet_count": false,
+      "alternate_full": false
+    },
+    "7": {
+      "quiet_count": false,
+      "alternate_full": false
+    },
+    "8": {
+      "quiet_count": false,
+      "alternate_full": false
+    },
+    "9": {
+      "quiet_count": false,
+      "alternate_full": false
+    },
+    "10": {
+      "quiet_count": false,
+      "alternate_full": true
+    }
+  },
+  "lanes": [
+    [
+      "pin",
+      [
+        5
+      ]
+    ],
+    [
+      "pin",
+      [
+        0,
+        10
+      ]
+    ],
+    [
+      "pin",
+      [
+        8,
+        3
+      ]
+    ],
+    [
+      "pawn-key",
+      [
+        4,
+        1,
+        2
+      ]
+    ],
+    [
+      "pawn-key",
+      [
+        7
+      ]
+    ],
+    [
+      "faster",
+      [
+        6,
+        9
+      ]
+    ]
+  ],
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "method": "Post hoc. Force each of the two root candidates separately at original completed depth with 3x work ceiling per search. Extend any depth-losing primary gains to original depth within 3x. Relax only LMP on each directly displaced reference reply at recorded cap plus one. Compare identical prime state. No strength inference."
+}

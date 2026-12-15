@@ -1,0 +1,195 @@
+{
+  "sources": {
+    "earlier": "ed1205e5994489c227dea1433f54a94fce20b1c7af6d41cf025dbe3aa5d5430c",
+    "fresh": "ce3643b8014e4bd9d0ec7790a3701435606d00709aaf7e32f9922363c31be0ea",
+    "selfplay": "667e4be9308ed1472f40dbe79220db1dad4ac45825a558c2e9cf90d2c9458a4e"
+  },
+  "selection": [
+    {
+      "source": "net4-v9-reply-access",
+      "index": 0,
+      "archive": "fresh",
+      "round": 21,
+      "control": false
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 1,
+      "archive": "fresh",
+      "round": 32,
+      "control": false
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 2,
+      "archive": "fresh",
+      "round": 50,
+      "control": false
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 3,
+      "archive": "fresh",
+      "round": 86,
+      "control": false
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 4,
+      "archive": "earlier",
+      "round": 23,
+      "control": false
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 5,
+      "archive": "earlier",
+      "round": 35,
+      "control": false
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 6,
+      "archive": "earlier",
+      "round": 73,
+      "control": false
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 7,
+      "archive": "fresh",
+      "round": 2,
+      "control": true
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 8,
+      "archive": "fresh",
+      "round": 7,
+      "control": true
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 11,
+      "archive": "fresh",
+      "round": 22,
+      "control": true
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 13,
+      "archive": "fresh",
+      "round": 29,
+      "control": true
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 16,
+      "archive": "earlier",
+      "round": 7,
+      "control": true
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 18,
+      "archive": "earlier",
+      "round": 15,
+      "control": true
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 20,
+      "archive": "earlier",
+      "round": 21,
+      "control": true
+    },
+    {
+      "source": "net4-v9-reply-access",
+      "index": 22,
+      "archive": "earlier",
+      "round": 44,
+      "control": true
+    },
+    {
+      "source": "net4-defence-holdout",
+      "index": 0,
+      "archive": "selfplay",
+      "round": 9,
+      "control": false
+    },
+    {
+      "source": "net4-defence-holdout",
+      "index": 1,
+      "archive": "selfplay",
+      "round": 39,
+      "control": false
+    },
+    {
+      "source": "net4-defence-holdout",
+      "index": 2,
+      "archive": "selfplay",
+      "round": 45,
+      "control": false
+    },
+    {
+      "source": "net4-defence-holdout",
+      "index": 3,
+      "archive": "selfplay",
+      "round": 63,
+      "control": false
+    },
+    {
+      "source": "net4-defence-holdout",
+      "index": 4,
+      "archive": "selfplay",
+      "round": 3,
+      "control": true
+    },
+    {
+      "source": "net4-defence-holdout",
+      "index": 5,
+      "archive": "selfplay",
+      "round": 15,
+      "control": true
+    },
+    {
+      "source": "net4-defence-holdout",
+      "index": 6,
+      "archive": "selfplay",
+      "round": 21,
+      "control": true
+    },
+    {
+      "source": "net4-defence-holdout",
+      "index": 7,
+      "archive": "selfplay",
+      "round": 27,
+      "control": true
+    },
+    {
+      "source": "net4-defence-holdout",
+      "index": 8,
+      "archive": "selfplay",
+      "round": 39,
+      "control": true
+    },
+    {
+      "source": "net4-defence-holdout",
+      "index": 9,
+      "archive": "selfplay",
+      "round": 9,
+      "control": true
+    },
+    {
+      "source": "net4-defence-holdout",
+      "index": 10,
+      "archive": "selfplay",
+      "round": 46,
+      "control": true
+    }
+  ],
+  "original_cases": "2aaad4df8fe3b954a149e86a391205eaff43525a8ed88851ace82d9fad9958a0",
+  "holdout_cases": "076f9faf1afa38b17cf04b5386574bd92e18ae9aa73d8b1335bf1f9958b00e2f",
+  "candidate": "At ply 1 in PV nodes outside check, cap LMR for quiet replies at two plies. Sage uses no external reply.",
+  "gate": "Recommend a runtime check only with at least one independently graded holdout improvement, replication in discovery, no control regression of 30 cp at either score pair, and no broad loss of completed depth."
+}

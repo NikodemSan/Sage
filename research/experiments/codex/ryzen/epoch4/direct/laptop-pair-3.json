@@ -1,0 +1,40 @@
+{
+  "id": "daa6dfba001e47d99a147fdc3cb1e495",
+  "status": "verified",
+  "purpose": "match",
+  "games": 2,
+  "cpu": 0,
+  "plan_sha256": "974d339166a8f2366334159f16a209ddd40f45d0298a92bfb46925da9385473e",
+  "terminations": [
+    "checkmate",
+    "threefold_repetition"
+  ],
+  "evidence_sha256": "5b82062610551c431323a736b8e0d0e83d2c965d23018330339021ab00322fcf",
+  "desktop_replay": "verified",
+  "outcomes": [
+    {
+      "arm": "candidate",
+      "black": "candidate",
+      "fen": "r1bq1rk1/pp2ppbp/3p1np1/n1pP4/2P5/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 1 9",
+      "opening": "E66-twic1600-6169",
+      "result": "0-1",
+      "round": 47,
+      "san": "d4 Nf6 c4 g6 Nc3 Bg7 g3 O-O Bg2 d6 Nf3 c5 O-O Nc6 d5 Na5",
+      "score": 1.0,
+      "termination": "checkmate",
+      "white": "pin"
+    },
+    {
+      "arm": "candidate",
+      "black": "pin",
+      "fen": "r1bq1rk1/pp2ppbp/3p1np1/n1pP4/2P5/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 1 9",
+      "opening": "E66-twic1600-6169",
+      "result": "1/2-1/2",
+      "round": 48,
+      "san": "d4 Nf6 c4 g6 Nc3 Bg7 g3 O-O Bg2 d6 Nf3 c5 O-O Nc6 d5 Na5",
+      "score": 0.5,
+      "termination": "threefold_repetition",
+      "white": "candidate"
+    }
+  ]
+}

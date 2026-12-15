@@ -1,0 +1,416 @@
+{
+  "harness_sha256": "85ef7b0558d3fe19619715efdf89184da2f7d3f0379e1ffc5c1d245c81ef3f04",
+  "source": {
+    "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+    "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+    "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+    "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+    "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+    "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+    "zsearch.py": "62dac1e350ea5092615f406612733fc39bf520cf63bfc72ff573a2712ba205cf"
+  },
+  "continuation_plan_sha256": "433ccc459f5123beb4fb37b39faa90992b624d89260e037135c653e2f1b618d5",
+  "stockfish_sha256": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "cpu": 0,
+  "rows": {
+    "c1h6": {
+      "fen": "r1bq1r2/pp3ppk/2n4B/3pP2Q/2pP4/2P5/P1P3PP/1R3RK1 b - - 0 14",
+      "score_pov": "Black",
+      "sage": {
+        "move": "g7g6",
+        "score": 79,
+        "pv": [
+          "g7g6",
+          "h5g5",
+          "d8g5",
+          "h6g5",
+          "f7f5",
+          "e5f6",
+          "f8f7",
+          "b1b5",
+          "c8f5",
+          "b5d5",
+          "a8e8",
+          "d5c5",
+          "f5c2",
+          "d4d5",
+          "c6e5",
+          "d5d6"
+        ],
+        "info": {
+          "depth": 18,
+          "score_cp": 79,
+          "forced_move": false,
+          "fallback": false,
+          "iterations": [
+            {
+              "depth": 1,
+              "move": "g7h6",
+              "score_cp": -109,
+              "nodes": 43,
+              "ms": 0.156
+            },
+            {
+              "depth": 2,
+              "move": "g7h6",
+              "score_cp": -109,
+              "nodes": 87,
+              "ms": 0.207
+            },
+            {
+              "depth": 3,
+              "move": "g7h6",
+              "score_cp": -109,
+              "nodes": 132,
+              "ms": 0.251
+            },
+            {
+              "depth": 4,
+              "move": "g7h6",
+              "score_cp": -83,
+              "nodes": 192,
+              "ms": 0.313
+            },
+            {
+              "depth": 5,
+              "move": "g7h6",
+              "score_cp": -133,
+              "nodes": 316,
+              "ms": 0.436
+            },
+            {
+              "depth": 6,
+              "move": "c6e7",
+              "score_cp": -125,
+              "nodes": 762,
+              "ms": 0.971
+            },
+            {
+              "depth": 7,
+              "move": "g7g6",
+              "score_cp": 28,
+              "nodes": 2070,
+              "ms": 2.514
+            },
+            {
+              "depth": 8,
+              "move": "g7g6",
+              "score_cp": 185,
+              "nodes": 3448,
+              "ms": 4.098
+            },
+            {
+              "depth": 9,
+              "move": "g7g6",
+              "score_cp": 121,
+              "nodes": 6500,
+              "ms": 8.114
+            },
+            {
+              "depth": 10,
+              "move": "g7g6",
+              "score_cp": 35,
+              "nodes": 12646,
+              "ms": 14.8
+            },
+            {
+              "depth": 11,
+              "move": "g7g6",
+              "score_cp": 57,
+              "nodes": 24896,
+              "ms": 28.878
+            },
+            {
+              "depth": 12,
+              "move": "g7g6",
+              "score_cp": 58,
+              "nodes": 35130,
+              "ms": 40.497
+            },
+            {
+              "depth": 13,
+              "move": "g7g6",
+              "score_cp": 65,
+              "nodes": 43178,
+              "ms": 49.195
+            },
+            {
+              "depth": 14,
+              "move": "g7g6",
+              "score_cp": 74,
+              "nodes": 69229,
+              "ms": 78.973
+            },
+            {
+              "depth": 15,
+              "move": "g7g6",
+              "score_cp": 69,
+              "nodes": 79795,
+              "ms": 90.673
+            },
+            {
+              "depth": 16,
+              "move": "g7g6",
+              "score_cp": 97,
+              "nodes": 123588,
+              "ms": 139.374
+            },
+            {
+              "depth": 17,
+              "move": "g7g6",
+              "score_cp": 97,
+              "nodes": 169852,
+              "ms": 191.966
+            },
+            {
+              "depth": 18,
+              "move": "g7g6",
+              "score_cp": 79,
+              "nodes": 227055,
+              "ms": 263.147
+            }
+          ],
+          "partial_iteration_used": false,
+          "stats": {
+            "nodes": 227055,
+            "stop": 0,
+            "seldepth": 38
+          },
+          "anti_repeat": {
+            "triggered": false,
+            "accepted": false
+          }
+        }
+      },
+      "stockfish": {
+        "move": "g7g6",
+        "cp": 126,
+        "depth": 22,
+        "nodes": 792532,
+        "pv": [
+          "g7g6",
+          "h5g5",
+          "d8g5",
+          "h6g5",
+          "f7f5",
+          "f1f4",
+          "h7g8",
+          "f4h4",
+          "c6d8",
+          "h4h6",
+          "g8g7",
+          "h6h4",
+          "d8f7",
+          "g5f6",
+          "g7g8",
+          "b1b5",
+          "f8e8",
+          "b5d5",
+          "b7b6",
+          "a2a4",
+          "a7a6",
+          "a4a5",
+          "c8e6",
+          "d5d6",
+          "f7d6",
+          "h4h8",
+          "g8f7",
+          "h8h7",
+          "f7f8",
+          "e5d6",
+          "b6a5"
+        ],
+        "bounded": false
+      }
+    },
+    "f1f6": {
+      "fen": "r1bq1r2/pp3ppk/2n2R1b/3pP2Q/2pP4/2P5/P1P3PP/1RB3K1 b - - 3 14",
+      "score_pov": "Black",
+      "sage": {
+        "move": "h7g8",
+        "score": -24,
+        "pv": [
+          "h7g8",
+          "c1h6",
+          "g7f6",
+          "b1f1",
+          "c6e7",
+          "h2h3",
+          "e7g6",
+          "f1f6",
+          "d8e8",
+          "g1h2",
+          "c8e6",
+          "f6f3",
+          "e8a4",
+          "h6g5",
+          "a4c2",
+          "g5f6"
+        ],
+        "info": {
+          "depth": 18,
+          "score_cp": -24,
+          "forced_move": false,
+          "fallback": false,
+          "iterations": [
+            {
+              "depth": 1,
+              "move": "c6e5",
+              "score_cp": 73,
+              "nodes": 168,
+              "ms": 0.45
+            },
+            {
+              "depth": 2,
+              "move": "c6e5",
+              "score_cp": -134,
+              "nodes": 240,
+              "ms": 0.6
+            },
+            {
+              "depth": 3,
+              "move": "c6e5",
+              "score_cp": -134,
+              "nodes": 285,
+              "ms": 0.685
+            },
+            {
+              "depth": 4,
+              "move": "c6e5",
+              "score_cp": -134,
+              "nodes": 340,
+              "ms": 0.782
+            },
+            {
+              "depth": 5,
+              "move": "c8f5",
+              "score_cp": -200,
+              "nodes": 847,
+              "ms": 1.665
+            },
+            {
+              "depth": 6,
+              "move": "c8f5",
+              "score_cp": -209,
+              "nodes": 1302,
+              "ms": 2.189
+            },
+            {
+              "depth": 7,
+              "move": "g7f6",
+              "score_cp": -289,
+              "nodes": 2046,
+              "ms": 3.07
+            },
+            {
+              "depth": 8,
+              "move": "h7g8",
+              "score_cp": -365,
+              "nodes": 4810,
+              "ms": 6.546
+            },
+            {
+              "depth": 9,
+              "move": "h7g8",
+              "score_cp": -289,
+              "nodes": 7701,
+              "ms": 9.994
+            },
+            {
+              "depth": 10,
+              "move": "h7g8",
+              "score_cp": -266,
+              "nodes": 10514,
+              "ms": 12.998
+            },
+            {
+              "depth": 11,
+              "move": "h7g8",
+              "score_cp": -193,
+              "nodes": 15358,
+              "ms": 18.936
+            },
+            {
+              "depth": 12,
+              "move": "h7g8",
+              "score_cp": -135,
+              "nodes": 30314,
+              "ms": 34.891
+            },
+            {
+              "depth": 13,
+              "move": "h7g8",
+              "score_cp": -144,
+              "nodes": 81355,
+              "ms": 93.668
+            },
+            {
+              "depth": 14,
+              "move": "h7g8",
+              "score_cp": -50,
+              "nodes": 101192,
+              "ms": 115.186
+            },
+            {
+              "depth": 15,
+              "move": "h7g8",
+              "score_cp": -80,
+              "nodes": 128501,
+              "ms": 145.65
+            },
+            {
+              "depth": 16,
+              "move": "h7g8",
+              "score_cp": -79,
+              "nodes": 181801,
+              "ms": 205.056
+            },
+            {
+              "depth": 17,
+              "move": "h7g8",
+              "score_cp": -24,
+              "nodes": 262853,
+              "ms": 294.547
+            },
+            {
+              "depth": 18,
+              "move": "h7g8",
+              "score_cp": -24,
+              "nodes": 318880,
+              "ms": 357.476
+            }
+          ],
+          "partial_iteration_used": false,
+          "stats": {
+            "nodes": 318880,
+            "stop": 0,
+            "seldepth": 31
+          },
+          "anti_repeat": {
+            "triggered": false,
+            "accepted": false
+          }
+        }
+      },
+      "stockfish": {
+        "move": "d8d7",
+        "cp": 0,
+        "depth": 22,
+        "nodes": 296044,
+        "pv": [
+          "d8d7",
+          "f6h6",
+          "g7h6",
+          "h5h6",
+          "h7g8",
+          "h6g5",
+          "g8h7",
+          "g5h5",
+          "h7g8",
+          "h5g5"
+        ],
+        "bounded": false
+      }
+    }
+  }
+}

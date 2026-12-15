@@ -1,0 +1,126 @@
+{
+  "desktop": {
+    "games": 96,
+    "moves": 15140,
+    "fallbacks": 0,
+    "results": {
+      "pin_white": {
+        "draw": 20,
+        "loss": 3,
+        "win": 1
+      },
+      "epoch4_white": {
+        "draw": 19,
+        "win": 3,
+        "loss": 2
+      },
+      "epoch4_black": {
+        "draw": 17,
+        "loss": 3,
+        "win": 4
+      },
+      "pin_black": {
+        "loss": 4,
+        "draw": 18,
+        "win": 2
+      }
+    },
+    "imports": {
+      "pin": {
+        "count": 48,
+        "timeouts": 0,
+        "max_s": 16.62637900000027,
+        "median_s": 15.332234600000447
+      },
+      "v9": {
+        "count": 96,
+        "timeouts": 0,
+        "max_s": 23.013165399999707,
+        "median_s": 18.024092950000068
+      },
+      "epoch4": {
+        "count": 48,
+        "timeouts": 0,
+        "max_s": 18.564495300001,
+        "median_s": 15.45317255000009
+      }
+    },
+    "opening_point_differences": {
+      "A35-twic1600-3247": 0.5,
+      "C11-twic1600-1895": 0.0,
+      "C44-twic1600-5947": 0.5,
+      "D38-twic1600-1365": 0.0,
+      "C53-twic1600-1391": 0.0,
+      "B42-twic1600-3322": 0.0,
+      "E21-twic1600-3219": -0.5,
+      "A45-twic1600-6824": 0.5,
+      "B50-twic1600-9": 0.5,
+      "D30-twic1600-5764": 0.0,
+      "B22-twic1600-2032": 0.0,
+      "E62-twic1600-6201": 0.5,
+      "A06-twic1600-928": -0.5,
+      "D45-twic1600-3679": -0.5,
+      "A08-twic1600-2010": 0.0,
+      "D10-twic1600-5154": 0.0,
+      "B90-twic1600-6984": 1.5,
+      "C00-twic1600-1240": 0.5,
+      "C07-twic1600-6987": 0.0,
+      "D53-twic1600-1414": -0.5,
+      "B52-twic1600-7854": 0.0,
+      "A07-twic1600-1570": 0.5,
+      "C48-twic1600-1435": 0.0,
+      "C27-twic1600-4517": 0.0
+    },
+    "plan_sha256": "d267d85cbfd33da71c502b451d6092834e498a8cf547c322440106a6ff75c159"
+  },
+  "thinkpad": {
+    "games": 32,
+    "moves": 915,
+    "fallbacks": 0,
+    "results": {
+      "pin_white": {
+        "draw": 2
+      },
+      "forfeit": {
+        "epoch4": 7,
+        "pin": 7
+      },
+      "both_failed": {
+        "epoch4": 7,
+        "pin": 6
+      },
+      "pin_black": {
+        "draw": 1
+      },
+      "epoch4_white": {
+        "draw": 1
+      },
+      "epoch4_black": {
+        "draw": 1
+      }
+    },
+    "imports": {
+      "pin": {
+        "count": 16,
+        "timeouts": 6,
+        "max_s": 30.014611000000514,
+        "median_s": 29.50005190000047
+      },
+      "v9": {
+        "count": 32,
+        "timeouts": 27,
+        "max_s": 30.017191599999933,
+        "median_s": 30.005506049999894
+      },
+      "epoch4": {
+        "count": 16,
+        "timeouts": 7,
+        "max_s": 30.01215289999982,
+        "median_s": 29.903953150000234
+      }
+    },
+    "opening_point_differences": {},
+    "plan_sha256": "9da2325e4c16bf423830757a7bf5cf2ee4766069485f1aa5227f05c3fa2c7b53"
+  },
+  "archive_sha256": "d8d37780d927284c66b78c7660c2d89198416d9f784c86f67e639a651bc9f191"
+}

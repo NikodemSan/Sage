@@ -1,0 +1,1853 @@
+{
+  "replays": "8440b4049dd6846efc0f0790d1bb76155235b8f28497506fe27d5a12fcae34e4",
+  "prior": "a48307aedd47bfdd64beeb284734cc4784f8f413594db108ca551b769ecec189",
+  "groups": {
+    "False": {
+      "cases": 4,
+      "exact": 4,
+      "agreed": 4,
+      "ordinary searched": 3,
+      "ordinary full": 3,
+      "priority improved": 1,
+      "reduction_only improved": 1,
+      "priority same move": 3,
+      "reduction_only same move": 3
+    },
+    "True": {
+      "cases": 7,
+      "exact": 7,
+      "agreed": 5,
+      "ordinary searched": 2,
+      "ordinary full": 2,
+      "priority same move": 5,
+      "reduction_only same move": 5
+    }
+  },
+  "held_out": [
+    {
+      "archive": "selfplay",
+      "round": 9,
+      "opening": "scotch-mieses",
+      "arm": "pin",
+      "score": 0.0,
+      "control": false,
+      "turn": 29,
+      "ply": 73,
+      "id": 0,
+      "cohort": "held-out",
+      "exact": true,
+      "recorded": "h5",
+      "reply": "Bd4",
+      "reply_quiet": true,
+      "prime": [
+        28,
+        28
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "h5",
+          "depth": 24,
+          "nodes": 4678386,
+          "watch": {
+            "main": 29,
+            "qs": 1,
+            "tt": 0,
+            "list": 29,
+            "picked": 25,
+            "searched": 25,
+            "reduced": 18,
+            "full": 8,
+            "depth": 23,
+            "alpha": -23,
+            "beta": 58,
+            "result": -25,
+            "score_rank": 19,
+            "legal_rank": 18,
+            "score": -12650,
+            "history": -1944,
+            "see": 1,
+            "reduction": 5,
+            "trace_depth": 23,
+            "pick_depth": 23,
+            "full_depth": 9,
+            "hash_move": 0,
+            "stand": 12,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            -150,
+            -153
+          ]
+        },
+        "priority": {
+          "move": "Qd8",
+          "depth": 24,
+          "nodes": 3696601,
+          "watch": {
+            "main": 28,
+            "qs": 1,
+            "tt": 5,
+            "list": 23,
+            "picked": 23,
+            "searched": 23,
+            "reduced": 0,
+            "full": 23,
+            "depth": 19,
+            "alpha": -75,
+            "beta": 50,
+            "result": 50,
+            "score_rank": 1,
+            "legal_rank": 1,
+            "score": 1073741824,
+            "history": -5541,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 19,
+            "pick_depth": 19,
+            "full_depth": 18,
+            "hash_move": 1,
+            "stand": -14,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            36,
+            33
+          ],
+          "delta_cp": [
+            186,
+            186
+          ],
+          "result": "improved"
+        },
+        "reduction_only": {
+          "move": "Qd8",
+          "depth": 24,
+          "nodes": 2737111,
+          "watch": {
+            "main": 28,
+            "qs": 1,
+            "tt": 3,
+            "list": 25,
+            "picked": 24,
+            "searched": 24,
+            "reduced": 0,
+            "full": 26,
+            "depth": 19,
+            "alpha": -58,
+            "beta": -57,
+            "result": -57,
+            "score_rank": 1,
+            "legal_rank": 1,
+            "score": 1073741824,
+            "history": -5785,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 19,
+            "pick_depth": 19,
+            "full_depth": 19,
+            "hash_move": 1,
+            "stand": -22,
+            "cut": 1,
+            "pv": 0
+          },
+          "oracle": [
+            36,
+            33
+          ],
+          "delta_cp": [
+            186,
+            186
+          ],
+          "result": "improved"
+        }
+      }
+    },
+    {
+      "archive": "selfplay",
+      "round": 39,
+      "opening": "modern-gurgenidze",
+      "arm": "pin",
+      "score": 0.5,
+      "control": false,
+      "turn": 11,
+      "ply": 37,
+      "id": 1,
+      "cohort": "held-out",
+      "exact": true,
+      "recorded": "a4",
+      "reply": "Rh8",
+      "reply_quiet": true,
+      "prime": [
+        10,
+        10
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "a4",
+          "depth": 23,
+          "nodes": 1316415,
+          "watch": {
+            "main": 22,
+            "qs": 1,
+            "tt": 0,
+            "list": 22,
+            "picked": 22,
+            "searched": 21,
+            "reduced": 0,
+            "full": 23,
+            "depth": 22,
+            "alpha": 38,
+            "beta": 88,
+            "result": 56,
+            "score_rank": 1,
+            "legal_rank": 1,
+            "score": 1073741824,
+            "history": 19282,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 22,
+            "pick_depth": 22,
+            "full_depth": 21,
+            "hash_move": 1,
+            "stand": 63,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            -147,
+            -159
+          ]
+        },
+        "priority": {
+          "move": "a4",
+          "depth": 23,
+          "nodes": 1113574,
+          "watch": {
+            "main": 22,
+            "qs": 1,
+            "tt": 0,
+            "list": 22,
+            "picked": 22,
+            "searched": 22,
+            "reduced": 0,
+            "full": 22,
+            "depth": 22,
+            "alpha": 33,
+            "beta": 83,
+            "result": 68,
+            "score_rank": 1,
+            "legal_rank": 1,
+            "score": 1073741824,
+            "history": 22147,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 22,
+            "pick_depth": 22,
+            "full_depth": 21,
+            "hash_move": 1,
+            "stand": 58,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            -147,
+            -159
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        },
+        "reduction_only": {
+          "move": "a4",
+          "depth": 23,
+          "nodes": 1316415,
+          "watch": {
+            "main": 22,
+            "qs": 1,
+            "tt": 0,
+            "list": 22,
+            "picked": 22,
+            "searched": 21,
+            "reduced": 0,
+            "full": 23,
+            "depth": 22,
+            "alpha": 38,
+            "beta": 88,
+            "result": 56,
+            "score_rank": 1,
+            "legal_rank": 1,
+            "score": 1073741824,
+            "history": 19282,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 22,
+            "pick_depth": 22,
+            "full_depth": 21,
+            "hash_move": 1,
+            "stand": 63,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            -147,
+            -159
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        }
+      }
+    },
+    {
+      "archive": "selfplay",
+      "round": 45,
+      "opening": "catalan-open",
+      "arm": "combined",
+      "score": 0.5,
+      "control": false,
+      "turn": 17,
+      "ply": 49,
+      "id": 2,
+      "cohort": "held-out",
+      "exact": true,
+      "recorded": "h3",
+      "reply": "a3",
+      "reply_quiet": true,
+      "prime": [
+        16,
+        16
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "h3",
+          "depth": 26,
+          "nodes": 1356325,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            -222,
+            -237
+          ]
+        },
+        "priority": {
+          "move": "h3",
+          "depth": 26,
+          "nodes": 1356325,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            -222,
+            -237
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        },
+        "reduction_only": {
+          "move": "h3",
+          "depth": 26,
+          "nodes": 1356325,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            -222,
+            -237
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        }
+      }
+    },
+    {
+      "archive": "selfplay",
+      "round": 63,
+      "opening": "dutch-leningrad",
+      "arm": "pin",
+      "score": 0.5,
+      "control": false,
+      "turn": 29,
+      "ply": 73,
+      "id": 3,
+      "cohort": "held-out",
+      "exact": true,
+      "recorded": "Be7",
+      "reply": "Bc4",
+      "reply_quiet": true,
+      "prime": [
+        28,
+        28
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Be7",
+          "depth": 25,
+          "nodes": 4049089,
+          "watch": {
+            "main": 27,
+            "qs": 1,
+            "tt": 19,
+            "list": 8,
+            "picked": 8,
+            "searched": 8,
+            "reduced": 1,
+            "full": 7,
+            "depth": 24,
+            "alpha": 135,
+            "beta": 204,
+            "result": 107,
+            "score_rank": 5,
+            "legal_rank": 5,
+            "score": 5207,
+            "history": 10043,
+            "see": 1,
+            "reduction": 2,
+            "trace_depth": 24,
+            "pick_depth": 24,
+            "full_depth": 23,
+            "hash_move": 0,
+            "stand": 129,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            -115,
+            -114
+          ]
+        },
+        "priority": {
+          "move": "Be7",
+          "depth": 25,
+          "nodes": 3385191,
+          "watch": {
+            "main": 27,
+            "qs": 1,
+            "tt": 19,
+            "list": 8,
+            "picked": 8,
+            "searched": 8,
+            "reduced": 0,
+            "full": 8,
+            "depth": 24,
+            "alpha": 79,
+            "beta": 204,
+            "result": 118,
+            "score_rank": 5,
+            "legal_rank": 1,
+            "score": 5207,
+            "history": 5207,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 24,
+            "pick_depth": 24,
+            "full_depth": 23,
+            "hash_move": 0,
+            "stand": 129,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            -115,
+            -114
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        },
+        "reduction_only": {
+          "move": "Be7",
+          "depth": 25,
+          "nodes": 4049089,
+          "watch": {
+            "main": 27,
+            "qs": 1,
+            "tt": 19,
+            "list": 8,
+            "picked": 8,
+            "searched": 8,
+            "reduced": 0,
+            "full": 8,
+            "depth": 24,
+            "alpha": 135,
+            "beta": 204,
+            "result": 107,
+            "score_rank": 5,
+            "legal_rank": 5,
+            "score": 5207,
+            "history": 10043,
+            "see": 1,
+            "reduction": 2,
+            "trace_depth": 24,
+            "pick_depth": 24,
+            "full_depth": 23,
+            "hash_move": 0,
+            "stand": 129,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            -115,
+            -114
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        }
+      }
+    },
+    {
+      "archive": "selfplay",
+      "round": 3,
+      "opening": "ruy-anti-marshall",
+      "arm": "pin",
+      "score": 0.5,
+      "control": true,
+      "turn": 12,
+      "ply": 38,
+      "id": 4,
+      "cohort": "held-out",
+      "exact": true,
+      "recorded": "Ne4",
+      "prime": [
+        11,
+        11
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Ne4",
+          "depth": 26,
+          "nodes": 1605316,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "archive": "selfplay",
+      "round": 15,
+      "opening": "sicilian-najdorf",
+      "arm": "combined",
+      "score": 0.5,
+      "control": true,
+      "turn": 24,
+      "ply": 62,
+      "id": 5,
+      "cohort": "held-out",
+      "exact": true,
+      "recorded": "Be3",
+      "reply": "Bf6",
+      "reply_quiet": true,
+      "prime": [
+        22,
+        22
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Be3",
+          "depth": 24,
+          "nodes": 1196687,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            22,
+            18
+          ]
+        },
+        "priority": {
+          "move": "Be3",
+          "depth": 24,
+          "nodes": 1196687,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            22,
+            18
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        },
+        "reduction_only": {
+          "move": "Be3",
+          "depth": 24,
+          "nodes": 1196687,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            22,
+            18
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        }
+      }
+    },
+    {
+      "archive": "selfplay",
+      "round": 21,
+      "opening": "sicilian-accelerated-dragon",
+      "arm": "pin",
+      "score": 0.5,
+      "control": true,
+      "turn": 12,
+      "ply": 38,
+      "id": 6,
+      "cohort": "held-out",
+      "exact": true,
+      "recorded": "Nd5",
+      "reply": "e6",
+      "reply_quiet": true,
+      "prime": [
+        11,
+        11
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Nd5",
+          "depth": 22,
+          "nodes": 2891052,
+          "watch": {
+            "main": 22,
+            "qs": 1,
+            "tt": 0,
+            "list": 22,
+            "picked": 21,
+            "searched": 19,
+            "reduced": 15,
+            "full": 5,
+            "depth": 21,
+            "alpha": -63,
+            "beta": -13,
+            "result": -22,
+            "score_rank": 1,
+            "legal_rank": 1,
+            "score": 1073741824,
+            "history": 10995,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 21,
+            "pick_depth": 21,
+            "full_depth": 20,
+            "hash_move": 1,
+            "stand": -38,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            34,
+            32
+          ]
+        },
+        "priority": {
+          "move": "Nd5",
+          "depth": 22,
+          "nodes": 1271656,
+          "watch": {
+            "main": 21,
+            "qs": 1,
+            "tt": 0,
+            "list": 21,
+            "picked": 21,
+            "searched": 21,
+            "reduced": 0,
+            "full": 21,
+            "depth": 21,
+            "alpha": -62,
+            "beta": -12,
+            "result": -35,
+            "score_rank": 1,
+            "legal_rank": 1,
+            "score": 1073741824,
+            "history": 11117,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 21,
+            "pick_depth": 21,
+            "full_depth": 20,
+            "hash_move": 1,
+            "stand": -37,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            34,
+            32
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        },
+        "reduction_only": {
+          "move": "Nd5",
+          "depth": 22,
+          "nodes": 902351,
+          "watch": {
+            "main": 21,
+            "qs": 1,
+            "tt": 0,
+            "list": 21,
+            "picked": 21,
+            "searched": 19,
+            "reduced": 0,
+            "full": 21,
+            "depth": 21,
+            "alpha": -78,
+            "beta": -28,
+            "result": -60,
+            "score_rank": 1,
+            "legal_rank": 1,
+            "score": 1073741824,
+            "history": 3591,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 21,
+            "pick_depth": 21,
+            "full_depth": 20,
+            "hash_move": 1,
+            "stand": -53,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            34,
+            32
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        }
+      }
+    },
+    {
+      "archive": "selfplay",
+      "round": 27,
+      "opening": "french-winawer",
+      "arm": "combined",
+      "score": 0.5,
+      "control": true,
+      "turn": 32,
+      "ply": 79,
+      "id": 7,
+      "cohort": "held-out",
+      "exact": true,
+      "recorded": "Kxe6",
+      "reply": "Rxg7",
+      "reply_quiet": false,
+      "prime": [
+        31,
+        31
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Kxe6",
+          "depth": 29,
+          "nodes": 2246538,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            -29,
+            -22
+          ]
+        },
+        "priority": {
+          "move": "Kxe6",
+          "depth": 29,
+          "nodes": 2246538,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            -29,
+            -22
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        },
+        "reduction_only": {
+          "move": "Kxe6",
+          "depth": 29,
+          "nodes": 2246538,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            -29,
+            -22
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        }
+      }
+    },
+    {
+      "archive": "selfplay",
+      "round": 39,
+      "opening": "modern-gurgenidze",
+      "arm": "pin",
+      "score": 0.5,
+      "control": true,
+      "turn": 24,
+      "ply": 63,
+      "id": 8,
+      "cohort": "held-out",
+      "exact": true,
+      "recorded": "Ng6",
+      "prime": [
+        23,
+        23
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Ng6",
+          "depth": 25,
+          "nodes": 1553172,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            -21,
+            -14
+          ]
+        }
+      }
+    },
+    {
+      "archive": "selfplay",
+      "round": 9,
+      "opening": "scotch-mieses",
+      "arm": "combined",
+      "score": 1.0,
+      "control": true,
+      "turn": 12,
+      "ply": 38,
+      "id": 9,
+      "cohort": "held-out",
+      "exact": true,
+      "recorded": "Bxb7",
+      "reply": "Rxb7",
+      "reply_quiet": false,
+      "prime": [
+        11,
+        11
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Bxb7",
+          "depth": 23,
+          "nodes": 1382423,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            -54,
+            -48
+          ]
+        },
+        "priority": {
+          "move": "Bxb7",
+          "depth": 23,
+          "nodes": 1382423,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            -54,
+            -48
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        },
+        "reduction_only": {
+          "move": "Bxb7",
+          "depth": 23,
+          "nodes": 1382423,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0,
+            "score_rank": 0,
+            "legal_rank": 0,
+            "score": 0,
+            "history": 0,
+            "see": 0,
+            "reduction": 0,
+            "trace_depth": 0,
+            "pick_depth": 0,
+            "full_depth": 0,
+            "hash_move": 0,
+            "stand": 0,
+            "cut": 0,
+            "pv": 0
+          },
+          "oracle": [
+            -54,
+            -48
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        }
+      }
+    },
+    {
+      "archive": "selfplay",
+      "round": 46,
+      "opening": "catalan-open",
+      "arm": "combined",
+      "score": 1.0,
+      "control": true,
+      "turn": 12,
+      "ply": 38,
+      "id": 10,
+      "cohort": "held-out",
+      "exact": true,
+      "recorded": "Bxf3",
+      "reply": "h5",
+      "reply_quiet": true,
+      "prime": [
+        11,
+        11
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Bxf3",
+          "depth": 22,
+          "nodes": 1191429,
+          "watch": {
+            "main": 25,
+            "qs": 1,
+            "tt": 0,
+            "list": 25,
+            "picked": 24,
+            "searched": 24,
+            "reduced": 0,
+            "full": 26,
+            "depth": 21,
+            "alpha": -110,
+            "beta": -82,
+            "result": -110,
+            "score_rank": 4,
+            "legal_rank": 2,
+            "score": 90000000,
+            "history": 22673,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 21,
+            "pick_depth": 21,
+            "full_depth": 20,
+            "hash_move": 0,
+            "stand": -107,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            122,
+            92
+          ]
+        },
+        "priority": {
+          "move": "Bxf3",
+          "depth": 22,
+          "nodes": 1184462,
+          "watch": {
+            "main": 23,
+            "qs": 1,
+            "tt": 0,
+            "list": 23,
+            "picked": 23,
+            "searched": 23,
+            "reduced": 0,
+            "full": 23,
+            "depth": 21,
+            "alpha": -140,
+            "beta": -90,
+            "result": -130,
+            "score_rank": 1,
+            "legal_rank": 1,
+            "score": 1073741824,
+            "history": 20922,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 21,
+            "pick_depth": 21,
+            "full_depth": 20,
+            "hash_move": 1,
+            "stand": -115,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            122,
+            92
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        },
+        "reduction_only": {
+          "move": "Bxf3",
+          "depth": 22,
+          "nodes": 1191429,
+          "watch": {
+            "main": 25,
+            "qs": 1,
+            "tt": 0,
+            "list": 25,
+            "picked": 24,
+            "searched": 24,
+            "reduced": 0,
+            "full": 26,
+            "depth": 21,
+            "alpha": -110,
+            "beta": -82,
+            "result": -110,
+            "score_rank": 4,
+            "legal_rank": 2,
+            "score": 90000000,
+            "history": 22673,
+            "see": 1,
+            "reduction": 0,
+            "trace_depth": 21,
+            "pick_depth": 21,
+            "full_depth": 20,
+            "hash_move": 0,
+            "stand": -107,
+            "cut": 0,
+            "pv": 1
+          },
+          "oracle": [
+            122,
+            92
+          ],
+          "delta_cp": [
+            0,
+            0
+          ],
+          "result": "same move"
+        }
+      }
+    }
+  ],
+  "discovery": [
+    {
+      "archive": "fresh",
+      "round": 21,
+      "opening": "sicilian-sveshnikov",
+      "arm": "pin",
+      "score": 0.0,
+      "control": false,
+      "turn": 23,
+      "ply": 61,
+      "id": 0,
+      "cohort": "discovery",
+      "exact": true,
+      "recorded": "Qf6",
+      "reply": "Rxa5",
+      "reply_quiet": false,
+      "prime": [
+        22,
+        22
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Qf6",
+          "depth": 22,
+          "nodes": 2069169,
+          "watch": {
+            "main": 32,
+            "qs": 1,
+            "tt": 12,
+            "list": 20,
+            "picked": 5,
+            "searched": 5,
+            "reduced": 1,
+            "full": 4,
+            "depth": 21,
+            "alpha": 26,
+            "beta": 100,
+            "result": 25
+          },
+          "oracle": [
+            -133,
+            -150
+          ]
+        },
+        "priority": {
+          "move": "Rd7",
+          "depth": 22,
+          "nodes": 1054057,
+          "watch": {
+            "main": 29,
+            "qs": 1,
+            "tt": 14,
+            "list": 15,
+            "picked": 15,
+            "searched": 15,
+            "reduced": 0,
+            "full": 15,
+            "depth": 17,
+            "alpha": -1,
+            "beta": 0,
+            "result": -1
+          },
+          "oracle": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "archive": "fresh",
+      "round": 32,
+      "opening": "sicilian-alapin",
+      "arm": "faster",
+      "score": 0.0,
+      "control": false,
+      "turn": 20,
+      "ply": 54,
+      "id": 1,
+      "cohort": "discovery",
+      "exact": true,
+      "recorded": "Bb5",
+      "reply": "a6",
+      "reply_quiet": true,
+      "prime": [
+        19,
+        19
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Bb5",
+          "depth": 23,
+          "nodes": 3786589,
+          "watch": {
+            "main": 29,
+            "qs": 1,
+            "tt": 24,
+            "list": 5,
+            "picked": 4,
+            "searched": 4,
+            "reduced": 4,
+            "full": 0,
+            "depth": 22,
+            "alpha": 93,
+            "beta": 120,
+            "result": 93
+          },
+          "oracle": [
+            -158,
+            -165
+          ]
+        },
+        "priority": {
+          "move": "Rg1",
+          "depth": 23,
+          "nodes": 2851975,
+          "watch": {
+            "main": 29,
+            "qs": 1,
+            "tt": 25,
+            "list": 4,
+            "picked": 4,
+            "searched": 4,
+            "reduced": 0,
+            "full": 4,
+            "depth": 22,
+            "alpha": -9,
+            "beta": 80,
+            "result": 80
+          },
+          "oracle": [
+            -73,
+            -72
+          ]
+        }
+      }
+    },
+    {
+      "archive": "fresh",
+      "round": 50,
+      "opening": "alekhine-modern",
+      "arm": "faster",
+      "score": 0.0,
+      "control": false,
+      "turn": 20,
+      "ply": 55,
+      "id": 2,
+      "cohort": "discovery",
+      "exact": true,
+      "recorded": "Ne7",
+      "prime": [
+        19,
+        19
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Ne7",
+          "depth": 24,
+          "nodes": 1674373,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0
+          },
+          "oracle": [
+            -87,
+            -84
+          ]
+        }
+      }
+    },
+    {
+      "archive": "fresh",
+      "round": 86,
+      "opening": "english-symmetrical",
+      "arm": "pin",
+      "score": 0.0,
+      "control": false,
+      "turn": 34,
+      "ply": 82,
+      "id": 3,
+      "cohort": "discovery",
+      "exact": true,
+      "recorded": "a7",
+      "reply": "Ra8",
+      "reply_quiet": true,
+      "prime": [
+        33,
+        33
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "a7",
+          "depth": 21,
+          "nodes": 1250422,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0
+          },
+          "oracle": [
+            -90,
+            -78
+          ]
+        },
+        "priority": {
+          "move": "a7",
+          "depth": 21,
+          "nodes": 1250422,
+          "watch": {
+            "main": 0,
+            "qs": 0,
+            "tt": 0,
+            "list": 0,
+            "picked": 0,
+            "searched": 0,
+            "reduced": 0,
+            "full": 0,
+            "depth": 0,
+            "alpha": 0,
+            "beta": 0,
+            "result": 0
+          },
+          "oracle": [
+            -90,
+            -78
+          ]
+        }
+      }
+    },
+    {
+      "archive": "earlier",
+      "round": 23,
+      "opening": "vienna-gambit",
+      "arm": "pawn-key",
+      "score": 0.0,
+      "control": false,
+      "turn": 2,
+      "ply": 20,
+      "id": 4,
+      "cohort": "discovery",
+      "exact": true,
+      "recorded": "Bxh7+",
+      "reply": "Kxh7",
+      "reply_quiet": false,
+      "prime": [
+        1,
+        1
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Bxh7+",
+          "depth": 19,
+          "nodes": 1283248,
+          "watch": {
+            "main": 24,
+            "qs": 0,
+            "tt": 1,
+            "list": 23,
+            "picked": 23,
+            "searched": 23,
+            "reduced": 0,
+            "full": 23,
+            "depth": 19,
+            "alpha": -54,
+            "beta": 71,
+            "result": -25
+          },
+          "oracle": [
+            -130,
+            -149
+          ]
+        },
+        "priority": {
+          "move": "Bxh7+",
+          "depth": 19,
+          "nodes": 1283248,
+          "watch": {
+            "main": 24,
+            "qs": 0,
+            "tt": 1,
+            "list": 23,
+            "picked": 23,
+            "searched": 23,
+            "reduced": 0,
+            "full": 23,
+            "depth": 19,
+            "alpha": -54,
+            "beta": 71,
+            "result": -25
+          },
+          "oracle": [
+            -130,
+            -149
+          ]
+        }
+      }
+    },
+    {
+      "archive": "earlier",
+      "round": 35,
+      "opening": "sicilian-taimanov",
+      "arm": "pin",
+      "score": 0.0,
+      "control": false,
+      "turn": 1,
+      "ply": 19,
+      "id": 5,
+      "cohort": "discovery",
+      "exact": true,
+      "recorded": "Nexg4",
+      "reply": "fxg4",
+      "reply_quiet": false,
+      "prime": [
+        0,
+        0
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Nexg4",
+          "depth": 21,
+          "nodes": 2085519,
+          "watch": {
+            "main": 35,
+            "qs": 1,
+            "tt": 11,
+            "list": 22,
+            "picked": 22,
+            "searched": 22,
+            "reduced": 0,
+            "full": 22,
+            "depth": 20,
+            "alpha": 48,
+            "beta": 98,
+            "result": 67
+          },
+          "oracle": [
+            -130,
+            -134
+          ]
+        },
+        "priority": {
+          "move": "Nexg4",
+          "depth": 21,
+          "nodes": 2085519,
+          "watch": {
+            "main": 35,
+            "qs": 1,
+            "tt": 11,
+            "list": 22,
+            "picked": 22,
+            "searched": 22,
+            "reduced": 0,
+            "full": 22,
+            "depth": 20,
+            "alpha": 48,
+            "beta": 98,
+            "result": 67
+          },
+          "oracle": [
+            -130,
+            -134
+          ]
+        }
+      }
+    },
+    {
+      "archive": "earlier",
+      "round": 73,
+      "opening": "kings-indian-fianchetto",
+      "arm": "pawn-key",
+      "score": 0.0,
+      "control": false,
+      "turn": 32,
+      "ply": 81,
+      "id": 6,
+      "cohort": "discovery",
+      "exact": true,
+      "recorded": "Bxe5",
+      "reply": "Rxe5",
+      "reply_quiet": false,
+      "prime": [
+        31,
+        31
+      ],
+      "arms": {
+        "ordinary": {
+          "move": "Bxe5",
+          "depth": 27,
+          "nodes": 2991031,
+          "watch": {
+            "main": 26,
+            "qs": 1,
+            "tt": 0,
+            "list": 26,
+            "picked": 26,
+            "searched": 26,
+            "reduced": 0,
+            "full": 26,
+            "depth": 26,
+            "alpha": 182,
+            "beta": 232,
+            "result": 213
+          },
+          "oracle": [
+            -202,
+            -218
+          ]
+        },
+        "priority": {
+          "move": "Bxe5",
+          "depth": 27,
+          "nodes": 2991031,
+          "watch": {
+            "main": 26,
+            "qs": 1,
+            "tt": 0,
+            "list": 26,
+            "picked": 26,
+            "searched": 26,
+            "reduced": 0,
+            "full": 26,
+            "depth": 26,
+            "alpha": 182,
+            "beta": 232,
+            "result": 213
+          },
+          "oracle": [
+            -202,
+            -218
+          ]
+        }
+      }
+    }
+  ]
+}

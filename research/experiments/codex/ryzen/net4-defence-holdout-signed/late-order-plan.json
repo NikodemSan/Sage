@@ -1,0 +1,71 @@
+{
+  "runner": "c9b1e30d79d4c44026bf6fc28439b6e365564d24d5b9a3cef4d162a48d180655",
+  "order_plan": "31978b5eef0ae171aab6ef5d7bb1671b5ae0bb8ce748b5fb66b3107197b79d2d",
+  "order_results": "e3eb1813b3921b51e3476905f61d6072c61f94318c5b55cca23c06b7f4c0b964",
+  "cases": "ae765a569cc704959a815434fc08f1612c2d50f78d351ca0e3ddf49d2b4309f2",
+  "harness": "15377fbc511bf1b7e2dec186f536db56954d17a61cc9b34c5a608cf5cdd09318",
+  "replay": "ab5bbce58d33157c9101b51c14002e949fd1e6d1af0b3a45659a7898e29a6e05",
+  "indices": [
+    0,
+    15,
+    16,
+    19,
+    20,
+    24
+  ],
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "inputs": {
+    "0": {
+      "probe_reply": "a4a5",
+      "probe_nodes": 1714,
+      "reply_count": 50,
+      "d1_cp": 86,
+      "ties": 1
+    },
+    "15": {
+      "probe_reply": "e3d4",
+      "probe_nodes": 1270,
+      "reply_count": 45,
+      "d1_cp": -34,
+      "ties": 1
+    },
+    "16": {
+      "probe_reply": "e5f6",
+      "probe_nodes": 915,
+      "reply_count": 30,
+      "d1_cp": 141,
+      "ties": 1
+    },
+    "19": {
+      "probe_reply": "d1c1",
+      "probe_nodes": 1548,
+      "reply_count": 33,
+      "d1_cp": 7,
+      "ties": 1
+    },
+    "20": {
+      "probe_reply": "d8f6",
+      "probe_nodes": 574,
+      "reply_count": 29,
+      "d1_cp": -17,
+      "ties": 1
+    },
+    "24": {
+      "probe_reply": "b8b7",
+      "probe_nodes": 934,
+      "reply_count": 34,
+      "d1_cp": -71,
+      "ties": 1
+    }
+  },
+  "treatment": "After at least one quarter of available nodes have been searched and the preceding completed best move leads to the probed child, promote the D1-nominated reply for one root iteration including aspiration retries.",
+  "gate": "Keep at least two substantial recoveries including Scotch, with no lower depth or substantial move-quality regression in the three selected controls.",
+  "selection": "Retest all three broad-order recoveries, the two controls that lost the most iterations, and the Scotch control from the recovered game."
+}

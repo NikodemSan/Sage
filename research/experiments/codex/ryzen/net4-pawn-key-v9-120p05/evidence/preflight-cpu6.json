@@ -1,0 +1,48 @@
+{
+  "cpu": 6,
+  "fen": "rnbq1rk1/pp3ppp/2pb4/8/2pP4/2PB1N2/P4PPP/R1BQ1RK1 w - - 0 11",
+  "imports_ms": {
+    "pawn-key": 16265.458599999987,
+    "v9": 18099.27330000005
+  },
+  "replies": [
+    {
+      "engine": "pawn-key",
+      "reply": {
+        "depth": 11,
+        "fallback": false,
+        "move": "d3c4",
+        "nodes": 20419,
+        "score_cp": 50,
+        "tablebase": false
+      }
+    },
+    {
+      "engine": "v9",
+      "reply": {
+        "depth": 14,
+        "diagnostics": {
+          "aborted": true,
+          "depth": 14,
+          "event": "move",
+          "fallback_count": 0,
+          "history_resets": 0,
+          "left": 1500,
+          "model": "nnue:6573ac452b30",
+          "ms": 485.4,
+          "nodes": 223234,
+          "partial": false,
+          "qnodes": 75436,
+          "reason": "search",
+          "score": 38,
+          "seldepth": 23,
+          "turn": 1
+        },
+        "fallback": false,
+        "move": "d3c4",
+        "nodes": 223234,
+        "score_cp": 38
+      }
+    }
+  ]
+}

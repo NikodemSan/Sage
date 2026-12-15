@@ -1,0 +1,502 @@
+{
+  "bootstrap_95_score_interval": [
+    -0.03125,
+    0.11458333333333333
+  ],
+  "descriptive_common_opponent_elo_difference": 29.083676771362462,
+  "games": 96,
+  "lanes": [
+    {
+      "cpu": 0,
+      "hashes": {
+        "match.jsonl": "7acdf8a47c4d5cdb24ec25155afd14ee4f8b0487869d51dd172c719813a0bf83",
+        "match.pgn": "945ef93a25af1614bdce049463d6ca28d9da399c76435f742a30cc247724e172"
+      },
+      "metrics": {
+        "pawn-key": {
+          "calls": 464,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 14869.322300000022,
+          "max_call_ms": 8140.91419999977,
+          "tablebase_hits": 9
+        },
+        "pin": {
+          "calls": 661,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15115.636199999926,
+          "max_call_ms": 16867.23209999991,
+          "tablebase_hits": 22
+        },
+        "v9": {
+          "calls": 1124,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 17611.78439999992,
+          "max_call_ms": 7079.743099999632,
+          "tablebase_hits": 0
+        }
+      }
+    },
+    {
+      "cpu": 2,
+      "hashes": {
+        "match.jsonl": "23fef556f55ffc074aa8c8bee3a51fc1bf40fb0627ddc3bb002e08cb9f2ac070",
+        "match.pgn": "08d8e37830ec4cb46d6c01e72f6001d7a0731dd8fecc108d0266f8bf3a08dd3d"
+      },
+      "metrics": {
+        "pawn-key": {
+          "calls": 692,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 14877.990800000134,
+          "max_call_ms": 9079.800099999375,
+          "tablebase_hits": 18
+        },
+        "pin": {
+          "calls": 819,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 14862.007500000003,
+          "max_call_ms": 17750.964700000168,
+          "tablebase_hits": 0
+        },
+        "v9": {
+          "calls": 1510,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 17429.76839999983,
+          "max_call_ms": 6667.31290000007,
+          "tablebase_hits": 0
+        }
+      }
+    },
+    {
+      "cpu": 4,
+      "hashes": {
+        "match.jsonl": "c36183387c9824b5a32f8015b97254e1b329788983eeba4d6509c1c3ca4c2961",
+        "match.pgn": "9f62785aef8ad6f509331e0aa777ce2d6e60c40b1a614996b9945dfb4dfe037b"
+      },
+      "metrics": {
+        "pawn-key": {
+          "calls": 545,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15275.235000000066,
+          "max_call_ms": 13454.414700000143,
+          "tablebase_hits": 24
+        },
+        "pin": {
+          "calls": 490,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15155.066999999917,
+          "max_call_ms": 11921.311699999933,
+          "tablebase_hits": 22
+        },
+        "v9": {
+          "calls": 1037,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 18068.824799999675,
+          "max_call_ms": 6592.7365999996255,
+          "tablebase_hits": 0
+        }
+      }
+    },
+    {
+      "cpu": 6,
+      "hashes": {
+        "match.jsonl": "23849e9dd438ebe5beca117be21b0eca1149ea710085227e09f80eb4ec914a0c",
+        "match.pgn": "b6da83c04fc2fb57d4c4535941bf988873f982839e4736604e547911f8164010"
+      },
+      "metrics": {
+        "pawn-key": {
+          "calls": 552,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 16011.628499999915,
+          "max_call_ms": 13980.848199999855,
+          "tablebase_hits": 3
+        },
+        "pin": {
+          "calls": 562,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15539.016900000206,
+          "max_call_ms": 15973.359700000401,
+          "tablebase_hits": 35
+        },
+        "v9": {
+          "calls": 1113,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 19466.024199999993,
+          "max_call_ms": 6613.248399999975,
+          "tablebase_hits": 0
+        }
+      }
+    },
+    {
+      "cpu": 8,
+      "hashes": {
+        "match.jsonl": "233f69393b9111a160933fc8566a8e8f6ed194787c362f7421d930501e85c962",
+        "match.pgn": "41a6571b3f06e77b23ab869fc041a750417198969f275fdc2de4d466755a7e80"
+      },
+      "metrics": {
+        "pawn-key": {
+          "calls": 624,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 17123.653399999966,
+          "max_call_ms": 11790.23159999997,
+          "tablebase_hits": 13
+        },
+        "pin": {
+          "calls": 593,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 14841.250500000002,
+          "max_call_ms": 12659.488499999952,
+          "tablebase_hits": 0
+        },
+        "v9": {
+          "calls": 1216,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 17503.736000000004,
+          "max_call_ms": 7187.831899999765,
+          "tablebase_hits": 0
+        }
+      }
+    },
+    {
+      "cpu": 10,
+      "hashes": {
+        "match.jsonl": "a8ae8fd3804d3aaabb8f5f2baa42d1c60bf8e576c48e79f441c31f0fbad50834",
+        "match.pgn": "7ce63ec969bfb3e55cc6d5d3f492eaf9728fbe3527ec836c5d131b409913280e"
+      },
+      "metrics": {
+        "pawn-key": {
+          "calls": 642,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15377.246300000024,
+          "max_call_ms": 21191.7155000001,
+          "tablebase_hits": 142
+        },
+        "pin": {
+          "calls": 599,
+          "fallbacks": 0,
+          "imports": 8,
+          "init_failures": 0,
+          "init_max_ms": 15307.79819999998,
+          "max_call_ms": 20530.754000000117,
+          "tablebase_hits": 23
+        },
+        "v9": {
+          "calls": 1240,
+          "fallbacks": 0,
+          "imports": 16,
+          "init_failures": 0,
+          "init_max_ms": 18247.3344,
+          "max_call_ms": 6555.805199999668,
+          "tablebase_hits": 0
+        }
+      }
+    }
+  ],
+  "opening_scores": {
+    "benko-gambit": {
+      "pawn-key": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.0
+      ]
+    },
+    "caro-kann-classical": {
+      "pawn-key": [
+        0.5,
+        1.0
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "dutch-stonewall": {
+      "pawn-key": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        1.0
+      ]
+    },
+    "english-botvinnik": {
+      "pawn-key": [
+        1.0,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "french-tarrasch": {
+      "pawn-key": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "grunfeld-exchange": {
+      "pawn-key": [
+        1.0,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "italian-evans": {
+      "pawn-key": [
+        1.0,
+        0.0
+      ],
+      "pin": [
+        1.0,
+        0.0
+      ]
+    },
+    "kings-indian-fianchetto": {
+      "pawn-key": [
+        0.0,
+        0.5
+      ],
+      "pin": [
+        0.0,
+        0.5
+      ]
+    },
+    "nimzo-rubinstein": {
+      "pawn-key": [
+        0.0,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "petroff": {
+      "pawn-key": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.0,
+        0.5
+      ]
+    },
+    "pirc-austrian": {
+      "pawn-key": [
+        1.0,
+        0.5
+      ],
+      "pin": [
+        1.0,
+        0.5
+      ]
+    },
+    "qga": {
+      "pawn-key": [
+        0.0,
+        0.0
+      ],
+      "pin": [
+        0.0,
+        0.0
+      ]
+    },
+    "qgd-orthodox": {
+      "pawn-key": [
+        0.5,
+        1.0
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "queens-indian": {
+      "pawn-key": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "reti-advance": {
+      "pawn-key": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "ruy-chigorin": {
+      "pawn-key": [
+        0.0,
+        1.0
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "ruy-exchange": {
+      "pawn-key": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.5,
+        1.0
+      ]
+    },
+    "scandinavian": {
+      "pawn-key": [
+        0.5,
+        1.0
+      ],
+      "pin": [
+        0.5,
+        0.5
+      ]
+    },
+    "scotch-four-knights": {
+      "pawn-key": [
+        1.0,
+        0.0
+      ],
+      "pin": [
+        1.0,
+        0.5
+      ]
+    },
+    "semi-slav-meran": {
+      "pawn-key": [
+        0.0,
+        0.5
+      ],
+      "pin": [
+        0.0,
+        0.5
+      ]
+    },
+    "sicilian-dragon": {
+      "pawn-key": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        1.0,
+        0.0
+      ]
+    },
+    "sicilian-rossolimo": {
+      "pawn-key": [
+        0.5,
+        0.5
+      ],
+      "pin": [
+        0.0,
+        0.5
+      ]
+    },
+    "sicilian-taimanov": {
+      "pawn-key": [
+        0.5,
+        0.0
+      ],
+      "pin": [
+        0.5,
+        0.0
+      ]
+    },
+    "vienna-gambit": {
+      "pawn-key": [
+        0.5,
+        0.0
+      ],
+      "pin": [
+        0.5,
+        0.0
+      ]
+    }
+  },
+  "paired_score_difference": 0.04166666666666663,
+  "plan_sha256": "ed1205e5994489c227dea1433f54a94fce20b1c7af6d41cf025dbe3aa5d5430c",
+  "score_fractions": {
+    "pawn-key": 0.4895833333333333,
+    "pin": 0.4479166666666667
+  },
+  "terminations": {
+    "pawn-key": {
+      "checkmate": 19,
+      "fifty_moves": 5,
+      "insufficient_material": 1,
+      "stalemate": 1,
+      "threefold_repetition": 22
+    },
+    "pin": {
+      "checkmate": 17,
+      "fifty_moves": 3,
+      "insufficient_material": 2,
+      "threefold_repetition": 26
+    }
+  },
+  "usable_as_strength_screen": true,
+  "wdl": {
+    "pawn-key": {
+      "draw": 29,
+      "loss": 10,
+      "win": 9
+    },
+    "pin": {
+      "draw": 31,
+      "loss": 11,
+      "win": 6
+    }
+  }
+}

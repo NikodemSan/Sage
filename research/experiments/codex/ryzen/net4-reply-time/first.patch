@@ -1,0 +1,81 @@
+--- a/zengine.py
++++ b/zengine.py
+@@ -200,6 +200,9 @@
+             if rb != 0 and rb in legal:
+                 best_move = rb
+                 best_score = int(score)
++            # Only commit a response after an accepted aspiration search.
++            self.sinfo[zs.SI_PREV_ROOT] = rb
++            self.sinfo[zs.SI_REPLY] = self.sinfo[zs.SI_NEW_REPLY] if depth >= 11 and rb else 0
+             prev_score = int(score)
+             last_depth = depth
+             elapsed = (time.perf_counter() - t0) * 1000.0
+--- a/zsearch.py
++++ b/zsearch.py
+@@ -37,7 +37,8 @@
+ 
+ # sinfo layout
+ SI_NODES, SI_STOP, SI_CHECK, SI_ROOT_BEST, SI_ROOT_SCORE, SI_GEN, SI_SELDEPTH, SI_ROOT_DEPTH, SI_ROOT_SIDE, SI_CONTEMPT, SI_AVOID_REVISIT, SI_BEST_NODES = range(12)
+-SI_SIZE = 12
++SI_PREV_ROOT, SI_REPLY, SI_CURRENT_ROOT, SI_CHILD_REPLY, SI_NEW_REPLY = range(12, 17)
++SI_SIZE = 17
+ 
+ # --- tunable search parameters ------------------------------------------------------------
+ # Defaults below; override with a params.json next to this file ({"NAME": value, ...}) or the
+@@ -821,6 +822,16 @@
+     n = gen_moves(bd, st, mv, False)
+     score_moves(bd, mv, sc, n, tt_move, killers, history, cont, caphist, ply, prev_pt, prev2_pt, counter_move)
+ 
++    reply_node = ply == 1 and excluded == 0
++    if reply_node and sinfo[SI_REPLY] and sinfo[SI_CURRENT_ROOT] == sinfo[SI_PREV_ROOT]:
++        for ri in range(n):
++            if mv[ri] == sinfo[SI_REPLY]:
++                sc[ri] = SC_TT + 1
++                break
++    scout_move = 0
++    scout_score = -INF
++    first_reply = 0
++    second_reply = 0
+     best = -INF
+     best_move = 0
+     alpha_orig = alpha
+@@ -926,9 +937,22 @@
+             else:
+                 c_alpha = -beta
+                 c_cut = (not pv_node) and (not cut_node) and legal == 1
++            if is_root:
++                sinfo[SI_CURRENT_ROOT] = m
++                sinfo[SI_CHILD_REPLY] = 0
+             score = -negamax(bd, st, undo, hs, mvbuf, scbuf, c_depth, c_alpha, c_beta, sinfo, tinfo,
+                              tt, killers, history, cont, caphist, counter, ss, sbuf, corr,
+                              mode, tbl_mg, tbl_eg, acc, w1, w2, b2, yes, c_cut)
++            if reply_node:
++                if legal == 1:
++                    first_reply = m
++                elif legal == 2:
++                    second_reply = m
++                # In the accepted PV a failed scout cannot be the winning reply.
++                # Strict comparison retains the earliest search rank on ties.
++                if stage == 1 and score <= alpha and score > scout_score:
++                    scout_move = m
++                    scout_score = score
+             if sinfo[SI_STOP] or score <= alpha:
+                 break
+             if stage == 0:
+@@ -946,6 +970,7 @@
+                 best_move = m
+                 alpha = score
+                 if is_root:
++                    sinfo[SI_NEW_REPLY] = sinfo[SI_CHILD_REPLY]
+                     sinfo[SI_ROOT_BEST] = m
+                     sinfo[SI_ROOT_SCORE] = score
+                     sinfo[SI_BEST_NODES] = sinfo[SI_NODES] - root_n0
+@@ -1005,6 +1030,8 @@
+                 and (best_move == 0 or ((best_move & F_CAPTURE) == 0 and (best_move & M_PROMO) == 0))
+                 and not (flag == TT_LOWER and best <= static_eval) and not (flag == TT_UPPER and best >= static_eval)):
+             corr_update(corr, side, pkey, best - raw, depth)
++    if reply_node and best_move and scout_move and 0 <= best - scout_score <= 10:
++        sinfo[SI_CHILD_REPLY] = first_reply if first_reply != best_move else second_reply
+     return best
+ 
+ 

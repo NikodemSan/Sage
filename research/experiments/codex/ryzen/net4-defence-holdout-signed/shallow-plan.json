@@ -1,0 +1,47 @@
+{
+  "harness": "538145144ab04220f702cbb6389e46d7e27f82b5468e4e3909c779fb6dbd8d3f",
+  "cases": "ae765a569cc704959a815434fc08f1612c2d50f78d351ca0e3ddf49d2b4309f2",
+  "package": {
+    "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+    "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+    "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+    "zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+    "zengine.py": "bda8880838c7e9abbd781e0d4c81336216527b41bcba32717f800f05fb4f6931",
+    "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+    "zsearch.py": "0ca310bbf49d9d1c989284976c09c116a0bf9417db9bef5a677ddfa03ed26db8"
+  },
+  "schedule": [
+    [
+      0,
+      6,
+      20
+    ],
+    [
+      1,
+      15,
+      21
+    ],
+    [
+      2,
+      16,
+      22
+    ],
+    [
+      3,
+      17,
+      23
+    ],
+    [
+      4,
+      18,
+      24
+    ],
+    [
+      5,
+      19,
+      25
+    ]
+  ],
+  "budget": "Each legal reply has the same share of 1% of the archived root node budget.",
+  "signal": "Rank the agreed expert reply by raw Net 4 evaluation and by isolated D1-D3 search. Check it ranks unambiguously in top three in at least two of three demonstrated positives, including the holdout."
+}

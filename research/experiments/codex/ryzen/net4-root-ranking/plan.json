@@ -1,0 +1,64 @@
+{
+ "hashes": {
+  "build.json": "8dc679c9d8f4da8a8ccf7893f82a820dcf8980534be49fa28762e8ad97f83c67",
+  "build.py": "04e59b31c681c33ee248d6e6dac08d6e9545c69ba3f85db1f58f4ecb2397b553",
+  "prepare.py": "79e7cdc27cc552bd58f1b30cc73ca2f2f0f66ec31038c58777df6c966fe053b3",
+  "prime.py": "e5580d9d53f3734892abd901bb9871588792a4f5d2356d4374ca85c00e99d95d",
+  "cases.json": "f0038ca96731e4a07e58bae61942fe100dc0b513dd6d7b5121cbe4fd698242c1",
+  "probe.py": "5a75dda9f7e425d16fb752758b9f388b062bf7ad60d07a19183c3508da2f526e"
+ },
+ "sources": {
+  "net4-quiet-budget/history.py": "33b26576d15e15c16ddcb556e37c7ef06070a31991fba9dc1fb5b0e5bfa6694e",
+  "net4-quiet-budget/cohort.json": "8f8bbf3a6cb86e634002173bd484103005e86a22736b6d2bd0345493247a5439",
+  "net4-quiet-budget/build.json": "f0b34834091a3ac864af3086cc9fef7bc90e75cab2b76f2959d67d870a337bce",
+  "net4-quiet-time/timed-cases.json": "fac689c607cac40fe28175d2cb5e326df69932497a47437ddbe733c9cb8a06ec",
+  "net4-quiet-time/plan.json": "a6da56db13c6607dc8509999204419cd45e9e8023d341dacc056efad398a0246",
+  "net4-quiet-time/raw/cross-10.json": "4f0a7e7adff45af8a98c958f51c2fe7599b53afb0d3936a7e898da9552f11bad",
+  "net4-quiet-time/raw/cross-61.json": "abf84e04fe811b487bee4b32637a3597a5a9d3e99682a458611ff7d309572616",
+  "net4-quiet-time/raw/grade-10.json": "1c5316323e25d03c0c9fbb78cef9a628fa6a8e7a1d9223ea37d913e0d77fa8f9",
+  "net4-quiet-time/raw/grade-61.json": "5095deed846c8265ac2fbf339159ddf267208843d7949d8060b0836b304155fd"
+ },
+ "state": [
+  "tt",
+  "history",
+  "cont",
+  "caphist",
+  "counter",
+  "corr",
+  "sinfo"
+ ],
+ "cpus": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10
+ ],
+ "lanes": [
+  [
+   "g5"
+  ],
+  [
+   "g8",
+   "g3"
+  ],
+  [
+   "g0",
+   "g10"
+  ],
+  [
+   "g6"
+  ],
+  [
+   "g9"
+  ],
+  [
+   "g1",
+   "g2",
+   "g4",
+   "g7"
+  ]
+ ],
+ "design": "Diagnostics only. Replay the two TWIC roots from both policies. Generalise to all eleven prior archive errors. Require exact recorded primes and original moves, scores, depths and nodes. Use the final accepted aspiration call at completed depth. Track the first stage of each comparison plus its final stage where different. Restore the call state and replay identical prefix. Probe ordinary, depth only, wide PV only, both and wide with original cut role. Compare with alpha at entry. No engine patch or estimate of strength."
+}

@@ -1,0 +1,133 @@
+--- a/sage_epyc/zboard.py
++++ b/sage_epyc/zboard.py
+@@ -102,6 +102,8 @@
+ WHITE, BLACK = 0, 1
+ 
+ ST_SIDE, ST_EP, ST_CASTLE, ST_HALF, ST_KSQ_W, ST_KSQ_B, ST_PLY, ST_HISTLEN = 0, 1, 2, 3, 4, 5, 6, 7
++ST_PAWN_KEY = 8
++PAWN_KEY_MASK = (1 << 31) - 1
+ MAX_PLY = 128
+ HIST = 1024
+ 
+@@ -145,7 +147,7 @@
+     for s in range(64):
+         bd[SQ120[s]] = EMPTY
+     st = np.zeros(16, dtype=np.int32)
+-    undo = np.zeros((MAX_PLY + 2, 4), dtype=np.int32)
++    undo = np.zeros((MAX_PLY + 2, 5), dtype=np.int32)
+     hs = np.zeros(HIST, dtype=np.int64)
+     return bd, st, undo, hs
+ 
+@@ -158,6 +160,7 @@
+ def set_fen(bd: np.ndarray, st: np.ndarray, fen: str) -> None:
+     parts = fen.split()
+     rows = parts[0].split("/")
++    pawn_key = 0
+     for s in range(64):
+         bd[SQ120[s]] = EMPTY
+     for r, row in enumerate(rows):
+@@ -168,12 +171,16 @@
+                 f += int(ch)
+             else:
+                 p = CHAR_TO_PIECE[ch]
+-                bd[SQ120[rank * 8 + f]] = p
++                square = SQ120[rank * 8 + f]
++                bd[square] = p
++                if p == WP or p == BP:
++                    pawn_key ^= int(Z_PIECE[p, square]) & PAWN_KEY_MASK
+                 if p == WK:
+                     st[ST_KSQ_W] = SQ120[rank * 8 + f]
+                 elif p == BK:
+                     st[ST_KSQ_B] = SQ120[rank * 8 + f]
+                 f += 1
++    st[ST_PAWN_KEY] = pawn_key
+     st[ST_SIDE] = WHITE if parts[1] == "w" else BLACK
+     c = 0
+     if "K" in parts[2]:
+@@ -398,6 +405,7 @@
+     st[ST_CASTLE] = undo[ply, 1]
+     st[ST_EP] = undo[ply, 2]
+     st[ST_HALF] = undo[ply, 3]
++    st[ST_PAWN_KEY] = undo[ply, 4]
+ 
+     p = bd[to]
+     if promo:
+@@ -445,6 +453,8 @@
+     undo[ply, 1] = st[ST_CASTLE]
+     undo[ply, 2] = st[ST_EP]
+     undo[ply, 3] = st[ST_HALF]
++    pawn_key = st[ST_PAWN_KEY]
++    undo[ply, 4] = pawn_key
+ 
+     h ^= Z_CASTLE[st[ST_CASTLE]]
+     ep = st[ST_EP]
+@@ -459,17 +469,27 @@
+     st[ST_HALF] += 1
+     if m & F_EP:
+         csq = to - 10 if side == WHITE else to + 10
+-        h ^= Z_PIECE[bd[csq], csq]
++        captured_key = Z_PIECE[bd[csq], csq]
++        h ^= captured_key
++        pawn_key ^= captured_key & PAWN_KEY_MASK
+         bd[csq] = EMPTY
+         undo[ply, 0] = BP if side == WHITE else WP
+     elif cap != EMPTY:
+-        h ^= Z_PIECE[cap, to]
++        captured_key = Z_PIECE[cap, to]
++        h ^= captured_key
++        if cap == WP or cap == BP:
++            pawn_key ^= captured_key & PAWN_KEY_MASK
+         st[ST_HALF] = 0
++
++    bd[fr] = EMPTY
++    from_key = Z_PIECE[p, fr]
++    h ^= from_key
+     if p == WP or p == BP:
+         st[ST_HALF] = 0
+-
+-    bd[fr] = EMPTY
+-    h ^= Z_PIECE[p, fr]
++        pawn_key ^= from_key & PAWN_KEY_MASK
++        if not promo:
++            pawn_key ^= Z_PIECE[p, to] & PAWN_KEY_MASK
++    st[ST_PAWN_KEY] = pawn_key
+     if promo:
+         np_ = promo if side == WHITE else promo + 6
+         bd[to] = np_
+--- a/sage_epyc/zsearch.py
++++ b/sage_epyc/zsearch.py
+@@ -17,7 +17,7 @@
+ from zboard import (
+     fixed,    BK, BP, EMPTY, OFF, F_CAPTURE, F_CASTLE, F_EP, M_FROM, M_PROMO, M_TO, PIECE_TYPE, PIECE_VAL, SQ120, ST_HALF,
+     ST_HISTLEN, ST_KSQ_B, ST_KSQ_W, ST_PLY, ST_SIDE, WHITE, WK, WN, WP, attacked, gen_moves,
+-    make_move, make_null, unmake_move, unmake_null, K_OFF, N_OFF, PIECE_COLOR, SQ64, Z_PIECE,
++    PAWN_KEY_MASK, ST_PAWN_KEY, make_move, make_null, unmake_move, unmake_null, K_OFF, N_OFF, PIECE_COLOR, SQ64, Z_PIECE,
+ )
+ from zeval import evaluate, nn_push
+ 
+@@ -267,6 +267,7 @@
+ CORR_SIZE = 16384
+ CORR_GRAIN = 256
+ CORR_MAX = 64 * CORR_GRAIN
++assert (CORR_SIZE - 1) <= PAWN_KEY_MASK
+ 
+ 
+ @fixed((int8[::1],))
+@@ -535,7 +536,7 @@
+     else:
+         if raw == EVAL_NONE:
+             raw = evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
+-        stand = corrected(corr, side, pawn_key(bd), raw)
++        stand = corrected(corr, side, st[ST_PAWN_KEY], raw)
+         if tt_hit and ((tt_flag == TT_LOWER and tt_score > stand) or (tt_flag == TT_UPPER and tt_score < stand) or tt_flag == TT_EXACT):
+             stand = tt_score
+         if stand >= beta:
+@@ -697,7 +698,7 @@
+     else:
+         if raw == EVAL_NONE:
+             raw = evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
+-        pkey = pawn_key(bd)
++        pkey = st[ST_PAWN_KEY]
+         static_eval = corrected(corr, side, pkey, raw)
+         ss[row, SS_EVAL] = static_eval
+         if tt_hit:

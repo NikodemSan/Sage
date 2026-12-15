@@ -1,0 +1,48 @@
+{
+  "cpu": 2,
+  "fen": "r2qkb1r/p1pn1ppp/1p1pp3/8/2PPbB2/P3PN2/1P3PPP/R2QKB1R w KQkq - 1 9",
+  "imports_ms": {
+    "epoch4": 16167.189200000394,
+    "v9": 18893.788700000187
+  },
+  "replies": [
+    {
+      "engine": "epoch4",
+      "reply": {
+        "depth": 12,
+        "fallback": false,
+        "move": "f1d3",
+        "nodes": 48951,
+        "score_cp": 47,
+        "tablebase": false
+      }
+    },
+    {
+      "engine": "v9",
+      "reply": {
+        "depth": 13,
+        "diagnostics": {
+          "aborted": false,
+          "depth": 13,
+          "event": "move",
+          "fallback_count": 0,
+          "history_resets": 0,
+          "left": 1500,
+          "model": "nnue:6573ac452b30",
+          "ms": 287.5,
+          "nodes": 121266,
+          "partial": false,
+          "qnodes": 45962,
+          "reason": "search",
+          "score": 44,
+          "seldepth": 23,
+          "turn": 1
+        },
+        "fallback": false,
+        "move": "f1d3",
+        "nodes": 121266,
+        "score_cp": 44
+      }
+    }
+  ]
+}

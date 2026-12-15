@@ -1,0 +1,50 @@
+{
+  "source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+  "weights_sha256": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+  "threads_per_engine": 1,
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "tt_mib": 128,
+  "history_prime_depth": 8,
+  "history_prime_last_own_turns": 3,
+  "fixed_depth": 16,
+  "equal_time_ms": 1500,
+  "modes": {
+    "fixed": "ABBA / BAAB, paired on lane, repeat twice",
+    "timed": "AB / BA, paired on lane, once, run only if separately justified"
+  },
+  "fixed_cases_sha256": "04391ed7b1d91e41bc0b35f9b1cc8e68c89823c5c0dc9f0398a4d01ac037c48c",
+  "timed_cases_sha256": "3cb176c6b88642ebb0501cfc5cefbfcad57a4f3899e626a21ca801495c6b2e12",
+  "gate": "Exact ordered full and capture-only generation and exact fixed-depth iterations. Require at least 2% median lower wall time overall and in the routine group, with lower median wall time in each repeat. Keep failure evidence locally.",
+  "engines": {
+    "pin": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "c3dfb028a25f81f3562b3550cf1c8f8101915e89ce6b732c1d9f02fa25a39886",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "917bce6faf8e4e142fc9c5ef4f472b21986529c0e5dae66dd7799e7346334762"
+    },
+    "candidate": {
+      "agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+      "sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+      "weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
+      "zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+      "zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+      "zsearch.py": "917bce6faf8e4e142fc9c5ef4f472b21986529c0e5dae66dd7799e7346334762"
+    }
+  },
+  "reference": "Incremental pawn-key candidate, additive occupancy-only probe",
+  "undo_bytes": {
+    "pin": 2600,
+    "candidate": 4680
+  }
+}

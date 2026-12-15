@@ -1,0 +1,279 @@
+{
+ "prior": {
+  "coef": {
+   "depth": 0.09218133946597618,
+   "rank": -0.1999796371204293,
+   "prior": -0.056209216192584704,
+   "deficit": -0.009978845584771488,
+   "gapAbs": -0.0006433657071260304,
+   "improving": -0.16318900918829338,
+   "cut": 0.8866876546756328,
+   "staticRank": 8.377938341966663e-05,
+   "special": 0.9082807840499062,
+   "priorQuiet": 0.2334391556026237,
+   "reducedDepth": -0.3063833753211585,
+   "count": 0.6302937685853939,
+   "futility": 0.7032178434071461,
+   "history": 1.0476650936780445,
+   "SEE": -0.8751189256442476
+  },
+  "intercept": -4.884998492709082,
+  "threshold": -3.642552846619594,
+  "dev": {
+   "all": {
+    "n": 60023,
+    "hits": 592,
+    "nominal": 1003,
+    "firstHitPositions": 83,
+    "work": 110889,
+    "families": 29
+   },
+   "selected": {
+    "n": 6003,
+    "hits": 348,
+    "nominal": 546,
+    "firstHitPositions": 82,
+    "work": 14852,
+    "families": 29
+   },
+   "countAll": {
+    "n": 17343,
+    "hits": 368,
+    "nominal": 628,
+    "firstHitPositions": 80,
+    "work": 23204,
+    "families": 29
+   },
+   "countSelected": {
+    "n": 4488,
+    "hits": 277,
+    "nominal": 440,
+    "firstHitPositions": 78,
+    "work": 7535,
+    "families": 29
+   },
+   "countOverlap": {
+    "n": 8746,
+    "hits": 22,
+    "nominal": 45,
+    "firstHitPositions": 16,
+    "work": 11225,
+    "families": 29
+   },
+   "countOverlapFirst": {
+    "n": 42,
+    "hits": 22,
+    "nominal": 42,
+    "firstHitPositions": 16,
+    "work": 204,
+    "families": 19
+   },
+   "countOnlyD12": {
+    "n": 8545,
+    "hits": 346,
+    "nominal": 583,
+    "firstHitPositions": 79,
+    "work": 11859,
+    "families": 29
+   }
+  },
+  "test": {
+   "all": {
+    "n": 44555,
+    "hits": 410,
+    "nominal": 688,
+    "firstHitPositions": 60,
+    "work": 80105,
+    "families": 14
+   },
+   "selected": {
+    "n": 3964,
+    "hits": 249,
+    "nominal": 397,
+    "firstHitPositions": 59,
+    "work": 10150,
+    "families": 14
+   },
+   "countAll": {
+    "n": 12448,
+    "hits": 283,
+    "nominal": 461,
+    "firstHitPositions": 58,
+    "work": 17361,
+    "families": 14
+   },
+   "countSelected": {
+    "n": 2988,
+    "hits": 215,
+    "nominal": 344,
+    "firstHitPositions": 58,
+    "work": 5456,
+    "families": 14
+   },
+   "countOverlap": {
+    "n": 6787,
+    "hits": 19,
+    "nominal": 28,
+    "firstHitPositions": 16,
+    "work": 8856,
+    "families": 14
+   },
+   "countOverlapFirst": {
+    "n": 25,
+    "hits": 17,
+    "nominal": 25,
+    "firstHitPositions": 15,
+    "work": 198,
+    "families": 9
+   },
+   "countOnlyD12": {
+    "n": 5628,
+    "hits": 262,
+    "nominal": 431,
+    "firstHitPositions": 57,
+    "work": 8370,
+    "families": 14
+   }
+  }
+ },
+ "tactical": {
+  "coef": {
+   "depth": 0.07607424841195942,
+   "rank": -0.16322010515563298,
+   "prior": -0.11747069155804953,
+   "deficit": -0.009856909068916894,
+   "gapAbs": -0.0011690336545059376,
+   "improving": -0.19996065584349587,
+   "cut": 0.8775852886611588,
+   "staticRank": 7.210099071007194e-05,
+   "special": 0.785958343845761,
+   "priorQuiet": 0.26952929215241384,
+   "reducedDepth": -0.25706011460027156,
+   "count": 0.7498452191365145,
+   "futility": 0.7728020411080674,
+   "history": 1.0689041947829743,
+   "SEE": 0.674109950184784,
+   "check": 2.1275762387450494,
+   "safe": 2.287507935220864,
+   "threat": 0.8471860897880061
+  },
+  "intercept": -7.263895102788237,
+  "threshold": -3.7301182983138848,
+  "dev": {
+   "all": {
+    "n": 60023,
+    "hits": 592,
+    "nominal": 1003,
+    "firstHitPositions": 83,
+    "work": 110889,
+    "families": 29
+   },
+   "selected": {
+    "n": 6003,
+    "hits": 414,
+    "nominal": 642,
+    "firstHitPositions": 83,
+    "work": 16344,
+    "families": 29
+   },
+   "countAll": {
+    "n": 17343,
+    "hits": 368,
+    "nominal": 628,
+    "firstHitPositions": 80,
+    "work": 23204,
+    "families": 29
+   },
+   "countSelected": {
+    "n": 4160,
+    "hits": 327,
+    "nominal": 507,
+    "firstHitPositions": 80,
+    "work": 7313,
+    "families": 29
+   },
+   "countOverlap": {
+    "n": 8746,
+    "hits": 22,
+    "nominal": 45,
+    "firstHitPositions": 16,
+    "work": 11225,
+    "families": 29
+   },
+   "countOverlapFirst": {
+    "n": 42,
+    "hits": 22,
+    "nominal": 42,
+    "firstHitPositions": 16,
+    "work": 204,
+    "families": 19
+   },
+   "countOnlyD12": {
+    "n": 8545,
+    "hits": 346,
+    "nominal": 583,
+    "firstHitPositions": 79,
+    "work": 11859,
+    "families": 29
+   }
+  },
+  "test": {
+   "all": {
+    "n": 44555,
+    "hits": 410,
+    "nominal": 688,
+    "firstHitPositions": 60,
+    "work": 80105,
+    "families": 14
+   },
+   "selected": {
+    "n": 4076,
+    "hits": 303,
+    "nominal": 466,
+    "firstHitPositions": 59,
+    "work": 11739,
+    "families": 14
+   },
+   "countAll": {
+    "n": 12448,
+    "hits": 283,
+    "nominal": 461,
+    "firstHitPositions": 58,
+    "work": 17361,
+    "families": 14
+   },
+   "countSelected": {
+    "n": 2771,
+    "hits": 248,
+    "nominal": 386,
+    "firstHitPositions": 57,
+    "work": 5462,
+    "families": 14
+   },
+   "countOverlap": {
+    "n": 6787,
+    "hits": 19,
+    "nominal": 28,
+    "firstHitPositions": 16,
+    "work": 8856,
+    "families": 14
+   },
+   "countOverlapFirst": {
+    "n": 25,
+    "hits": 17,
+    "nominal": 25,
+    "firstHitPositions": 15,
+    "work": 198,
+    "families": 9
+   },
+   "countOnlyD12": {
+    "n": 5628,
+    "hits": 262,
+    "nominal": 431,
+    "firstHitPositions": 57,
+    "work": 8370,
+    "families": 14
+   }
+  }
+ }
+}

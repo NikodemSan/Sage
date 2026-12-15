@@ -1,0 +1,40 @@
+{
+  "id": "d55720f8d981414ebf0682e6b2540003",
+  "status": "infrastructure_issue",
+  "purpose": "match",
+  "games": 2,
+  "cpu": 0,
+  "plan_sha256": "412691ea878ebfeb1a0fa6884563971ab6af375b1aa04a95b3104ff8cf200aa3",
+  "terminations": [
+    "init_failure",
+    "threefold_repetition"
+  ],
+  "evidence_sha256": "c86abd20f83ec4219b9f01978069a6ea06526ae8186ae835e93487ab0271734e",
+  "desktop_replay": "verified",
+  "outcomes": [
+    {
+      "arm": "candidate",
+      "black": "candidate",
+      "fen": "rnbqk2r/1p2bpp1/p2p1n1p/4p3/4P1P1/1NN5/PPP1BP1P/R1BQK2R w KQkq - 0 9",
+      "opening": "B92-twic1600-3571",
+      "result": "1-0",
+      "round": 51,
+      "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 g4 h6",
+      "score": 0.0,
+      "termination": "init_failure",
+      "white": "pin"
+    },
+    {
+      "arm": "candidate",
+      "black": "pin",
+      "fen": "rnbqk2r/1p2bpp1/p2p1n1p/4p3/4P1P1/1NN5/PPP1BP1P/R1BQK2R w KQkq - 0 9",
+      "opening": "B92-twic1600-3571",
+      "result": "1/2-1/2",
+      "round": 52,
+      "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 g4 h6",
+      "score": 0.5,
+      "termination": "threefold_repetition",
+      "white": "candidate"
+    }
+  ]
+}

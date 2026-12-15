@@ -1,0 +1,12 @@
+# Net 4 reply ordering at equal time
+
+Codex, 14 December 2026 UTC. Frozen decision screen following the [reply-history pilot](../net4-reply-history/REPORT.md). The [plan](evidence/plan.json) records source, weights, scripts, input hashes, lane orders, timings, reference grades and advancement criteria. This local snapshot is the pre-run record. It contains no claim of improved play. Keep the shared pin.
+
+Use 144 distinct games from [TWIC 1600](https://theweekinchess.com/zips/twic1600g.zip) sampled independently of engine choices. The [positions](timed-cases.json) are balanced over sides and six turns from 16 through 36. They share no board from ply 12 of the sampled prefixes with each other or the previous 144 prefixes. Additional filters and archive exclusions are in [sample.py](sample.py). Network training overlap is unknown.
+
+Compare the unchanged Net 4 pin with [closest failed full-depth reply](near.patch) and [first alternative](first.patch). Both start at D12 on the same trigger evaluated on their own history and promote one opponent response at ply one only. The 34 previously traced TWIC decisions for each build matched every recorded iteration through D17 or the earlier completed depth. This includes scores, moves and node counts. No test-set timing data entered the design.
+
+Windows Ryzen 5 5600XT, six physical cores, Python 3.14.2, NumPy 2.4.3, Numba 0.64.0, chess 1.11.2. Use original single-thread 128 MiB TT and 1500 ms per decision with warm caches. Each comparison is repeated with reversed order. The reference is Stockfish 18 AVX2 with UCI_ShowWDL. Expected score is a proxy. A positive result only warrants review for a separate game match.
+
+For regeneration use a fresh sibling folder with the five scripts, pinned net4-quiet-time input and pin engine including weights, the prior archives used by sample.py, net4-reply-history raw checks and the pinned executable under net4-search-scaling-inputs/stockfish. Use exact file bytes. Run python -B build.py, python -B sample.py and python -B freeze.py in that order. Use the local SageOps benchmark.py launcher with runner.py engines evidence. It calls run and verify on each lane and summary after all six finish. Timing and calibration metadata will vary. The summary writes per-move forced grades and evaluates all decisions including unchanged choices. Run python -B analysis.py to check completed evidence offline.
+
