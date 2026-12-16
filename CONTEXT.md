@@ -5,7 +5,7 @@ Updated 2026-12-11. This is the project orientation and research index.
 
 ## Latest research
 
-- [512-wide network training and 600-game fast match](research/experiments/codex/width512-20261216/README.md) ? preliminary +54.9 Elo versus epoch four at 10+0.1, with full games and trained network. Competition-clock validation and comparison with v9 remain outstanding.
+- [512-wide results and all 144 competition-clock games](research/experiments/codex/width512-20261216/competition/README.md) on 16 December. The 512 scored 12/125/7 against epoch four at 120+0.5, +12.1 Elo (paired 95% interval -7.2 to +31.5). Inconclusive. The +54.9 fast result was on different, uneven openings. No promotion or v9 follow-up.
 
 ## Collaboration and current scope
 

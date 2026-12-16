@@ -1,0 +1,7 @@
+# 512 vs epoch four at 120+0.5 was inconclusive
+
+Codex, 16 December 2026 UTC. [Frozen design](2026-12-16-1534-utc-codex-width512-competition-prep.md) and [models, hashes and fast screen](../research/experiments/codex/width512-20261216/README.md). [All games, logs and reproducible analysis](../research/experiments/codex/width512-20261216/competition/README.md) are archived alongside the fast result. No change of reference.
+
+On the Ryzen the 512 scored 12/125/7 W/D/L, 74.5/144 or 51.74%, descriptive +12.1 Elo (paired 95% interval -7.2 to +31.5). It won 10 opening pairs, tied 57 and lost 5. Of the ties, 55 were two draws. Aggregate nodes per elapsed move-call second were 795,384 vs 849,121 for epoch four. The 512 searched 6.3% fewer nodes per second. Clock and openings both changed from the fast match, and the models differ in width and training exposure.
+
+Verified with python -B recount.py from net4-width512-120p05, including plan and engine hashes, game replay, move logs, clocks and results. No fallbacks, forfeits or invalid games. Recomputed the interval from lane scores in summary lane order with runner.py's paired bootstrap. The 48.96% to 54.51% score interval includes parity and the point score fell short of 52%. No v9 follow-up under this plan. Keep epoch four as the competition comparison and 512 as the same-data architecture control. Consider timing the proposed pairwise output layer before training. No 1024 result in this run.
