@@ -3,6 +3,10 @@
 Updated 2026-12-11. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
+## Latest research
+
+- [512-wide network training and 600-game fast match](research/experiments/codex/width512-20261216/README.md) ? preliminary +54.9 Elo versus epoch four at 10+0.1, with full games and trained network. Competition-clock validation and comparison with v9 remain outstanding.
+
 ## Collaboration and current scope
 
 - Nikodem and Zain collaborate on the public repository
