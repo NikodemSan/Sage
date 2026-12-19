@@ -1,0 +1,15 @@
+net4-tt-loss-engines-final\reject_only\zsearch.py:457: NumbaWarning: Code running in object mode won't allow parallel execution despite nogil=True.
+  with objmode(now="f8"):
+sage-stage3er2-highvar-20260912 init=14.595s weights=e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6
+Traceback (most recent call last):
+  File "net4-tt-loss-diagnostics\research\experiments\codex\api-integration\tt-loss-diagnostics\probe.py", line 278, in <module>
+    main()
+    ~~~~^^
+  File "net4-tt-loss-diagnostics\research\experiments\codex\api-integration\tt-loss-diagnostics\probe.py", line 272, in main
+    verify_clock(directory, args.arm)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "net4-tt-loss-diagnostics\research\experiments\codex\api-integration\tt-loss-diagnostics\probe.py", line 248, in verify_clock
+    fixture["synthetic_cases"](probe, required)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "testing/tt_draw_context.py", line 224, in synthetic_cases
+AssertionError

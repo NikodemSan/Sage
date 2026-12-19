@@ -1,0 +1,27 @@
+python.exe : net4-tt-static-engines-run\split_cross_clock\zsearch.py:449: NumbaWarning: Code 
+running in object mode won't allow parallel execution despite nogil=True.
+At line:2 char:55
++ ... utput-run'; & python -B 'research/experiments/codex/api-integration/t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (...site nogil=True.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  with objmode(now="f8"):
+sage-stage3er2-highvar-20260912 init=11.138s weights=e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6
+Traceback (most recent call last):
+  File 
+"net4-tt-static-cache\research\experiments\codex\api-integration\tt-static-cache\probe_cache.py", 
+line 297, in <module>
+    main()
+    ~~~~^^
+  File 
+"net4-tt-static-cache\research\experiments\codex\api-integration\tt-static-cache\probe_cache.py", 
+line 291, in main
+    verify_parity(scratch, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File 
+"net4-tt-static-cache\research\experiments\codex\api-integration\tt-static-cache\probe_cache.py", 
+line 183, in verify_parity
+    assert examples["queen_mopup"]["mop_up"] < 0 < examples["black_queen_mopup"]["mop_up"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

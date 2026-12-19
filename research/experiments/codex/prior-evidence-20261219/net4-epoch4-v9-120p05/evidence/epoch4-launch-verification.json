@@ -1,0 +1,56 @@
+{
+  "cpu": "0",
+  "round": 2,
+  "imports": [
+    {
+      "accepted": true,
+      "colour": "white",
+      "elapsed_ms": 15546.287799999845,
+      "engine": "epoch4",
+      "error": null,
+      "event": "init",
+      "pair": 2,
+      "ready": {
+        "network": "e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194",
+        "ready": true
+      }
+    },
+    {
+      "accepted": true,
+      "colour": "black",
+      "elapsed_ms": 18027.220099999795,
+      "engine": "v9",
+      "error": null,
+      "event": "init",
+      "pair": 2,
+      "ready": {
+        "network": "6573ac452b30d517ce29b624571be4bb85d51136a2183fef2999514d7c7bd43f",
+        "ready": true
+      }
+    }
+  ],
+  "epoch4_first_move": {
+    "after_ms": 118703.13239999996,
+    "before_ms": 120000.0,
+    "elapsed_ms": 1796.8676000000414,
+    "engine": "epoch4",
+    "event": "move",
+    "failure": null,
+    "pair": 2,
+    "ply": 16,
+    "request": {
+      "fen": "r1bqk2r/bp3ppp/p1n1pn2/3p4/1PP5/P1N1PN2/5PPP/R1BQKB1R w KQkq - 1 9",
+      "time_left_ms": 120000
+    },
+    "response": {
+      "depth": 20,
+      "fallback": false,
+      "move": "c1b2",
+      "nodes": 1318406,
+      "score_cp": 28,
+      "tablebase": false
+    },
+    "side": "white",
+    "white": "epoch4"
+  }
+}

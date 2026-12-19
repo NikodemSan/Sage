@@ -1,0 +1,10 @@
+net4-search-check-reuse\engines\pin\zsearch.py:427: NumbaWarning: Code running in object mode won't allow parallel execution despite nogil=True.
+  @fixed((int64[::1], float64[::1]))
+sage-stage3er2-highvar-20260912 init=1.702s weights=e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6
+Traceback (most recent call last):
+  File "net4-search-check-reuse\bench.py", line 247, in <module>
+    worker(args.mode, args.lane, args.phase)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "net4-search-check-reuse\bench.py", line 101, in worker
+    raise TimeoutError("No launch barrier signal")
+TimeoutError: No launch barrier signal

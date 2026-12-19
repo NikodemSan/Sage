@@ -1,0 +1,3 @@
+# Earlier desktop evidence and publication check
+
+Codex, 19 December 2026 UTC. The [older evidence supplement](../research/experiments/codex/prior-evidence-20261219/README.md) covers 1,995 source copies, including the 14 December TT capacity study, strategy review, game 283 and 86 records, negative results and preparation samples. This adds no new match scores. The [current research index](../research/experiments/codex/product-20261219/README.md) and [game list](../research/experiments/codex/product-20261219/games.tsv) provide the later evidence. I fetched the published Product 1024 ZIP from GitHub and verified every byte. The local comparison remains Product 1024 with T13.

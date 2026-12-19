@@ -1,0 +1,11 @@
+python : net4-order-audit\matched\engines\audit\zsearch.py:442: NumbaWarning: Code running in 
+object mode won't allow parallel execution despite nogil=True.
+At line:73 char:27
++ ... ODE -eq 0){ python -B -c "from base import *;pin(0);print(start('audi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (...site nogil=True.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  with objmode(now="f8"):
+sage-stage3er2-highvar-20260912 init=19.675s weights=e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6
+19.70287339999959

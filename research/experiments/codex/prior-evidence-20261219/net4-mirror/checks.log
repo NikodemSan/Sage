@@ -1,0 +1,149 @@
+Tue Dec 15 15:22:22 2026 ('assessment/prepare.py',)
+Tue Dec 15 15:22:22 2026 ('assessment/check_run.py',)
+{
+  "verified_king_squares": 64,
+  "expanded_sha256": "8691d8f0199f7fdf3db6fb6f8a33b70b50cb0168791bf6fa88c4f64aaae4c906",
+  "launch_to_complete": 367.3389666080475,
+  "throughput_including_startup": 2209397.5803715345,
+  "positions": 811597824,
+  "logs": 865,
+  "step": 49536,
+  "epochs": 4,
+  "exports": {
+    "epoch-1.npz": "f7d1e9d2a0681d730aa87d9f949c9bb71b2d3d036e7cb3445eb55d13649c6d19",
+    "epoch-2.npz": "35a807b51a131a18a87cfc0d2faa58196f2526dc94f92ac9de4c382cafaef30d",
+    "epoch-3.npz": "69d97f3f58d55a3b042e58658e946c5bfdadd9a9f691f02a223317e318ac1f57",
+    "epoch-4.npz": "8bc9b94eaf82421e5e3cd09236db3b60a39c4bd194dbfdf5eaecce368bbfc83f"
+  },
+  "max_accum_bound": 19515,
+  "optimizer_sha256": "436ec2a15c3332b83997269d9b95e7777fef4ac895c08e3f23de9dffb825bf42",
+  "training_log": "aa00c4513b8db13fb6032881282738e34d1caaecebd3352cefc26088334f2252",
+  "status": "3e7e4decec10b0c5a8c872c45e3e64704830285557a3b8445cafb708950d1f02",
+  "lock": "0af40842f9daaec93f5504d7b732e12c0d9329448ceaf1ba333b67635e17b188",
+  "checked_by": "15221d1013e643cc22f95aca7aafdc620a64e64aa8c8c6a2ec75d3e263e694ff"
+}
+Tue Dec 15 15:22:31 2026 ('assessment/deltas.py',)
+{'positions': 841, 'compared': Counter({'legal': 23859, 'region_change': 1321, 'castle': 29, 'promotion': 24, 'ep': 1}), 'weights': '8691d8f0199f7fdf3db6fb6f8a33b70b50cb0168791bf6fa88c4f64aaae4c906'}
+Tue Dec 15 15:22:41 2026 ('assessment/screen.py',)
+python : net4-mirror\assessment\new\zsearch.py:430: NumbaWarning: Code running in object mode 
+won't allow parallel execution despite nogil=True.
+At line:2 char:95
++ ... nt fast/run/status.json -Tail 13; python -B -u checks.py 2>&1 | Tee-O ...
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (...site nogil=True.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  with objmode(now="f8"):
+net4-mirror\assessment\pin\zsearch.py:430: NumbaWarning: Code running in object mode won't allow 
+parallel execution despite nogil=True.
+  with objmode(now="f8"):
+net4-mirror\assessment\new\zsearch.py:430: NumbaWarning: Code running in object mode won't allow 
+parallel execution despite nogil=True.
+  with objmode(now="f8"):
+net4-mirror\assessment\pin\zsearch.py:430: NumbaWarning: Code running in object mode won't allow 
+parallel execution despite nogil=True.
+  with objmode(now="f8"):
+net4-mirror\assessment\new\zsearch.py:430: NumbaWarning: Code running in object mode won't allow 
+parallel execution despite nogil=True.
+  with objmode(now="f8"):
+net4-mirror\assessment\pin\zsearch.py:430: NumbaWarning: Code running in object mode won't allow 
+parallel execution despite nogil=True.
+  with objmode(now="f8"):
+sage-stage3er2-highvar-20260912 init=14.768s weights=8691d8f0199f7fdf3db6fb6f8a33b70b50cb0168791bf6fa88c4f64aaae4c906
+sage-stage3er2-highvar-20260912 init=14.922s weights=e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194
+sage-stage3er2-highvar-20260912 init=15.213s weights=e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194
+sage-stage3er2-highvar-20260912 init=15.423s weights=8691d8f0199f7fdf3db6fb6f8a33b70b50cb0168791bf6fa88c4f64aaae4c906
+sage-stage3er2-highvar-20260912 init=15.519s weights=e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194
+sage-stage3er2-highvar-20260912 init=15.673s weights=8691d8f0199f7fdf3db6fb6f8a33b70b50cb0168791bf6fa88c4f64aaae4c906
+net4-mirror\assessment\pin\zsearch.py:430: NumbaWarning: Code running in object mode won't allow 
+parallel execution despite nogil=True.
+  with objmode(now="f8"):
+net4-mirror\assessment\new\zsearch.py:430: NumbaWarning: Code running in object mode won't allow 
+parallel execution despite nogil=True.
+  with objmode(now="f8"):
+net4-mirror\assessment\pin\zsearch.py:430: NumbaWarning: Code running in object mode won't allow 
+parallel execution despite nogil=True.
+  with objmode(now="f8"):
+net4-mirror\assessment\new\zsearch.py:430: NumbaWarning: Code running in object mode won't allow 
+parallel execution despite nogil=True.
+  with objmode(now="f8"):
+net4-mirror\assessment\pin\zsearch.py:430: NumbaWarning: Code running in object mode won't allow 
+parallel execution despite nogil=True.
+  with objmode(now="f8"):
+net4-mirror\assessment\new\zsearch.py:430: NumbaWarning: Code running in object mode won't allow 
+parallel execution despite nogil=True.
+  with objmode(now="f8"):
+sage-stage3er2-highvar-20260912 init=15.958s weights=e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194
+sage-stage3er2-highvar-20260912 init=15.595s weights=e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194
+sage-stage3er2-highvar-20260912 init=16.273s weights=8691d8f0199f7fdf3db6fb6f8a33b70b50cb0168791bf6fa88c4f64aaae4c906
+sage-stage3er2-highvar-20260912 init=17.057s weights=8691d8f0199f7fdf3db6fb6f8a33b70b50cb0168791bf6fa88c4f64aaae4c906
+sage-stage3er2-highvar-20260912 init=17.189s weights=8691d8f0199f7fdf3db6fb6f8a33b70b50cb0168791bf6fa88c4f64aaae4c906
+sage-stage3er2-highvar-20260912 init=17.361s weights=e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194
+6 139
+8 139
+2 140
+4 140
+0 140
+10 139
+Tue Dec 15 15:23:57 2026 ('assessment/analyse.py',)
+{
+  "n": 837,
+  "changed": 374,
+  "bounded": 229,
+  "cp_delta": {
+    "mean": -0.8028673835125448,
+    "interval": [
+      -2.46718140007487,
+      0.7494811947236547
+    ],
+    "clusters": 165
+  },
+  "better20": 55,
+  "worse20": 60,
+  "better100": 4,
+  "worse100": 5,
+  "pin": {
+    "nodes": 44074273,
+    "seconds": 69.4435102,
+    "nps": 634678.0696002316,
+    "sf_match": 405,
+    "early": 0
+  },
+  "new": {
+    "nodes": 43274053,
+    "seconds": 69.5176452,
+    "nps": 622490.2019552296,
+    "sf_match": 415,
+    "early": 0
+  },
+  "sf_agreement_delta": {
+    "mean": 0.011947431302270013,
+    "interval": [
+      -0.026119624561279114,
+      0.04981362360006148
+    ],
+    "clusters": 165
+  },
+  "delta_by_source": {
+    "net4-frontload-120p05": 0.020202020202020204,
+    "net4-occupancy-v9-120p05": -0.6392156862745098,
+    "net4-pawn-key-v9-120p05": -1.8070175438596492
+  },
+  "repeated_control": {
+    "cp": 837,
+    "depth": 837,
+    "move": 837,
+    "nodes": 837
+  },
+  "throughput_ratio": 0.9807967720506259,
+  "elapsed_ratio": 1.0010675583619908
+}
+Tue Dec 15 15:23:58 2026 ('referee.py',)
+Harness preflight passed
+Tue Dec 15 15:23:58 2026 ('runner.py', 'freeze', 'engines', 'evidence')
+Tue Dec 15 15:24:00 2026 ('check_summary.py',)
+Summary tests passed
+Tue Dec 15 15:24:01 2026 ('launch_check.py', 'preflight')
+Valid API reply from both builds on all six lanes; min free 3.88 GiB.
+Longest import 17.63 s.
+Preflight completed.
