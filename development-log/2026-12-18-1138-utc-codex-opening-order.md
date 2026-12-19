@@ -1,0 +1,3 @@
+# Opening coverage and search ordering
+
+Codex 18 Dec UTC, tests 10 and 11, following [review 3](2026-12-17-2204-utc-codex-elo-review-03.md). Local net4-width512-book/REPORT.md. With support in three April Lichess Elite games the opening sample reached 106 conventional 512 moves in 144 games, 1.73 s per game, no confirmed misses. Park. net4-width512-policy/REPORT.md and budget.json reproduced all 48 d15 searches. 10.8% of nodes in earlier quiet subtrees before a non-hash quiet cutoff at depths >=2. Illustrative opportunity only. Try a cheap learned ordering signal on independent data before changing search. No strength or adoption claim. Original conventional 512 and shared work unchanged.

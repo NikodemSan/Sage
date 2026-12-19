@@ -1,0 +1,132 @@
+{
+  "arrays": {
+    "holdout": {
+      "crowded": 77071,
+      "keys": {
+        "path": "holdout.keys.npy",
+        "rows": 100418,
+        "sha256": "d6ba5db3f28d46afd10d51d7c057294e0b3c0c9f972f58e18c0801f0875a87e5"
+      },
+      "path": "holdout.npy",
+      "rows": 100418,
+      "sha256": "c8f5cd3722db16b4d12e1845b5c68a92322edf5b5ed0c280739d2bb5978bc2b4",
+      "shuffle_seed": 19122604,
+      "source": {
+        "path": "holdout.source.npy",
+        "rows": 100418,
+        "sha256": "b5968207c52737919243003b2f8a0e1e7403c3f2c9efefa1b04f6a85d6442241"
+      }
+    },
+    "train": {
+      "crowded": 1181173,
+      "keys": {
+        "path": "train.keys.npy",
+        "rows": 1535606,
+        "sha256": "09d5ea017e53f1c810bf3cd07f5c8ef26aea99d89d8a15c0c1560e9f840e6d31"
+      },
+      "path": "train.npy",
+      "rows": 1535606,
+      "sha256": "6389820f006b0f288ac0834e4bbc799a3e3bfb816f37327b5c6b088c25fb9508",
+      "shuffle_seed": 19122603,
+      "source": {
+        "path": "train.source.npy",
+        "rows": 1535606,
+        "sha256": "84d10b476dad9a8f0b4883164644113ec690aae75609a05ee79ccd91c85ef4d8"
+      }
+    }
+  },
+  "complete": true,
+  "exclusions": {
+    "groups": {
+      "clock": 3509,
+      "confirmation": 5015,
+      "depth": 434,
+      "external": 837,
+      "fast": 3269,
+      "frontier": 2351,
+      "independent": 6395,
+      "phase": 720,
+      "probes": 4608,
+      "screen": 3262,
+      "transfer": 5915,
+      "validation": 262144
+    },
+    "overlap": "6c3df06774b13c5e6090474b6238bef0882f5d2fd24b5f08f7682c0b0cd6261b",
+    "prior": {
+      "batches": {
+        "000.json": "ebf90184f6e5d3f3c2af87bc139a0f57043aab6a1ab20e02c36f167beddf11bc",
+        "012.json": "c01e00a76b3969d94a63daab53ed507a59885a6a903ff9eab0f63cfc7920a681",
+        "024.json": "ef57b2be36dd1f4e6070199a699f435995726d2ad5007d2284c42471f6cc3157",
+        "036.json": "03cbb036dd859df336260021e79c830bea6ff8a952e9600c0d8f0ec693ce06ba",
+        "048.json": "3e69801844bd4a0dd7de013aa4625908e07f205fd795d5371e06de22f2e1f664",
+        "060.json": "fea176ed369b1285fe0b865ddaf3739d63ecda3471d9308263c34865f65868bc",
+        "072.json": "72be8f5b411f60366384f518497ccea0280f433df1811527b8e17d07d85c3885",
+        "084.json": "f411e0ab812689a6d92dddb4a7084f6a5f89baca16580153aa4f4524697823ee",
+        "096.json": "5161ee6c04536dd1c03db866e0c5c3cad5244c449c294d4ae2984122e6199d3b",
+        "108.json": "539497cc2db0a66ede30e73ddce4c00653180b0db8f112a7ab9999e6b14c6983",
+        "120.json": "45e8c743c100cf4891c0d1d221934ec44eeed8b51c97654cc4d54ed36860b829",
+        "132.json": "259311d10038032a66b710cf45fa0e13411a4155b8f6940d3a15e52ee6ceac88",
+        "144.json": "2001a270111f6095692c0e1072755610d027f8e534f41822fa2d63554bbb0cb7",
+        "156.json": "c213eaea9760eda186119652b389c78a7febbdbe7be7d9fe2598b910eadff159",
+        "168.json": "14be69da59789685eda652a61cbb2f11c29b13ab3a6de4f41384d90555def448",
+        "180.json": "63fe5bf4acafbb9e1746e5acaf7bdb5491d929ec5d3302f8f2af62fe92de69ee",
+        "192.json": "1785a5d298b5b3633376c5f48ca18d5e2b5714262f756d84ec63b2f5bf06e955",
+        "204.json": "a3161a6d6c9490ab36f8138fc238b750645d8fc2f8f896e0da55bdc32a00ca0d",
+        "216.json": "c0e3b2e4ac5300944c289e5383520849b054335da40e10f4091bc782066ed44a",
+        "228.json": "57503669b147881880d9dc92052618734a8feeb01ff610c85c81dbad5e06365d",
+        "240.json": "44551bf085e344426083b89361f274708d94fd76dee9546fa7ab368ef978c2b3",
+        "252.json": "0313256b096d20e14f9d222d4d0d116bd07615cddba0195e279b26c70556d0d1",
+        "264.json": "da7f8fa416f4ee6c511f8f0164727c2501a7b3f628abed37b7366d730f06ceab",
+        "276.json": "bb0df8d34b1d211a7ba4f4e2f018e45531a711d95721553356a89fd57d5f8535"
+      },
+      "probe_sha256": "81b4ff57bf93e7b5275ed92c5e0666d05f0bcd2ce914f5d06d887b229b719595",
+      "rows": 811597824,
+      "unique_holdout_hits": 44
+    },
+    "protected": {
+      "path": "protected.keys.npy",
+      "rows": 278304,
+      "sha256": "5b5b6ecc72fe20ba7e59dab8a0190e02c29fbaf497a2009a09883f0e84afd8d6"
+    },
+    "validation": {
+      "rows": 262144,
+      "sha256": "34dd0396174eb84bc13ee7c53c924cdd50775184ab44cd04b19afcb34a02c406"
+    }
+  },
+  "fields": "sorted 64*piece+sq, pad 768, raw child STM cp, child halfmove, whiteKing|blackKing<<8, blackSTM",
+  "files": {
+    "lock.json": "aafb2edb65413349b33a099c2434cbb5a0831979b236036dd479d5d24b4179e7",
+    "overlap.json": "6c3df06774b13c5e6090474b6238bef0882f5d2fd24b5f08f7682c0b0cd6261b",
+    "preflight.json": "efbf4b09ebada10362604f765c8b796b81e1d7b55dd031c6e91475f46654ad9a",
+    "sources.json": "157e8e8a46211425a060329a8a09be25cbcab773665d695874da4e27ec2bf86c"
+  },
+  "order": "first child scores 10..180 cp below second in child STM units",
+  "schema": 1,
+  "source": {
+    "compressed": 1682586702,
+    "counts": {
+      "child_black": 935356,
+      "child_white": 912821,
+      "competitive": 4393028,
+      "complete": 31215132,
+      "crowded": 1420748,
+      "depth18_100k": 12208537,
+      "duplicate_child": 40,
+      "multiple": 14657242,
+      "orientation_b_equal": 860379,
+      "orientation_b_reversed": 2146,
+      "orientation_b_sorted": 5545462,
+      "orientation_w_equal": 905186,
+      "orientation_w_reversed": 1678,
+      "orientation_w_sorted": 5681890,
+      "pair": 1848177,
+      "small_root": 9046,
+      "valid_quiet_root": 4208242
+    },
+    "etag": "\"6b0fc34a-54046f32a\"",
+    "frames": 256,
+    "size": 22553228074,
+    "url": "https://database.lichess.org/lichess_db_eval.jsonl.zst",
+    "wire": 2308224680
+  }
+}

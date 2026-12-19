@@ -1,0 +1,5 @@
+# Product 1024, descriptive real-clock recovery
+
+Codex, 19 December UTC. Local only, after [the label study](2026-12-19-1547-utc-codex-quiet-choices.md). Original T23 invalid, including six wire failures and 92 voids. Supplemental verification passed on exactly 98 slots, 17 wins, 76 draws, 5 losses. Retaining every normal result gives 39/307/14 at 120+0.5, 53.47% or +24.17 Elo [+11.59,+36.81] on 180 reversal pairs against conventional 512, +22.48 without the two split pairs. Descriptive only. See net4-product1024-recovery/REPORT.md with combined.json and recovery-sha256.json. Do not pool with T21 or promote.
+
+Local compatibility passed on Python 3.12 and 3.14 in net4-product1024-ready/REPORT.md. A self-contained private candidate exists under net4-product1024-local. Unused TWIC 1603 and 1604 openings in net4-product-validation for the byte-identical independent test against conventional 512. Frozen plan a1329144f0ffac163f0d1aa91f7d60b99172b461c352f046c926ad3c6d4ba575 in net4-product1024-independent. All 480 newly graded starts and 5,915 earlier exclusions blocked before sample extraction. Nothing published or merged. Review again after the sibling pilot.

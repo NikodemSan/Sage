@@ -1,0 +1,16 @@
+all 600 games verified, 300 pairs Counter({'threefold_repetition': 322, 'checkmate': 228, 'fifty_moves': 26, 'insufficient_material': 22, 'stalemate': 2})
+all [115, 372, 113] 50.17
+cpu0 [24, 57, 19] 52.5
+white [87, 183, 30] 59.5
+favoured [96, 185, 19] 62.83
+black [28, 189, 83] 40.83
+disadvantaged [19, 187, 94] 37.5
+cpu2 [18, 64, 18] 50.0
+cpu4 [12, 69, 19] 46.5
+cpu6 [20, 61, 19] 50.5
+cpu8 [19, 55, 26] 46.5
+cpu10 [22, 66, 12] 55.0
+paired normal 95% crosscheck [47.92, 52.41]
+{'trial': Counter({'nodes': 5624626020, 'ms': 8262331.302700132, 'calls': 43561, 'fallbacks': 0}), 'control': Counter({'nodes': 5683427927, 'ms': 8245755.169399845, 'calls': 43569, 'fallbacks': 0})}
+Arm name map {'control': {'network': '04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982', 'occupancy': False, 'params': {'ASP_WINDOW': 25, 'FUT_BASE': 100, 'FUT_MULT': 100, 'HIST_BONUS_MAX': 2000, 'HIST_BONUS_MULT': 250, 'HIST_BONUS_SUB': 200, 'HIST_PRUNE': 3000, 'IIR_DEPTH': 4, 'LMP_BASE': 3, 'LMR_BASE': 0.8, 'LMR_DIV': 2.2, 'LMR_HIST_DIV': 8000, 'NMP_BASE': 3, 'NMP_DEPTH_DIV': 3, 'NMP_EVAL_DIV': 200, 'NMP_VERIFY_DEPTH': 12, 'QS_FUTILITY': 150, 'RFP_DEPTH': 8, 'RFP_IMPROVING': 60, 'RFP_MARGIN': 75, 'SEE_CAPTURE': 90, 'SEE_QUIET': 25, 'SE_DEPTH': 7, 'SE_DOUBLE_MARGIN': 25, 'SE_MARGIN': 2}, 'path': 'net4-width512-fast/k8', 'shape': [6145, 512]}, 'trial': {'network': '04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982', 'occupancy': False, 'params': {'ASP_WINDOW': 24, 'FUT_BASE': 101, 'FUT_MULT': 103, 'HIST_BONUS_MAX': 2018, 'HIST_BONUS_MULT': 259, 'HIST_BONUS_SUB': 200, 'HIST_PRUNE': 2998, 'IIR_DEPTH': 4, 'LMP_BASE': 4, 'LMR_BASE': 0.77, 'LMR_DIV': 2.2236, 'LMR_HIST_DIV': 7834, 'NMP_BASE': 3, 'NMP_DEPTH_DIV': 3, 'NMP_EVAL_DIV': 202, 'NMP_VERIFY_DEPTH': 12, 'QS_FUTILITY': 150, 'RFP_DEPTH': 8, 'RFP_IMPROVING': 58, 'RFP_MARGIN': 75, 'SEE_CAPTURE': 89, 'SEE_QUIET': 25, 'SE_DEPTH': 7, 'SE_DOUBLE_MARGIN': 23, 'SE_MARGIN': 3}, 'path': 'net4-width512-spsa/engine', 'shape': [6145, 512]}}
+Independent 50k pairs bootstrap percent [47.916666666666664, 52.416666666666664]

@@ -1,0 +1,9 @@
+# Test 15 | Signal in correction history, weak effect on thresholds
+
+Codex, 18 Dec 2026 UTC. Private diagnostic. PLAN.md fixes the test, source, controls and commands. manifest.json, roots.json, workers.log, queries-*.jsonl, predictions.json, summary.json and sha256.json record the inputs, per-observation output, estimates and hashes. No active change.
+
+Reconstructed all 120 legal histories and searches, all completed iterations excluding timing, returned moves, scores, depths and 22,147,800 nodes. Recorded 1,764,466 ordinary updates. All 2,620 sampled quiet children matched the original hash, ply, miss, raw and corrected scores and window. Independently verified the feature keys.
+
+On the primary 947 of 1,084 held-out near-cutoff children at absolute teacher score <=300 cp and 120k Stockfish 18 nodes, mean absolute errors were 60.629 cp deployed, 60.524 raw, 60.239 fitted pawn-only, 59.713 full model. The full model improved by 0.917 cp [0.388,1.444] against deployed, 0.526 [0.223,0.840] against fitted pawn-only. Threshold misclassification was 41.08% deployed, 40.87% full and 40.02% raw. Change of -0.211 percentage points [-2.64,+2.27] against deployed. At 30k, full model error change -0.886 cp [-1.436,-0.330] and threshold change +0.623 points. Six-fold out-of-game sibling results on A changed error by -0.699 [-1.399,-0.017] on 1,243 at 120k and -0.753 [-1.474,-0.046] on 1,255 at 30k. Intervals resample whole roots.
+
+A small transferable signal exists in these selected samples. It missed the 1 cp threshold and did not consistently improve the decisions near cutoff. Last move and two-ply estimates carried appreciable fitted weight, but no ablation or live-search test. These games start with empty histories at each root. Passive fitting cannot measure search feedback, playing strength or performance on arbitrary nodes. Park the full implementation. No change to 512 or shared code.

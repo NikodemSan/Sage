@@ -1,0 +1,39 @@
+{
+ "arms": {
+  "control": {
+   "network": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982",
+   "occupancy": false,
+   "path": "net4-width512-fast/k8",
+   "shape": [
+    6145,
+    512
+   ]
+  },
+  "trial": {
+   "network": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+   "occupancy": true,
+   "path": "net4-product1024-export/engine",
+   "shape": [
+    6145,
+    1024
+   ]
+  }
+ },
+ "changed": [
+  "weights.npz",
+  "zboard.py",
+  "zengine.py",
+  "zeval.py",
+  "zsearch.py"
+ ],
+ "clock": "120+0.5",
+ "event": "Sage Product 1024 vs 512 independent TWIC 1603 1604",
+ "opening_files": {
+  "opening-audit.json": "df931cf83c732182427338d733b8763944b3e29773bfaa4b3a4202a7ce81b3b4",
+  "openings.py": "db625ab08b698c8946e881f2b79ef65d780114e3312c74abe4a1e1c03ec20740",
+  "select_starts.py": "7577007610fbe8cfd2911acd5f71379017ff5344fba31b68581317e0477adcac"
+ },
+ "pairs": 180,
+ "panel": "net4-product-validation/confirmation",
+ "question": "Does the complete challenger beat the original conventional 512 package under competition time and balanced starts?"
+}

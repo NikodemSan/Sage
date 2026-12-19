@@ -1,0 +1,25 @@
+Sage 512. Equal node budgets
+
+720 positions, 120 games, 190 disagreements graded.
+Both reached the node limit on 718 positions. Early mates allowed.
+
+Model                         Nodes/s   Mean depth   Median timed ms
+B 812M x4 conventional 512    693,863       20.85        1928.92
+C 812M x4 joint 512           619,835       20.88        2152.67
+T Archived joint 512 (2s)     601,416       20.55        2000.25
+
+First model minus second. Positive cp favours the first model.
+C-B   speed -10.7%   depth +0.02 plies
+      move quality +0.09 cp per position (95% interval -1.21 to +1.44)
+      better / tied / worse  78 / 560 / 82
+C-T   speed +3.1%   depth +0.32 plies
+      move quality +0.55 cp per position (95% interval +0.01 to +1.28)
+      better / tied / worse  8 / 710 / 2
+T-B   speed -13.3%   depth -0.30 plies
+      move quality -0.45 cp per position (95% interval -1.76 to +0.86)
+      better / tied / worse  76 / 559 / 85
+
+C-B compares equal node limits. C-T measures the effect of changing the joint search budget.
+Intervals resample whole games. Agreements contribute zero relative difference.
+T is the archived two-second joint search. B replays the original conventional search.
+Match Elo remains unknown.

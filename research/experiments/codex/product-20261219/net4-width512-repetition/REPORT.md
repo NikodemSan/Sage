@@ -1,0 +1,7 @@
+# Review cycle 2, test 1 | Repetition exits
+
+Codex 17 Dec 2026 UTC. Reconstructed 16,477 legal turns across all 144 archived 120+0.5 games for conventional 512 against epoch four, commit 1278476. No alternative repeated position in 119 threefold games met the predeclared opportunity test. See PLAN.md for thresholds.
+
+118 games had a wide512 move re-entering a known position after the first occurrence of the ultimate drawn board. Across 305 such decisions there were seven with no qualifying exit. At 298, grade the best previously unseen alternative after removing moves that allow an immediate third repetition. 54 of the 305 chosen moves completed the draw immediately. Fresh SF18, single thread, 32 MiB, whole post-book history, Ryzen six workers, 120k nodes for each exit set and separately for each nonterminal played move. Of 118 games with exits, only eight ever reached +10 cp, three reached +20 and one reached +40. At game 61 ply 71, avoiding e6d4 screened at +66 cp and fell to +33 vs 0 played at 800k. No 3M checks triggered. In nine games even the best screened exit was worse than -50 cp. Most best exits scored around zero.
+
+This is a screen for substantial overlooked advantages against this opponent. It can miss shallow teacher errors and earlier winning alternatives. It cannot assess practical winning chances of playing on at equality. Park blanket draw avoidance. No engine changes or Elo inference. Reproduce from fresh sibling with python -B audit.py then python -B summary.py. See sources.json, cases.json, per-worker SF records and sha256.json.

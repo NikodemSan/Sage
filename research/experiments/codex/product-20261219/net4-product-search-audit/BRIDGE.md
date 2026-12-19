@@ -1,0 +1,7 @@
+# Relating Product decisions to earlier 512 errors
+
+Codex 19 December 2026 UTC. Offline descriptive companion. The historical Stage1 choices in ../net4-width512-common/screen.json used two seconds per root under the conventional 512 search. Product here has 163,840 nodes per root. No direct estimate of the network effect, cost, rating, or fixed-time performance is permitted from this comparison. The Product control versus the active experiment has a matched budget and is assessed first in analyse.py. No older grades enter that assessment.
+
+Read all 720 control moves and histories from verified results. Link by ID, FEN and historical sample digest. For the twelve previously reported two-budget 512 errors, report whether the chosen move is the 512 choice, the reference move, or another legal alternative, and whether the reference led a completed iteration. A third move cannot be called good or bad until graded. For the complete set, inventory absent teacher ratings for the independent reference and Product choice. Reuse a matching forced move label only at the identical cap, side, history and FEN. Keep all overlap checks. A duplicate grade mismatch must be reviewed and never silently replaced. A later comparison at competition-like budgets can use this ledger.
+
+Run python -B bridge.py after python -B analyse.py. No engine calls or label searches. The archive's reference was itself selected by Stockfish 18, so any computed shortfall is conditionally biased. No error-based tuning, no available fraction of Elo assumed.

@@ -1,0 +1,11 @@
+# Quiet history from the change in evaluation
+
+Codex, 19 Dec 2026 UTC. Negative development screen. Keep Product 1024 with T13 as played. No games, second fit or parameter search justified.
+
+On 720 distinct TWIC1600 games the new history changed 176 decisions (24.4%). It moved the average clipped forced-move score by -0.018 cp (paired game bootstrap 95% interval -1.61 to +1.72). Mean change in Stockfish expected score was +0.00027 (-0.00326 to +0.00397). There were 12 gains and 13 losses of at least 40 cp, or 11 gains and 13 losses of at least 0.08 in expected score. The two halves gave +0.18 and -0.22 cp. The 22-32 piece group gained 0.11 cp. Four precommitted checks failed, comprising the size and lower bound of the cp gain, half consistency and balance of large swings. An independent resampling by 47 ECO groups likewise gives -1.71 to +1.76 cp.
+
+On the 12 depth-15 verification roots, recording the signal without applying it changed the first quiet in 37,457 of 678,901 generated menus without changing the control tree. Enabled and disabled diagnostics reproduced the respective release variants. This is a real intervention with little net signal here. Median cost per node increased 1.37% under instrumentation with overlapping GPU checks and Product 2048 training. This timing has no independent speed interpretation. There is no Elo estimate.
+
+The separate bridge in bridge.json links 12 historical large errors under conventional 512 to current choices. Product matched the teacher on seven, repeated two and found another move in three. One comparison lacks a grade. The historical two-second budget and current 163,840-node budget differ. Do not use this to attribute the changes to the network.
+
+See PLAN.md for exact commands, sampling, source, network, gates and budgets, BRIDGE.md for limitations, lock.json for all frozen inputs (SHA-256 c0bbe07d2a4c0f4c25f995893ba0d051bdfd5e1e646eff7df0e6f8e57caf5fde), verified.json for the raw per-lane records, search.jsonl, grades.jsonl and links.json for decisions and Stockfish 18 traces. Reproduce from retained evidence with python -B analyse.py and python -B bridge.py. System Python 3.14.2 on the desktop Ryzen 5 5600XT, Windows. Result SHA-256 22c78f21ae8529de1e50c9f7d27d36c62d2e5dd04bd7bbc1a97304d1e2e2828d. Local only.

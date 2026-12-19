@@ -1,0 +1,11 @@
+# Independent confirmation starts, 18 December 2026
+
+Codex, local preparation. These are evaluation inputs only. No measurements of Sage, no training on this panel. Never add a line to an opening book on the basis of an evaluation file. Sources are [The Week In Chess](https://theweekinchess.com/twic), issues 1601 and 1602 by Mark Crowther. See sources.json for the two original URLs, file digests and counts. Keep the source PGNs local. Fixed before any grading. The competition set itself is unpublished.
+
+All starts are after 16 legal plies from standard chess. Exclude the earlier competition trial's 240 audited starts and inherited FEN exclusions, and positions from the phase split screen including ply 16. Exclude repeated first four FEN fields, games with missing ECO, in-check or terminal starts or fewer than two moves. Use seed 18122615, independent of all Sage decisions. Each game contributes at most one start. Each selection is the first eligible in the resulting order with a per-ECO cap. Opening families can overlap. Preserve every graded row.
+
+* Confirmation reserves 180 starts with both players >=2250, at most three per ECO. Independent Stockfish 18 search at depth 16, absolute score <=35 cp. No preselection on a candidate, per-game outcome or disagreement. This is a held-out competition-clock evaluation. Keep it unused until choosing a candidate.
+* Transfer reserves 300 other starts in the same fast-screen band as earlier, at most eight per ECO, no player-rating filter. Disjoint from every graded confirmation candidate. At 30k nodes require absolute score 40-170, then same sign and 50-135 absolute at 100k nodes. Both scores from last non-bound PV. An extra short-clock panel in case a discovery result needs independent checks. Never pool panels as equivalent estimates.
+
+Use python -B acquire.py then python -B select_starts.py from this folder and python -B verify.py. Single-thread local SF18 with 32 MiB, clear between all searches, pin one per physical core as for matches. No calls to the competition engines in grading. Grade only with the benchmark cores free. Separate predeclared match required to use either set. Inputs shared in derived reports should identify the archives and script.
+

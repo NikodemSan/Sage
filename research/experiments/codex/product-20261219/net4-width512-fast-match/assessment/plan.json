@@ -1,0 +1,57 @@
+{
+  "source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+  "weights": {
+    "A": "e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194",
+    "B": "9e1c1eb0c2ecd174b3b38571e4be5d815ce6d707798af309b3e3913533beedc4",
+    "C": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982"
+  },
+  "arms": {
+    "A": "203M x4 epoch four (256)",
+    "B": "812M x4 (256)",
+    "C": "812M x4 (512)"
+  },
+  "files": {
+    "sample.json": "2574c69a80365885202b0014fae34f6c0059d48cec56d8743146e5b9b0ca59ba",
+    "sample.py": "913f675d2ee3fa92898b61cbfc4b5f4f0bec5c8c3465bc052128f7c57cf64e2c",
+    "setup_stage.py": "73bfb558a1f4725f6abbbebd51b85477edf4d5f93210b1ba34ecc76c6031a5cc",
+    "runner.py": "7e96d694b4146db614cfd5c03bc9311a4608c6a3ae7f5e0ff3fe51a681392f3e",
+    "report.py": "53b37fcd9b2cecdf260c29319f9a7c40c7e8396d85c93f3ab0135045bb24fa2b",
+    "control.py": "09e7080abc9e5cc5296fcfb598c940a7fd2d304a6ee902a9e1149fe531616f82",
+    "Start.cmd": "f636667e714ea193ab7af8c6641a0ed60253484addc9407baddf962484fd5baa",
+    "Status.cmd": "6becd7b356f7d9e0eeead7b1527f761ddb80059bc9f86ef6db74586301e35133",
+    "PLAN.md": "e26bafd57742a17749679643fe5ee231f59f53ec0a8073f05b94ef85419f48ed",
+    "selftest.py": "1495901ce48afe500f0c73d08fa5cae727f3f6776a3ea2e5605ade5001724dde",
+    "engine/agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+    "engine/sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+    "engine/zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+    "engine/zengine.py": "2fd778794e8a5b4b1adc7b03c91fe5ceeb4ca4e0967434a0f13faaa9e2844ce4",
+    "engine/zeval.py": "f56f009e0c56c6748b71f2899893217610f04d048ecf6b4300025f6d19a2ffcc",
+    "engine/zsearch.py": "62dac1e350ea5092615f406612733fc39bf520cf63bfc72ff573a2712ba205cf",
+    "engine/A.npz": "e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194",
+    "engine/B.npz": "9e1c1eb0c2ecd174b3b38571e4be5d815ce6d707798af309b3e3913533beedc4",
+    "engine/C.npz": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982"
+  },
+  "launcher": "335d73e7147c56253750ec0a8935c46a26a6d9173009b1c9bd6543473e1bd272",
+  "sf": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "chess": "1.11.2",
+    "llvmlite": "0.46.0",
+    "numba": "0.64.0",
+    "numpy": "2.4.3"
+  },
+  "lanes": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "ms": 2000,
+  "judge_nodes": 800000,
+  "games": 120,
+  "positions": 720,
+  "seed": 16122602,
+  "bootstrap": 20000
+}

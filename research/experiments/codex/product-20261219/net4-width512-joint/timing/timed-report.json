@@ -1,0 +1,71 @@
+{
+  "nodes_per_arm": 31450524,
+  "roots": 24,
+  "passes": 6,
+  "matched_searches": 438,
+  "iterations": 6570,
+  "hashes": {
+    "timed.jsonl": "4d3412058fdbb5c586e4f1359fe0e973bb9c0a48a66fe17c1fea2718d1c483fa",
+    "pin.jsonl": "6ee1f250af2359e3b5447e1d21781fbcfc8c2233044366b5dea3a6a8c416a8c3",
+    "timed\\agent.py": "5ab2f6f3261425929583d44d0a458f36921c5fb8a4f2a7634b898613b602a518",
+    "timed\\sl_spec.py": "56d1d3d8cd1bc730c369496df7806d970e11da22db84966f15d6689ad08881a5",
+    "timed\\zboard.py": "73f5ad2671a12d9daeb5410a8dc0c9c855e356f29337ee1a2882eb356a493e37",
+    "timed\\zengine.py": "fafa827fd3e6f2d7bdef8cad9b16ef2b142c917ae2f6eba437774f548d71b7dc",
+    "timed\\zeval.py": "fcd4dd7ea8c20d959a5ea7e1e7292d51d273f36bc2125667c15336ccb6cec34a",
+    "timed\\zsearch.py": "62dac1e350ea5092615f406612733fc39bf520cf63bfc72ff573a2712ba205cf",
+    "timed\\weights.npz": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982"
+  },
+  "results": {
+    "0": {
+      "nps": 716010.5114511054,
+      "aggregate_loss_pct": 0.0,
+      "bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "by_repeat_loss_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_by_position_loss_pct": 0.0
+    },
+    "3": {
+      "nps": 625384.8090678897,
+      "aggregate_loss_pct": 12.65703518787018,
+      "bootstrap95": [
+        11.830400531432991,
+        13.542898675485137
+      ],
+      "by_repeat_loss_pct": [
+        13.694414514691255,
+        12.950755642675183,
+        13.165001118502662,
+        11.666020566796298,
+        13.069819476364696,
+        11.30163875560024
+      ],
+      "median_by_position_loss_pct": 12.762737631240755
+    },
+    "7": {
+      "nps": 561130.376722349,
+      "aggregate_loss_pct": 21.630986172935927,
+      "bootstrap95": [
+        20.30124692520411,
+        23.178811596316105
+      ],
+      "by_repeat_loss_pct": [
+        21.81970847296365,
+        20.68083805092006,
+        20.343185266231135,
+        21.802309316131428,
+        22.131012961053507,
+        22.908416495705385
+      ],
+      "median_by_position_loss_pct": 21.7740380341369
+    }
+  }
+}

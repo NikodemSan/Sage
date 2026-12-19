@@ -1,0 +1,33 @@
+--- a/agent.py
++++ b/agent.py
+@@ -58,7 +58,22 @@
+ 
+ print(f'{BUILD} init={time.perf_counter()-START:.3f}s weights={WEIGHTS}',file=sys.stderr,flush=True)
+ 
++# Each game has a fresh agent. Count calls from the supplied opening.
++_own_turn = 0
++
++def _frontload(soft, time_left_ms, turn):
++    if time_left_ms < 15000:
++        return soft
++    if turn <= 14:
++        scale = 1.0 + 0.30 * min(1.0, (15 - turn) / 5.0)
++        return min(soft * scale, (time_left_ms - 150) * 0.25)
++    if 21 <= turn <= 35:
++        return soft * 0.88
++    return soft
++
+ def get_move(fen:str,time_left_ms:int)->str:
++    global _own_turn
++    _own_turn += 1
+     board=chess.Board(fen);begin=time.perf_counter()
+     fallback=next(iter(board.legal_moves),None)
+     if fallback is None:raise ValueError('Called in terminal position')
+@@ -75,6 +90,7 @@
+         print(f"S3E {tb_move} tablebase",file=sys.stderr,flush=True)
+         return tb_move
+     soft,hard=zengine.budget(time_left_ms,500,board.ply())
++    soft = _frontload(soft, time_left_ms, _own_turn)
+     move,score,depth=ENGINE.search(fen,soft,hard)
+     if chess.Move.from_uci(move) not in board.legal_moves:raise RuntimeError('Illegal search move')
+     pv=zsearch.find_pv(ENGINE.bd,ENGINE.st,ENGINE.undo,ENGINE.hs,ENGINE.tt,max_len=12)

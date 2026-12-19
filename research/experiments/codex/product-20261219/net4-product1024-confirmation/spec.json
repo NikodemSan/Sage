@@ -1,0 +1,39 @@
+{
+ "arms": {
+  "control": {
+   "network": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982",
+   "occupancy": false,
+   "path": "net4-width512-fast/k8",
+   "shape": [
+    6145,
+    512
+   ]
+  },
+  "trial": {
+   "network": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+   "occupancy": true,
+   "path": "net4-product1024-export/engine",
+   "shape": [
+    6145,
+    1024
+   ]
+  }
+ },
+ "changed": [
+  "weights.npz",
+  "zboard.py",
+  "zengine.py",
+  "zeval.py",
+  "zsearch.py"
+ ],
+ "clock": "120+0.5",
+ "event": "Sage 1024 product vs 512 confirmation",
+ "opening_files": {
+  "opening-audit.json": "36fa6d3dc45b5b93014e92c3ca0aad7813cbba14df1703a9223ba69e76360abe",
+  "openings.py": "c726f96f9860f81068aa606f3adc8caae920a6de32040d5cd0e32d48832d5353",
+  "select_starts.py": "3f356a37deddc6edf274d25266dfd62b4f31eea9b047b0614660246c5b682bc1"
+ },
+ "pairs": 180,
+ "panel": "net4-width512-validation/confirmation",
+ "question": "Does the complete challenger beat the original conventional 512 package under competition time and balanced starts?"
+}

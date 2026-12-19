@@ -1,0 +1,78 @@
+{
+  "python": "3.14.2",
+  "numpy": "2.4.3",
+  "numba": "0.64.0",
+  "chess": "1.11.2",
+  "sf": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "models": {
+    "Net4": {
+      "path": "sage-public-research/sage_epyc/weights.npz",
+      "hash": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+      "adapter": "0ad318039934f0561a2a5006a98c869c172aa97e20c89b6100487cda112ed56e",
+      "shape": [
+        6145,
+        256
+      ]
+    },
+    "E4": {
+      "path": "net4-data-rebuild/fast/run/epoch-4.npz",
+      "hash": "e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194",
+      "adapter": "0ad318039934f0561a2a5006a98c869c172aa97e20c89b6100487cda112ed56e",
+      "shape": [
+        6145,
+        256
+      ]
+    },
+    "256": {
+      "path": "net4-scale812/fast/run-4/epoch-4.npz",
+      "hash": "9e1c1eb0c2ecd174b3b38571e4be5d815ce6d707798af309b3e3913533beedc4",
+      "adapter": "0ad318039934f0561a2a5006a98c869c172aa97e20c89b6100487cda112ed56e",
+      "shape": [
+        6145,
+        256
+      ]
+    },
+    "512": {
+      "path": "net4-width512-frontier/engine/weights.npz",
+      "hash": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982",
+      "adapter": "0ad318039934f0561a2a5006a98c869c172aa97e20c89b6100487cda112ed56e",
+      "shape": [
+        6145,
+        512
+      ]
+    },
+    "Joint": {
+      "path": "net4-width512-joint/fast/run-4/epoch-4.npz",
+      "hash": "bc7eb6f83aa516ab4164209cca067a1c5daa1929b609b2e24713ef8b8138123f",
+      "adapter": "38792a46637a9a276ea8ace02659e231a2720b9737ecb99be21bf81df28e5ac6",
+      "shape": [
+        6145,
+        512
+      ]
+    },
+    "K11": {
+      "path": "net4-width512-k11/fast/run-4/epoch-4.npz",
+      "hash": "f8c9385155ff0cbfc6d21579772a703d792eac9f9d8197dbaf34f1812f2b1578",
+      "adapter": "0ad318039934f0561a2a5006a98c869c172aa97e20c89b6100487cda112ed56e",
+      "shape": [
+        8449,
+        512
+      ]
+    }
+  },
+  "files": {
+    "net4-width512-frontier/labels.py": "f6841bf913000ed7b86407c8874c2b9d3411988cd7dadef932200a8a6538f406",
+    "net4-width512-frontier/nets.py": "93f8e60d357c132937dc36f3a907b481c6dbf21096252a9be5ba0db843fec58b",
+    "net4-width512-frontier/trace.py": "e54d6af1bd57ebc21b7c366edecb7669d836f07f24ef0e05734a5bbbd7823470",
+    "net4-width512-frontier/engine/agent.py": "0288add27b5706df18dde1eafaa40fd1edfcb5f7fed691fa83d603c7a67dc8e0",
+    "net4-width512-frontier/engine/sl_spec.py": "b1d2c314d56a04937975e1ba6fcc5259d96510f3c2913c48d370b1e5e176cc8b",
+    "net4-width512-frontier/engine/zboard.py": "c97dab780c1e9c41e6c5740695fd5f3f4cfde7d19d4264e16da5cfc015aed92b",
+    "net4-width512-frontier/engine/zengine.py": "0ee61797105789aeec98fdf50c14a43885d7c9924c1cef3e7b22ad7f7ab3e025",
+    "net4-width512-frontier/engine/zeval.py": "0ad318039934f0561a2a5006a98c869c172aa97e20c89b6100487cda112ed56e",
+    "net4-width512-frontier/engine/zsearch.py": "222ef401ad3ad8556309751c6b2e22cb40a5dd54ba034913608afecc87d92838",
+    "net4-width512-frontier/trace.json": "2059f8ef73928d59d699b02d617c2aa5967cdb7356be23190495d19e14a5fd12",
+    "net4-width512-frontier/PLAN.md": "e0c20a3f65f42baca856de93c0626f179efbbe9ae8874829141f4698e5555b01",
+    "net4-width512-regions11/roots.json": "9eb8516e53c9678950ba42e93df504843f91578818370dba4c90e59daf0fba23",
+    "net4-width512-regions11/counter8-verified.jsonl": "985dc4ef0edaefa26733a2218ca709ce01889c038c3f292e2cc58a8f06a47c16"
+  }
+}

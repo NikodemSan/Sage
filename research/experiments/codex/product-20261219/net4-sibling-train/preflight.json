@@ -1,0 +1,90 @@
+{
+  "actual_steps": 375,
+  "anchor_loss": 0.002086855238303542,
+  "environment": {
+    "cuda": "12.6",
+    "device": "NVIDIA GeForce GTX 1660",
+    "torch": "2.9.1+cu126"
+  },
+  "holdout_pairs": 100418,
+  "inputs": {
+    "files": {
+      "net4-product1024-confirmation/evidence/job-status.json": "6204f66a1e47a0bf3f40b4c13701cfc8ff9c1dfbff7d1d2f1c47ab1f06af14b2",
+      "net4-product1024-confirmation/evidence/plan.json": "37d945f51baeadf04d062b00e4ad4867f071394e910d6d94ee25476e5690432d",
+      "net4-product1024-recovery/combined.json": "2ee8f5b9ff1ea7575517a4b500437795b9c9c0ec0e5a70191cc576567d98aaa6",
+      "net4-product1024-recovery/concluded.py": "e8153e638a18f0fc23f9c42f8ce215d5a02294d1c63ba033505ab99a2058248e",
+      "net4-product1024-recovery/evidence/SUMMARY.json": "5516e572b47e20c79e07990994da3fa37c4ecd6192fddf04a6bd937aba669d5a",
+      "net4-product1024-recovery/evidence/job-status.json": "896acc0c6eb32c998b4f302a2ad2b626d095939dd8851ef5474137702c0c55de",
+      "net4-product1024-recovery/evidence/plan.json": "87df5cb93487dd1c6c3ce9e63e93bdcea1e47e8354c61fe1bc1f31e54289b69b",
+      "net4-product1024-recovery/original/SUMMARY.json": "a0fb512d55c7d1a97c71da6b7e53a411ed503bc7db70577c0ea183b523dcc034",
+      "net4-product1024-recovery/original/audit.json": "9443d784778109f93f83742e0701401b56b5858479540161a960b9cae662b5fd",
+      "net4-product1024/fast/ready.json": "0cf10700f26691d2b4cf16ab58cf0960f0bec542810cd9f0da9712e712a0d579",
+      "net4-product1024/fast/run-4/verified.json": "283e5fecc342e3b465b7de7ab5ca7f031bcfb5d19b3670d65acfb6655e06e242",
+      "net4-sibling-labels/LABEL-PLAN.md": "582d81a3e3a8000b8bd401180ee778530947bab2a3bc04ebb2a4ff507155b36b",
+      "net4-sibling-labels/RELEVANCE.md": "6b778c7d10564ca329121f3aed2a854858a64c457b462e2de78664176761911f",
+      "net4-sibling-labels/probes.json": "945695a62928e0531f3ec491fe6a0512f9bdda7f148f0408bfdab804bf64d769",
+      "net4-sibling-labels/product/lock.json": "c34a3af70db9c9cb2c3d2ff630ab3705c36e57b486ebc2d53f45143e6c2122c7",
+      "net4-sibling-labels/product/result.json": "c172cc8a667fea906691e81f8f1ad2bffdae205ade5081c2067fda1737bf47d1",
+      "net4-sibling-labels/quality/lock.json": "175855cf89b8d6267f7d588de1b79b08fa56dc297cfba765a351e221d881ebb7",
+      "net4-sibling-labels/quality/ok.json": "4a65429994157959a4a9712daa1aea825f0002e197e47d340f806c007180c232",
+      "net4-sibling-labels/quality/result.json": "cb9436dd490b14f01d6c8969a5cc9ed273d2e6fbafb4ac476905f7fb97baa922",
+      "net4-sibling-source/pilot/manifest.json": "8228ff691c5b74ca4f546bb3aee71741ba75c2f94a38cddc96aaa8b8cad78f7a",
+      "net4-sibling-train/PLAN.md": "0bf586ebe7978e8d63ee5385bc5d6541a9dfff91c3688ca79f9f4aed6a1e669f",
+      "net4-sibling-train/rank.py": "71e029c91d723110c5cf5398410fffd7ae4368152029a2c4f3abdf293e07263d",
+      "net4-sibling-train/recipe.py": "f252b404ad2d85268ea4624d0f29f5c89dcb1ffd8200520d0f52f8e773300f05",
+      "net4-sibling-train/selftest.py": "ef8047a991b832a8b69118da8f959779e68daa249019e35aae33e3da92c5ff12",
+      "net4-sibling-train/train.py": "ec15a9363eac48a61c56a603e9b615e6d96372f94ebb51540320835632484258",
+      "net4-sibling-train/verify.py": "122238bebab9c45468335f32410a7f82d01a98bdf4a4184a7894e279d8b4e14d"
+    },
+    "numpy": "2.2.6",
+    "pairs": 4096,
+    "parent_adam": "61bae954b36dac46b17133fb7816569181127269c62f740a289d554039a1075a",
+    "parent_model": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+    "positions": 16384,
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "seed": 191226,
+    "temperature": 400.0
+  },
+  "parity": [
+    {
+      "components": [
+        0.0014403375098481774,
+        0.0023530032485723495,
+        0.0010553435422480106
+      ],
+      "exact_outputs": 16384,
+      "gradient_relative_error": [
+        4.6150046273396583e-07,
+        4.582851715895231e-07,
+        8.426807198702591e-07,
+        3.137758085358655e-06
+      ],
+      "reference": 0.0014403375098481774,
+      "valid_pairs": 4096,
+      "valid_replay": 8192
+    },
+    {
+      "components": [
+        0.001159075298346579,
+        0.002303579356521368,
+        2.914234937634319e-05
+      ],
+      "exact_outputs": 16384,
+      "gradient_relative_error": [
+        3.899981209087855e-07,
+        4.924200425193703e-07,
+        8.837228051561397e-07,
+        2.9605430427182e-06
+      ],
+      "reference": 0.001159075298346579,
+      "valid_pairs": 113,
+      "valid_replay": 7970
+    }
+  ],
+  "peak_mib": 1584.22802734375,
+  "roundtrip": true,
+  "seconds": 19.29699999999957,
+  "train_pairs": 1535606,
+  "updates": 0,
+  "zero_export": true
+}

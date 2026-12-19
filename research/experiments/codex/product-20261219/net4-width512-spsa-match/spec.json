@@ -1,0 +1,89 @@
+{
+ "arms": {
+  "control": {
+   "network": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982",
+   "occupancy": false,
+   "params": {
+    "ASP_WINDOW": 25,
+    "FUT_BASE": 100,
+    "FUT_MULT": 100,
+    "HIST_BONUS_MAX": 2000,
+    "HIST_BONUS_MULT": 250,
+    "HIST_BONUS_SUB": 200,
+    "HIST_PRUNE": 3000,
+    "IIR_DEPTH": 4,
+    "LMP_BASE": 3,
+    "LMR_BASE": 0.8,
+    "LMR_DIV": 2.2,
+    "LMR_HIST_DIV": 8000,
+    "NMP_BASE": 3,
+    "NMP_DEPTH_DIV": 3,
+    "NMP_EVAL_DIV": 200,
+    "NMP_VERIFY_DEPTH": 12,
+    "QS_FUTILITY": 150,
+    "RFP_DEPTH": 8,
+    "RFP_IMPROVING": 60,
+    "RFP_MARGIN": 75,
+    "SEE_CAPTURE": 90,
+    "SEE_QUIET": 25,
+    "SE_DEPTH": 7,
+    "SE_DOUBLE_MARGIN": 25,
+    "SE_MARGIN": 2
+   },
+   "path": "net4-width512-fast/k8",
+   "shape": [
+    6145,
+    512
+   ]
+  },
+  "trial": {
+   "network": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982",
+   "occupancy": false,
+   "params": {
+    "ASP_WINDOW": 24,
+    "FUT_BASE": 101,
+    "FUT_MULT": 103,
+    "HIST_BONUS_MAX": 2018,
+    "HIST_BONUS_MULT": 259,
+    "HIST_BONUS_SUB": 200,
+    "HIST_PRUNE": 2998,
+    "IIR_DEPTH": 4,
+    "LMP_BASE": 4,
+    "LMR_BASE": 0.77,
+    "LMR_DIV": 2.2236,
+    "LMR_HIST_DIV": 7834,
+    "NMP_BASE": 3,
+    "NMP_DEPTH_DIV": 3,
+    "NMP_EVAL_DIV": 202,
+    "NMP_VERIFY_DEPTH": 12,
+    "QS_FUTILITY": 150,
+    "RFP_DEPTH": 8,
+    "RFP_IMPROVING": 58,
+    "RFP_MARGIN": 75,
+    "SEE_CAPTURE": 89,
+    "SEE_QUIET": 25,
+    "SE_DEPTH": 7,
+    "SE_DOUBLE_MARGIN": 23,
+    "SE_MARGIN": 3
+   },
+   "path": "net4-width512-spsa/engine",
+   "shape": [
+    6145,
+    512
+   ]
+  }
+ },
+ "changed": [
+  "zsearch.py"
+ ],
+ "clock": "10+0.1",
+ "event": "Sage 512 SPSA vs default",
+ "opening_files": {
+  "opening-audit.json": "896dd52dae6f74d30fc35d48907cd4bddacbba8b8894bb2852f8b8288faeaeea",
+  "openings.py": "a82c45c2e9a6dba4534c0bd2ecd919e78bd48eb9629b00de9603baff0ef15d32",
+  "select_starts.py": "e94ac8af432dc7ea3ed44c33d299a6b336634c23b00ff017a4ac5796ce72b90e"
+ },
+ "pairs": 300,
+ "panel": "net4-width512-match",
+ "question": "Do the 19 recorded SPSA settings transfer as a package to conventional 512 on the Ryzen?"
+}

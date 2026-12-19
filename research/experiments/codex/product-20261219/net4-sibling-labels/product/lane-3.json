@@ -1,0 +1,8229 @@
+{
+  "chess": "1.11.2",
+  "cpu": 6,
+  "k": 3,
+  "net": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+  "numba": "0.64.0",
+  "numpy": "2.4.3",
+  "params": {
+    "ASP_WINDOW": 25,
+    "FUT_BASE": 100,
+    "FUT_MULT": 100,
+    "HIST_BONUS_MAX": 2000,
+    "HIST_BONUS_MULT": 250,
+    "HIST_BONUS_SUB": 200,
+    "HIST_PRUNE": 3000,
+    "IIR_DEPTH": 4,
+    "LMP_BASE": 3,
+    "LMR_BASE": 0.8,
+    "LMR_DIV": 2.2,
+    "LMR_HIST_DIV": 8000,
+    "NMP_BASE": 3,
+    "NMP_DEPTH_DIV": 3,
+    "NMP_EVAL_DIV": 200,
+    "NMP_VERIFY_DEPTH": 12,
+    "QS_FUTILITY": 150,
+    "RFP_DEPTH": 8,
+    "RFP_IMPROVING": 60,
+    "RFP_MARGIN": 75,
+    "SEE_CAPTURE": 90,
+    "SEE_QUIET": 25,
+    "SE_DEPTH": 7,
+    "SE_DOUBLE_MARGIN": 25,
+    "SE_MARGIN": 2
+  },
+  "rows": [
+    {
+      "children": [
+        {
+          "ret": [
+            "c8d7",
+            -55,
+            10
+          ],
+          "stats": {
+            "nodes": 14524,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -92
+        },
+        {
+          "ret": [
+            "c8d7",
+            24,
+            10
+          ],
+          "stats": {
+            "nodes": 21964,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -72
+        }
+      ],
+      "fen": "r1bn1rk1/1p2pp1p/1P1p2pb/3n4/p1NP4/R1P2N1P/1P2BPPB/5RK1 w - - 0 1",
+      "i": 3
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d7d6",
+            -56,
+            10
+          ],
+          "stats": {
+            "nodes": 16806,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -141
+        },
+        {
+          "ret": [
+            "d7d5",
+            -64,
+            10
+          ],
+          "stats": {
+            "nodes": 23079,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -84
+        }
+      ],
+      "fen": "rnbqk2r/ppppbppp/4pn2/8/2PP4/P4N2/1P1NPPPP/R1BQKB1R w KQkq - 0 1",
+      "i": 9
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f1b5",
+            -71,
+            10
+          ],
+          "stats": {
+            "nodes": 32407,
+            "seldepth": 25,
+            "stop": 0
+          },
+          "stm": -126
+        },
+        {
+          "ret": [
+            "f1b5",
+            28,
+            10
+          ],
+          "stats": {
+            "nodes": 17493,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -54
+        }
+      ],
+      "fen": "r3k2r/pp2bppp/4b3/2Nqp3/1n6/4BP2/PPP2QPP/R3KB1R b KQkq - 0 1",
+      "i": 15
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c5c6",
+            104,
+            10
+          ],
+          "stats": {
+            "nodes": 16446,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 108
+        },
+        {
+          "ret": [
+            "g2g3",
+            73,
+            10
+          ],
+          "stats": {
+            "nodes": 10988,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 74
+        }
+      ],
+      "fen": "6k1/8/6pp/1PR2p2/8/1r5P/5PPK/8 b - - 0 1",
+      "i": 21
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e2f2",
+            -58,
+            10
+          ],
+          "stats": {
+            "nodes": 16955,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -52
+        },
+        {
+          "ret": [
+            "c2c4",
+            -42,
+            10
+          ],
+          "stats": {
+            "nodes": 27720,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -32
+        }
+      ],
+      "fen": "r4rk1/pb3p1p/1p2pnp1/2q1N3/5P2/P2B4/1PP1Q1PP/R4R1K b - - 0 1",
+      "i": 27
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e5e4",
+            98,
+            10
+          ],
+          "stats": {
+            "nodes": 31483,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 122
+        },
+        {
+          "ret": [
+            "g3h1",
+            172,
+            10
+          ],
+          "stats": {
+            "nodes": 33992,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 119
+        }
+      ],
+      "fen": "r1b2rk1/2qnbppp/p1pp4/3Pp3/1Q3P2/4BNnP/PPP1B1P1/1NKR3R w - - 0 1",
+      "i": 33
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d4f6",
+            -135,
+            10
+          ],
+          "stats": {
+            "nodes": 11101,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -77
+        },
+        {
+          "ret": [
+            "d8c8",
+            -27,
+            10
+          ],
+          "stats": {
+            "nodes": 13180,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -43
+        }
+      ],
+      "fen": "3r1rk1/ppR3p1/8/P2p3Q/1P1qp3/6PP/4RPK1/8 w - - 0 1",
+      "i": 39
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d7d6",
+            30,
+            10
+          ],
+          "stats": {
+            "nodes": 11671,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -59
+        },
+        {
+          "ret": [
+            "g8f6",
+            58,
+            10
+          ],
+          "stats": {
+            "nodes": 14914,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -29
+        }
+      ],
+      "fen": "rnbqkbnr/1p1p1ppp/p3p3/8/5B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 1",
+      "i": 45
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a1c1",
+            -95,
+            10
+          ],
+          "stats": {
+            "nodes": 26141,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -90
+        },
+        {
+          "ret": [
+            "f2f3",
+            -44,
+            10
+          ],
+          "stats": {
+            "nodes": 16962,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -268
+        }
+      ],
+      "fen": "r4rk1/4bppp/p1npp3/5q2/Np2nP2/1B2B2P/PP3PQK/R2R4 b - - 0 1",
+      "i": 51
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b4a6",
+            -237,
+            10
+          ],
+          "stats": {
+            "nodes": 33461,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -110
+        },
+        {
+          "ret": [
+            "e7d6",
+            -192,
+            10
+          ],
+          "stats": {
+            "nodes": 23604,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -148
+        }
+      ],
+      "fen": "3r1rk1/pp2p1bp/1q3pp1/2pPN3/1n3P2/P1N2Q2/1PP2P1P/2KR3R w - - 0 1",
+      "i": 57
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f2f3",
+            149,
+            10
+          ],
+          "stats": {
+            "nodes": 10686,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 100
+        },
+        {
+          "ret": [
+            "b4b5",
+            124,
+            10
+          ],
+          "stats": {
+            "nodes": 18781,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 126
+        }
+      ],
+      "fen": "2r2rk1/4ppbp/6p1/3pP3/1P2bB2/7P/1P3PP1/R3RBK1 b - - 0 1",
+      "i": 63
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c6a5",
+            84,
+            10
+          ],
+          "stats": {
+            "nodes": 9746,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 25
+        },
+        {
+          "ret": [
+            "c6a5",
+            185,
+            10
+          ],
+          "stats": {
+            "nodes": 11231,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 86
+        }
+      ],
+      "fen": "r4rk1/4bppp/p1nppn2/1q6/Np2PP2/1B3Q1P/PP3P1K/R1BR4 w - - 0 1",
+      "i": 69
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h7h6",
+            -13,
+            10
+          ],
+          "stats": {
+            "nodes": 20986,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 47
+        },
+        {
+          "ret": [
+            "b7b5",
+            24,
+            10
+          ],
+          "stats": {
+            "nodes": 9689,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": -12
+        }
+      ],
+      "fen": "1rbq1rk1/pp2nppp/2n5/3p4/2pP4/2N1PN2/PP2BPPP/R2Q1RK1 w - - 0 1",
+      "i": 75
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f6d7",
+            24,
+            10
+          ],
+          "stats": {
+            "nodes": 7380,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -133
+        },
+        {
+          "ret": [
+            "c8b8",
+            222,
+            10
+          ],
+          "stats": {
+            "nodes": 12946,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -157
+        }
+      ],
+      "fen": "2rq1bk1/5p1p/1Pp1bnp1/p1Pp4/P7/2N1QP2/4B1PP/R4RK1 w - - 0 1",
+      "i": 81
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b7f3",
+            -42,
+            10
+          ],
+          "stats": {
+            "nodes": 12955,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 44
+        },
+        {
+          "ret": [
+            "b7a6",
+            65,
+            10
+          ],
+          "stats": {
+            "nodes": 16507,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 49
+        }
+      ],
+      "fen": "1r1q1rk1/pB3ppp/4b3/2b1p3/1P1n4/P1NP2NP/2P2PP1/R2Q1RK1 b - - 0 1",
+      "i": 87
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d3d4",
+            -7,
+            10
+          ],
+          "stats": {
+            "nodes": 14323,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 5
+        },
+        {
+          "ret": [
+            "e2e3",
+            5,
+            10
+          ],
+          "stats": {
+            "nodes": 14094,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 2
+        }
+      ],
+      "fen": "rnbqk2r/ppp3pp/4pn2/2bp1p2/5P2/2NP1NP1/PPP1P1BP/R1BQK2R b KQkq - 0 1",
+      "i": 93
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b7e7",
+            109,
+            10
+          ],
+          "stats": {
+            "nodes": 19628,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 170
+        },
+        {
+          "ret": [
+            "g6e4",
+            127,
+            10
+          ],
+          "stats": {
+            "nodes": 15411,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 111
+        }
+      ],
+      "fen": "8/1q3ppk/4pbb1/1pPp3p/1Pp2P2/R1P1P1B1/3N1KPP/3B4 w - - 0 1",
+      "i": 99
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a4b3",
+            94,
+            10
+          ],
+          "stats": {
+            "nodes": 19719,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 111
+        },
+        {
+          "ret": [
+            "a4b3",
+            102,
+            10
+          ],
+          "stats": {
+            "nodes": 12648,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 142
+        }
+      ],
+      "fen": "r1bqk1nr/1ppp2pp/p1n5/2P1p3/B7/2P2Q2/PP3PPP/RNB1K2R b KQkq - 0 1",
+      "i": 105
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a7a6",
+            13,
+            10
+          ],
+          "stats": {
+            "nodes": 40007,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 2
+        },
+        {
+          "ret": [
+            "d8c7",
+            21,
+            10
+          ],
+          "stats": {
+            "nodes": 37922,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 27
+        }
+      ],
+      "fen": "r2qr1k1/pb2ppbp/1p1p1np1/8/3NPP2/1PNQB2P/1PP3P1/R4RK1 w - - 0 1",
+      "i": 111
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d2e1",
+            147,
+            10
+          ],
+          "stats": {
+            "nodes": 8402,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 140
+        },
+        {
+          "ret": [
+            "f3g4",
+            154,
+            10
+          ],
+          "stats": {
+            "nodes": 25079,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 145
+        }
+      ],
+      "fen": "r2q1rk1/pp1nbppp/n2p4/2pPp3/2P1P3/P1N2B1P/1PQB1PP1/R4RK1 b - - 0 1",
+      "i": 117
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c6a4",
+            80,
+            10
+          ],
+          "stats": {
+            "nodes": 15028,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 90
+        },
+        {
+          "ret": [
+            "b3d4",
+            80,
+            10
+          ],
+          "stats": {
+            "nodes": 14924,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 58
+        }
+      ],
+      "fen": "1r2r1k1/p4ppp/2Q1b3/8/8/1N2P1P1/PqR2P1P/2R3K1 b - - 0 1",
+      "i": 123
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h3h4",
+            -17,
+            10
+          ],
+          "stats": {
+            "nodes": 28741,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -13
+        },
+        {
+          "ret": [
+            "f3d2",
+            17,
+            10
+          ],
+          "stats": {
+            "nodes": 21100,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 5
+        }
+      ],
+      "fen": "3r1k2/2p2n1p/ppb1rpp1/2p5/2P1P1P1/1P2RNKP/P4PN1/4R3 b - - 0 1",
+      "i": 129
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d3d4",
+            -28,
+            10
+          ],
+          "stats": {
+            "nodes": 25931,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -32
+        },
+        {
+          "ret": [
+            "d3d4",
+            -20,
+            10
+          ],
+          "stats": {
+            "nodes": 28412,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -3
+        }
+      ],
+      "fen": "1r1q1rk1/p2bppb1/2np2pp/1pp4n/4P2P/2PPBNP1/PP3PB1/R2QRNK1 b - - 0 1",
+      "i": 135
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f8e8",
+            -228,
+            10
+          ],
+          "stats": {
+            "nodes": 15487,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -211
+        },
+        {
+          "ret": [
+            "f8e8",
+            -227,
+            10
+          ],
+          "stats": {
+            "nodes": 18282,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -253
+        }
+      ],
+      "fen": "r2b1rk1/1bp2ppp/p1p2n2/4N3/4P3/2N5/PPP2PPP/R1BR2K1 w - - 0 1",
+      "i": 141
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a1b1",
+            97,
+            10
+          ],
+          "stats": {
+            "nodes": 21611,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": 77
+        },
+        {
+          "ret": [
+            "a1c1",
+            90,
+            10
+          ],
+          "stats": {
+            "nodes": 32889,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 65
+        }
+      ],
+      "fen": "4r1k1/1p3ppp/2q5/8/8/4P1P1/P2Q1P1P/R5K1 b - - 0 1",
+      "i": 147
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a8b7",
+            175,
+            10
+          ],
+          "stats": {
+            "nodes": 13464,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 119
+        },
+        {
+          "ret": [
+            "e2e3",
+            156,
+            10
+          ],
+          "stats": {
+            "nodes": 7934,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 118
+        }
+      ],
+      "fen": "Qn3rk1/p1p2p1p/4pqp1/3P4/b6P/2P5/P3PPP1/2R1KB1R b K - 0 1",
+      "i": 153
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e2f2",
+            -47,
+            10
+          ],
+          "stats": {
+            "nodes": 8716,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -55
+        },
+        {
+          "ret": [
+            "d2e3",
+            -61,
+            10
+          ],
+          "stats": {
+            "nodes": 10195,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -46
+        }
+      ],
+      "fen": "8/p4kpp/1p4r1/2p5/2P5/3P1P2/P2KR2P/8 b - - 0 1",
+      "i": 159
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f1g2",
+            -71,
+            10
+          ],
+          "stats": {
+            "nodes": 26829,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 211
+        },
+        {
+          "ret": [
+            "e4f6",
+            259,
+            10
+          ],
+          "stats": {
+            "nodes": 22090,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 230
+        }
+      ],
+      "fen": "3q1r2/rb4bk/1N1p2p1/8/3PNn2/6P1/PQ3P2/1R2RBK1 b - - 0 1",
+      "i": 165
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h7h6",
+            19,
+            10
+          ],
+          "stats": {
+            "nodes": 29337,
+            "seldepth": 24,
+            "stop": 0
+          },
+          "stm": 25
+        },
+        {
+          "ret": [
+            "b7b5",
+            34,
+            10
+          ],
+          "stats": {
+            "nodes": 22602,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 27
+        }
+      ],
+      "fen": "2bq1rk1/1p1nbppp/r1n1p3/2ppP3/p6P/3P1NP1/PPP2PB1/R1BQRNK1 w - - 0 1",
+      "i": 171
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g1f1",
+            63,
+            10
+          ],
+          "stats": {
+            "nodes": 20529,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 91
+        },
+        {
+          "ret": [
+            "d2e3",
+            44,
+            10
+          ],
+          "stats": {
+            "nodes": 30102,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 84
+        }
+      ],
+      "fen": "r6r/1p2bppp/p3k3/4P3/3PR3/8/P2B1PPP/R5K1 b - - 0 1",
+      "i": 177
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e1e4",
+            161,
+            10
+          ],
+          "stats": {
+            "nodes": 28103,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 80
+        },
+        {
+          "ret": [
+            "a1b1",
+            110,
+            10
+          ],
+          "stats": {
+            "nodes": 12731,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 101
+        }
+      ],
+      "fen": "3rr3/2q3kp/1pp3p1/p1p1pn2/P1P5/2QP3P/2P2PPN/R3R1K1 b - - 0 1",
+      "i": 183
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b2b3",
+            -5,
+            10
+          ],
+          "stats": {
+            "nodes": 15745,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -8
+        },
+        {
+          "ret": [
+            "b2b3",
+            26,
+            10
+          ],
+          "stats": {
+            "nodes": 20156,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 70
+        }
+      ],
+      "fen": "rnbqkbnr/p3pppp/2p5/3p4/2pPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 1",
+      "i": 189
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a6a5",
+            -93,
+            10
+          ],
+          "stats": {
+            "nodes": 10553,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": -177
+        },
+        {
+          "ret": [
+            "a6a5",
+            -49,
+            10
+          ],
+          "stats": {
+            "nodes": 29358,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -119
+        }
+      ],
+      "fen": "5r2/8/R3p1p1/5k1p/3pN2P/3P1PPK/4r3/8 b - - 0 1",
+      "i": 195
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c4d5",
+            -95,
+            10
+          ],
+          "stats": {
+            "nodes": 51929,
+            "seldepth": 26,
+            "stop": 0
+          },
+          "stm": -36
+        },
+        {
+          "ret": [
+            "c4d5",
+            -15,
+            10
+          ],
+          "stats": {
+            "nodes": 15753,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 5
+        }
+      ],
+      "fen": "2r5/4n1pk/q1pbb2p/p2ppp2/Q1P4P/P1NPP1P1/1R1N1PBK/8 b - - 0 1",
+      "i": 201
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g5g7",
+            -88,
+            10
+          ],
+          "stats": {
+            "nodes": 22174,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -129
+        },
+        {
+          "ret": [
+            "e4d2",
+            -92,
+            10
+          ],
+          "stats": {
+            "nodes": 25115,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -58
+        }
+      ],
+      "fen": "r1b2rk1/pp1n4/2p5/3p1pqp/3Pn2N/1P1BP1P1/P2N1P2/R2Q1RK1 w - - 0 1",
+      "i": 207
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a1c1",
+            -25,
+            10
+          ],
+          "stats": {
+            "nodes": 19776,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -50
+        },
+        {
+          "ret": [
+            "c4c5",
+            -20,
+            10
+          ],
+          "stats": {
+            "nodes": 25960,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -28
+        }
+      ],
+      "fen": "r2q1rk1/1p2ppbp/2p3p1/5b2/2PP1N2/pPB1R1P1/P4P1P/R2Q2K1 b - - 0 1",
+      "i": 213
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a2a3",
+            -46,
+            10
+          ],
+          "stats": {
+            "nodes": 64694,
+            "seldepth": 24,
+            "stop": 0
+          },
+          "stm": 14
+        },
+        {
+          "ret": [
+            "a2a3",
+            -5,
+            10
+          ],
+          "stats": {
+            "nodes": 41757,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": 61
+        }
+      ],
+      "fen": "r4rk1/1pqb1pp1/p2ppb1p/2n2P2/3NP1P1/1BN5/PPPQ3P/1K1RR3 b - - 0 1",
+      "i": 219
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c2c3",
+            -15,
+            10
+          ],
+          "stats": {
+            "nodes": 20752,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -36
+        },
+        {
+          "ret": [
+            "d2d4",
+            -17,
+            10
+          ],
+          "stats": {
+            "nodes": 12296,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -62
+        }
+      ],
+      "fen": "rn1qkb1r/pp2pppp/5n2/3p4/6b1/6P1/PPPPNPBP/RNBQ1RK1 b kq - 0 1",
+      "i": 225
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e4g3",
+            -10,
+            10
+          ],
+          "stats": {
+            "nodes": 20890,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 21
+        },
+        {
+          "ret": [
+            "d8b6",
+            59,
+            10
+          ],
+          "stats": {
+            "nodes": 24816,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 89
+        }
+      ],
+      "fen": "r1bqkb1r/pp3ppp/2n1p3/3p4/3Pn3/2N2NB1/PP2PPPP/R2QKB1R w KQkq - 0 1",
+      "i": 231
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b3c2",
+            125,
+            10
+          ],
+          "stats": {
+            "nodes": 21382,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -19
+        },
+        {
+          "ret": [
+            "b3a4",
+            196,
+            10
+          ],
+          "stats": {
+            "nodes": 20626,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 48
+        }
+      ],
+      "fen": "6k1/1p4bp/p1nnp1p1/3p1r2/3P1P1q/1B2B2P/PP3PK1/2RQR3 b - - 0 1",
+      "i": 237
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a1d1",
+            -10,
+            10
+          ],
+          "stats": {
+            "nodes": 21654,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": -119
+        },
+        {
+          "ret": [
+            "a1e1",
+            -39,
+            10
+          ],
+          "stats": {
+            "nodes": 20017,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -63
+        }
+      ],
+      "fen": "1rb3k1/pp1r1pb1/7p/1N2p1pB/2P5/6P1/PP4PP/R4RK1 b - - 0 1",
+      "i": 243
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c1g5",
+            49,
+            10
+          ],
+          "stats": {
+            "nodes": 18732,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 17
+        },
+        {
+          "ret": [
+            "d4c2",
+            77,
+            10
+          ],
+          "stats": {
+            "nodes": 15045,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 12
+        }
+      ],
+      "fen": "rnb1k2r/1pq2ppp/p2ppn2/8/2PNP3/2P2P2/P3B1PP/R1BQ1RK1 b kq - 0 1",
+      "i": 249
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b5e2",
+            121,
+            10
+          ],
+          "stats": {
+            "nodes": 20120,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 137
+        },
+        {
+          "ret": [
+            "c6c4",
+            214,
+            10
+          ],
+          "stats": {
+            "nodes": 22721,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 159
+        }
+      ],
+      "fen": "5rk1/pp2bppp/2q1p3/1b1pP3/1n1P4/4PN2/P3NRPP/1B1Q2K1 w - - 0 1",
+      "i": 255
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f4d2",
+            -138,
+            10
+          ],
+          "stats": {
+            "nodes": 53377,
+            "seldepth": 24,
+            "stop": 0
+          },
+          "stm": -106
+        },
+        {
+          "ret": [
+            "f4e4",
+            -109,
+            10
+          ],
+          "stats": {
+            "nodes": 41187,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": -76
+        }
+      ],
+      "fen": "6k1/5p1p/1b2p1p1/1B1q4/P4Q2/6KP/6P1/8 b - - 0 1",
+      "i": 261
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e5d5",
+            124,
+            10
+          ],
+          "stats": {
+            "nodes": 11308,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 73
+        },
+        {
+          "ret": [
+            "c2c3",
+            86,
+            10
+          ],
+          "stats": {
+            "nodes": 39408,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 73
+        }
+      ],
+      "fen": "r3r1k1/1p3pp1/p2R3p/1b2R3/8/5N2/PPP2PPP/6K1 b - - 0 1",
+      "i": 267
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e7f8",
+            20,
+            10
+          ],
+          "stats": {
+            "nodes": 11398,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 124
+        },
+        {
+          "ret": [
+            "g2g7",
+            109,
+            10
+          ],
+          "stats": {
+            "nodes": 17994,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 193
+        }
+      ],
+      "fen": "6rk/pp1qbp1p/2p2p1Q/3p1P2/3P1R2/8/PPP1N1rP/R6K w - - 0 1",
+      "i": 273
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f6g4",
+            -95,
+            10
+          ],
+          "stats": {
+            "nodes": 16373,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -71
+        },
+        {
+          "ret": [
+            "f6g4",
+            0,
+            10
+          ],
+          "stats": {
+            "nodes": 20493,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 38
+        }
+      ],
+      "fen": "r1bq1rk1/p1pp1ppp/1pn2n2/4P3/1b6/2N1Q3/PPPB1PPP/R3KBNR w KQ - 0 1",
+      "i": 279
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g4f6",
+            -78,
+            10
+          ],
+          "stats": {
+            "nodes": 22944,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": -61
+        },
+        {
+          "ret": [
+            "f7f5",
+            -35,
+            10
+          ],
+          "stats": {
+            "nodes": 21453,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -26
+        }
+      ],
+      "fen": "r3k2r/p3bpp1/p1bp3p/4p3/4PBnP/2N2N2/PPP2PP1/2KRR3 w kq - 0 1",
+      "i": 285
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c1f4",
+            157,
+            10
+          ],
+          "stats": {
+            "nodes": 15339,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 145
+        },
+        {
+          "ret": [
+            "a4a5",
+            193,
+            10
+          ],
+          "stats": {
+            "nodes": 31469,
+            "seldepth": 24,
+            "stop": 0
+          },
+          "stm": 83
+        }
+      ],
+      "fen": "r3k2r/p1p1bp1p/2p1b1pQ/3q4/P7/2PB4/2P2PPP/R1B1R1K1 b kq - 0 1",
+      "i": 291
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f3e5",
+            99,
+            10
+          ],
+          "stats": {
+            "nodes": 17223,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 16
+        },
+        {
+          "ret": [
+            "c4d3",
+            108,
+            10
+          ],
+          "stats": {
+            "nodes": 13839,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 55
+        }
+      ],
+      "fen": "r2k1r2/1pp3pp/3b1n2/p3p3/P1B1n3/1P3N2/1BP1RPPP/R2K4 b - - 0 1",
+      "i": 297
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c7c6",
+            51,
+            10
+          ],
+          "stats": {
+            "nodes": 21102,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 97
+        },
+        {
+          "ret": [
+            "a7a5",
+            69,
+            10
+          ],
+          "stats": {
+            "nodes": 18141,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 132
+        }
+      ],
+      "fen": "r1bqkb1r/pppn1ppp/5n2/3p4/1P1Pp3/P7/1BPNPPPP/R2QKBNR w KQkq - 0 1",
+      "i": 303
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d1f1",
+            -18,
+            10
+          ],
+          "stats": {
+            "nodes": 12860,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -89
+        },
+        {
+          "ret": [
+            "a7a1",
+            -80,
+            10
+          ],
+          "stats": {
+            "nodes": 20023,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -58
+        }
+      ],
+      "fen": "5r2/R1p2rk1/1p1pp3/1P2n2B/4P3/2P5/6P1/3R2K1 b - - 0 1",
+      "i": 309
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e5g4",
+            64,
+            10
+          ],
+          "stats": {
+            "nodes": 37477,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 87
+        },
+        {
+          "ret": [
+            "a8c8",
+            144,
+            10
+          ],
+          "stats": {
+            "nodes": 11141,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 131
+        }
+      ],
+      "fen": "r7/1p3p1p/2b1p1k1/1Nn1n1P1/2P5/p1N4P/P4KP1/3R1B2 w - - 0 1",
+      "i": 315
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c4b4",
+            34,
+            10
+          ],
+          "stats": {
+            "nodes": 15539,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 114
+        },
+        {
+          "ret": [
+            "b1a3",
+            188,
+            10
+          ],
+          "stats": {
+            "nodes": 29483,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 125
+        }
+      ],
+      "fen": "r3k2r/4bppp/p1qppn2/2n5/2R1P3/2P5/1PB2PPP/1NBQR1K1 b kq - 0 1",
+      "i": 321
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c4b3",
+            49,
+            10
+          ],
+          "stats": {
+            "nodes": 16009,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 63
+        },
+        {
+          "ret": [
+            "a2a3",
+            80,
+            10
+          ],
+          "stats": {
+            "nodes": 21414,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 28
+        }
+      ],
+      "fen": "r4rk1/pppbnpp1/3p1q1p/2b5/1nB1P3/2N2N1P/PPPBQPP1/2K1R2R b - - 0 1",
+      "i": 327
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g8g7",
+            68,
+            10
+          ],
+          "stats": {
+            "nodes": 22725,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 45
+        },
+        {
+          "ret": [
+            "g8h7",
+            78,
+            10
+          ],
+          "stats": {
+            "nodes": 18773,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 54
+        }
+      ],
+      "fen": "r4rk1/1bqn4/3bp1pp/p2p1p2/2pP1PPB/P1P1PB1P/2Q1N3/R4RK1 w - - 0 1",
+      "i": 333
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b3b4",
+            137,
+            10
+          ],
+          "stats": {
+            "nodes": 9878,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 119
+        },
+        {
+          "ret": [
+            "h5d1",
+            124,
+            10
+          ],
+          "stats": {
+            "nodes": 14191,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 102
+        }
+      ],
+      "fen": "r1r3k1/1p1b1pp1/pq6/2bP3Q/2P1pB2/PP4PP/6BK/R1R5 b - - 0 1",
+      "i": 339
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a1c1",
+            10,
+            10
+          ],
+          "stats": {
+            "nodes": 15445,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 38
+        },
+        {
+          "ret": [
+            "g2g3",
+            -3,
+            10
+          ],
+          "stats": {
+            "nodes": 15955,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": 26
+        }
+      ],
+      "fen": "2rq1rk1/p4ppp/4p3/3n4/1bN5/1P3Q2/PB3PPP/R4RK1 b - - 0 1",
+      "i": 345
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e8e7",
+            132,
+            10
+          ],
+          "stats": {
+            "nodes": 18933,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 97
+        },
+        {
+          "ret": [
+            "e8e7",
+            118,
+            10
+          ],
+          "stats": {
+            "nodes": 26760,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 138
+        }
+      ],
+      "fen": "r3q1k1/2p2rb1/1p1p2p1/3Pp2p/pBPnPp2/P2R3P/1P2BPP1/3QR1K1 w - - 0 1",
+      "i": 351
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d3e3",
+            128,
+            10
+          ],
+          "stats": {
+            "nodes": 12120,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 101
+        },
+        {
+          "ret": [
+            "d3e3",
+            160,
+            10
+          ],
+          "stats": {
+            "nodes": 15230,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 107
+        }
+      ],
+      "fen": "4r1k1/2q1p2p/1p1p1np1/3P1p2/1PP4P/rB1R4/1Q3PP1/4R1K1 b - - 0 1",
+      "i": 357
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a2a3",
+            210,
+            10
+          ],
+          "stats": {
+            "nodes": 14974,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 109
+        },
+        {
+          "ret": [
+            "b4b5",
+            200,
+            10
+          ],
+          "stats": {
+            "nodes": 18249,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 173
+        }
+      ],
+      "fen": "r1bqkb1r/4pppp/p1n2n2/3p4/1P1P4/3B1N1P/PP3PP1/RNBQ1RK1 b kq - 0 1",
+      "i": 363
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e4f5",
+            98,
+            10
+          ],
+          "stats": {
+            "nodes": 12188,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 68
+        },
+        {
+          "ret": [
+            "g2g3",
+            87,
+            10
+          ],
+          "stats": {
+            "nodes": 13864,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 30
+        }
+      ],
+      "fen": "rr6/2p2pkp/2ppb3/1P3p2/p1P1P3/P2B4/3K1PPP/1RR5 b - - 0 1",
+      "i": 369
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b5c3",
+            86,
+            10
+          ],
+          "stats": {
+            "nodes": 17166,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 138
+        },
+        {
+          "ret": [
+            "b5c7",
+            139,
+            10
+          ],
+          "stats": {
+            "nodes": 23910,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 185
+        }
+      ],
+      "fen": "8/5pk1/1N1pq1pp/pn2b3/8/5QP1/7P/3R3K w - - 0 1",
+      "i": 375
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e3d4",
+            -113,
+            10
+          ],
+          "stats": {
+            "nodes": 24349,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 7
+        },
+        {
+          "ret": [
+            "a2a3",
+            36,
+            10
+          ],
+          "stats": {
+            "nodes": 22117,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 24
+        }
+      ],
+      "fen": "rn1r2k1/1p2ppbp/2pn2p1/p2P1b2/1q6/2N1BNP1/PP2PPBP/R1RQ2K1 b - - 0 1",
+      "i": 381
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f3e4",
+            74,
+            10
+          ],
+          "stats": {
+            "nodes": 12601,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 80
+        },
+        {
+          "ret": [
+            "h2h3",
+            99,
+            10
+          ],
+          "stats": {
+            "nodes": 6445,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 3
+        }
+      ],
+      "fen": "6k1/pp2pp1p/1q3bp1/8/6n1/2P2QP1/PP3PBP/2B3K1 b - - 0 1",
+      "i": 387
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f2f3",
+            -223,
+            10
+          ],
+          "stats": {
+            "nodes": 14038,
+            "seldepth": 25,
+            "stop": 0
+          },
+          "stm": -69
+        },
+        {
+          "ret": [
+            "g1g2",
+            -224,
+            10
+          ],
+          "stats": {
+            "nodes": 34105,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -48
+        }
+      ],
+      "fen": "5r2/1pp3kp/3b1p2/5Rp1/1P4P1/pBP5/P2R1P1r/6K1 b - - 0 1",
+      "i": 393
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g7f6",
+            28,
+            10
+          ],
+          "stats": {
+            "nodes": 11291,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 132
+        },
+        {
+          "ret": [
+            "g7f6",
+            -41,
+            10
+          ],
+          "stats": {
+            "nodes": 25028,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 110
+        }
+      ],
+      "fen": "r2q3k/ppp3bn/6Q1/3p4/8/P1NnBP1b/1P2KP1P/R6R w - - 0 1",
+      "i": 399
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d6c8",
+            83,
+            10
+          ],
+          "stats": {
+            "nodes": 11107,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 143
+        },
+        {
+          "ret": [
+            "c3c4",
+            128,
+            10
+          ],
+          "stats": {
+            "nodes": 15296,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 165
+        }
+      ],
+      "fen": "1rb3k1/p4ppp/p1BNpn2/b7/8/B1P3P1/P3PPKP/3R4 b - - 0 1",
+      "i": 405
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d6e7",
+            17,
+            10
+          ],
+          "stats": {
+            "nodes": 24166,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 40
+        },
+        {
+          "ret": [
+            "f8c8",
+            34,
+            10
+          ],
+          "stats": {
+            "nodes": 16342,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": 46
+        }
+      ],
+      "fen": "r4rk1/pp3pp1/3bp1p1/3p4/8/2BP4/PPP2PPP/R3R1K1 w - - 0 1",
+      "i": 411
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b7b5",
+            -51,
+            10
+          ],
+          "stats": {
+            "nodes": 17150,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -51
+        },
+        {
+          "ret": [
+            "d6e7",
+            0,
+            10
+          ],
+          "stats": {
+            "nodes": 29299,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -55
+        }
+      ],
+      "fen": "rn1q1rk1/pp3pp1/2pbp2p/8/3PNP2/3Q1NP1/PP3P1P/R4RK1 w - - 0 1",
+      "i": 417
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h1d1",
+            -76,
+            10
+          ],
+          "stats": {
+            "nodes": 14800,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -56
+        },
+        {
+          "ret": [
+            "h1d1",
+            -79,
+            10
+          ],
+          "stats": {
+            "nodes": 16048,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -52
+        }
+      ],
+      "fen": "7Q/1b1kb2p/4r3/1q6/5B2/8/PPP3PP/2K4R b - - 0 1",
+      "i": 423
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h4g5",
+            100,
+            10
+          ],
+          "stats": {
+            "nodes": 19004,
+            "seldepth": 25,
+            "stop": 0
+          },
+          "stm": 80
+        },
+        {
+          "ret": [
+            "h4g5",
+            97,
+            10
+          ],
+          "stats": {
+            "nodes": 11348,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 98
+        }
+      ],
+      "fen": "8/1p1nk3/p2p1np1/P1pP1p1p/2P2P1K/1PB4P/2B3P1/8 b - - 0 1",
+      "i": 429
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b5d4",
+            113,
+            10
+          ],
+          "stats": {
+            "nodes": 16954,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 90
+        },
+        {
+          "ret": [
+            "e7b7",
+            186,
+            10
+          ],
+          "stats": {
+            "nodes": 10949,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 135
+        }
+      ],
+      "fen": "r4rk1/pp2Rpp1/1n5p/1N1p4/6P1/1P6/P1P2PP1/3R2K1 b - - 0 1",
+      "i": 435
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b8a8",
+            193,
+            10
+          ],
+          "stats": {
+            "nodes": 32683,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 199
+        },
+        {
+          "ret": [
+            "e6f4",
+            241,
+            10
+          ],
+          "stats": {
+            "nodes": 24303,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": 224
+        }
+      ],
+      "fen": "1r6/4pk2/3pn1pb/3n1p2/2NP3p/1P3P1P/KBN2RP1/8 w - - 0 1",
+      "i": 441
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g1e2",
+            -36,
+            10
+          ],
+          "stats": {
+            "nodes": 24073,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -74
+        },
+        {
+          "ret": [
+            "d2d3",
+            -23,
+            10
+          ],
+          "stats": {
+            "nodes": 11469,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -53
+        }
+      ],
+      "fen": "r1bqkb1r/1pp2p1p/2np1np1/p3p3/P1B1P3/2P2Q1P/1P1P1PP1/RNB1K1NR b KQkq - 0 1",
+      "i": 447
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g2g4",
+            80,
+            10
+          ],
+          "stats": {
+            "nodes": 19348,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 164
+        },
+        {
+          "ret": [
+            "h3f3",
+            99,
+            10
+          ],
+          "stats": {
+            "nodes": 13873,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 100
+        }
+      ],
+      "fen": "r1b2k1r/pp2npp1/2n1p2p/3pP2P/q1pP1Q2/P1P4R/2PB1PP1/R2K1BN1 b - - 0 1",
+      "i": 453
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e2e3",
+            -51,
+            10
+          ],
+          "stats": {
+            "nodes": 20673,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -123
+        },
+        {
+          "ret": [
+            "a2a3",
+            -67,
+            10
+          ],
+          "stats": {
+            "nodes": 20304,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -99
+        }
+      ],
+      "fen": "rnbq1rk1/ppp2ppp/5n2/3p4/1b1P1B2/2NQ1N2/PPP1P1PP/2KR1B1R b - - 0 1",
+      "i": 459
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g5f6",
+            -75,
+            10
+          ],
+          "stats": {
+            "nodes": 12424,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -120
+        },
+        {
+          "ret": [
+            "a1b1",
+            -76,
+            10
+          ],
+          "stats": {
+            "nodes": 21096,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -59
+        }
+      ],
+      "fen": "r1bqkb1r/pp3ppp/2n1pn2/2pp2B1/8/P1NP1N1P/1PP1PPP1/R2QKB1R b KQkq - 0 1",
+      "i": 465
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b3c2",
+            -88,
+            10
+          ],
+          "stats": {
+            "nodes": 15477,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -53
+        },
+        {
+          "ret": [
+            "b3b5",
+            -103,
+            10
+          ],
+          "stats": {
+            "nodes": 12717,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -60
+        }
+      ],
+      "fen": "2r1k3/pp1nbppr/q1p1p2p/7P/6R1/1QBP2N1/PP3PP1/2KR4 b - - 0 1",
+      "i": 471
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f6d7",
+            27,
+            10
+          ],
+          "stats": {
+            "nodes": 8248,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -54
+        },
+        {
+          "ret": [
+            "f8b8",
+            21,
+            10
+          ],
+          "stats": {
+            "nodes": 23833,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 14
+        }
+      ],
+      "fen": "5rk1/4bppp/p1rppn2/1p5q/4PP2/2NQ2B1/PPP3PP/1K1R3R w - - 0 1",
+      "i": 477
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c4e6",
+            -16,
+            10
+          ],
+          "stats": {
+            "nodes": 22804,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -43
+        },
+        {
+          "ret": [
+            "g5f3",
+            -5,
+            10
+          ],
+          "stats": {
+            "nodes": 21976,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -46
+        }
+      ],
+      "fen": "r2qk2r/pp1nbppp/2p1pnb1/6N1/2BP4/6N1/PPP1QPPP/R1B2RK1 b kq - 0 1",
+      "i": 483
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a1b1",
+            144,
+            10
+          ],
+          "stats": {
+            "nodes": 12971,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 159
+        },
+        {
+          "ret": [
+            "a1c1",
+            82,
+            10
+          ],
+          "stats": {
+            "nodes": 21857,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 203
+        }
+      ],
+      "fen": "r1b3k1/pp6/2n1p1p1/3p2Bp/3q3P/P2P1P2/5PK1/R2Q3R b - - 0 1",
+      "i": 489
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a1b1",
+            20,
+            10
+          ],
+          "stats": {
+            "nodes": 41731,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 22
+        },
+        {
+          "ret": [
+            "a2a4",
+            -16,
+            10
+          ],
+          "stats": {
+            "nodes": 38896,
+            "seldepth": 24,
+            "stop": 0
+          },
+          "stm": 25
+        }
+      ],
+      "fen": "r1bqr1k1/1p1nbpp1/2p1pn1p/p2pN3/2PP1P2/4P1P1/PPQN2BP/R1B2RK1 b - - 0 1",
+      "i": 495
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c6e7",
+            68,
+            10
+          ],
+          "stats": {
+            "nodes": 13159,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 178
+        },
+        {
+          "ret": [
+            "f8e8",
+            50,
+            10
+          ],
+          "stats": {
+            "nodes": 35250,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 89
+        }
+      ],
+      "fen": "2rq1rk1/pp3ppp/2n5/3p1b2/3Pn3/PP3N2/1B2BPPP/R2QK2R w KQ - 0 1",
+      "i": 501
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b5c3",
+            -244,
+            10
+          ],
+          "stats": {
+            "nodes": 25455,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -186
+        },
+        {
+          "ret": [
+            "c2c4",
+            -207,
+            10
+          ],
+          "stats": {
+            "nodes": 13554,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -159
+        }
+      ],
+      "fen": "r2q1r2/pp2n1kp/3p2p1/1Np1p3/4P1P1/3PP3/PPPQ2P1/R3N1K1 b - - 0 1",
+      "i": 507
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e7f6",
+            19,
+            10
+          ],
+          "stats": {
+            "nodes": 12505,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 45
+        },
+        {
+          "ret": [
+            "e7f6",
+            209,
+            10
+          ],
+          "stats": {
+            "nodes": 14447,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 117
+        }
+      ],
+      "fen": "r4rk1/1p1qbppp/p2p4/2p2P2/P5Q1/3P3P/1Pn1N1P1/R1B2RK1 w - - 0 1",
+      "i": 513
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e8f8",
+            -118,
+            10
+          ],
+          "stats": {
+            "nodes": 15331,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -197
+        },
+        {
+          "ret": [
+            "g8f6",
+            -156,
+            10
+          ],
+          "stats": {
+            "nodes": 12352,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -195
+        }
+      ],
+      "fen": "r2qr1n1/ppp3k1/2np3p/4pPp1/4P3/2P1N3/PPB3PP/R2QR1K1 w - - 0 1",
+      "i": 519
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d8e8",
+            51,
+            10
+          ],
+          "stats": {
+            "nodes": 14170,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -35
+        },
+        {
+          "ret": [
+            "d8e8",
+            190,
+            10
+          ],
+          "stats": {
+            "nodes": 15634,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -78
+        }
+      ],
+      "fen": "r1bq1b1r/p2k2pp/2p5/3p3Q/2B1p3/8/PPP2PPP/RNB3K1 w - - 0 1",
+      "i": 525
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h4h3",
+            -192,
+            10
+          ],
+          "stats": {
+            "nodes": 12040,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -47
+        },
+        {
+          "ret": [
+            "d8e7",
+            43,
+            10
+          ],
+          "stats": {
+            "nodes": 9761,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -19
+        }
+      ],
+      "fen": "1r1k4/2pb4/8/1p1Pp3/1P2Pppr/1N6/2P3P1/R4RK1 w - - 0 1",
+      "i": 531
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c4c5",
+            -125,
+            10
+          ],
+          "stats": {
+            "nodes": 17653,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -144
+        },
+        {
+          "ret": [
+            "d2d3",
+            0,
+            10
+          ],
+          "stats": {
+            "nodes": 11453,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -108
+        }
+      ],
+      "fen": "2rr2k1/pq3pbp/2p3p1/3p4/Q1P5/2N2P2/PP1R1P1P/3R2K1 b - - 0 1",
+      "i": 537
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c5c6",
+            -68,
+            10
+          ],
+          "stats": {
+            "nodes": 22290,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -61
+        },
+        {
+          "ret": [
+            "d1g1",
+            50,
+            10
+          ],
+          "stats": {
+            "nodes": 18849,
+            "seldepth": 26,
+            "stop": 0
+          },
+          "stm": -60
+        }
+      ],
+      "fen": "2r2r1k/1q4p1/p4p1p/1pP1pn2/8/P1Q1PP1P/3NB1bK/2RR4 b - - 0 1",
+      "i": 543
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f2f3",
+            332,
+            10
+          ],
+          "stats": {
+            "nodes": 20051,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 357
+        },
+        {
+          "ret": [
+            "d2b4",
+            263,
+            10
+          ],
+          "stats": {
+            "nodes": 20111,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 352
+        }
+      ],
+      "fen": "8/4kp2/1P5p/P5p1/B1bb4/3p3P/3B1PP1/4K3 b - - 0 1",
+      "i": 549
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a3a2",
+            -197,
+            10
+          ],
+          "stats": {
+            "nodes": 25362,
+            "seldepth": 27,
+            "stop": 0
+          },
+          "stm": 5
+        },
+        {
+          "ret": [
+            "a3a2",
+            -28,
+            10
+          ],
+          "stats": {
+            "nodes": 9779,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 132
+        }
+      ],
+      "fen": "8/5k2/1P3pp1/3P2p1/1P2K1P1/p7/8/8 w - - 0 1",
+      "i": 555
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e2e3",
+            -93,
+            10
+          ],
+          "stats": {
+            "nodes": 10583,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -122
+        },
+        {
+          "ret": [
+            "e5e6",
+            -102,
+            10
+          ],
+          "stats": {
+            "nodes": 10524,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -106
+        }
+      ],
+      "fen": "7k/p5pp/np6/2p1Pp2/P7/BP3BP1/3qPP1P/R5K1 b - - 0 1",
+      "i": 561
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h8e8",
+            192,
+            10
+          ],
+          "stats": {
+            "nodes": 23444,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 121
+        },
+        {
+          "ret": [
+            "h6f4",
+            175,
+            10
+          ],
+          "stats": {
+            "nodes": 23912,
+            "seldepth": 24,
+            "stop": 0
+          },
+          "stm": 99
+        }
+      ],
+      "fen": "r2k3r/1p3p2/3p1n1b/q2P1b1p/p1P2Pp1/P1N4P/1P1N3K/R2QRB2 w - - 0 1",
+      "i": 567
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g8h8",
+            114,
+            10
+          ],
+          "stats": {
+            "nodes": 24494,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 43
+        },
+        {
+          "ret": [
+            "g8h8",
+            95,
+            10
+          ],
+          "stats": {
+            "nodes": 35515,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 45
+        }
+      ],
+      "fen": "r3r1k1/p2qp1np/5p2/2pp1n2/5B2/2PP1QPP/P4NK1/1R2R3 w - - 0 1",
+      "i": 573
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a5a4",
+            15,
+            10
+          ],
+          "stats": {
+            "nodes": 23224,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 33
+        },
+        {
+          "ret": [
+            "f8d8",
+            42,
+            10
+          ],
+          "stats": {
+            "nodes": 28292,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 27
+        }
+      ],
+      "fen": "2r2rk1/2q1pp1p/3p2p1/pp6/2b1P3/1N2QP2/PPP3PP/1KR4R w - - 0 1",
+      "i": 579
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b1c3",
+            -99,
+            10
+          ],
+          "stats": {
+            "nodes": 22904,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -92
+        },
+        {
+          "ret": [
+            "e3e6",
+            -74,
+            10
+          ],
+          "stats": {
+            "nodes": 14381,
+            "seldepth": 25,
+            "stop": 0
+          },
+          "stm": -64
+        }
+      ],
+      "fen": "r2q1rk1/p4pp1/2pb3p/3p4/3P2b1/4QN2/PP3P2/RNB1R1K1 b - - 0 1",
+      "i": 585
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e4f6",
+            129,
+            10
+          ],
+          "stats": {
+            "nodes": 15485,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 265
+        },
+        {
+          "ret": [
+            "e4d6",
+            -55,
+            10
+          ],
+          "stats": {
+            "nodes": 15237,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 266
+        }
+      ],
+      "fen": "r4rk1/1p1qbppp/8/2pp4/2B1nBP1/4Q2P/P4P2/R4RK1 w - - 0 1",
+      "i": 591
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e6d5",
+            -53,
+            10
+          ],
+          "stats": {
+            "nodes": 29449,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -78
+        },
+        {
+          "ret": [
+            "c5d4",
+            6,
+            10
+          ],
+          "stats": {
+            "nodes": 25590,
+            "seldepth": 25,
+            "stop": 0
+          },
+          "stm": -42
+        }
+      ],
+      "fen": "rn1q1rk1/pb2bppp/1p1ppn2/2p5/3PP3/P1NB1N1P/1PP2PP1/R1BQ1RK1 w - - 0 1",
+      "i": 597
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g5g4",
+            142,
+            10
+          ],
+          "stats": {
+            "nodes": 36756,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 169
+        },
+        {
+          "ret": [
+            "f8f4",
+            217,
+            10
+          ],
+          "stats": {
+            "nodes": 25118,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 296
+        }
+      ],
+      "fen": "5rk1/p3q2p/2b5/1pp1p1p1/3pP3/1P1PbN2/P1P1B1PP/3R1Q1K w - - 0 1",
+      "i": 603
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g8e7",
+            -67,
+            10
+          ],
+          "stats": {
+            "nodes": 14162,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -40
+        },
+        {
+          "ret": [
+            "c6b4",
+            -46,
+            10
+          ],
+          "stats": {
+            "nodes": 18389,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -35
+        }
+      ],
+      "fen": "r2qkbnr/p2b1ppp/Bpn1p3/3pP3/2pP4/2N1BN2/PPP2PPP/R2QK2R w KQkq - 0 1",
+      "i": 609
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f5f6",
+            117,
+            10
+          ],
+          "stats": {
+            "nodes": 24208,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 45
+        },
+        {
+          "ret": [
+            "e2f4",
+            143,
+            10
+          ],
+          "stats": {
+            "nodes": 20737,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 33
+        }
+      ],
+      "fen": "r4rk1/1bqnbppp/p2p4/5PP1/1p1N4/6Q1/PPP1N2P/2KR1BR1 b - - 0 1",
+      "i": 615
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h6f4",
+            -51,
+            10
+          ],
+          "stats": {
+            "nodes": 16464,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": -145
+        },
+        {
+          "ret": [
+            "h6f4",
+            -23,
+            10
+          ],
+          "stats": {
+            "nodes": 14708,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -80
+        }
+      ],
+      "fen": "3r4/p3bk2/1p5B/2p2b2/4N1p1/2P5/PP4P1/4R1K1 b - - 0 1",
+      "i": 621
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b3a3",
+            23,
+            10
+          ],
+          "stats": {
+            "nodes": 14457,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 156
+        },
+        {
+          "ret": [
+            "b3a2",
+            165,
+            10
+          ],
+          "stats": {
+            "nodes": 41524,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 154
+        }
+      ],
+      "fen": "2r2rk1/p1q2ppp/1np1pn2/1b2N3/3P4/1Q1NP1P1/1P3PBP/2RR2K1 b - - 0 1",
+      "i": 627
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a2a3",
+            -150,
+            10
+          ],
+          "stats": {
+            "nodes": 12433,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -82
+        },
+        {
+          "ret": [
+            "e1g1",
+            -110,
+            10
+          ],
+          "stats": {
+            "nodes": 16952,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -100
+        }
+      ],
+      "fen": "rn2kb1r/pp3ppp/2p1p3/3q1b2/3PN3/3Q4/PPPN1PPP/R1B1K2R b KQkq - 0 1",
+      "i": 633
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f1a1",
+            91,
+            10
+          ],
+          "stats": {
+            "nodes": 41568,
+            "seldepth": 27,
+            "stop": 0
+          },
+          "stm": 22
+        },
+        {
+          "ret": [
+            "f1a1",
+            84,
+            10
+          ],
+          "stats": {
+            "nodes": 49975,
+            "seldepth": 24,
+            "stop": 0
+          },
+          "stm": 23
+        }
+      ],
+      "fen": "r2r2k1/pp2ppbp/n1p1b1p1/2Pp4/R2PnB2/1PN2NPP/1P2PPB1/5RK1 b - - 0 1",
+      "i": 639
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e6e5",
+            30,
+            10
+          ],
+          "stats": {
+            "nodes": 27096,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 20
+        },
+        {
+          "ret": [
+            "c6c5",
+            1,
+            10
+          ],
+          "stats": {
+            "nodes": 24719,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 38
+        }
+      ],
+      "fen": "3r1rk1/pp1nqppp/2p1pn2/3p4/2PP4/1P1QPN2/P1N2PPP/1R2R1K1 w - - 0 1",
+      "i": 645
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h6h5",
+            74,
+            10
+          ],
+          "stats": {
+            "nodes": 11077,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 156
+        },
+        {
+          "ret": [
+            "c8b8",
+            98,
+            10
+          ],
+          "stats": {
+            "nodes": 21913,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 222
+        }
+      ],
+      "fen": "2r3k1/p2qpp2/R3b1pp/1p6/8/Q2P2P1/4PPBP/6K1 w - - 0 1",
+      "i": 651
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b2a3",
+            -84,
+            10
+          ],
+          "stats": {
+            "nodes": 14238,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -76
+        },
+        {
+          "ret": [
+            "e5f7",
+            -64,
+            10
+          ],
+          "stats": {
+            "nodes": 10403,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -50
+        }
+      ],
+      "fen": "3Rn3/1p2r1bk/2p1b1pp/2n1Np2/7P/4P1PN/1B3P2/5BK1 b - - 0 1",
+      "i": 657
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a1d1",
+            -233,
+            10
+          ],
+          "stats": {
+            "nodes": 25319,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -203
+        },
+        {
+          "ret": [
+            "f3g4",
+            -218,
+            10
+          ],
+          "stats": {
+            "nodes": 19522,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -203
+        }
+      ],
+      "fen": "4rk2/p4ppp/1pp2b2/3p1b2/1N6/2P2B1P/PP3PP1/R5K1 b - - 0 1",
+      "i": 663
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d7f6",
+            -171,
+            10
+          ],
+          "stats": {
+            "nodes": 19004,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -99
+        },
+        {
+          "ret": [
+            "h7h6",
+            -105,
+            10
+          ],
+          "stats": {
+            "nodes": 18853,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -98
+        }
+      ],
+      "fen": "r2q1rk1/pb1nppbp/1p1p2p1/2pPn3/2P5/1PN2NPP/PB2PPB1/R2Q1RK1 w - - 0 1",
+      "i": 669
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d5f4",
+            134,
+            10
+          ],
+          "stats": {
+            "nodes": 16197,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 42
+        },
+        {
+          "ret": [
+            "d8h4",
+            127,
+            10
+          ],
+          "stats": {
+            "nodes": 14235,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 64
+        }
+      ],
+      "fen": "1r1qr1k1/p5bp/2p1b1p1/2Bnpp2/2B5/5P2/PPPQ1NPP/R3K2R w KQ - 0 1",
+      "i": 675
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c6e5",
+            0,
+            10
+          ],
+          "stats": {
+            "nodes": 21870,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 125
+        },
+        {
+          "ret": [
+            "e8g8",
+            10,
+            10
+          ],
+          "stats": {
+            "nodes": 29575,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 69
+        }
+      ],
+      "fen": "r2qk2r/ppp2ppp/2nbpn2/5b2/2Q5/4PNP1/PP1P1PBP/RNB1K2R w KQkq - 0 1",
+      "i": 681
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f7f5",
+            26,
+            10
+          ],
+          "stats": {
+            "nodes": 23495,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 38
+        },
+        {
+          "ret": [
+            "f7f5",
+            67,
+            10
+          ],
+          "stats": {
+            "nodes": 18597,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 43
+        }
+      ],
+      "fen": "r4rk1/2q2ppp/p2bp3/1p1b4/3P4/3QPN2/PP3PPP/R1B2RK1 w - - 0 1",
+      "i": 687
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c6a5",
+            163,
+            10
+          ],
+          "stats": {
+            "nodes": 14806,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 131
+        },
+        {
+          "ret": [
+            "c6b4",
+            205,
+            10
+          ],
+          "stats": {
+            "nodes": 19287,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 149
+        }
+      ],
+      "fen": "8/1p3ppp/p1n1pn2/2k5/2Pr4/N7/PP2BPPP/R5K1 w - - 0 1",
+      "i": 693
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b5b4",
+            224,
+            10
+          ],
+          "stats": {
+            "nodes": 10703,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 78
+        },
+        {
+          "ret": [
+            "b5b4",
+            150,
+            10
+          ],
+          "stats": {
+            "nodes": 28829,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 108
+        }
+      ],
+      "fen": "1rb1kb1r/3n1ppp/p1n1p3/qp1pP3/2pP1P2/P1N1BN2/1PPQB1PP/1K1R3R w k - 0 1",
+      "i": 699
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f8c5",
+            -51,
+            10
+          ],
+          "stats": {
+            "nodes": 20964,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -89
+        },
+        {
+          "ret": [
+            "d7d6",
+            -81,
+            10
+          ],
+          "stats": {
+            "nodes": 29593,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -80
+        }
+      ],
+      "fen": "r1bqkb1r/pppp1ppp/4pn2/3Pn2P/2P5/2N5/PP2PPP1/R1BQKBNR w KQkq - 0 1",
+      "i": 705
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e1d2",
+            31,
+            10
+          ],
+          "stats": {
+            "nodes": 13409,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 120
+        },
+        {
+          "ret": [
+            "e5g6",
+            150,
+            10
+          ],
+          "stats": {
+            "nodes": 13341,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 120
+        }
+      ],
+      "fen": "4r1k1/5p2/2R2Q1p/p3n3/8/1P5P/P4PPK/4q3 w - - 0 1",
+      "i": 711
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a1c1",
+            188,
+            10
+          ],
+          "stats": {
+            "nodes": 18229,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 95
+        },
+        {
+          "ret": [
+            "d5c3",
+            204,
+            10
+          ],
+          "stats": {
+            "nodes": 9569,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": 185
+        }
+      ],
+      "fen": "2q1k2r/rp1n1ppp/p1pb4/3N4/3P3P/5NP1/PPQ1PP2/R3K2R b Qk - 0 1",
+      "i": 717
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a4a5",
+            173,
+            10
+          ],
+          "stats": {
+            "nodes": 22557,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 202
+        },
+        {
+          "ret": [
+            "g2d5",
+            365,
+            10
+          ],
+          "stats": {
+            "nodes": 17618,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 177
+        }
+      ],
+      "fen": "2k5/p4p2/bn2pP2/2pr1q2/P1p5/Q3B1P1/5PBP/2R3K1 b - - 0 1",
+      "i": 723
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e7e6",
+            -61,
+            10
+          ],
+          "stats": {
+            "nodes": 22059,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -58
+        },
+        {
+          "ret": [
+            "e7e6",
+            -2,
+            10
+          ],
+          "stats": {
+            "nodes": 14949,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -40
+        }
+      ],
+      "fen": "rn1qkb1r/p2bpp1p/5np1/1p1p4/Q2P4/2N3P1/PP2PPBP/R1B1K1NR w KQkq - 0 1",
+      "i": 729
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a8d8",
+            116,
+            10
+          ],
+          "stats": {
+            "nodes": 29762,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 229
+        },
+        {
+          "ret": [
+            "a8d8",
+            75,
+            10
+          ],
+          "stats": {
+            "nodes": 19778,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 212
+        }
+      ],
+      "fen": "r3r1k1/p6p/6p1/1p1n4/2pP1p2/P1P2P1P/2QB2Pq/R3RK2 w - - 0 1",
+      "i": 735
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b2b4",
+            -105,
+            10
+          ],
+          "stats": {
+            "nodes": 12251,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -79
+        },
+        {
+          "ret": [
+            "g1h2",
+            -98,
+            10
+          ],
+          "stats": {
+            "nodes": 23229,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -77
+        }
+      ],
+      "fen": "7k/5rp1/p6p/1pBn4/8/8/PP4P1/4R1K1 b - - 0 1",
+      "i": 741
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g1f1",
+            47,
+            10
+          ],
+          "stats": {
+            "nodes": 25477,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 119
+        },
+        {
+          "ret": [
+            "c4e5",
+            91,
+            10
+          ],
+          "stats": {
+            "nodes": 12373,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 137
+        }
+      ],
+      "fen": "r2r2k1/pp1b2p1/2n1p2p/2b2p2/2N5/1P4P1/PB2PPBP/2RR2K1 b - - 0 1",
+      "i": 747
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e7d6",
+            -45,
+            10
+          ],
+          "stats": {
+            "nodes": 17382,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -70
+        },
+        {
+          "ret": [
+            "e7g5",
+            -8,
+            10
+          ],
+          "stats": {
+            "nodes": 20129,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -17
+        }
+      ],
+      "fen": "1rb2rk1/1p1qbppp/p1n5/2p5/8/B1P1RNP1/P2P1PBP/1R1Q2K1 w - - 0 1",
+      "i": 753
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e7e5",
+            13,
+            10
+          ],
+          "stats": {
+            "nodes": 22301,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -47
+        },
+        {
+          "ret": [
+            "h7h5",
+            -14,
+            10
+          ],
+          "stats": {
+            "nodes": 22835,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -11
+        }
+      ],
+      "fen": "r1bqkb1r/pp1npppp/2p2n2/8/3pP3/P5N1/1PPP1PPP/R1BQKBNR w KQkq - 0 1",
+      "i": 759
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c4b3",
+            20,
+            10
+          ],
+          "stats": {
+            "nodes": 33289,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 47
+        },
+        {
+          "ret": [
+            "e4f6",
+            14,
+            10
+          ],
+          "stats": {
+            "nodes": 35867,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 50
+        }
+      ],
+      "fen": "r1br2k1/pp1qbpp1/2n1p2p/3n4/2BPN3/5N2/PP1B1PPP/2RQR1K1 b - - 0 1",
+      "i": 765
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b2b3",
+            16,
+            10
+          ],
+          "stats": {
+            "nodes": 14864,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": 88
+        },
+        {
+          "ret": [
+            "f3h4",
+            37,
+            10
+          ],
+          "stats": {
+            "nodes": 14771,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 76
+        }
+      ],
+      "fen": "r2q1rk1/1b2npp1/pp1p1n1p/3Pp3/B1P1P3/5N1P/1P1N1PP1/R2QR1K1 b - - 0 1",
+      "i": 771
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b8c6",
+            -162,
+            10
+          ],
+          "stats": {
+            "nodes": 16737,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -112
+        },
+        {
+          "ret": [
+            "b8c6",
+            -137,
+            10
+          ],
+          "stats": {
+            "nodes": 16357,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -103
+        }
+      ],
+      "fen": "rnb2rk1/ppp2p1p/4pbp1/7q/3PBP2/1P2Q3/PBP4P/2KR2NR w - - 0 1",
+      "i": 777
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f1d3",
+            57,
+            10
+          ],
+          "stats": {
+            "nodes": 21896,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 44
+        },
+        {
+          "ret": [
+            "e3h6",
+            85,
+            10
+          ],
+          "stats": {
+            "nodes": 28283,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": 111
+        }
+      ],
+      "fen": "r1b1k2r/ppqnppb1/2pp1np1/7p/3PP3/2N1BP1P/PPPQ2P1/1K1R1BNR b kq - 0 1",
+      "i": 783
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g3f5",
+            115,
+            10
+          ],
+          "stats": {
+            "nodes": 19006,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 167
+        },
+        {
+          "ret": [
+            "g3f5",
+            227,
+            10
+          ],
+          "stats": {
+            "nodes": 18657,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 174
+        }
+      ],
+      "fen": "1rbqr1k1/3n1ppp/8/pp4P1/2pPPQ2/P1P3N1/R5BP/5RK1 b - - 0 1",
+      "i": 789
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e8f8",
+            -98,
+            10
+          ],
+          "stats": {
+            "nodes": 34807,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -82
+        },
+        {
+          "ret": [
+            "f6e4",
+            -61,
+            10
+          ],
+          "stats": {
+            "nodes": 42597,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -71
+        }
+      ],
+      "fen": "2r1r1k1/1bq1bp1p/4pnpB/p2pN3/3P4/P1PQ3P/2B2PP1/R3R1K1 w - - 0 1",
+      "i": 795
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f3e2",
+            135,
+            10
+          ],
+          "stats": {
+            "nodes": 17611,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 177
+        },
+        {
+          "ret": [
+            "f3g3",
+            220,
+            10
+          ],
+          "stats": {
+            "nodes": 18646,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 179
+        }
+      ],
+      "fen": "rnbqk2r/5pbp/p3p3/3p4/3N4/2PB1Q2/P1P2PPP/R1B1K2R b KQkq - 0 1",
+      "i": 801
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a4c6",
+            -29,
+            10
+          ],
+          "stats": {
+            "nodes": 12666,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -44
+        },
+        {
+          "ret": [
+            "c3c2",
+            -53,
+            10
+          ],
+          "stats": {
+            "nodes": 13506,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -153
+        }
+      ],
+      "fen": "3r2k1/p1q3pp/1p2p2n/2p1N3/Q1P1RP2/P1R4P/1P1r2P1/6K1 b - - 0 1",
+      "i": 807
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f3c6",
+            232,
+            10
+          ],
+          "stats": {
+            "nodes": 13090,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 152
+        },
+        {
+          "ret": [
+            "e2e4",
+            263,
+            10
+          ],
+          "stats": {
+            "nodes": 15444,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 192
+        }
+      ],
+      "fen": "4b1kb/2n2p1p/3q1Pp1/2p3P1/1pPp1N2/3P1B1P/1P1BQ1K1/8 b - - 0 1",
+      "i": 813
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a7a5",
+            99,
+            10
+          ],
+          "stats": {
+            "nodes": 16264,
+            "seldepth": 13,
+            "stop": 0
+          },
+          "stm": 80
+        },
+        {
+          "ret": [
+            "a7a5",
+            103,
+            10
+          ],
+          "stats": {
+            "nodes": 17123,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 69
+        }
+      ],
+      "fen": "6k1/p3bppp/2q1p3/1p1pB3/2rP2P1/PQ2P2P/1P3PK1/3R4 w - - 0 1",
+      "i": 819
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h7f6",
+            -8,
+            10
+          ],
+          "stats": {
+            "nodes": 24121,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 5
+        },
+        {
+          "ret": [
+            "g5h6",
+            68,
+            10
+          ],
+          "stats": {
+            "nodes": 32356,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 150
+        }
+      ],
+      "fen": "4r1rk/1ppbq2n/8/p1nPp1b1/2P2p1p/2N2B1P/PP1B2PK/RQ3R1N w - - 0 1",
+      "i": 825
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e8e7",
+            -89,
+            10
+          ],
+          "stats": {
+            "nodes": 19235,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -32
+        },
+        {
+          "ret": [
+            "e6d5",
+            -26,
+            10
+          ],
+          "stats": {
+            "nodes": 14815,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 12
+        }
+      ],
+      "fen": "r3r1k1/pp3ppp/4bn2/8/8/2P1B3/P3BPPP/R2R2K1 w - - 0 1",
+      "i": 831
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b2a3",
+            -159,
+            10
+          ],
+          "stats": {
+            "nodes": 30197,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -71
+        },
+        {
+          "ret": [
+            "a4c5",
+            -89,
+            10
+          ],
+          "stats": {
+            "nodes": 16327,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -89
+        }
+      ],
+      "fen": "r2qk2r/pp2ppbp/6p1/3n1b2/N2p2P1/1P1P1B2/PBP2P1P/R2Q1RK1 b kq - 0 1",
+      "i": 837
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e7e5",
+            56,
+            10
+          ],
+          "stats": {
+            "nodes": 32611,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 65
+        },
+        {
+          "ret": [
+            "d5f4",
+            78,
+            10
+          ],
+          "stats": {
+            "nodes": 19405,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 95
+        }
+      ],
+      "fen": "r1bq1rk1/pp2ppbp/6p1/3n4/N2p4/1P1P1B2/PBP2PPP/R2Q1RK1 w - - 0 1",
+      "i": 843
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g4e3",
+            -77,
+            10
+          ],
+          "stats": {
+            "nodes": 21906,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -95
+        },
+        {
+          "ret": [
+            "f2g3",
+            -76,
+            10
+          ],
+          "stats": {
+            "nodes": 27555,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -81
+        }
+      ],
+      "fen": "r2r2k1/1b1q1ppp/1p2p3/p1p5/P2nPPN1/2NP3P/1P3QP1/R2R2K1 b - - 0 1",
+      "i": 849
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e7e6",
+            -17,
+            10
+          ],
+          "stats": {
+            "nodes": 19679,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -55
+        },
+        {
+          "ret": [
+            "b7b5",
+            6,
+            10
+          ],
+          "stats": {
+            "nodes": 12453,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -44
+        }
+      ],
+      "fen": "r1b1kb1r/pp2pppp/2n5/q1p5/4P3/P1P2N2/3P1PPP/R1BQKB1R w KQkq - 0 1",
+      "i": 855
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d6g3",
+            -90,
+            10
+          ],
+          "stats": {
+            "nodes": 32012,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": -125
+        },
+        {
+          "ret": [
+            "f7g8",
+            -98,
+            10
+          ],
+          "stats": {
+            "nodes": 18380,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -25
+        }
+      ],
+      "fen": "r6r/pp2nkb1/3qpn2/3p2p1/3P2P1/1PNBP3/PB2Q3/2R1KR2 w - - 0 1",
+      "i": 861
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b3c2",
+            12,
+            10
+          ],
+          "stats": {
+            "nodes": 10233,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -8
+        },
+        {
+          "ret": [
+            "d3d2",
+            176,
+            10
+          ],
+          "stats": {
+            "nodes": 8944,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 49
+        }
+      ],
+      "fen": "2k3r1/1p3pPp/p1p4B/2Pr4/6P1/1b1p1P2/5K1P/3RR3 w - - 0 1",
+      "i": 867
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e1c3",
+            -29,
+            10
+          ],
+          "stats": {
+            "nodes": 17623,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -116
+        },
+        {
+          "ret": [
+            "a1b1",
+            -15,
+            10
+          ],
+          "stats": {
+            "nodes": 17186,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -71
+        }
+      ],
+      "fen": "r3k2r/p1pn2pp/1p4q1/3P1p2/1P2pP2/P3P1R1/6P1/R1B1Q1K1 b kq - 0 1",
+      "i": 873
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c4b5",
+            67,
+            10
+          ],
+          "stats": {
+            "nodes": 16748,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 185
+        },
+        {
+          "ret": [
+            "f2g2",
+            0,
+            10
+          ],
+          "stats": {
+            "nodes": 11050,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 140
+        }
+      ],
+      "fen": "r3k2r/1p3pb1/p2pp1p1/8/N1PpPP2/3P3q/PP2NR1p/R2Q3K b kq - 0 1",
+      "i": 879
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e3a3",
+            180,
+            10
+          ],
+          "stats": {
+            "nodes": 16040,
+            "seldepth": 25,
+            "stop": 0
+          },
+          "stm": 74
+        },
+        {
+          "ret": [
+            "e3d3",
+            205,
+            10
+          ],
+          "stats": {
+            "nodes": 14236,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 143
+        }
+      ],
+      "fen": "8/8/3R4/4p3/2p1k3/P3r3/3K4/8 w - - 0 1",
+      "i": 885
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b6b7",
+            -71,
+            10
+          ],
+          "stats": {
+            "nodes": 20215,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -80
+        },
+        {
+          "ret": [
+            "b6b7",
+            -110,
+            10
+          ],
+          "stats": {
+            "nodes": 19180,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -66
+        }
+      ],
+      "fen": "r4rk1/4ppbp/1qp3p1/p2pPb2/3P4/1PQ2N2/P4PPP/R1B1R1K1 w - - 0 1",
+      "i": 891
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f7f5",
+            1,
+            10
+          ],
+          "stats": {
+            "nodes": 12228,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 110
+        },
+        {
+          "ret": [
+            "d6d5",
+            -2,
+            10
+          ],
+          "stats": {
+            "nodes": 25584,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 49
+        }
+      ],
+      "fen": "rr4k1/4qpp1/3p3p/8/3Pp3/p1PnP3/P3QPPP/B2R1RK1 w - - 0 1",
+      "i": 897
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d2f4",
+            -186,
+            10
+          ],
+          "stats": {
+            "nodes": 10602,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -137
+        },
+        {
+          "ret": [
+            "d2f4",
+            -174,
+            10
+          ],
+          "stats": {
+            "nodes": 23450,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -124
+        }
+      ],
+      "fen": "8/pN2k1pp/4pp2/8/3PP3/8/PP1b1KPP/8 w - - 0 1",
+      "i": 903
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a2a3",
+            58,
+            10
+          ],
+          "stats": {
+            "nodes": 11499,
+            "seldepth": 13,
+            "stop": 0
+          },
+          "stm": 46
+        },
+        {
+          "ret": [
+            "e1e7",
+            129,
+            10
+          ],
+          "stats": {
+            "nodes": 12991,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 96
+        }
+      ],
+      "fen": "8/pp3k1p/3P1np1/1p3b2/8/8/PPP2PPP/4R1K1 b - - 0 1",
+      "i": 909
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a7a5",
+            -70,
+            10
+          ],
+          "stats": {
+            "nodes": 7252,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": -25
+        },
+        {
+          "ret": [
+            "a7a6",
+            -78,
+            10
+          ],
+          "stats": {
+            "nodes": 15775,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": -9
+        }
+      ],
+      "fen": "6k1/pb3ppp/1b6/8/P3p3/1P4P1/1B2BP1P/6K1 w - - 0 1",
+      "i": 915
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f1e1",
+            25,
+            10
+          ],
+          "stats": {
+            "nodes": 54860,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 88
+        },
+        {
+          "ret": [
+            "e4d6",
+            211,
+            10
+          ],
+          "stats": {
+            "nodes": 22907,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 84
+        }
+      ],
+      "fen": "r1b1kbnr/p2p2pp/1p6/1p2P3/3QN2q/8/PPP2PPP/R1B2RK1 b kq - 0 1",
+      "i": 921
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d1b1",
+            -179,
+            10
+          ],
+          "stats": {
+            "nodes": 11527,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -240
+        },
+        {
+          "ret": [
+            "d1h1",
+            -129,
+            10
+          ],
+          "stats": {
+            "nodes": 9461,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -251
+        }
+      ],
+      "fen": "3r4/1b2kp1p/p7/2P3p1/3P4/P3KPP1/6P1/3R4 b - - 0 1",
+      "i": 927
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e2c4",
+            226,
+            10
+          ],
+          "stats": {
+            "nodes": 17902,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 140
+        },
+        {
+          "ret": [
+            "e2a6",
+            254,
+            10
+          ],
+          "stats": {
+            "nodes": 20495,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 210
+        }
+      ],
+      "fen": "1r2k2r/1q1n1ppp/2pQ4/p2n4/4pP2/1P5P/P1P1BBP1/2KR3R b k - 0 1",
+      "i": 933
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c7c8",
+            -151,
+            10
+          ],
+          "stats": {
+            "nodes": 34480,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -141
+        },
+        {
+          "ret": [
+            "f5f4",
+            -17,
+            10
+          ],
+          "stats": {
+            "nodes": 23993,
+            "seldepth": 25,
+            "stop": 0
+          },
+          "stm": -190
+        }
+      ],
+      "fen": "8/1pr4r/pRb1k3/2RpPpp1/P1pP4/B1P1K1P1/2P2P2/8 w - - 0 1",
+      "i": 939
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a7a5",
+            28,
+            10
+          ],
+          "stats": {
+            "nodes": 66619,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": 63
+        },
+        {
+          "ret": [
+            "g4f6",
+            20,
+            10
+          ],
+          "stats": {
+            "nodes": 14445,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 31
+        }
+      ],
+      "fen": "rn1q1rk1/pb2bppp/1pp1p3/3p4/2P3n1/1PN1PN2/PBQPBP1P/R3K2R w KQ - 0 1",
+      "i": 945
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a7a5",
+            -182,
+            10
+          ],
+          "stats": {
+            "nodes": 14766,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -112
+        },
+        {
+          "ret": [
+            "a2a4",
+            -180,
+            10
+          ],
+          "stats": {
+            "nodes": 12934,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -74
+        }
+      ],
+      "fen": "8/p6R/2k1pp2/2p5/6P1/2P5/r4P1P/6K1 w - - 0 1",
+      "i": 951
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c8e6",
+            113,
+            10
+          ],
+          "stats": {
+            "nodes": 22071,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 164
+        },
+        {
+          "ret": [
+            "h7h5",
+            -1,
+            10
+          ],
+          "stats": {
+            "nodes": 16630,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 63
+        }
+      ],
+      "fen": "r1b1k2r/ppp2ppp/2n5/8/3P3q/8/PPP1PNPb/R1BQKB1R w KQkq - 0 1",
+      "i": 957
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d3h7",
+            98,
+            10
+          ],
+          "stats": {
+            "nodes": 13003,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 57
+        },
+        {
+          "ret": [
+            "d3h7",
+            117,
+            10
+          ],
+          "stats": {
+            "nodes": 28067,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 94
+        }
+      ],
+      "fen": "r2r4/p2n1ppp/2pkbp2/1p6/3P1N2/3B4/PPP2PPP/2KR3R b - - 0 1",
+      "i": 963
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d8e7",
+            71,
+            10
+          ],
+          "stats": {
+            "nodes": 28868,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 112
+        },
+        {
+          "ret": [
+            "a5b6",
+            82,
+            10
+          ],
+          "stats": {
+            "nodes": 10125,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 113
+        }
+      ],
+      "fen": "r1bq2k1/ppp2rp1/3p1n1p/b3p3/4P3/2PP1N1P/P2N1PP1/R1BQ1RK1 w - - 0 1",
+      "i": 969
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a8c8",
+            34,
+            10
+          ],
+          "stats": {
+            "nodes": 20309,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -13
+        },
+        {
+          "ret": [
+            "d7c5",
+            19,
+            10
+          ],
+          "stats": {
+            "nodes": 18379,
+            "seldepth": 25,
+            "stop": 0
+          },
+          "stm": -20
+        }
+      ],
+      "fen": "r2q1rk1/3nbppp/b3pn2/p1Pp4/2P5/2NQ2P1/PB1NPPBP/R4RK1 w - - 0 1",
+      "i": 975
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d1e2",
+            263,
+            10
+          ],
+          "stats": {
+            "nodes": 29872,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 153
+        },
+        {
+          "ret": [
+            "d2e4",
+            303,
+            10
+          ],
+          "stats": {
+            "nodes": 27406,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 125
+        }
+      ],
+      "fen": "2k1r2r/1p2np2/1npq3p/pP4pb/P1BP4/4RN1P/3N1PP1/3QR1K1 b - - 0 1",
+      "i": 981
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f1b5",
+            27,
+            10
+          ],
+          "stats": {
+            "nodes": 28368,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 62
+        },
+        {
+          "ret": [
+            "g5d2",
+            64,
+            10
+          ],
+          "stats": {
+            "nodes": 31496,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 64
+        }
+      ],
+      "fen": "r1b1k1nr/ppp2p1p/1b1p2p1/3N2B1/4P3/5P2/PPP2P1P/R3KBR1 b Qkq - 0 1",
+      "i": 987
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a8d8",
+            40,
+            10
+          ],
+          "stats": {
+            "nodes": 21062,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 79
+        },
+        {
+          "ret": [
+            "d3d4",
+            91,
+            10
+          ],
+          "stats": {
+            "nodes": 10714,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 77
+        }
+      ],
+      "fen": "r5k1/1b4pp/p3p3/1p2Pp2/5P2/P2r1N2/1P3RPP/R6K w - - 0 1",
+      "i": 993
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f6e4",
+            110,
+            10
+          ],
+          "stats": {
+            "nodes": 9392,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": 40
+        },
+        {
+          "ret": [
+            "f6e4",
+            174,
+            10
+          ],
+          "stats": {
+            "nodes": 13872,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 34
+        }
+      ],
+      "fen": "2Q5/p4pkp/P3pnp1/3pN3/3q1P2/8/5PPP/6K1 w - - 0 1",
+      "i": 999
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e6e5",
+            133,
+            10
+          ],
+          "stats": {
+            "nodes": 19499,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 151
+        },
+        {
+          "ret": [
+            "e6e5",
+            113,
+            10
+          ],
+          "stats": {
+            "nodes": 18006,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 157
+        }
+      ],
+      "fen": "rn1qkb1r/1ppb1ppp/p3pn2/P2p4/QP6/2P5/3PPPPP/RNB1KBNR w KQkq - 0 1",
+      "i": 1005
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a3b2",
+            -86,
+            10
+          ],
+          "stats": {
+            "nodes": 27940,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -59
+        },
+        {
+          "ret": [
+            "d6d7",
+            -96,
+            10
+          ],
+          "stats": {
+            "nodes": 15946,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -22
+        }
+      ],
+      "fen": "r2q1rk1/pp1b1pp1/3Pp2p/5n2/4NP2/B7/P3Q1PP/3RR1K1 b - - 0 1",
+      "i": 1011
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c3e2",
+            36,
+            10
+          ],
+          "stats": {
+            "nodes": 21855,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 65
+        },
+        {
+          "ret": [
+            "b2b3",
+            52,
+            10
+          ],
+          "stats": {
+            "nodes": 17603,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 35
+        }
+      ],
+      "fen": "r3r1k1/pb1n1pp1/1p2qn1p/2pp4/3P1N2/2NQP3/PP3PPP/1BR2RK1 b - - 0 1",
+      "i": 1017
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e3d4",
+            -17,
+            10
+          ],
+          "stats": {
+            "nodes": 14140,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -10
+        },
+        {
+          "ret": [
+            "b7a7",
+            -17,
+            10
+          ],
+          "stats": {
+            "nodes": 16209,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -18
+        }
+      ],
+      "fen": "3q1rk1/1R3ppp/p2p4/3P2r1/p1p1P3/2PnQ1N1/5PPP/1R4K1 b - - 0 1",
+      "i": 1023
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g7d4",
+            243,
+            10
+          ],
+          "stats": {
+            "nodes": 18629,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 233
+        },
+        {
+          "ret": [
+            "g7d4",
+            300,
+            10
+          ],
+          "stats": {
+            "nodes": 17128,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 259
+        }
+      ],
+      "fen": "1r1r2k1/5pbp/pP2p1p1/8/1P6/3PQ3/b4PPP/2R3K1 w - - 0 1",
+      "i": 1029
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h7h6",
+            178,
+            10
+          ],
+          "stats": {
+            "nodes": 28638,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 143
+        },
+        {
+          "ret": [
+            "h7h6",
+            188,
+            10
+          ],
+          "stats": {
+            "nodes": 22352,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": 238
+        }
+      ],
+      "fen": "r2qkb1r/pp3ppp/2n2n2/3bp1B1/P2p4/N4NP1/1P2PPBP/R2QK2R w KQkq - 0 1",
+      "i": 1035
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a8a2",
+            -176,
+            10
+          ],
+          "stats": {
+            "nodes": 10486,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -9
+        },
+        {
+          "ret": [
+            "a8h8",
+            -92,
+            10
+          ],
+          "stats": {
+            "nodes": 5742,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -44
+        }
+      ],
+      "fen": "R7/1p4pp/2p5/1r3p1k/1P1Pp2P/2K1P1P1/5P2/8 b - - 0 1",
+      "i": 1041
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d2d4",
+            50,
+            10
+          ],
+          "stats": {
+            "nodes": 9111,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 68
+        },
+        {
+          "ret": [
+            "b2b4",
+            39,
+            10
+          ],
+          "stats": {
+            "nodes": 22723,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 78
+        }
+      ],
+      "fen": "rnb1kb1r/pp2pppp/2p5/8/8/2P1PN2/PP1P2PP/R1B1KB1R b KQkq - 0 1",
+      "i": 1047
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f7g6",
+            144,
+            10
+          ],
+          "stats": {
+            "nodes": 21150,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 124
+        },
+        {
+          "ret": [
+            "f7f6",
+            153,
+            10
+          ],
+          "stats": {
+            "nodes": 22729,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 168
+        }
+      ],
+      "fen": "4r3/2pb1k2/1ppb4/6p1/1P1P1p2/2P4P/6PB/R4NK1 w - - 0 1",
+      "i": 1053
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d3c4",
+            -198,
+            10
+          ],
+          "stats": {
+            "nodes": 14385,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -249
+        },
+        {
+          "ret": [
+            "d3b3",
+            -226,
+            10
+          ],
+          "stats": {
+            "nodes": 18296,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -214
+        }
+      ],
+      "fen": "r5k1/ppq1b1p1/2n1p2p/8/4P3/3QBr1P/PPP2PP1/3R1RK1 b - - 0 1",
+      "i": 1059
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a5a2",
+            -85,
+            10
+          ],
+          "stats": {
+            "nodes": 25107,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -71
+        },
+        {
+          "ret": [
+            "a5a2",
+            -60,
+            10
+          ],
+          "stats": {
+            "nodes": 19214,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -57
+        }
+      ],
+      "fen": "r4rk1/1b2pp1p/2np2p1/q1p5/1p2PP2/1P2BNPP/1QP1N1B1/5RK1 w - - 0 1",
+      "i": 1065
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g4g5",
+            102,
+            10
+          ],
+          "stats": {
+            "nodes": 8147,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 99
+        },
+        {
+          "ret": [
+            "a5c7",
+            136,
+            10
+          ],
+          "stats": {
+            "nodes": 11185,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": 106
+        }
+      ],
+      "fen": "4r1k1/p4ppp/n6n/B1pp4/6P1/P1P4P/1P3P2/R3NK2 b - - 0 1",
+      "i": 1071
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g7g6",
+            -35,
+            10
+          ],
+          "stats": {
+            "nodes": 15397,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -3
+        },
+        {
+          "ret": [
+            "h5h4",
+            10,
+            10
+          ],
+          "stats": {
+            "nodes": 16108,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -4
+        }
+      ],
+      "fen": "5rk1/pp3pp1/3bq3/4p2p/3pP3/1N1P2P1/PPQ2P1P/2R3K1 w - - 0 1",
+      "i": 1077
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a1f6",
+            19,
+            10
+          ],
+          "stats": {
+            "nodes": 28876,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -90
+        },
+        {
+          "ret": [
+            "b6a5",
+            54,
+            10
+          ],
+          "stats": {
+            "nodes": 23508,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -112
+        }
+      ],
+      "fen": "r1b2rk1/1p1p1ppp/pq1N3n/3P4/2P5/5N1P/P1P2PP1/b1BQ1RK1 w - - 0 1",
+      "i": 1083
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b4d6",
+            -53,
+            10
+          ],
+          "stats": {
+            "nodes": 20858,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -37
+        },
+        {
+          "ret": [
+            "a8b8",
+            -23,
+            10
+          ],
+          "stats": {
+            "nodes": 25826,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -34
+        }
+      ],
+      "fen": "r2q1rk1/5ppp/p1n1pn2/3p4/Pb1P4/1QN1PP2/1P1BBP1P/R3K2R w KQ - 0 1",
+      "i": 1089
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e2d3",
+            27,
+            10
+          ],
+          "stats": {
+            "nodes": 16391,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -2
+        },
+        {
+          "ret": [
+            "e2d3",
+            40,
+            10
+          ],
+          "stats": {
+            "nodes": 17890,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 12
+        }
+      ],
+      "fen": "r4rk1/pp3ppp/3q1n2/3p4/6b1/2P2N1P/PPB1QPP1/R3R1K1 b - - 0 1",
+      "i": 1095
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h7h6",
+            -99,
+            10
+          ],
+          "stats": {
+            "nodes": 22574,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -166
+        },
+        {
+          "ret": [
+            "a4b5",
+            -114,
+            10
+          ],
+          "stats": {
+            "nodes": 15652,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -134
+        }
+      ],
+      "fen": "r3kb1r/1p1n1ppp/p1n1p3/3pP2P/q2P1PP1/4BN2/PP1NQK2/2R4R w kq - 0 1",
+      "i": 1101
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f8e8",
+            17,
+            10
+          ],
+          "stats": {
+            "nodes": 11041,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 18
+        },
+        {
+          "ret": [
+            "f8e8",
+            115,
+            10
+          ],
+          "stats": {
+            "nodes": 6278,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": 78
+        }
+      ],
+      "fen": "3r1rk1/pp4pp/b1pn1p2/3p4/P2P1P2/1P3NP1/1B2P2P/R3R1K1 w - - 0 1",
+      "i": 1107
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g7g6",
+            -61,
+            10
+          ],
+          "stats": {
+            "nodes": 44344,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -147
+        },
+        {
+          "ret": [
+            "d7d5",
+            -97,
+            10
+          ],
+          "stats": {
+            "nodes": 21736,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -193
+        }
+      ],
+      "fen": "r1b3k1/pp1r1ppp/2n1p3/2P1P3/2B1Q3/2q1B3/P4PPP/R2R2K1 w - - 0 1",
+      "i": 1113
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c8d7",
+            -19,
+            10
+          ],
+          "stats": {
+            "nodes": 58078,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -60
+        },
+        {
+          "ret": [
+            "c8d7",
+            16,
+            10
+          ],
+          "stats": {
+            "nodes": 20116,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -13
+        }
+      ],
+      "fen": "r1b1kb1r/ppq2ppp/2n1p1n1/1B1pP3/3N4/2P5/PP3PPP/RNBQ1RK1 w kq - 0 1",
+      "i": 1119
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d2c1",
+            -113,
+            10
+          ],
+          "stats": {
+            "nodes": 8948,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": -158
+        },
+        {
+          "ret": [
+            "e3e2",
+            -103,
+            10
+          ],
+          "stats": {
+            "nodes": 10666,
+            "seldepth": 13,
+            "stop": 0
+          },
+          "stm": -137
+        }
+      ],
+      "fen": "7r/p4k2/4ppp1/1p1p4/r2PbP1P/P1P1R3/1P1K4/4B1R1 b - - 0 1",
+      "i": 1125
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c3c2",
+            -275,
+            10
+          ],
+          "stats": {
+            "nodes": 20534,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -220
+        },
+        {
+          "ret": [
+            "c3c2",
+            -156,
+            10
+          ],
+          "stats": {
+            "nodes": 12967,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -206
+        }
+      ],
+      "fen": "5rk1/p1pnq1p1/1p1pp2p/7P/2PPp1N1/P1Q1P3/1P2KP2/6R1 b - - 0 1",
+      "i": 1131
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g5h6",
+            -99,
+            10
+          ],
+          "stats": {
+            "nodes": 15163,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -60
+        },
+        {
+          "ret": [
+            "e4d6",
+            -17,
+            10
+          ],
+          "stats": {
+            "nodes": 15485,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 3
+        }
+      ],
+      "fen": "r1bq1rk1/1p2ppbp/p2p2p1/n1pP2B1/2P1N3/1P3NP1/P2QPPBP/5RK1 b - - 0 1",
+      "i": 1137
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b2b4",
+            33,
+            10
+          ],
+          "stats": {
+            "nodes": 22610,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 79
+        },
+        {
+          "ret": [
+            "b2b4",
+            28,
+            10
+          ],
+          "stats": {
+            "nodes": 11179,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 83
+        }
+      ],
+      "fen": "r2q1rk1/p4ppp/1p6/2bp3b/8/2P2NBP/PP3PP1/R2QR1K1 b - - 0 1",
+      "i": 1143
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e8g8",
+            -31,
+            10
+          ],
+          "stats": {
+            "nodes": 18688,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -13
+        },
+        {
+          "ret": [
+            "a5c4",
+            -17,
+            10
+          ],
+          "stats": {
+            "nodes": 25434,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -17
+        }
+      ],
+      "fen": "r3k2r/1b1n1ppp/pq2p3/n1bpP3/3N1P1P/2P1B1N1/P2QB1P1/R3K2R w KQkq - 0 1",
+      "i": 1149
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e5a5",
+            -86,
+            10
+          ],
+          "stats": {
+            "nodes": 11275,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -9
+        },
+        {
+          "ret": [
+            "g8h8",
+            -27,
+            10
+          ],
+          "stats": {
+            "nodes": 28726,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -6
+        }
+      ],
+      "fen": "5rk1/pp1b1pp1/2pp1q1p/4rP1Q/2PnP3/2NP2RP/PP4BK/5R2 w - - 0 1",
+      "i": 1155
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e2e4",
+            -82,
+            10
+          ],
+          "stats": {
+            "nodes": 12412,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -33
+        },
+        {
+          "ret": [
+            "e2e1",
+            -36,
+            10
+          ],
+          "stats": {
+            "nodes": 26324,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": -20
+        }
+      ],
+      "fen": "5rk1/1pqb2pp/pN1p4/P2P1pb1/2PB4/1Q6/1P2r1PP/R5RK w - - 0 1",
+      "i": 1161
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g8f8",
+            89,
+            10
+          ],
+          "stats": {
+            "nodes": 18959,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 130
+        },
+        {
+          "ret": [
+            "g8f8",
+            97,
+            10
+          ],
+          "stats": {
+            "nodes": 15750,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 121
+        }
+      ],
+      "fen": "3r2k1/pp1r1ppp/5b2/8/8/1B4P1/PPR4P/1K3R2 w - - 0 1",
+      "i": 1167
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b4b5",
+            77,
+            10
+          ],
+          "stats": {
+            "nodes": 19979,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": 147
+        },
+        {
+          "ret": [
+            "f1e2",
+            44,
+            10
+          ],
+          "stats": {
+            "nodes": 11537,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 147
+        }
+      ],
+      "fen": "r1br2k1/1p2bpp1/7p/2Pn4/1P1N4/4P1B1/5PPP/1R2KB1R b K - 0 1",
+      "i": 1173
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d1f1",
+            32,
+            10
+          ],
+          "stats": {
+            "nodes": 24563,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 75
+        },
+        {
+          "ret": [
+            "g4g5",
+            66,
+            10
+          ],
+          "stats": {
+            "nodes": 29162,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 110
+        }
+      ],
+      "fen": "r2qk2r/1b1nppb1/1npp3p/p6P/1p1PPNP1/P2BB3/1PP2Q2/1NKR3R b kq - 0 1",
+      "i": 1179
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g4e4",
+            -126,
+            10
+          ],
+          "stats": {
+            "nodes": 14361,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -86
+        },
+        {
+          "ret": [
+            "h7h6",
+            -51,
+            10
+          ],
+          "stats": {
+            "nodes": 20088,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -9
+        }
+      ],
+      "fen": "2r2r1k/pp4pp/4p3/bP1pBn2/3P2q1/P4N2/4QPPP/2R2RK1 w - - 0 1",
+      "i": 1185
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d2d3",
+            -75,
+            10
+          ],
+          "stats": {
+            "nodes": 15083,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -1
+        },
+        {
+          "ret": [
+            "d2d3",
+            -93,
+            10
+          ],
+          "stats": {
+            "nodes": 11094,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -11
+        }
+      ],
+      "fen": "r1bqkb1r/pp2pppp/2n5/2pn4/2B5/N1P5/PP1PQPPP/R1B1K1NR b KQkq - 0 1",
+      "i": 1191
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a1c1",
+            116,
+            10
+          ],
+          "stats": {
+            "nodes": 15463,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 126
+        },
+        {
+          "ret": [
+            "e1g1",
+            234,
+            10
+          ],
+          "stats": {
+            "nodes": 18213,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 179
+        }
+      ],
+      "fen": "3r1k1r/pp2bppp/5n2/6B1/8/qQP1PN2/P4PPP/R3K2R b KQ - 0 1",
+      "i": 1197
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e3f4",
+            -73,
+            10
+          ],
+          "stats": {
+            "nodes": 9992,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 5
+        },
+        {
+          "ret": [
+            "d1d2",
+            -22,
+            10
+          ],
+          "stats": {
+            "nodes": 20601,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -56
+        }
+      ],
+      "fen": "3r1rk1/ppp1q1pp/1n2pb2/5b2/2PP4/2N1BN2/PPn1BQPP/2RR2K1 b - - 0 1",
+      "i": 1203
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a5a4",
+            44,
+            10
+          ],
+          "stats": {
+            "nodes": 15039,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 92
+        },
+        {
+          "ret": [
+            "a5a4",
+            89,
+            10
+          ],
+          "stats": {
+            "nodes": 22590,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 93
+        }
+      ],
+      "fen": "r1b2rk1/7p/2p1p1p1/p2n2P1/1p1PRP2/6bP/BPPB4/1NK4R w - - 0 1",
+      "i": 1209
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g3h4",
+            55,
+            10
+          ],
+          "stats": {
+            "nodes": 25571,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 67
+        },
+        {
+          "ret": [
+            "b7d7",
+            94,
+            10
+          ],
+          "stats": {
+            "nodes": 14939,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 75
+        }
+      ],
+      "fen": "6k1/1R6/8/p7/1n2B3/3P2KP/2r5/8 b - - 0 1",
+      "i": 1215
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e7f8",
+            -187,
+            10
+          ],
+          "stats": {
+            "nodes": 29312,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -70
+        },
+        {
+          "ret": [
+            "e7f8",
+            -83,
+            10
+          ],
+          "stats": {
+            "nodes": 31940,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -182
+        }
+      ],
+      "fen": "r2r2k1/1b2qp1p/pp4pQ/2np1PP1/Pn1N4/2N5/1PP3BP/2R2RK1 w - - 0 1",
+      "i": 1221
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e2d3",
+            -19,
+            10
+          ],
+          "stats": {
+            "nodes": 18542,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -56
+        },
+        {
+          "ret": [
+            "f1e1",
+            20,
+            10
+          ],
+          "stats": {
+            "nodes": 16977,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -67
+        }
+      ],
+      "fen": "r1bqr1k1/pppnbpp1/7p/8/8/2P2NP1/PPQ1BPP1/RN3RK1 b - - 0 1",
+      "i": 1227
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e4e7",
+            86,
+            10
+          ],
+          "stats": {
+            "nodes": 28201,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 128
+        },
+        {
+          "ret": [
+            "a7a5",
+            104,
+            10
+          ],
+          "stats": {
+            "nodes": 17992,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 148
+        }
+      ],
+      "fen": "r1b2rk1/ppp2ppp/2np4/8/3Pq3/1B2PN2/PP4PP/R2QK2R w KQ - 0 1",
+      "i": 1233
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a4a5",
+            0,
+            10
+          ],
+          "stats": {
+            "nodes": 31069,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -43
+        },
+        {
+          "ret": [
+            "a4a7",
+            -78,
+            10
+          ],
+          "stats": {
+            "nodes": 7683,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -64
+        }
+      ],
+      "fen": "3r1rk1/pp1bqpp1/2p2n1p/3p1P2/Q2P4/2NBP2P/PP4P1/4RRK1 b - - 0 1",
+      "i": 1239
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e2d1",
+            205,
+            10
+          ],
+          "stats": {
+            "nodes": 20588,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 284
+        },
+        {
+          "ret": [
+            "d2e3",
+            257,
+            10
+          ],
+          "stats": {
+            "nodes": 24856,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 279
+        }
+      ],
+      "fen": "2q3k1/6p1/p3pp1p/1p6/2r1P3/PN1R2P1/1P1QK2P/8 b - - 0 1",
+      "i": 1245
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e5e2",
+            10,
+            10
+          ],
+          "stats": {
+            "nodes": 10385,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 14
+        },
+        {
+          "ret": [
+            "e5e3",
+            99,
+            10
+          ],
+          "stats": {
+            "nodes": 13563,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 37
+        }
+      ],
+      "fen": "r4bk1/1p6/p1p2npp/2P1R3/N7/1P4P1/P4PKP/R1Br4 b - - 0 1",
+      "i": 1251
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a7a6",
+            175,
+            10
+          ],
+          "stats": {
+            "nodes": 26789,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 166
+        },
+        {
+          "ret": [
+            "a7a6",
+            165,
+            10
+          ],
+          "stats": {
+            "nodes": 24467,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 187
+        }
+      ],
+      "fen": "r2r2k1/p1q1bppp/4pn2/1pp3N1/8/P1P1B3/1PQ2PPP/3RR1K1 w - - 0 1",
+      "i": 1257
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a7a6",
+            66,
+            10
+          ],
+          "stats": {
+            "nodes": 13505,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 49
+        },
+        {
+          "ret": [
+            "e5c4",
+            90,
+            10
+          ],
+          "stats": {
+            "nodes": 17624,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 73
+        }
+      ],
+      "fen": "r6r/ppqk1ppp/3bp3/3pn3/5B2/2P5/PP2QPPP/RN3RK1 w - - 0 1",
+      "i": 1263
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b1c3",
+            60,
+            10
+          ],
+          "stats": {
+            "nodes": 20174,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 65
+        },
+        {
+          "ret": [
+            "a2a3",
+            81,
+            10
+          ],
+          "stats": {
+            "nodes": 25910,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 62
+        }
+      ],
+      "fen": "2r1kbnr/ppq2ppp/4p3/3pN3/1nPP4/1P5P/PB3PP1/RN1Q1RK1 b k - 0 1",
+      "i": 1269
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b2b4",
+            43,
+            10
+          ],
+          "stats": {
+            "nodes": 11337,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 46
+        },
+        {
+          "ret": [
+            "b2b4",
+            25,
+            10
+          ],
+          "stats": {
+            "nodes": 15180,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -10
+        }
+      ],
+      "fen": "rnbq1rk1/pp1n1ppp/4p3/b1PpP3/5B2/P1N2P2/1PPQ2PP/R3KBNR b KQ - 0 1",
+      "i": 1275
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c7c4",
+            -83,
+            10
+          ],
+          "stats": {
+            "nodes": 39046,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -37
+        },
+        {
+          "ret": [
+            "f8c8",
+            -2,
+            10
+          ],
+          "stats": {
+            "nodes": 17954,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -35
+        }
+      ],
+      "fen": "r4rk1/1bq1bpp1/pp2p1n1/3pP3/PP1N3p/2P2N1P/1B3PP1/R2QR1K1 w - - 0 1",
+      "i": 1281
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h4g3",
+            -150,
+            10
+          ],
+          "stats": {
+            "nodes": 12260,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -28
+        },
+        {
+          "ret": [
+            "b3c4",
+            -50,
+            10
+          ],
+          "stats": {
+            "nodes": 17893,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 11
+        }
+      ],
+      "fen": "r1b1k2r/3n1pp1/2p4p/p1b1p3/Pp5B/1B6/1PPRNPPP/2KR4 b - - 0 1",
+      "i": 1287
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d4e3",
+            70,
+            10
+          ],
+          "stats": {
+            "nodes": 12632,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -43
+        },
+        {
+          "ret": [
+            "h2h3",
+            62,
+            10
+          ],
+          "stats": {
+            "nodes": 16712,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 89
+        }
+      ],
+      "fen": "2b1rrk1/p3q1pp/4p3/7Q/P2Bp3/6R1/5PPP/3R3K b - - 0 1",
+      "i": 1293
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e6e5",
+            -76,
+            10
+          ],
+          "stats": {
+            "nodes": 23378,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": -126
+        },
+        {
+          "ret": [
+            "c6c5",
+            -58,
+            10
+          ],
+          "stats": {
+            "nodes": 30244,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -65
+        }
+      ],
+      "fen": "r3r1k1/ppqbbppp/1np1pn2/3p4/2P5/1PNP1NP1/PBQ1PPBP/3R1RK1 w - - 0 1",
+      "i": 1299
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a8d8",
+            -5,
+            10
+          ],
+          "stats": {
+            "nodes": 19064,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -2
+        },
+        {
+          "ret": [
+            "f6g8",
+            -4,
+            10
+          ],
+          "stats": {
+            "nodes": 40369,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -14
+        }
+      ],
+      "fen": "r3r3/ppq1bppk/2p1nn1p/4pN2/P3P3/5Q1P/RPP1NPP1/2B1R1K1 w - - 0 1",
+      "i": 1305
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h8e8",
+            -40,
+            10
+          ],
+          "stats": {
+            "nodes": 22070,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 29
+        },
+        {
+          "ret": [
+            "e7f6",
+            6,
+            10
+          ],
+          "stats": {
+            "nodes": 20399,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 19
+        }
+      ],
+      "fen": "r1b4r/1pp1k1p1/p1p4p/4p3/8/2N5/PPP2PPP/R4RK1 w - - 0 1",
+      "i": 1311
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f4e5",
+            51,
+            10
+          ],
+          "stats": {
+            "nodes": 14126,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 40
+        },
+        {
+          "ret": [
+            "b1d2",
+            9,
+            10
+          ],
+          "stats": {
+            "nodes": 19074,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 95
+        }
+      ],
+      "fen": "r1bqk2r/pp1nb1pp/2p1p3/2Pp1p2/3PnB2/P3PN2/1P2BPPP/RN1Q1RK1 b kq - 0 1",
+      "i": 1317
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f7f5",
+            39,
+            10
+          ],
+          "stats": {
+            "nodes": 33558,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 8
+        },
+        {
+          "ret": [
+            "f4g4",
+            25,
+            10
+          ],
+          "stats": {
+            "nodes": 25131,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -2
+        }
+      ],
+      "fen": "3r2k1/p1p2ppp/3b4/2p5/2P2r2/1PB1K3/P1P3PP/R6R w - - 0 1",
+      "i": 1323
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c4e6",
+            -58,
+            10
+          ],
+          "stats": {
+            "nodes": 19980,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -28
+        },
+        {
+          "ret": [
+            "c4e6",
+            -46,
+            10
+          ],
+          "stats": {
+            "nodes": 14763,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -9
+        }
+      ],
+      "fen": "2kr4/b1p2pp1/p1p2n1p/1p6/N1b1PBPP/5PN1/PPP5/2K4R w - - 0 1",
+      "i": 1329
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b3b4",
+            78,
+            10
+          ],
+          "stats": {
+            "nodes": 23656,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 98
+        },
+        {
+          "ret": [
+            "d5f3",
+            -27,
+            10
+          ],
+          "stats": {
+            "nodes": 13307,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 76
+        }
+      ],
+      "fen": "7r/2k1bppp/5qb1/n2BN3/3p4/1P5P/P2P1PP1/3QR1K1 b - - 0 1",
+      "i": 1335
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f1f2",
+            89,
+            10
+          ],
+          "stats": {
+            "nodes": 13923,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 71
+        },
+        {
+          "ret": [
+            "f1f2",
+            82,
+            10
+          ],
+          "stats": {
+            "nodes": 34283,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 53
+        }
+      ],
+      "fen": "r4r1k/1pp3pp/1pnp4/4pPq1/4P3/P1P2NP1/1P2Q2P/R4RK1 b - - 0 1",
+      "i": 1341
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b2b4",
+            143,
+            10
+          ],
+          "stats": {
+            "nodes": 9002,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 111
+        },
+        {
+          "ret": [
+            "b2b3",
+            161,
+            10
+          ],
+          "stats": {
+            "nodes": 8782,
+            "seldepth": 13,
+            "stop": 0
+          },
+          "stm": 68
+        }
+      ],
+      "fen": "2r5/7p/p1k1p1p1/1p1p2P1/3B1P2/P1NK4/1P5P/8 b - - 0 1",
+      "i": 1347
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d2f4",
+            44,
+            10
+          ],
+          "stats": {
+            "nodes": 33621,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 59
+        },
+        {
+          "ret": [
+            "a2a4",
+            90,
+            10
+          ],
+          "stats": {
+            "nodes": 34111,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 114
+        }
+      ],
+      "fen": "r1b1k2r/p1qnbppp/1pp1pn2/8/3PN3/3B1P2/PPPBN1PP/R3QRK1 b kq - 0 1",
+      "i": 1353
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b7b5",
+            53,
+            10
+          ],
+          "stats": {
+            "nodes": 11774,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 5
+        },
+        {
+          "ret": [
+            "b7b5",
+            34,
+            10
+          ],
+          "stats": {
+            "nodes": 16958,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 44
+        }
+      ],
+      "fen": "3r1rk1/pp1qbpp1/2n1p3/2p1Pn1p/5P2/N1PP1N2/P3Q1PP/1RBR2K1 w - - 0 1",
+      "i": 1359
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h5h4",
+            -93,
+            10
+          ],
+          "stats": {
+            "nodes": 13673,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -128
+        },
+        {
+          "ret": [
+            "h5h4",
+            -147,
+            10
+          ],
+          "stats": {
+            "nodes": 28217,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -140
+        }
+      ],
+      "fen": "1r1qk2r/1p2bp2/p3b3/P2pPp1p/3P2p1/1QN5/1P1B1PPP/R3R1K1 w k - 0 1",
+      "i": 1365
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f3f4",
+            19,
+            10
+          ],
+          "stats": {
+            "nodes": 22026,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 55
+        },
+        {
+          "ret": [
+            "a2a4",
+            33,
+            10
+          ],
+          "stats": {
+            "nodes": 21870,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": 42
+        }
+      ],
+      "fen": "r2r2k1/p1pn1pp1/1pB1p2p/8/3P4/2P1PP2/P4P1P/R2R2K1 b - - 0 1",
+      "i": 1371
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c6c5",
+            -9,
+            10
+          ],
+          "stats": {
+            "nodes": 66308,
+            "seldepth": 24,
+            "stop": 0
+          },
+          "stm": -4
+        },
+        {
+          "ret": [
+            "c8c7",
+            15,
+            10
+          ],
+          "stats": {
+            "nodes": 37856,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": 5
+        }
+      ],
+      "fen": "2rqr1k1/5pp1/p1pbbn1p/1p1pN3/3P1P2/2NBP3/PP3QPP/R4R1K w - - 0 1",
+      "i": 1377
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e8e1",
+            22,
+            10
+          ],
+          "stats": {
+            "nodes": 32383,
+            "seldepth": 24,
+            "stop": 0
+          },
+          "stm": 23
+        },
+        {
+          "ret": [
+            "h7h6",
+            136,
+            10
+          ],
+          "stats": {
+            "nodes": 8650,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": 139
+        }
+      ],
+      "fen": "q3r1k1/5p1p/5Pp1/8/2pN4/2PnQR1P/6P1/7K w - - 0 1",
+      "i": 1383
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b5b4",
+            -91,
+            10
+          ],
+          "stats": {
+            "nodes": 26139,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -85
+        },
+        {
+          "ret": [
+            "f6h5",
+            -70,
+            10
+          ],
+          "stats": {
+            "nodes": 8441,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -68
+        }
+      ],
+      "fen": "r1bq1rk1/2p1npbp/p2p1np1/1p1Pp3/2P1P1P1/2N1B2P/PP1QNP2/R3KB1R w KQ - 0 1",
+      "i": 1389
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c7b6",
+            -27,
+            10
+          ],
+          "stats": {
+            "nodes": 25170,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -37
+        },
+        {
+          "ret": [
+            "b7b5",
+            -18,
+            10
+          ],
+          "stats": {
+            "nodes": 23334,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -41
+        }
+      ],
+      "fen": "2r1k2r/1pqnbp2/p2pb1p1/4p1Pp/4P2P/1NN1Q3/PPP1BP2/1K1R2R1 w k - 0 1",
+      "i": 1395
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a8a6",
+            165,
+            10
+          ],
+          "stats": {
+            "nodes": 22127,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 148
+        },
+        {
+          "ret": [
+            "a3c4",
+            168,
+            10
+          ],
+          "stats": {
+            "nodes": 11407,
+            "seldepth": 13,
+            "stop": 0
+          },
+          "stm": 174
+        }
+      ],
+      "fen": "r7/2R3pp/4pk2/3p1p2/3P1P2/n7/4N1PP/6K1 w - - 0 1",
+      "i": 1401
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e4e5",
+            40,
+            10
+          ],
+          "stats": {
+            "nodes": 25892,
+            "seldepth": 26,
+            "stop": 0
+          },
+          "stm": 0
+        },
+        {
+          "ret": [
+            "a2a4",
+            24,
+            10
+          ],
+          "stats": {
+            "nodes": 62741,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": 28
+        }
+      ],
+      "fen": "r1bq1rk1/1p3pbp/p1npp1p1/2p4n/2P1P3/2NPBNP1/PP3PBP/R2Q1RK1 b - - 0 1",
+      "i": 1407
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g6e7",
+            0,
+            10
+          ],
+          "stats": {
+            "nodes": 16666,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 37
+        },
+        {
+          "ret": [
+            "d5d4",
+            65,
+            10
+          ],
+          "stats": {
+            "nodes": 21108,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 18
+        }
+      ],
+      "fen": "6k1/1r1r1pp1/1B4np/PNRp4/6P1/2P2P2/3K4/8 w - - 0 1",
+      "i": 1413
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f5f6",
+            -127,
+            10
+          ],
+          "stats": {
+            "nodes": 11504,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -130
+        },
+        {
+          "ret": [
+            "c6e8",
+            -118,
+            10
+          ],
+          "stats": {
+            "nodes": 14015,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -131
+        }
+      ],
+      "fen": "6k1/p4pp1/1pQ4p/1P2pP2/Pq1rP3/6PP/4R1K1/8 b - - 0 1",
+      "i": 1419
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b1d2",
+            -2,
+            10
+          ],
+          "stats": {
+            "nodes": 13689,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -52
+        },
+        {
+          "ret": [
+            "g2g3",
+            81,
+            10
+          ],
+          "stats": {
+            "nodes": 18137,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 33
+        }
+      ],
+      "fen": "r4rk1/2pqb1pp/p1n1pn2/P2pP3/3P4/5N2/4QPPP/RNB2RK1 b - - 0 1",
+      "i": 1425
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b1d2",
+            -130,
+            10
+          ],
+          "stats": {
+            "nodes": 21372,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -29
+        },
+        {
+          "ret": [
+            "a2a3",
+            -25,
+            10
+          ],
+          "stats": {
+            "nodes": 12411,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -32
+        }
+      ],
+      "fen": "r3k2r/pp1bqppp/2n1p3/3pPn2/3P4/1P3N2/P3BPPP/RN1Q1RK1 b kq - 0 1",
+      "i": 1431
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f8d6",
+            -65,
+            10
+          ],
+          "stats": {
+            "nodes": 18090,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -41
+        },
+        {
+          "ret": [
+            "c7c5",
+            -26,
+            10
+          ],
+          "stats": {
+            "nodes": 19395,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -33
+        }
+      ],
+      "fen": "rn1qkb1r/pbpp2pp/1p2pn2/5p2/3P4/5NPB/PPP1PP1P/RNBQ1RK1 w kq - 0 1",
+      "i": 1437
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e1d3",
+            -153,
+            10
+          ],
+          "stats": {
+            "nodes": 17455,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -168
+        },
+        {
+          "ret": [
+            "f1c4",
+            -143,
+            10
+          ],
+          "stats": {
+            "nodes": 26034,
+            "seldepth": 23,
+            "stop": 0
+          },
+          "stm": -158
+        }
+      ],
+      "fen": "r1b1k2r/pp1n1p2/4p3/4q3/6p1/2N5/PPP3PP/1K1QNB1R b kq - 0 1",
+      "i": 1443
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h2h3",
+            -64,
+            10
+          ],
+          "stats": {
+            "nodes": 17326,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -47
+        },
+        {
+          "ret": [
+            "d1e1",
+            22,
+            10
+          ],
+          "stats": {
+            "nodes": 11965,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -77
+        }
+      ],
+      "fen": "r1bq1rk1/pp4pp/5n2/3p4/1PP1p3/P7/3N1PPP/RB1Q1RK1 b - - 0 1",
+      "i": 1449
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e1g1",
+            67,
+            10
+          ],
+          "stats": {
+            "nodes": 28760,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 14
+        },
+        {
+          "ret": [
+            "e1g1",
+            70,
+            10
+          ],
+          "stats": {
+            "nodes": 25775,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": 29
+        }
+      ],
+      "fen": "1r1q1rk1/2pbbpp1/2np1n1p/1p1Np3/4P3/1BPPBN2/1P1Q1PPP/R3K2R b KQ - 0 1",
+      "i": 1455
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g2g3",
+            64,
+            10
+          ],
+          "stats": {
+            "nodes": 22315,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 51
+        },
+        {
+          "ret": [
+            "b1d2",
+            87,
+            10
+          ],
+          "stats": {
+            "nodes": 19781,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 75
+        }
+      ],
+      "fen": "rnb1k2r/1pqp1pp1/p3pn2/2b4p/1PP1P3/3B4/P1N2PPP/RNBQ1RK1 b kq - 0 1",
+      "i": 1461
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b4d3",
+            -93,
+            10
+          ],
+          "stats": {
+            "nodes": 14009,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -68
+        },
+        {
+          "ret": [
+            "b4d3",
+            -77,
+            10
+          ],
+          "stats": {
+            "nodes": 16066,
+            "seldepth": 16,
+            "stop": 0
+          },
+          "stm": -89
+        }
+      ],
+      "fen": "1r4k1/p3qpp1/2R5/p7/Nn1Pp2p/4P2P/1P3PP1/3Q2K1 w - - 0 1",
+      "i": 1467
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a2b1",
+            3,
+            10
+          ],
+          "stats": {
+            "nodes": 28088,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -23
+        },
+        {
+          "ret": [
+            "d3d4",
+            32,
+            10
+          ],
+          "stats": {
+            "nodes": 18704,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -8
+        }
+      ],
+      "fen": "r4rk1/2qnbppp/p1n1p1b1/1pppP3/5B1P/P1PP1NN1/BP3PP1/R2QR1K1 b - - 0 1",
+      "i": 1473
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "h7h5",
+            2,
+            10
+          ],
+          "stats": {
+            "nodes": 10277,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": 39
+        },
+        {
+          "ret": [
+            "f8b4",
+            0,
+            10
+          ],
+          "stats": {
+            "nodes": 23475,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": 37
+        }
+      ],
+      "fen": "r3kb1r/1p3ppp/p1q1pn2/3p4/Q2P4/4P3/PP3PPP/R1B1KB1R w KQkq - 0 1",
+      "i": 1479
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c2c4",
+            -60,
+            10
+          ],
+          "stats": {
+            "nodes": 15304,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 29
+        },
+        {
+          "ret": [
+            "c1e3",
+            -15,
+            10
+          ],
+          "stats": {
+            "nodes": 13636,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -7
+        }
+      ],
+      "fen": "r2q1rk1/p1pb1pbp/2p3p1/2npP3/5P2/1P6/P1P1B1PP/RNBQ1RK1 b - - 0 1",
+      "i": 1485
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "g8g7",
+            124,
+            10
+          ],
+          "stats": {
+            "nodes": 66341,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 48
+        },
+        {
+          "ret": [
+            "c8b8",
+            85,
+            10
+          ],
+          "stats": {
+            "nodes": 26897,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": 56
+        }
+      ],
+      "fen": "2kr2r1/pp3p1p/2nqp3/3p1p2/3Pn3/2P2N1P/PP1N1PP1/2RQR1K1 w - - 0 1",
+      "i": 1491
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "b2b4",
+            93,
+            10
+          ],
+          "stats": {
+            "nodes": 20351,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": 74
+        },
+        {
+          "ret": [
+            "d3c2",
+            97,
+            10
+          ],
+          "stats": {
+            "nodes": 35317,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": 109
+        }
+      ],
+      "fen": "r3k2r/pp1bbppp/1qn1p3/3pP3/3P4/P2BBN2/1P2QPPP/R4RK1 b kq - 0 1",
+      "i": 1497
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "c6c5",
+            -10,
+            10
+          ],
+          "stats": {
+            "nodes": 9879,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -31
+        },
+        {
+          "ret": [
+            "b4d3",
+            0,
+            10
+          ],
+          "stats": {
+            "nodes": 15602,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": 10
+        }
+      ],
+      "fen": "3r1rk1/1p2bpp1/1qp1p1p1/p2nP3/Pn1P4/2N2N1P/1P1B1PP1/R2Q1RK1 w - - 0 1",
+      "i": 1503
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "d4b6",
+            -39,
+            10
+          ],
+          "stats": {
+            "nodes": 9745,
+            "seldepth": 20,
+            "stop": 0
+          },
+          "stm": -51
+        },
+        {
+          "ret": [
+            "c3d5",
+            47,
+            10
+          ],
+          "stats": {
+            "nodes": 10466,
+            "seldepth": 21,
+            "stop": 0
+          },
+          "stm": -5
+        }
+      ],
+      "fen": "5rk1/1b1p1ppp/p1r1pn2/1p4q1/3QP3/P1NR1B1P/1PP2PP1/R6K b - - 0 1",
+      "i": 1509
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f6g4",
+            -78,
+            10
+          ],
+          "stats": {
+            "nodes": 26006,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -36
+        },
+        {
+          "ret": [
+            "b7c8",
+            -83,
+            10
+          ],
+          "stats": {
+            "nodes": 29468,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -44
+        }
+      ],
+      "fen": "r2q1rk1/1b1n1pbp/3p1np1/p1pPp3/1pP1P3/1P4P1/PBQN1PBP/R3NRK1 w - - 0 1",
+      "i": 1515
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "a7a5",
+            -49,
+            10
+          ],
+          "stats": {
+            "nodes": 13216,
+            "seldepth": 14,
+            "stop": 0
+          },
+          "stm": -95
+        },
+        {
+          "ret": [
+            "a7a6",
+            -52,
+            10
+          ],
+          "stats": {
+            "nodes": 24444,
+            "seldepth": 15,
+            "stop": 0
+          },
+          "stm": -125
+        }
+      ],
+      "fen": "r5k1/pR5p/6pB/5p2/4p2P/2b3P1/P3PP2/5K2 w - - 0 1",
+      "i": 1521
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "f7f5",
+            6,
+            10
+          ],
+          "stats": {
+            "nodes": 17204,
+            "seldepth": 17,
+            "stop": 0
+          },
+          "stm": -23
+        },
+        {
+          "ret": [
+            "f7f5",
+            23,
+            10
+          ],
+          "stats": {
+            "nodes": 22448,
+            "seldepth": 19,
+            "stop": 0
+          },
+          "stm": -24
+        }
+      ],
+      "fen": "r2qnrk1/2pb1pbp/1p1p2p1/p1nPp3/2P1P3/2N1B3/PPQNBPPP/1R3RK1 w - - 0 1",
+      "i": 1527
+    },
+    {
+      "children": [
+        {
+          "ret": [
+            "e6f7",
+            -49,
+            10
+          ],
+          "stats": {
+            "nodes": 25534,
+            "seldepth": 18,
+            "stop": 0
+          },
+          "stm": -69
+        },
+        {
+          "ret": [
+            "e6c4",
+            -38,
+            10
+          ],
+          "stats": {
+            "nodes": 22892,
+            "seldepth": 22,
+            "stop": 0
+          },
+          "stm": -65
+        }
+      ],
+      "fen": "r3r1k1/3q2pp/p3b3/2p1Qp2/R4B2/8/1PP2PPP/4R1K1 w - - 0 1",
+      "i": 1533
+    }
+  ]
+}

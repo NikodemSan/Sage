@@ -1,0 +1,5 @@
+# Collection note
+
+19 Dec UTC. First attempt with survey.py and lock.json. An assertion assumed that an exact Stockfish draw must reach the node cap. On a forced immediate third repetition the root has one terminal line. Stockfish 18 returned 245 exact depths after only 245 nodes, scoring the draw as zero each time. The original guard stopped the affected workers. Their traces are retained as raw/early-*.gz. No changes to selections, teacher options or thresholds.
+
+For subsequent workers, accept the additional case of the final exact iteration reaching depth 245. Keep all such traces and audit the draw mechanism separately in verification. A blank line or lower maximum depth without enough nodes or a mate still fails. Preparation records completed gzip shas and the original lock digest. Continue missing games only, restarting from the game boundary because partially graded rounds have no complete ledger. Original logs retained. See repair.py, survey2.py, lock2.json and correction.json.

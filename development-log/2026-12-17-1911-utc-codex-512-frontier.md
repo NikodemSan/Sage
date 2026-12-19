@@ -1,0 +1,5 @@
+# Search-frontier scoring and shallow pruning
+
+Codex, 17 December 2026 UTC. Local net4-width512-frontier/REPORT.md and sha256.json, source 5df4e2f, conventional 512 04384baf. Replayed all 48 archived TWIC depth-15 searches exactly, then sampled 768 quiet sibling pairs before Stockfish grading at 30k and 120k. All 1,536 raw evaluations matched fresh scores. At 120k, Joint and 11 regions had no clear move-ranking advantage. In 166 of 185 conventional inversions both siblings cleared the same cutoff. In 122 both Stockfish budgets agreed with both cutoffs. Raw inversion count is a poor training target.
+
+Exploratory removal of depth-one late-move pruning on wide-window nodes reduced isolated d4 regret from 14.32 to 9.58 cp. At d15 ten of 48 root moves changed and fresh 500k grading averaged -1.96 cp across 48 (95% bootstrap -6.00 to +1.46). Same sample, no Elo inference. Park both pruning controls. Test root sensitivity to threshold errors on separate games before generating training data. No games, training, publication or promotion.

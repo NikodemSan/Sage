@@ -1,0 +1,25 @@
+Sage Stage 1. Equal-time search comparison
+
+720 positions, 120 games, 271 disagreements graded.
+Timing checks passed.
+
+Model                         Nodes/s   Mean depth   Median timed ms
+A 203M x4 epoch four (256)    721,892       21.06        2000.21
+B 812M x4 conventional 512    665,757       20.85        2000.22
+C 812M x4 joint 512           601,416       20.55        2000.25
+
+First model minus second. Positive cp favours the first model.
+C-B   speed -9.7%   depth -0.30 plies
+      move quality -0.45 cp per position (95% interval -1.76 to +0.86)
+      better / tied / worse  76 / 559 / 85
+C-A   speed -16.7%   depth -0.50 plies
+      move quality +0.76 cp per position (95% interval -0.64 to +2.19)
+      better / tied / worse  84 / 557 / 79
+B-A   speed -7.8%   depth -0.20 plies
+      move quality +1.21 cp per position (95% interval +0.11 to +2.36)
+      better / tied / worse  92 / 549 / 79
+
+C-B compares the new architecture with conventional 512. C-A compares with epoch four.
+Intervals resample whole games. Agreements contribute zero relative difference.
+This measures decisions at two seconds per position. Match Elo remains unknown.
+No matches or model changes have been scheduled.

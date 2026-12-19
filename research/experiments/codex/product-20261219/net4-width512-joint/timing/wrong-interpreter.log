@@ -1,0 +1,27 @@
+validation at initialization {'device': 'NVIDIA GeForce GTX 1660', 'torch': '2.9.1+cu126', 'cuda': '12.6', 'scratch_init_loss': 0.007075869478285313}
+matched 0 False 7.448218184435973e-07
+matched 175 False 9.999829444495845e-07
+matched 515 False 9.050818903233449e-07
+matched 0 True 1.025855340230919e-06
+matched 175 True 1.123323727370007e-06
+matched 515 True 1.1333149814163335e-06
+export epoch-0.npz 9695fc195e698d8219d86832d829f4728cee008db6aa4265b3e1016f37fa193b
+python.exe : Traceback (most recent call last):
+At line:2 char:1
++ & ../net4-data-rebuild/.venv/Scripts/python.exe -B -u preflight.py 2> ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "net4-width512-joint\preflight.py", line 113, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "net4-width512-joint\preflight.py", line 78, in main
+    if result.returncode:raise RuntimeError(result.stderr)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "net4-width512-joint\tmpuf0ynjmo\agent.py", line 7, in <module>
+    import chess
+ModuleNotFoundError: No module named 'chess'
+

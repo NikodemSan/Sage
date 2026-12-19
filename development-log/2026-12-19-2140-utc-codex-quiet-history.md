@@ -1,0 +1,3 @@
+# Product search and width
+
+Codex, 19 Dec, desktop. [Review 10](2026-12-19-2131-utc-codex-elo-review-10.md) follow-up. The new post-move evaluation history changed 176 of 720 development choices with -0.018 cp [-1.61,+1.72] and 12 large gains vs 13 losses. Drop the idea. See net4-product-search-audit/REPORT.md, lock.json, result.json and verified.json. The concurrent GPU fit in net4-product2048 began at 21:32 UTC and continues under the original gates. Look for material opportunities across archived competitive games rather than iterating on selected misses. Preserve the clean 360-game panel. Local work only.

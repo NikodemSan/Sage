@@ -1,0 +1,14 @@
+validation at initialization {'device': 'NVIDIA GeForce GTX 1660', 'torch': '2.9.1+cu126', 'cuda': '12.6', 'scratch_init_loss': 0.007081315852701664}
+matched 0 False 9.373532634526782e-07
+matched 175 False 8.728836746740853e-07
+matched 515 False 8.489569722769374e-07
+matched 0 True 7.806929716025479e-07
+matched 175 True 1.2889161098428303e-06
+matched 515 True 8.171384138222493e-07
+export epoch-0.npz cf98ab9b0f608fc807b9873a119019acec646dac5ebdc025f99b34f8cc04f4df
+{'positions': 841, 'compared': Counter({'legal': 23859, 'region_change': 758, 'castle': 29, 'promotion': 24, 'ep': 1}), 'weights': 'cf98ab9b0f608fc807b9873a119019acec646dac5ebdc025f99b34f8cc04f4df'}
+{'width': 512, 'qat': False, 'ms': 25.36856249999649, 'peak_mib': 1128.68359375}
+{'width': 512, 'qat': True, 'ms': 26.95908124997004, 'peak_mib': 1128.90234375}
+{'width': 512, 'qat': False, 'ms': 25.513277083329438, 'peak_mib': 1128.68359375}
+{'width': 512, 'qat': True, 'ms': 27.08429166663488, 'peak_mib': 1128.90234375}
+Preflight passed. Zero optimizer updates.

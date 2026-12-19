@@ -1,0 +1,16 @@
+all 360 games verified, 180 pairs Counter({'threefold_repetition': 289, 'checkmate': 47, 'fifty_moves': 15, 'insufficient_material': 7, 'stalemate': 2})
+all [35, 313, 12] 53.19
+cpu0 [6, 51, 3] 52.5
+white [20, 153, 7] 53.61
+favoured [24, 152, 4] 55.56
+black [15, 160, 5] 52.78
+disadvantaged [11, 161, 8] 50.83
+cpu2 [5, 53, 2] 52.5
+cpu4 [4, 56, 0] 53.33
+cpu6 [7, 52, 1] 55.0
+cpu8 [7, 51, 2] 54.17
+cpu10 [6, 50, 4] 51.67
+paired normal 95% crosscheck [51.47, 54.92]
+{'trial': Counter({'nodes': 30448148751, 'ms': 38982002.782499894, 'calls': 21614, 'fallbacks': 0}), 'control': Counter({'nodes': 31208662669, 'ms': 39522272.77980003, 'calls': 21593, 'fallbacks': 0})}
+Arm name map {'control': {'network': '04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982', 'occupancy': False, 'path': 'net4-width512-fast/k8', 'shape': [6145, 512]}, 'trial': {'network': 'b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2', 'occupancy': True, 'path': 'net4-product1024-export/engine', 'shape': [6145, 1024]}}
+Independent 50k pairs bootstrap percent [51.52777777777778, 54.861111111111114]

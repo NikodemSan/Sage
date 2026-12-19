@@ -1,0 +1,9 @@
+# Test 19 | Cost of a paired activation, preserving 512 terms per side
+
+Codex, 18 Dec 2026 UTC. Local. 5df4e2f with T13 speed changes and 512 network 04384baf on both arms. In product double the accumulator by cloning both halves of the input table and bias. Replace each clipped square with the product of identically clipped channels k and k+512. A trained version can then learn different factors. No dense tail, feature changes, search or time management differences. This measures the whole cost of extra channels and activation under a frozen tree.
+
+Preconditions for training
+* Digest identical to the archived 841 roots and 23,859 legal children, including exact full recomputation under both perspectives for specials. All 576 searches at depth 15 must match every iteration and node count with full histories. Independent 64-bit score reconstruction on different factors, including at least 10,000 scores changed from squaring the first factor.
+* The model and code must fit 50 MB, keep the 128 MiB TT, and meet 30 s local cold startup. Same six physical cores, one single-thread worker on each. Six passes of 48 positions, reversed core assignment, 20k whole-position bootstrap. Require at least 75% of control aggregate NPS. This wider gate reflects the doubling of trainable channels. At the boundary, improvement would have to offset the loss of one quarter of the search. Limit commitment to a single trained candidate before paired, equal-time testing. If that cost is excessive, first assess a cheaper mixed design or bottleneck relief. No strength claim based on timings.
+
+From a fresh copy of this folder with its scripts and PLAN.md only, run python -B build.py, python -B -u run.py and python -B report.py. Reuse the frozen inputs in sibling net4-width512-fast and verified T17 harness templates.

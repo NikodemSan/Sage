@@ -1,0 +1,172 @@
+{
+  "fragment_only": true,
+  "usable_as_strength_screen": false,
+  "technical_checks_passed": true,
+  "games": 98,
+  "plan_sha256": "87df5cb93487dd1c6c3ce9e63e93bdcea1e47e8354c61fe1bc1f31e54289b69b",
+  "trial_wdl": {
+    "win": 17,
+    "draw": 76,
+    "loss": 5
+  },
+  "terminations": {
+    "checkmate": 22,
+    "threefold_repetition": 72,
+    "fifty_moves": 3,
+    "stalemate": 1
+  },
+  "lanes": {
+    "0": {
+      "control": {
+        "calls": 574,
+        "fallbacks": 0,
+        "imports": 13,
+        "init_failures": 0,
+        "init_max_ms": 1718.9435999999887,
+        "max_call_ms": 18144.17789999993,
+        "tablebase_hits": 7
+      },
+      "trial": {
+        "calls": 574,
+        "fallbacks": 0,
+        "imports": 13,
+        "init_failures": 0,
+        "init_max_ms": 2019.4205999999895,
+        "max_call_ms": 8864.863600000035,
+        "tablebase_hits": 6
+      }
+    },
+    "2": {
+      "control": {
+        "calls": 1149,
+        "fallbacks": 0,
+        "imports": 16,
+        "init_failures": 0,
+        "init_max_ms": 2024.1291999999476,
+        "max_call_ms": 19045.012799999997,
+        "tablebase_hits": 19
+      },
+      "trial": {
+        "calls": 1149,
+        "fallbacks": 0,
+        "imports": 16,
+        "init_failures": 0,
+        "init_max_ms": 1745.5489999999827,
+        "max_call_ms": 10975.969799999802,
+        "tablebase_hits": 19
+      }
+    },
+    "4": {
+      "control": {
+        "calls": 1136,
+        "fallbacks": 0,
+        "imports": 18,
+        "init_failures": 0,
+        "init_max_ms": 2001.3155000000324,
+        "max_call_ms": 19303.066799999215,
+        "tablebase_hits": 26
+      },
+      "trial": {
+        "calls": 1138,
+        "fallbacks": 0,
+        "imports": 18,
+        "init_failures": 0,
+        "init_max_ms": 1980.614800000012,
+        "max_call_ms": 15069.729399999687,
+        "tablebase_hits": 25
+      }
+    },
+    "6": {
+      "control": {
+        "calls": 1725,
+        "fallbacks": 0,
+        "imports": 22,
+        "init_failures": 0,
+        "init_max_ms": 2365.446499999962,
+        "max_call_ms": 19252.055400000245,
+        "tablebase_hits": 21
+      },
+      "trial": {
+        "calls": 1726,
+        "fallbacks": 0,
+        "imports": 22,
+        "init_failures": 0,
+        "init_max_ms": 2847.4664999994275,
+        "max_call_ms": 22056.180900000072,
+        "tablebase_hits": 20
+      }
+    },
+    "8": {
+      "control": {
+        "calls": 619,
+        "fallbacks": 0,
+        "imports": 12,
+        "init_failures": 0,
+        "init_max_ms": 1809.4628999999713,
+        "max_call_ms": 11489.011800000299,
+        "tablebase_hits": 0
+      },
+      "trial": {
+        "calls": 618,
+        "fallbacks": 0,
+        "imports": 12,
+        "init_failures": 0,
+        "init_max_ms": 2031.356800000026,
+        "max_call_ms": 17304.584700000305,
+        "tablebase_hits": 0
+      }
+    },
+    "10": {
+      "control": {
+        "calls": 1385,
+        "fallbacks": 0,
+        "imports": 17,
+        "init_failures": 0,
+        "init_max_ms": 2024.1741999999476,
+        "max_call_ms": 15271.815199999992,
+        "tablebase_hits": 102
+      },
+      "trial": {
+        "calls": 1387,
+        "fallbacks": 0,
+        "imports": 17,
+        "init_failures": 0,
+        "init_max_ms": 1987.8503999999566,
+        "max_call_ms": 9769.73229999976,
+        "tablebase_hits": 105
+      }
+    }
+  },
+  "hashes": {
+    "0": {
+      "match.jsonl": "8a5fb49dd5b0f257475956ff49dbc8f1dc7ff5f7a999c04c13f94dc065c63f10",
+      "match.pgn": "14c1c15e3e0120ce410d64cc17785bd60f2d0e5c49cc86380025a9cc02b20535",
+      "verification": "6cb7349a5a0eabd041c4546bbce32b7e830c50995271fb7bd6452abca4e49284"
+    },
+    "2": {
+      "match.jsonl": "9dce589a852d4d619bbedc3b5f0ccf9f96980dc6a03b6931bab80c6913137b40",
+      "match.pgn": "289358268dcc82864f4b7748256aefeb7909114f978ad82da54d9e618d5e6c28",
+      "verification": "acb3025b4b1badf983caf7a704768500a3c1bd919f379af1ecb7dbc0c1e183e8"
+    },
+    "4": {
+      "match.jsonl": "9d4efa19e6a3debbf4f61f4aad30defc8bc40af2df5ff92dffd65af9ca76291c",
+      "match.pgn": "b770ea114d9107d383668068e5f22f30da209002f48a3d4934f38c4c18518b37",
+      "verification": "b927c478f9e8a65d77710288b39623892bfc8837f0170c12134b00b4ec5a8574"
+    },
+    "6": {
+      "match.jsonl": "13c1bee13b96f7d1ef14bfc75f7c88acda469367cfe2b57d871e0d33ef4a56be",
+      "match.pgn": "fc3fef54c4fe61b1a66c60ead08d49060277f2d38da90d015073b0963dcc065c",
+      "verification": "d1b623bb2e7233fd036c43b5cb76c42f9eaf2d1e975477e52277b7147199029b"
+    },
+    "8": {
+      "match.jsonl": "5d9edb6c0f04067fd9a19c358c2e2f3e3db634d818d4f1a28232ae4ca556b232",
+      "match.pgn": "7d7c53aa470ee0a14b0ef555e2d77c79838ed6f8c37c99c1b32e6a383acfb044",
+      "verification": "b1e1477084524955f69cd3dad7832da0f0b972bb4950d607937b12cc15d01c45"
+    },
+    "10": {
+      "match.jsonl": "3f9148ef5c9b7f2c77da5a37543c400b28224c5a263cb548f0267bdcea0aa2bc",
+      "match.pgn": "bbb4be982b02ed0f2b1814ca7ea79a3fab6d05cbbe028d9b11a7f4f79e30112e",
+      "verification": "222050705b02630b94f767f70e3d0f0ea222c1da304296e869aeeb08f158bc8f"
+    }
+  }
+}

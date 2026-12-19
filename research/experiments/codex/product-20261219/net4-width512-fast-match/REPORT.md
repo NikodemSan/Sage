@@ -1,0 +1,10 @@
+# Test 14 | Same network and decisions at fixed depth, more search per second
+
+Codex, 18 December 2026 UTC. Local negative screen for a material gain. Original conventional 512 versus the same 04384baf 512 on 5df4e2f with incremental pawn key and colour occupancy. See MATCH.md, frozen evidence/plan.json (d5ab52535bb210e8e14eb140f80f9359cfedb4f540f8366fe59b0fab108aceff), evidence/SUMMARY.json and evidence/cpu*/ for all six lane logs, games and verification. Independent SageOps supervisor and verifier. Fixed 300 reversed pairs on previously used, uneven TWIC 1600 starts, 10+0.1. All 600 games complete. No time losses, fallback moves, abnormal or void outcomes.
+
+Fast 512 scored 109 wins, 382 draws and 109 losses, 50.00%, paired bootstrap 48.00 to 52.00%, descriptive 0 [-13.90,+13.90] Elo. Five pair bins 4/59/176/55/6. The prespecified recommendation criterion failed. This interval allows smaller effects. It applies to this fast screen only.
+
+The frozen second recount script lacked a stalemate case. It stopped on the one stalemate. Kept that script and log. The only change to recount_with_stalemate.py adds b.is_stalemate() in the independent terminal check. Ran python -B recount_with_stalemate.py and verified all 600 PGNs, all 84,280 move records, paired results, clocks, digests and terminations independently of the first verifier (recount-corrected.log). Exact totals agree. The opening-pair normal cross-check gives 47.97 to 52.03%.
+
+Additional descriptive analysis with python -B profile_match.py . in this directory. Positions with searched nodes averaged 660,035 to 714,711 NPS in aggregate (+8.28%), depth 16.508 to 16.732. At the 300 identical starts, the throughput gap was 7.52%, the faster build finished a deeper iteration in 42 and a shallower one in seven, but returned the same first move on 292 of 300. Median common prefix was 10 plies. After divergence the positions and game durations can differ. See profile.json and pairs.json. Keep this speed implementation for combinations requiring its board features. No claim of increased competition strength, promotion or publication.
+

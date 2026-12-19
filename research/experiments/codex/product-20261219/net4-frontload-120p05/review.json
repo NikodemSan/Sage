@@ -1,0 +1,78 @@
+{
+  "plan": "03a432e44b9c9a01102e3ecb6de311b57049a71858fa46c289d8973264317742",
+  "summary": "48e579e90e25150c8e3b2349ce6478721b16388dd637c3acb53deac6a22f0e91",
+  "games": 72,
+  "moves": 7680,
+  "wdl": {
+    "draw": 61,
+    "loss": 6,
+    "win": 5
+  },
+  "by_side": {
+    "white": {
+      "draw": 30,
+      "loss": 3,
+      "win": 3
+    },
+    "black": {
+      "draw": 31,
+      "loss": 3,
+      "win": 2
+    }
+  },
+  "terms": {
+    "threefold_repetition": 58,
+    "fifty_moves": 2,
+    "checkmate": 11,
+    "insufficient_material": 1
+  },
+  "pairs": {
+    "level": 28,
+    "behind": 4,
+    "ahead": 4
+  },
+  "first_decision": {
+    "same_nodes": 21,
+    "deeper": 15,
+    "same_move": 35
+  },
+  "first_difference": {
+    "own_1_10": 34,
+    "later": 2
+  },
+  "score_interval_as_elo": [
+    -38.76400520322258,
+    24.166368988662175
+  ],
+  "games_reaching_40": 43,
+  "extra_seconds_at40_cohort": {
+    "10": 5.095347486046849,
+    "15": 5.256379818605045,
+    "20": 6.159712623257165,
+    "30": 1.2836330348845242,
+    "35": -0.5453925046508524,
+    "40": -0.41968740000041627
+  },
+  "early_at40_cohort": {
+    "nodes": {
+      "frontload": 918074849,
+      "pin": 761002587
+    },
+    "node_delta_pct": 20.640174512310814,
+    "depths": {
+      "frontload": 23.21395348837209,
+      "pin": 22.57674418604651
+    }
+  },
+  "later_at40_cohort": {
+    "nodes": {
+      "frontload": 931286523,
+      "pin": 1146462805
+    },
+    "node_delta_pct": -18.768710250482133,
+    "depths": {
+      "frontload": 24.110077519379846,
+      "pin": 24.53488372093023
+    }
+  }
+}

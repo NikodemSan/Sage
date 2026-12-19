@@ -1,0 +1,60 @@
+{
+  "primary": "C-B",
+  "secondary": "C-T",
+  "timed_plan": "5b95b57f5d624de365c1809400b0f27f900708bba1b8af76cca7be38e23ecca6",
+  "budget": "B nodes per board, 1344128 for two early mates",
+  "adapter": "joint-3-16",
+  "source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38",
+  "weights": {
+    "B": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982",
+    "C": "bc7eb6f83aa516ab4164209cca067a1c5daa1929b609b2e24713ef8b8138123f"
+  },
+  "arms": {
+    "T": "Archived joint 512 (2s)",
+    "B": "812M x4 conventional 512",
+    "C": "812M x4 joint 512"
+  },
+  "files": {
+    "sample.json": "2574c69a80365885202b0014fae34f6c0059d48cec56d8743146e5b9b0ca59ba",
+    "reference.json": "d80a66efdc5151176fa7aa01b36670a5cbdf79077611ed2416b6cca26944595d",
+    "setup_stage.py": "63239354bad697bedcf512fbd6d88f7134a40ffc0447218a5799fabd2a2905b6",
+    "runner.py": "b3c6c3609dc779a5377e71bae3ac873c42255cbdac018031c79d11ff2d597004",
+    "report.py": "a24557efb3e8e932c1373ddf1231bf90b2e738a3b92a68bfc09643d066736aab",
+    "control.py": "0bc5576bcac71affbbf236b558eb1b37be4fa5cdaac06b630873504e3fac0d16",
+    "Start.cmd": "f636667e714ea193ab7af8c6641a0ed60253484addc9407baddf962484fd5baa",
+    "Status.cmd": "6becd7b356f7d9e0eeead7b1527f761ddb80059bc9f86ef6db74586301e35133",
+    "PLAN.md": "0e3fac2a2206d6ded162708ac03fea6886e35b744fd3f17aa6bb6c4ded1bc4aa",
+    "selftest.py": "361178021754ac7f2e52c730ce58dc15854883444ade59e74f0c322ee02576c7",
+    "engine/agent.py": "0288add27b5706df18dde1eafaa40fd1edfcb5f7fed691fa83d603c7a67dc8e0",
+    "engine/sl_spec.py": "b1d2c314d56a04937975e1ba6fcc5259d96510f3c2913c48d370b1e5e176cc8b",
+    "engine/zboard.py": "c97dab780c1e9c41e6c5740695fd5f3f4cfde7d19d4264e16da5cfc015aed92b",
+    "engine/zengine.py": "ab9f5b1b059c53c3086835ef7d018d3015c588c39d224a98a3b0aaee8af769cf",
+    "engine/zeval.py": "38792a46637a9a276ea8ace02659e231a2720b9737ecb99be21bf81df28e5ac6",
+    "engine/zsearch.py": "cf635a18aa933bb5da490d04882f7cdd0c4f2082e9f42d8f31df612693694457",
+    "engine/B.npz": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982",
+    "engine/C.npz": "bc7eb6f83aa516ab4164209cca067a1c5daa1929b609b2e24713ef8b8138123f"
+  },
+  "launcher": "335d73e7147c56253750ec0a8935c46a26a6d9173009b1c9bd6543473e1bd272",
+  "sf": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "chess": "1.11.2",
+    "llvmlite": "0.46.0",
+    "numba": "0.64.0",
+    "numpy": "2.4.3"
+  },
+  "lanes": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "watchdog_ms": 120000,
+  "judge_nodes": 800000,
+  "games": 120,
+  "positions": 720,
+  "seed": 16122602,
+  "bootstrap": 20000
+}

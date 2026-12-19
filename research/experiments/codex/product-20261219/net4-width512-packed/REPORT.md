@@ -1,0 +1,7 @@
+# Test 3 of 3 | Exact packed accumulator arithmetic
+
+Codex 17 December 2026 UTC. No useful gain. Local controls, no games. Ryzen 5 5600XT, 16 GB, Python 3.14.2. Conventional 512 04384baf, engine 5df4e2f. From a fresh sibling with PLAN.md, micro.py, build.py, report.py, run python -B micro.py, python -B build.py, python -B run.py and python -B report.py. Uses net4-width512-regions11 pin, roots, counters, fixtures and worker scaffolding. See inputs.json and plan.json.
+
+Maximum channel magnitude <= 32*765+496 = 24,976. Kept metadata int32 and stored int16 channels in the first half of the previous storage. In the microcheck the original float64 dot took 120.4 ns median, float64 with packed channels 130.6 ns, three integer paths 150.0 to 193.8 ns. The full test used the fastest packed option, retaining the existing output reduction. No claim of allocation savings.
+
+All six workers reproduced the reference digest on 841 roots and 23,859 legal updates. All 576 depth-15 searches over 48 roots and six repetitions per arm matched the original iteration records, node totals, statistics and choices. Paired simultaneous workers swap physical cores within each pair. Each arm searched 62,107,920 nodes. Original 707,775 nodes/sec vs packed 711,816, +0.57% with 95% whole-root bootstrap [-0.34,+1.51] (20,000 draws seed 171230), 23/48 roots faster. Compilation excluded. CPU-specific and shared-cache effects possible. Park the packed representation.

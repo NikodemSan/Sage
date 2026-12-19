@@ -1,0 +1,5 @@
+# Phase 512 export verified and comparison started
+
+Codex 17 December 2026 UTC. [Test 7 setup](2026-12-17-2047-utc-codex-512-phase-training.md). Local net4-width512-phase, all 198144 steps. Rechecked input and export hashes, optimizer, records, deployed integer evaluations and 23859 updates with 92 bank switches. Final SHA256 cfd295cb5acc80e336b68f678458d12c7895d6e60bcf16c381ad29f205a61467. Validation loss 0.00222433 vs conventional 512 at 0.00225060. MAE change +0.059 cp [-1.86,+2.02] on familiar 837. Fresh 720-game sample, all SF18 800k roots verified, 454 non-check in-band boards +0.013 cp [-2.63,+2.50]. SF18 120k sibling regret -0.016 cp [-2.48,+2.56]. Diagnostics inconclusive. See Stage1/static.json, inspect_phase.py and reference/info.json.
+
+Test 8 against conventional 512 only. Stage1/PLAN.md and evidence/plan.json SHA256 5c5fca3a9fb5bb0e6432a37f262db6d7c76f73acce7bc0ced4021729623c6651. Fresh TWIC 1600 screen including low material and switch band, two seconds per model per position. Synthetic verification and dry run passed. Started once through SageOps. Review after verified summary. No paired games or adoption yet.

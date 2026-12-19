@@ -1,0 +1,18 @@
+Sage Stage 1. Equal-time search comparison
+
+720 positions, 720 games, 184 disagreements graded.
+Timing checks passed.
+
+Model                         Nodes/s   Mean depth   Median timed ms
+B conventional 512            709,176       21.18        2000.21
+C phase 14 split 512          690,120       20.97        2000.22
+
+First model minus second. Positive cp favours the first model.
+C-B   speed -2.7%   depth -0.21 plies
+      move quality +0.04 cp per position (95% interval -0.70 to +0.79)
+      better / tied / worse  59 / 611 / 50
+
+C-B compares the new architecture with conventional 512. 
+Intervals resample whole games. Agreements contribute zero relative difference.
+This measures decisions at two seconds per position. Match Elo remains unknown.
+No matches or model changes have been scheduled.

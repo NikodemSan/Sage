@@ -1,0 +1,3 @@
+# Cutoff influence | 1 of 3
+
+Codex, 17 Dec 2026 UTC. Local net4-width512-influence/REPORT.md, PLAN.md, raw lanes and sha256.json. Follow-up to the [frontier study](2026-12-17-1911-utc-codex-512-frontier.md). Across the other 72 TWIC games 1,084 isolated cutoff reversals changed 51 root moves. 324 stable Stockfish disagreements yielded 17 flips across nine games, three better and 14 worse at 500k. Average -0.89 cp including ties, 95% game bootstrap -2.43 to +0.28. No case for training on isolated threshold errors. No Elo inference or shared changes. Test early clock use next. Review the full evidence after every three hypotheses per user.

@@ -1,0 +1,30 @@
+(6145, 256) 9e1c1eb0c2ecd174b3b38571e4be5d815ce6d707798af309b3e3913533beedc4
+(6145, 512) 04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982
+calls 8237 distinct first four FEN fields 7807
+256 all 8237 zero % 80.15 saturated % 0.36 active per side 50.8 unused channels 0
+256 21+ 3172 zero % 75.31 saturated % 0.21 active per side 63.2 unused channels 4
+256 9-20 3371 zero % 81.74 saturated % 0.3 active per side 46.8 unused channels 1
+256 <=8 1694 zero % 86.07 saturated % 0.78 active per side 35.7 unused channels 0
+512 all 8237 zero % 88.62 saturated % 0.29 active per side 58.2 unused channels 0
+512 21+ 3172 zero % 85.82 saturated % 0.21 active per side 72.6 unused channels 16
+512 9-20 3371 zero % 89.48 saturated % 0.26 active per side 53.9 unused channels 1
+512 <=8 1694 zero % 92.19 saturated % 0.53 active per side 40.0 unused channels 1
+numba 0.64.0 numpy 2.4.3
+original ns min median max 184.0 242.5 280.1
+pair only ns min median max 167.6 195.2 241.8
+pair 7+1 ns min median max 1328.6 1338.2 1356.6
+pair 7+1 ->16 ns min median max 1340.6 1354.5 1373.2
+pair 15+1 ->16 ns min median max 2903.7 2915.7 3005.6
+SC sparse 7+1 ->16 ns min median max 890.3 892.6 906.5
+SC dense 7+1 ->16 ns min median max 2632.5 2634.0 2636.3
+pair contig 7+1 ns min median max 424.2 466.3 544.3
+pair contig 7+1 ->16 ns min median max 441.5 471.3 485.4
+pair contig 8+1 ns min median max 455.9 500.3 541.2
+pair contig 15+1 ->16 ns min median max 729.3 754.5 777.3
+SC contig 7+1 ->16 ns min median max 404.3 428.7 452.9
+pair contig 3+1 ->16 ns min median max 302.8 342.1 355.2
+SC contig 3+1 ->16 ns min median max 301.6 316.7 327.4
+pair contig 8+1 ->16 ns min median max 487.0 515.5 537.5
+pair unrolled 7+1 ->16 ns min median max 452.7 487.8 519.7
+pair unrolled 8+1 ns min median max 486.1 501.4 528.6
+pair unrolled 15+1 ->16 ns min median max 728.8 760.5 808.2

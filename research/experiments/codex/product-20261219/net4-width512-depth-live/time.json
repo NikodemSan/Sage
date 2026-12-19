@@ -1,0 +1,139 @@
+{
+ "by_pass": [
+  [
+   0.03307119468154296,
+   -0.06357730221846103,
+   -0.09355453660654733
+  ],
+  [
+   0.03631904357218563,
+   -0.06357730221846103,
+   -0.0963953585628462
+  ],
+  [
+   0.035149363064729267,
+   -0.06357730221846103,
+   -0.09537431872719682
+  ]
+ ],
+ "gate": {
+  "decisions": true,
+  "elapsed": true,
+  "nodes": true,
+  "nps": false
+ },
+ "inputs": {
+  "timing.jsonl": "60618ab91161eb684a2a57c32fbabf4e332c40842312cdfd1a86158abd8b88a7",
+  "verified.json": "5b35aa21464a8dab0979ae773ecaffa87496a73425ae076a5ee5f551f3c923e1"
+ },
+ "meta": {
+  "control": {
+   "arm": "control",
+   "chess": "1.11.2",
+   "cpu": 8,
+   "elapsed": 13.074091499999668,
+   "lock": "00064db109a15368af0d862329517f081d0abc8b3dcd6c2147e0fdd0fc3e4d7b",
+   "numba": "0.64.0",
+   "numpy": "2.4.3",
+   "params": {
+    "ASP_WINDOW": 25,
+    "FUT_BASE": 100,
+    "FUT_MULT": 100,
+    "HIST_BONUS_MAX": 2000,
+    "HIST_BONUS_MULT": 250,
+    "HIST_BONUS_SUB": 200,
+    "HIST_PRUNE": 3000,
+    "IIR_DEPTH": 4,
+    "LMP_BASE": 3,
+    "LMR_BASE": 0.8,
+    "LMR_DIV": 2.2,
+    "LMR_HIST_DIV": 8000,
+    "NMP_BASE": 3,
+    "NMP_DEPTH_DIV": 3,
+    "NMP_EVAL_DIV": 200,
+    "NMP_VERIFY_DEPTH": 12,
+    "QS_FUTILITY": 150,
+    "RFP_DEPTH": 8,
+    "RFP_IMPROVING": 60,
+    "RFP_MARGIN": 75,
+    "SEE_CAPTURE": 90,
+    "SEE_QUIET": 25,
+    "SE_DEPTH": 7,
+    "SE_DOUBLE_MARGIN": 25,
+    "SE_MARGIN": 2
+   },
+   "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "trial": {
+   "arm": "trial",
+   "chess": "1.11.2",
+   "cpu": 8,
+   "elapsed": 18.13281840000036,
+   "lock": "00064db109a15368af0d862329517f081d0abc8b3dcd6c2147e0fdd0fc3e4d7b",
+   "numba": "0.64.0",
+   "numpy": "2.4.3",
+   "params": {
+    "ASP_WINDOW": 25,
+    "FUT_BASE": 100,
+    "FUT_MULT": 100,
+    "HIST_BONUS_MAX": 2000,
+    "HIST_BONUS_MULT": 250,
+    "HIST_BONUS_SUB": 200,
+    "HIST_PRUNE": 3000,
+    "IIR_DEPTH": 4,
+    "LMP_BASE": 3,
+    "LMR_BASE": 0.8,
+    "LMR_DIV": 2.2,
+    "LMR_HIST_DIV": 8000,
+    "NMP_BASE": 3,
+    "NMP_DEPTH_DIV": 3,
+    "NMP_EVAL_DIV": 200,
+    "NMP_VERIFY_DEPTH": 12,
+    "QS_FUTILITY": 150,
+    "RFP_DEPTH": 8,
+    "RFP_IMPROVING": 60,
+    "RFP_MARGIN": 75,
+    "SEE_CAPTURE": 90,
+    "SEE_QUIET": 25,
+    "SE_DEPTH": 7,
+    "SE_DOUBLE_MARGIN": 25,
+    "SE_MARGIN": 2
+   },
+   "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]"
+  }
+ },
+ "metrics": {
+  "elapsed": {
+   "ci": [
+    -0.09075879246324714,
+    0.1752660639786364
+   ],
+   "delta": 0.034838078832807984
+  },
+  "nodes": {
+   "ci": [
+    -0.17603034026558634,
+    0.06095662993392734
+   ],
+   "delta": -0.06357730221846103
+  },
+  "nps": {
+   "ci": [
+    -0.10533233975231857,
+    -0.08525586171817565
+   ],
+   "delta": -0.09510220300577998
+  }
+ },
+ "passed": false,
+ "totals_ms_nodes": [
+  [
+   37114.40020000001,
+   31053960.0
+  ],
+  [
+   38407.3946,
+   29079633.0
+  ]
+ ]
+}

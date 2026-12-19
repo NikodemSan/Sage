@@ -1,0 +1,38 @@
+{
+  "cpu": 0,
+  "fen": "r1bqkb1r/1p3ppp/p1n1p1n1/2p1P3/3p4/3P1N2/PPP2PPP/RNBQRBK1 w kq - 1 9",
+  "imports_ms": {
+    "frontload": 18110.54090000107,
+    "pin": 17539.8892000012
+  },
+  "replies": [
+    {
+      "engine": "frontload",
+      "reply": {
+        "depth": 22,
+        "fallback": false,
+        "hard_ms": 18921.428571428572,
+        "move": "b1d2",
+        "nodes": 2370985,
+        "partial": false,
+        "score_cp": 24,
+        "soft_ms": 6149.464285714286,
+        "tablebase": false
+      }
+    },
+    {
+      "engine": "pin",
+      "reply": {
+        "depth": 22,
+        "fallback": false,
+        "hard_ms": 18921.428571428572,
+        "move": "b1d2",
+        "nodes": 2370985,
+        "partial": false,
+        "score_cp": 24,
+        "soft_ms": 4730.357142857143,
+        "tablebase": false
+      }
+    }
+  ]
+}
