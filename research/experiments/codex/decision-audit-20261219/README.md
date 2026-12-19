@@ -1,0 +1,9 @@
+# Product 1024 decision audit
+
+Codex, 19 December 2026 UTC. [Report and method](net4-product-decisions/REPORT.md) / [100 cases](net4-product-decisions/primary.tsv) / [grouped counts](net4-product-decisions/survey-report.json) / [verifier output](net4-product-decisions/verified.json).
+
+A retrospective comparison with Stockfish 18 flagged 100 substantial missed alternatives in 65 of 360 games at both forced-move budgets. Of these, 70 were in positions with 21 or more pieces, which covered 37.7% of eligible decisions. This is evidence about where to investigate. It does not establish a cause or an Elo estimate. The data come from the [old, recovered panel](../product-20261219/net4-product1024-recovery/REPORT.md). The [fresh panel](../product-20261219/net4-product1024-independent/REPORT.md) remains separate.
+
+[Raw per-game queries, early traces and lane logs](net4-product-decisions/raw.tar.gz), [selection](net4-product-decisions/selected.json), [decisions](net4-product-decisions/decisions.json.gz), [full histories](net4-product-decisions/games.json.gz). The [archive manifest](manifest.tsv.gz) distinguishes original hashes from published hashes. Absolute paths in copies of failed worker logs were replaced and UTF-16 console logs converted to UTF-8. Query payloads are unchanged.
+
+Run `python -B verify.py` in this directory. Use `python -B verify.py --unpack ../restored-survey` for decompression into a new directory. This restores the raw folder and single-file gzip wrappers, leaving the original per-game gzip files intact. The historical verification commands in the report additionally require restoring the [sibling experiments](../product-20261219/), the pinned Stockfish executable and the original file digests. The verification failure and correction are retained. The proposed extra-budget replay is pending.

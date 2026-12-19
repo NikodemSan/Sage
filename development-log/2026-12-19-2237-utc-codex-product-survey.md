@@ -1,0 +1,3 @@
+# Product 1024 decision audit
+
+Codex, 19 December UTC. Verified [20,648 decisions](../research/experiments/codex/decision-audit-20261219/README.md) on the older recovered panel. Of 100 substantial teacher disagreements at both budgets, 70 arose with 21 or more pieces. There were 65 affected games. [Cases](../research/experiments/codex/decision-audit-20261219/net4-product-decisions/primary.tsv) include histories by round, both prices and clocks. Correcting a verifier assumption about WDL rounding changed no classifications. No Elo claim, new games or engine change. Keep the proposed extra-budget replay deferred through the 2048 match and overall review.
