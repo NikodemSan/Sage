@@ -1,0 +1,63 @@
+{
+  "adam": "61bae954b36dac46b17133fb7816569181127269c62f740a289d554039a1075a",
+  "bound": 24284,
+  "code": {
+    "PLAN.md": "2c006646757b38fccbad88569fc32e21e19666a96011d75f72b58bc79bebfe0f",
+    "config.py": "07ac2a62438c94218ecd60dcccf06edb0f4b7b2ec1788a92cb24fa21dc8c90d3",
+    "prepare.py": "edd5329b934ccefcaeafc89053ba97802a842d65f50c24c292a208507ba5f216",
+    "sources.py": "e2cbcb4ca00a1491360b2acb2fe6c639696f569e45476b1ef8caeaad6da9c52f",
+    "trainer.py": "2be2bb9b048b5d2615723d52dcc997a3a39b6525fb1a30732d8530b667e73a62"
+  },
+  "environment": {
+    "cuda": "12.6",
+    "device": "NVIDIA GeForce GTX 1660",
+    "numpy": "2.2.6",
+    "python": "3.12.10",
+    "torch": "2.9.1+cu126"
+  },
+  "exact_zero": true,
+  "first": 0.0001,
+  "last": 2e-05,
+  "optimizer_roundtrip": true,
+  "parent": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+  "parent_updates": 198144,
+  "scales": {
+    "original": 0.32,
+    "t80": 0.3406603344138938
+  },
+  "tests": {
+    "original": {
+      "dense_loss": 0.00219673290848732,
+      "exact_outputs": 16384,
+      "gradient_relative_error": [
+        2.842412243353465e-07,
+        1.1050389758793244e-07,
+        1.4937455716790282e-07,
+        3.742434273590334e-07
+      ],
+      "masked": 32,
+      "observed": [
+        0.00219673290848732,
+        0.00240145530551672,
+        0.00199201051145792
+      ]
+    },
+    "t80": {
+      "dense_loss": 0.002876515034586191,
+      "exact_outputs": 16384,
+      "gradient_relative_error": [
+        3.3366649176969077e-07,
+        1.0677209871801097e-07,
+        1.4034449691280315e-07,
+        2.053595125062202e-07
+      ],
+      "masked": 32,
+      "observed": [
+        0.0028765148017555475,
+        0.003761019092053175,
+        0.00199201051145792
+      ]
+    }
+  },
+  "validation": 0.002086855238303542
+}
