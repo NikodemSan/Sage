@@ -1,0 +1,199 @@
+{
+ "files": {
+  "net4-product-review12/SECONDARY.md": "75f8398f0f22ffef03f69fc4b7fce9d9f3c900705236b3b542c8d0b321dde3f5",
+  "net4-product-review12/quality.py": "0af58bc621d5a6a55bc6cf37facdd5517784325290c82ba74e5bf3d8b5831988",
+  "net4-sibling-source/pilot/manifest.json": "8228ff691c5b74ca4f546bb3aee71741ba75c2f94a38cddc96aaa8b8cad78f7a",
+  "net4-sibling-source/pilot/holdout.npy": "c8f5cd3722db16b4d12e1845b5c68a92322edf5b5ed0c280739d2bb5978bc2b4",
+  "net4-sibling-source/pilot/holdout.source.npy": "b5968207c52737919243003b2f8a0e1e7403c3f2c9efefa1b04f6a85d6442241",
+  "net4-sibling-train/run/result.json": "98d5507b8c891df641ca4162a2e1c5bb566e192a39a921ae01c630121432069e",
+  "net4-sibling-train/run/comparison.npz": "c680a2286a20f9b4949e2d496e80335b43d389ee9bd701d0e41f2ac4dbd602ba",
+  "net4-sibling-labels/probes.json": "945695a62928e0531f3ec491fe6a0512f9bdda7f148f0408bfdab804bf64d769",
+  "net4-width512/test.json": "bc4ee21d3f80346a2cfe179212eb1bd0413b5d24d40b89c063f1bbaa0984e2f9",
+  "net4-width512/fast/run-4/verified.json": "6d105b7f11ea6f340c13c3f4dd0dde2aa87e6847dfd1bcc508cd44d09033afc5",
+  "net4-product1024/fast/run-4/verified.json": "283e5fecc342e3b465b7de7ab5ca7f031bcfb5d19b3670d65acfb6655e06e242",
+  "net4-product2048/fast/run-4/verified.json": "2ae00afed7b92bbcc97ead91a77796d40af46bc1bd6fc90a889fbf5c8d43880e",
+  "net4-product-review12/earlier.json": "ce5f0b5f0063a36aea456920a04e0eebf0dc6509b7697d6b5552581bee7a1a68",
+  "net4-data-rebuild/fast/run/epoch-4.npz": "e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194",
+  "net4-scale812/fast/run-4/epoch-4.npz": "9e1c1eb0c2ecd174b3b38571e4be5d815ce6d707798af309b3e3913533beedc4",
+  "net4-width512/fast/run-4/epoch-4.npz": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982",
+  "net4-product1024/fast/run-4/epoch-4.npz": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+  "net4-product2048/fast/run-4/epoch-4.npz": "0bd1ff918b24f04a14f76285b950b9e5e25bbf563dadf87c4142d7b997795166",
+  "net4-product-review12/earlier.npz": "2f2e75806372f2329ebfded8322d939c2aebd57bf198cb1794e2dce8e9740ec1",
+  "net4-product1024-cross-screen/gate.json": "8f55ae0303962bc99ca9559d6f21f2c03f3d01d54c9929a4103df5382e600b55",
+  "net4-product1024-cross/pipeline.json": "c8d3967d72f05cb7133e06c83b9308f816c1daa460a6cd8cf6d944d4470dfdf2",
+  "net4-product1024-cross/fast/run-4/verified.json": "c179fd7661ff3b4a4a127274514cf4d83b95184717174f8af5b05362a6d7b229",
+  "net4-product1024-cross/fast/run-4/epoch-4.npz": "e129fbfe5aa2f9485434320f6f268214cce2a94ff9af7635a72d54fb6470f721"
+ },
+ "results": {
+  "cross": {
+   "archive": {
+    "all": {
+     "n": 100418,
+     "cost": 11.580936684658129,
+     "gain": 0.03052241629986656,
+     "ci": [
+      -0.05894516269994015,
+      0.11767337083276559
+     ],
+     "positive_frames": 9,
+     "gap_mae": 38.3819235595212,
+     "child_mae": 49.160339779720765,
+     "changes": 18329
+    },
+    "7-20": {
+     "n": 23347,
+     "cost": 14.218571979269285,
+     "gain": 0.06664667837409517,
+     "ci": [
+      -0.30378105183543963,
+      0.42332859243416116
+     ],
+     "positive_frames": 9,
+     "gap_mae": 44.04480233006382,
+     "child_mae": 57.51030110935024,
+     "changes": 4843
+    },
+    "21-28": {
+     "n": 54902,
+     "cost": 11.522868019379986,
+     "gain": -0.011566063167097738,
+     "ci": [
+      -0.10870398205144075,
+      0.08456722534090871
+     ],
+     "positive_frames": 8,
+     "gap_mae": 38.694637718115914,
+     "child_mae": 49.52957087173509,
+     "changes": 9576
+    },
+    "29-32": {
+     "n": 22169,
+     "cost": 8.946952952320808,
+     "gain": 0.09671162434029501,
+     "ci": [
+      -0.06407408499350992,
+      0.23804916741563004
+     ],
+     "positive_frames": 12,
+     "gap_mae": 31.643691641481347,
+     "child_mae": 39.45227570030222,
+     "changes": 3910
+    }
+   },
+   "500k": {
+    "all": {
+     "n": 1536,
+     "cost": 12.060221354166666,
+     "gain": -0.06510416666666667,
+     "ci": [
+      -0.9482503255208333,
+      0.8066569010416652
+     ],
+     "positive_frames": 8,
+     "gap_mae": 42.897786458333336,
+     "child_mae": 49.629231770833336,
+     "changes": 268
+    },
+    "7-20": {
+     "n": 361,
+     "cost": 13.693905817174516,
+     "gain": -1.311634349030471,
+     "ci": [
+      -3.918837536812547,
+      1.1629260813115245
+     ],
+     "positive_frames": 7,
+     "gap_mae": 48.80332409972299,
+     "child_mae": 56.20775623268698,
+     "changes": 70
+    },
+    "21-28": {
+     "n": 831,
+     "cost": 12.382069795427196,
+     "gain": 0.42539109506618533,
+     "ci": [
+      -0.4889618946802653,
+      1.4010454904072809
+     ],
+     "positive_frames": 9,
+     "gap_mae": 43.48977135980746,
+     "child_mae": 50.90613718411552,
+     "changes": 142
+    },
+    "29-32": {
+     "n": 344,
+     "cost": 9.568313953488373,
+     "gain": 0.05813953488372093,
+     "ci": [
+      -1.0654659769200159,
+      1.186372266973532
+     ],
+     "positive_frames": 10,
+     "gap_mae": 35.270348837209305,
+     "child_mae": 39.64098837209303,
+     "changes": 56
+    }
+   },
+   "120k": {
+    "all": {
+     "n": 1536,
+     "cost": 12.089192708333334,
+     "gain": -0.2708333333333333,
+     "ci": [
+      -1.1041829427083334,
+      0.5634765625
+     ],
+     "positive_frames": 7,
+     "gap_mae": 42.543619791666664,
+     "child_mae": 48.513997395833336,
+     "changes": 268
+    },
+    "7-20": {
+     "n": 361,
+     "cost": 13.598337950138504,
+     "gain": -2.332409972299169,
+     "ci": [
+      -4.8982011829889185,
+      0.04241710648487344
+     ],
+     "positive_frames": 5,
+     "gap_mae": 46.82825484764543,
+     "child_mae": 53.82686980609418,
+     "changes": 70
+    },
+    "21-28": {
+     "n": 831,
+     "cost": 12.881468110709989,
+     "gain": 0.3309265944645006,
+     "ci": [
+      -0.7685032823103664,
+      1.4931222220036227
+     ],
+     "positive_frames": 8,
+     "gap_mae": 44.16125150421179,
+     "child_mae": 50.19374247894103,
+     "changes": 142
+    },
+    "29-32": {
+     "n": 344,
+     "cost": 8.591569767441861,
+     "gain": 0.438953488372093,
+     "ci": [
+      -0.9881059718969555,
+      1.8978715802368296
+     ],
+     "positive_frames": 10,
+     "gap_mae": 34.13953488372093,
+     "child_mae": 38.88081395348837,
+     "changes": 56
+    }
+   }
+  }
+ },
+ "predictions": "7e9670bba547226fdc91b9430f90961b02b169536aa6095e109395bd1c54fb0d",
+ "seconds_cpu": 2.3125,
+ "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+ "numpy": "2.4.3",
+ "chess": "1.11.2",
+ "numba": "0.64.0"
+}

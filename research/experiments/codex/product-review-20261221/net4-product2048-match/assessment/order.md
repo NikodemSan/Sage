@@ -1,0 +1,3 @@
+# Direct comparison requested on 19 December at 21:53 UTC
+
+The plan called for Product 2048 to play Product 1024 after this fit, then an overall review before deciding the next step. This instruction preceded seeing any final validation score or game in this comparison. Retain the proposed proxy gate and report its result exactly as planned, including a possible failure. Play the direct development match even if its two accuracy thresholds are missed. All training, parity, identity, legality, speed, game schedule and technical requirements stand. The game target remains unchanged. Defer further experiments, including extending stored decisions, until after the match and broad review. No promotion, publication or new baseline.

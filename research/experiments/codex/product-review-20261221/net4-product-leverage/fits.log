@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "net4-product-leverage\fits.py", line 60, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "net4-product-leverage\fits.py", line 52, in main
+    assert c['sf120']['n']==577 and abs(c['sf120']['models']['P']['cost']-14.6768)<.0001
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,131 @@
+{
+  "device": "NVIDIA GeForce GTX 1660",
+  "torch": "2.9.1+cu126",
+  "cuda": "12.6",
+  "scratch_init_loss": 0.007077254820615053,
+  "reference_init_loss": 0.007077254820615053,
+  "fixture": "nonzero cross coefficients, preflight only",
+  "comparisons": [
+    {
+      "qat": false,
+      "batch": 0,
+      "loss": 0.008809506893157959,
+      "gradient_relative_error": [
+        6.214456789166434e-07,
+        1.3338805615603633e-07,
+        1.311914274992887e-07,
+        1.7316116895926825e-07
+      ]
+    },
+    {
+      "qat": false,
+      "batch": 175,
+      "loss": 0.008583180606365204,
+      "gradient_relative_error": [
+        6.099326697039942e-07,
+        1.321211016147572e-07,
+        1.3578620894350024e-07,
+        1.5329383984408196e-07
+      ]
+    },
+    {
+      "qat": false,
+      "batch": 515,
+      "loss": 0.008612061850726604,
+      "gradient_relative_error": [
+        6.106937462391215e-07,
+        1.2714525610135752e-07,
+        1.314740245561552e-07,
+        1.1986328729562956e-07
+      ]
+    },
+    {
+      "qat": true,
+      "batch": 0,
+      "loss": 0.008809334598481655,
+      "gradient_relative_error": [
+        6.062044235477515e-07,
+        1.3150838640285656e-07,
+        1.3344239846446726e-07,
+        2.3376998115054448e-07
+      ]
+    },
+    {
+      "qat": true,
+      "batch": 175,
+      "loss": 0.008582720533013344,
+      "gradient_relative_error": [
+        5.952570063527673e-07,
+        1.3492444850271568e-07,
+        1.3410470955932396e-07,
+        1.5606090641995252e-07
+      ]
+    },
+    {
+      "qat": true,
+      "batch": 515,
+      "loss": 0.008611761033535004,
+      "gradient_relative_error": [
+        6.238007586034655e-07,
+        1.291234639211325e-07,
+        1.2697242368631123e-07,
+        2.0212596041346842e-07
+      ]
+    }
+  ],
+  "exact_outputs": 98304,
+  "steps": 0,
+  "parity": {
+    "positions": 837,
+    "exact": 837,
+    "sha256": "bfbdff06c1036262d64775220b2e6450d01b7e2034591cadf1f29441cd86d4f0",
+    "mae": 89.55675029868578,
+    "median_ae": 58.0,
+    "mse": 0.0054835786519350635
+  },
+  "deltas": {
+    "positions": 841,
+    "compared": {
+      "legal": 23859,
+      "castle": 29,
+      "ep": 1,
+      "promotion": 24,
+      "region_change": 758
+    },
+    "weights": "bfbdff06c1036262d64775220b2e6450d01b7e2034591cadf1f29441cd86d4f0",
+    "direct": {
+      "queries": 25541,
+      "changed": 21541,
+      "ep": 1,
+      "promotions": 24,
+      "castling": 29,
+      "pawn_capture": 1056
+    }
+  },
+  "timings": [
+    {
+      "width": 1024,
+      "qat": false,
+      "ms": 27.728690624996943,
+      "peak_mib": 1066.42236328125
+    },
+    {
+      "width": 1024,
+      "qat": true,
+      "ms": 29.67754375000216,
+      "peak_mib": 1066.48876953125
+    },
+    {
+      "width": 1024,
+      "qat": false,
+      "ms": 27.726504166669958,
+      "peak_mib": 1066.42236328125
+    },
+    {
+      "width": 1024,
+      "qat": true,
+      "ms": 29.677124999996824,
+      "peak_mib": 1066.48876953125
+    }
+  ]
+}

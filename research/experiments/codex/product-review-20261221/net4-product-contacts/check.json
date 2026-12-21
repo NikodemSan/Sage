@@ -1,0 +1,44 @@
+{
+ "checks": {
+  "archive": {
+   "contacts": 23383,
+   "geometry_diff": 4209,
+   "pairs": 334
+  },
+  "grade": {
+   "contacts": 14975,
+   "geometry_diff": 2719,
+   "pairs": 220
+  },
+  "train": {
+   "contacts": 37844,
+   "geometry_diff": 6340,
+   "pairs": 508
+  }
+ },
+ "environment": {
+  "chess": "1.11.2",
+  "numba": "0.64.0",
+  "numpy": "2.4.3",
+  "os": "Windows",
+  "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "scipy": "1.17.1"
+ },
+ "inputs": {
+  "net4-product-contacts/PLAN.md": "680636b88dd2ff6c63ce8b86cb91f7c05e377d652eea927707baa4093d0c9a29",
+  "net4-product-contacts/probe.py": "b9f7fc0d4de00657e4f1aac18e0c29c8570eacbd766d148fbc654463f9a7b112",
+  "net4-product-review14/quality.py": "5c3c3a7ff84c60565a1c4316e2728c522953b49a11a74184a62ff23ce28efc93",
+  "net4-product1024/fast/run-4/epoch-4.npz": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+  "net4-product1024/fast/run-4/verified.json": "283e5fecc342e3b465b7de7ab5ca7f031bcfb5d19b3670d65acfb6655e06e242",
+  "net4-sibling-labels/probes.json": "945695a62928e0531f3ec491fe6a0512f9bdda7f148f0408bfdab804bf64d769",
+  "net4-sibling-source/pilot/holdout.npy": "c8f5cd3722db16b4d12e1845b5c68a92322edf5b5ed0c280739d2bb5978bc2b4",
+  "net4-sibling-source/pilot/holdout.source.npy": "b5968207c52737919243003b2f8a0e1e7403c3f2c9efefa1b04f6a85d6442241",
+  "net4-sibling-source/pilot/manifest.json": "8228ff691c5b74ca4f546bb3aee71741ba75c2f94a38cddc96aaa8b8cad78f7a",
+  "net4-sibling-source/pilot/train.npy": "6389820f006b0f288ac0834e4bbc799a3e3bfb816f37327b5c6b088c25fb9508",
+  "net4-sibling-source/pilot/train.source.npy": "84d10b476dad9a8f0b4883164644113ec690aae75609a05ee79ccd91c85ef4d8",
+  "net4-sibling-train/run/comparison.npz": "c680a2286a20f9b4949e2d496e80335b43d389ee9bd701d0e41f2ac4dbd602ba",
+  "net4-sibling-train/run/result.json": "98d5507b8c891df641ca4162a2e1c5bb566e192a39a921ae01c630121432069e",
+  "net4-width512/test.json": "bc4ee21d3f80346a2cfe179212eb1bd0413b5d24d40b89c063f1bbaa0984e2f9"
+ },
+ "oracle": 204745
+}

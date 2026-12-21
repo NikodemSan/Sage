@@ -1,0 +1,5 @@
+# Capturing Stockfish scores
+
+On 20 Dec the first collector grade_pv.py reached an unsupported assertion on all six workers. It required that the aggregate python-chess result have no lowerbound or upperbound flag, although the plan specifies retaining every score. A fixed-node search can produce a bound and the aggregate dictionary can retain fields from previous updates. Only pair 0002 had all six searches completed, validated and written. All original scripts, logs and the original teacher.json are retained.
+
+Use grade_v2.py on the verified sample after verify_pv.py. This collects the final individual score message on the same full-history query, records both bound flags explicitly, and accepts every score under the original plan. It preserves the one completed record from the first run by hash. No budget increases or replacements of difficult positions. Show an additional descriptive subset excluding flagged pairs to check sensitivity, separate from the full result. A clean reproduction can evaluate every pair with grade_v2.py on a fresh folder if there are no pre-existing results. The v1 record is only needed to reproduce that one row byte-for-byte.

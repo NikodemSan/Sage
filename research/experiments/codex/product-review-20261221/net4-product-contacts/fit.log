@@ -1,0 +1,13 @@
+{'rows': 3071212, 'edges': 109687511, 'changed': 19186147, 'countChanges': 10140920, 'nnz': 49201441} {'rows': 203908, 'edges': 7266306, 'changed': 1272678, 'countChanges': 672761, 'nnz': 3262707} 1197.5
+solve {'steps': 160, 'info': 160, 'residual': 1.70739148075232e-05, 'active': 8195, 'cols': 13057, 'l2': 34926.668067254766, 'train_rmse': 44.32590342578702}
+Traceback (most recent call last):
+  File "net4-product-contacts\probe.py", line 304, in <module>
+    if __name__=='__main__':run(sys.argv[1])
+                            ~~~^^^^^^^^^^^^^
+  File "net4-product-contacts\probe.py", line 280, in run
+    w,d['solver'][arm]=solve(part,target)
+                       ~~~~~^^^^^^^^^^^^^
+  File "net4-product-contacts\probe.py", line 223, in solve
+    assert r['info']==0 and res<2e-6 and np.isfinite(w).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

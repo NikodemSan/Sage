@@ -1,0 +1,21 @@
+# Alternatives before the replay readout
+
+Codex, 20 December 2026 UTC. Supplement to PRIOR.md and the next review. Hypotheses only. Existing sources and plans remain unchanged. Six Ryzen physical cores for timed comparisons and a single GTX 1660 for training. No new trial selected by this note.
+
+## Search
+
+Restoring normal depth once is a much stronger intervention than a practical search rule because the diagnostic supplies the move. If that fails on the persistent cases, end this line. The expansion of a bad move and the failure to overtake the incumbent are different. A move that beats the incumbent on a cheap test can still lose a fair comparison on the re-search. Even a winning test needs a deployable predictor whose candidate set and cost hold up outside the selected mistakes. A new implementation that searches all alternatives to that depth will pay for many unhelpful probes.
+
+## Evaluation
+
+The earlier [Joint plan](../../product-20261219/net4-width512-joint/PLAN.md) actually tested a conventional 512 table with a direct sum of clipped squares, three joint units and then sixteen hidden units. This differs from the original eight-unit proposal with only 256 pairs. Its [matched-node result](https://github.com/NikodemSan/Sage/blob/b5385ad6c9dc9cc50123a65c8db67c6ca8427556/development-log/2026-12-16-2101-utc-codex-joint-node-results.md) was +0.094 cp on 720 decisions at a 10.67% speed loss. Exact-score changes on two choices explained most of the difference from its timed result. Direct products on a wider table have since done better. Adding cross products only changed how factors were paired before an additive output. See [Cross](../net4-product1024-cross-match/REPORT.md).
+
+One alternative is to keep all 512 current products on both sides, keep their direct sum, and let small groups of these already computed scores vote nonlinearly. In one example each group of 32 products from both views contributes to a separate hidden unit, with its own bias and 64 projection weights. Clip, square and sum 16 such units with one learned coefficient each. Use the existing material head selection. This creates a hidden layer after the products while using 1,024 extra multiply-adds per evaluation. No second layer, scratch array, change to input regions or accumulator updates. Unconstrained full mixing would use 16,384 extra multiply-adds. This is a stricter architectural test than increasing width. It can represent a saturation or threshold on a combination of local judgements. It can also develop redundant groups, harm optimization or lose to slower search.
+
+An exact clone with zero final hidden weights and nonzero projections can check arithmetic and price the layer without training. The projection sums can be kept in the same exact units as the direct score and rounded to 0..255 before squaring. Use fixed inner loop sizes and independent accumulation. If an exact implementation is slow in full search, discard it instead of financing a sweep of hidden sizes. If cheap, fit once with the matched data and outcome rules. A result in games counts more than small differences in error.
+
+Other options carry different risks. Folding shared feature rows into the king-region table at export has no runtime cost but cannot express additional functions. Its strongest case would be demonstrably undertrained rare inputs. Refreshing explicit attacks would add information that clipped sums have to infer from many pieces. Such relations can change on distant moves. Previous [cached pawn pairs](https://github.com/NikodemSan/Sage/blob/b5385ad6c9dc9cc50123a65c8db67c6ca8427556/development-log/2026-12-18-1704-utc-codex-elo-review-06.md) were expensive even with high hit rate. Price a representation or exploit information the engine already computes before training one. A second larger net, or a different clock, cannot be justified by the extra-node replay alone.
+
+## Decision standards
+
+Prioritize outcomes at 120+0.5 and one core per player in its own search. The fast screen is an engineering filter on a reused set, with 300 opening pairs. Require 52% and a whole-pair lower 95% bound above 50% plus technical validity to prioritize an independent contest. Hold back fresh balanced starts and use the original time constraints for any strength claim. No central change based on a fast result.

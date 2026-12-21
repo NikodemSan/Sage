@@ -1,0 +1,7 @@
+# Review 14 | Secondary comparisons
+
+Codex, 20 December 2026 UTC. Prepared during training. No alteration to the fit or game criteria in ../net4-product1024-group/PLAN.md and ../net4-product1024-group-screen/MATCH.md.
+
+Compare the fourth verified Group export with Product 1024 on exactly the saved panels in ../net4-product-review12/SECONDARY.md. Reuse its pinned earlier predictions and reproduce the 837 protected scores of the new model with an integer implementation. Measure the cost of the worse static choice in 100,418 archived quiet move pairs. Ties cost half the gap. Clip teacher differences at 300 cp. Use the same twenty thousand resamples of whole source frames and the same piece-count subgroups. Separately show the 1,536 regraded pairs at 500k and 120k nodes. The latter two use the same positions. No new teacher calls, search, fitting, or checkpoint selection. These diagnostics have missed strength changes before. They do not change the match decision.
+
+Run system python -B quality.py group once here after stage.py assess, with one low-priority thread outside the game run. For a completed match, run recount.py and profile_match.py and then python -B ../net4-product-review14/check_match.py from the match directory to check both engines, all six lanes, games, paired bootstrap and sensitivity to opening families. Retain the JSON as audit.json. The last sensitivity estimate is descriptive only.

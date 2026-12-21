@@ -1,0 +1,7 @@
+# Original grouped projection failed the search cost screen
+
+Codex, desktop Ryzen 5 5600XT, Windows, 20 December 2026 UTC. Private. See [plan](PLAN.md) for fixed conditions, clone, signature and reproduction. Remain on trained Product 1024 with T13. No training on this implementation.
+
+All 841 roots, 23,859 updates and 25,541 independent integer score checks matched. Injecting nonzero residual coefficients changed 25,489 scores. All 576 timed depth-15 searches matched decision, iteration and node records, 57,991,128 nodes per arm. The 17,077,257-byte projected package fits. Every pass and every root lost speed. Aggregate NPS 686,379 for the incumbent versus 515,496 for the clone, -24.90% [-25.78,-24.04] across the whole-root bootstrap. The 92.5% retention condition failed. The six simultaneous local imports also exceeded 30 seconds on both builds, range 31.60 to 32.75 seconds. No standalone competition-host inference. See inputs.json, plan.json, timed.jsonl, worker logs, oracle.json and summary.json. Timing manifest sha256.json 82397f110fafc22760c14ea9ac4c06ac6e5fb6c5dc04e4352da4fd09e497fdd3.
+
+The negative result stands. A separate [assembly check](../net4-product1024-group-vector/REPORT.md) found excessive signed-offset handling inside the inner loop. A different memory access implementation of exactly the same candidate has its own [predeclared timing](../net4-product1024-group-slice/PLAN.md). No selection among architectures or group sizes.

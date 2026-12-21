@@ -1,0 +1,1606 @@
+{
+ "counts": {
+  "calls": 3602,
+  "nodes": 5048788880,
+  "passes": 3149,
+  "positions": 124,
+  "stages": 230192,
+  "state_bytes": 17457800832
+ },
+ "digests": {
+  "edges.py": "1d0433c9ecbd19fe24477c1239a0a27ed11273cb3526febc32422edff84be26c",
+  "iterations.json.gz": "0fa1e38acfc3098f943a2e7f1fca78b15176094589d4fd9826e0e7b048b09c40",
+  "last-pass.tsv": "55bb75bd804a8c62bf3374c1d81e91dbaa8e18eef396f9074e2fd08ffa7d70cd",
+  "matched.json": "98d51273986f6c51adf8526e55d4e50aa2bb2f024f0523dcc00c3068213eb7a8",
+  "readout.py": "e415aff22e3cdc53473974b4a89de1f22823771ee11fa9fa87682ba2e2311781"
+ },
+ "groups": {
+  "all": {
+   "fewer": {
+    "all_four": 25,
+    "alt_reply": {
+     "became_best": 15,
+     "checked": 15,
+     "modes": {
+      "TT": 16,
+      "cut_before": 6,
+      "null": 2,
+      "singular": 1,
+      "unreduced": 14,
+      "verify": 14,
+      "wide": 1
+     },
+     "nodes": 0.0
+    },
+    "exit": {
+     "TT": 16,
+     "ended": 21,
+     "null": 2,
+     "singular": 1,
+     "verify": 14
+    },
+    "last4": {
+     "0": 10,
+     "1": 1,
+     "2": 5,
+     "3": 13,
+     "4": 25
+    },
+    "mean_other_move_rate": 0.91564197184239,
+    "median": {
+     "bound_margin": 0.0,
+     "depth": 22.0,
+     "node_share": 0.0010630701031948075,
+     "nodes": 24.0,
+     "played_nodes": 195780.5,
+     "rank": 5.0,
+     "requested": 18.0,
+     "root_moves": 21.5
+    },
+    "n": 54,
+    "only_reduced": {
+     "exit": {
+      "TT": 14,
+      "ended": 12,
+      "null": 2,
+      "verify": 11
+     },
+     "median": {
+      "bound_margin": 0,
+      "depth": 22,
+      "node_share": 9.185548071034906e-05,
+      "nodes": 3,
+      "played_nodes": 212189,
+      "rank": 8,
+      "reduction": 3,
+      "requested": 18
+     },
+     "n": 39,
+     "quiet": 39
+    },
+    "other_than_last4": 10,
+    "played_reply": {
+     "became_best": 31,
+     "checked": 53,
+     "modes": {
+      "futility": 1,
+      "reduced": 6,
+      "unreduced": 13,
+      "wide": 34
+     },
+     "nodes": 75298.5
+    },
+    "rate": 0.7222222222222222,
+    "reduced_many": 0,
+    "reduced_only": 39,
+    "stages": {
+     "0": 39,
+     "0-1-2": 2,
+     "1": 13
+    }
+   },
+   "many": {
+    "all_four": 41,
+    "alt_reply": {
+     "became_best": 27,
+     "checked": 27,
+     "modes": {
+      "TT": 22,
+      "cut_before": 13,
+      "null": 1,
+      "singular": 4,
+      "unreduced": 25,
+      "verify": 3,
+      "wide": 2
+     },
+     "nodes": 0.0
+    },
+    "exit": {
+     "TT": 22,
+     "ended": 40,
+     "null": 1,
+     "singular": 4,
+     "verify": 3
+    },
+    "last4": {
+     "0": 7,
+     "1": 4,
+     "2": 7,
+     "3": 11,
+     "4": 41
+    },
+    "mean_other_move_rate": 0.9710181491265564,
+    "median": {
+     "bound_margin": 0.5,
+     "depth": 21.0,
+     "node_share": 0.0011891657154552175,
+     "nodes": 352.5,
+     "played_nodes": 332459.0,
+     "rank": 4.0,
+     "requested": 18.0,
+     "root_moves": 38.0
+    },
+    "n": 70,
+    "only_reduced": {
+     "exit": {
+      "TT": 21,
+      "ended": 28,
+      "null": 1,
+      "singular": 4,
+      "verify": 3
+     },
+     "median": {
+      "bound_margin": 3,
+      "depth": 21,
+      "node_share": 0.0002514612153313969,
+      "nodes": 112,
+      "played_nodes": 306554,
+      "rank": 5,
+      "reduction": 2,
+      "requested": 17
+     },
+     "n": 57,
+     "quiet": 53
+    },
+    "other_than_last4": 7,
+    "played_reply": {
+     "became_best": 32,
+     "checked": 70,
+     "modes": {
+      "reduced": 20,
+      "unreduced": 12,
+      "wide": 38
+     },
+     "nodes": 76157.5
+    },
+    "rate": 0.8142857142857143,
+    "reduced_many": 57,
+    "reduced_only": 57,
+    "stages": {
+     "0": 57,
+     "0-1-2": 4,
+     "1": 9
+    }
+   },
+   "middle_high": {
+    "all_four": 32,
+    "alt_reply": {
+     "became_best": 20,
+     "checked": 20,
+     "modes": {
+      "TT": 16,
+      "cut_before": 13,
+      "singular": 3,
+      "unreduced": 19,
+      "verify": 3,
+      "wide": 1
+     },
+     "nodes": 0
+    },
+    "exit": {
+     "TT": 16,
+     "ended": 33,
+     "singular": 3,
+     "verify": 3
+    },
+    "last4": {
+     "0": 6,
+     "1": 3,
+     "2": 6,
+     "3": 8,
+     "4": 32
+    },
+    "mean_other_move_rate": 0.9684914395147879,
+    "median": {
+     "bound_margin": 0,
+     "depth": 22,
+     "node_share": 0.0015529362386765065,
+     "nodes": 377,
+     "played_nodes": 336557,
+     "rank": 4,
+     "requested": 18,
+     "root_moves": 38
+    },
+    "n": 55,
+    "only_reduced": {
+     "exit": {
+      "TT": 15,
+      "ended": 23,
+      "singular": 3,
+      "verify": 3
+     },
+     "median": {
+      "bound_margin": 3.0,
+      "depth": 22.0,
+      "node_share": 0.0003482718515827077,
+      "nodes": 145.5,
+      "played_nodes": 317814.0,
+      "rank": 5.5,
+      "reduction": 2.5,
+      "requested": 18.0
+     },
+     "n": 44,
+     "quiet": 41
+    },
+    "other_than_last4": 6,
+    "played_reply": {
+     "became_best": 24,
+     "checked": 55,
+     "modes": {
+      "reduced": 16,
+      "unreduced": 10,
+      "wide": 29
+     },
+     "nodes": 66113
+    },
+    "rate": 0.8,
+    "reduced_many": 44,
+    "reduced_only": 44,
+    "stages": {
+     "0": 44,
+     "0-1-2": 3,
+     "1": 8
+    }
+   },
+   "total": {
+    "all_four": 66,
+    "alt_reply": {
+     "became_best": 42,
+     "checked": 42,
+     "modes": {
+      "TT": 38,
+      "cut_before": 19,
+      "null": 3,
+      "singular": 5,
+      "unreduced": 39,
+      "verify": 17,
+      "wide": 3
+     },
+     "nodes": 0.0
+    },
+    "exit": {
+     "TT": 38,
+     "ended": 61,
+     "null": 3,
+     "singular": 5,
+     "verify": 17
+    },
+    "last4": {
+     "0": 17,
+     "1": 5,
+     "2": 12,
+     "3": 24,
+     "4": 66
+    },
+    "mean_other_move_rate": 0.9469027170834518,
+    "median": {
+     "bound_margin": 0.0,
+     "depth": 21.0,
+     "node_share": 0.0010630701031948075,
+     "nodes": 166.5,
+     "played_nodes": 246130.0,
+     "rank": 4.0,
+     "requested": 18.0,
+     "root_moves": 34.0
+    },
+    "n": 124,
+    "only_reduced": {
+     "exit": {
+      "TT": 35,
+      "ended": 40,
+      "null": 3,
+      "singular": 4,
+      "verify": 14
+     },
+     "median": {
+      "bound_margin": 0.5,
+      "depth": 21.0,
+      "node_share": 0.00017295325828677217,
+      "nodes": 62.0,
+      "played_nodes": 246130.0,
+      "rank": 7.0,
+      "reduction": 3.0,
+      "requested": 17.5
+     },
+     "n": 96,
+     "quiet": 92
+    },
+    "other_than_last4": 17,
+    "played_reply": {
+     "became_best": 63,
+     "checked": 123,
+     "modes": {
+      "futility": 1,
+      "reduced": 26,
+      "unreduced": 25,
+      "wide": 72
+     },
+     "nodes": 76157.5
+    },
+    "rate": 0.7741935483870968,
+    "reduced_many": 57,
+    "reduced_only": 96,
+    "stages": {
+     "0": 96,
+     "0-1-2": 6,
+     "1": 22
+    }
+   }
+  },
+  "control": {
+   "fewer": {
+    "all_four": 18,
+    "alt_reply": {
+     "became_best": 10,
+     "checked": 10,
+     "modes": {
+      "TT": 10,
+      "cut_before": 4,
+      "null": 2,
+      "singular": 1,
+      "unreduced": 9,
+      "verify": 14,
+      "wide": 1
+     },
+     "nodes": 0
+    },
+    "exit": {
+     "TT": 10,
+     "ended": 14,
+     "null": 2,
+     "singular": 1,
+     "verify": 14
+    },
+    "last4": {
+     "0": 7,
+     "1": 1,
+     "2": 4,
+     "3": 11,
+     "4": 18
+    },
+    "mean_other_move_rate": 0.903251941617905,
+    "median": {
+     "bound_margin": 0,
+     "depth": 22,
+     "node_share": 0.001034671247852569,
+     "nodes": 12,
+     "played_nodes": 152831,
+     "rank": 5,
+     "requested": 18,
+     "root_moves": 20
+    },
+    "n": 41,
+    "only_reduced": {
+     "exit": {
+      "TT": 9,
+      "ended": 8,
+      "null": 2,
+      "verify": 11
+     },
+     "median": {
+      "bound_margin": 0.0,
+      "depth": 23.5,
+      "node_share": 9.862634823361641e-05,
+      "nodes": 3.5,
+      "played_nodes": 152914.0,
+      "rank": 8.0,
+      "reduction": 2.5,
+      "requested": 18.5
+     },
+     "n": 30,
+     "quiet": 30
+    },
+    "other_than_last4": 7,
+    "played_reply": {
+     "became_best": 24,
+     "checked": 40,
+     "modes": {
+      "futility": 1,
+      "reduced": 5,
+      "unreduced": 10,
+      "wide": 25
+     },
+     "nodes": 50710
+    },
+    "rate": 0.7317073170731707,
+    "reduced_many": 0,
+    "reduced_only": 30,
+    "stages": {
+     "0": 30,
+     "0-1-2": 2,
+     "1": 9
+    }
+   },
+   "many": {
+    "all_four": 14,
+    "alt_reply": {
+     "became_best": 9,
+     "checked": 9,
+     "modes": {
+      "TT": 5,
+      "cut_before": 3,
+      "unreduced": 8,
+      "verify": 2,
+      "wide": 1
+     },
+     "nodes": 0
+    },
+    "exit": {
+     "TT": 5,
+     "ended": 12,
+     "verify": 2
+    },
+    "last4": {
+     "0": 1,
+     "1": 1,
+     "2": 2,
+     "3": 1,
+     "4": 14
+    },
+    "mean_other_move_rate": 0.9777504696571866,
+    "median": {
+     "bound_margin": 0,
+     "depth": 21,
+     "node_share": 0.0018672615848925511,
+     "nodes": 855,
+     "played_nodes": 397461,
+     "rank": 6,
+     "requested": 18,
+     "root_moves": 38
+    },
+    "n": 19,
+    "only_reduced": {
+     "exit": {
+      "TT": 5,
+      "ended": 9,
+      "verify": 2
+     },
+     "median": {
+      "bound_margin": 1.5,
+      "depth": 21.0,
+      "node_share": 0.001324294538688017,
+      "nodes": 314.0,
+      "played_nodes": 309020.0,
+      "rank": 7.0,
+      "reduction": 3.0,
+      "requested": 17.5
+     },
+     "n": 16,
+     "quiet": 15
+    },
+    "other_than_last4": 1,
+    "played_reply": {
+     "became_best": 9,
+     "checked": 19,
+     "modes": {
+      "reduced": 9,
+      "unreduced": 1,
+      "wide": 9
+     },
+     "nodes": 3299
+    },
+    "rate": 0.8421052631578947,
+    "reduced_many": 16,
+    "reduced_only": 16,
+    "stages": {
+     "0": 16,
+     "0-1-2": 1,
+     "1": 2
+    }
+   },
+   "middle_high": {
+    "all_four": 11,
+    "alt_reply": {
+     "became_best": 6,
+     "checked": 6,
+     "modes": {
+      "TT": 2,
+      "cut_before": 3,
+      "unreduced": 6,
+      "verify": 2
+     },
+     "nodes": 0
+    },
+    "exit": {
+     "TT": 2,
+     "ended": 9,
+     "verify": 2
+    },
+    "last4": {
+     "0": 1,
+     "2": 1,
+     "4": 11
+    },
+    "mean_other_move_rate": 0.9733117006134909,
+    "median": {
+     "bound_margin": 0,
+     "depth": 22,
+     "node_share": 0.004002988146080877,
+     "nodes": 1433,
+     "played_nodes": 397461,
+     "rank": 5,
+     "requested": 19,
+     "root_moves": 37
+    },
+    "n": 13,
+    "only_reduced": {
+     "exit": {
+      "TT": 2,
+      "ended": 7,
+      "verify": 2
+     },
+     "median": {
+      "bound_margin": 0,
+      "depth": 22,
+      "node_share": 0.004002988146080877,
+      "nodes": 1433,
+      "played_nodes": 328361,
+      "rank": 6,
+      "reduction": 3,
+      "requested": 18
+     },
+     "n": 11,
+     "quiet": 10
+    },
+    "other_than_last4": 1,
+    "played_reply": {
+     "became_best": 5,
+     "checked": 13,
+     "modes": {
+      "reduced": 7,
+      "unreduced": 1,
+      "wide": 5
+     },
+     "nodes": 188
+    },
+    "rate": 0.8461538461538461,
+    "reduced_many": 11,
+    "reduced_only": 11,
+    "stages": {
+     "0": 11,
+     "1": 2
+    }
+   },
+   "total": {
+    "all_four": 32,
+    "alt_reply": {
+     "became_best": 19,
+     "checked": 19,
+     "modes": {
+      "TT": 15,
+      "cut_before": 7,
+      "null": 2,
+      "singular": 1,
+      "unreduced": 17,
+      "verify": 16,
+      "wide": 2
+     },
+     "nodes": 0.0
+    },
+    "exit": {
+     "TT": 15,
+     "ended": 26,
+     "null": 2,
+     "singular": 1,
+     "verify": 16
+    },
+    "last4": {
+     "0": 8,
+     "1": 2,
+     "2": 6,
+     "3": 12,
+     "4": 32
+    },
+    "mean_other_move_rate": 0.9268431421636776,
+    "median": {
+     "bound_margin": 0.0,
+     "depth": 22.0,
+     "node_share": 0.0010630701031948075,
+     "nodes": 124.5,
+     "played_nodes": 215301.0,
+     "rank": 5.0,
+     "requested": 18.0,
+     "root_moves": 24.5
+    },
+    "n": 60,
+    "only_reduced": {
+     "exit": {
+      "TT": 14,
+      "ended": 17,
+      "null": 2,
+      "verify": 13
+     },
+     "median": {
+      "bound_margin": 0.0,
+      "depth": 22.0,
+      "node_share": 0.00048560923779159286,
+      "nodes": 10.5,
+      "played_nodes": 212967.5,
+      "rank": 8.0,
+      "reduction": 3.0,
+      "requested": 18.0
+     },
+     "n": 46,
+     "quiet": 45
+    },
+    "other_than_last4": 8,
+    "played_reply": {
+     "became_best": 33,
+     "checked": 59,
+     "modes": {
+      "futility": 1,
+      "reduced": 14,
+      "unreduced": 11,
+      "wide": 34
+     },
+     "nodes": 47249.0
+    },
+    "rate": 0.7666666666666667,
+    "reduced_many": 16,
+    "reduced_only": 46,
+    "stages": {
+     "0": 46,
+     "0-1-2": 3,
+     "1": 11
+    }
+   }
+  },
+  "event": {
+   "fewer": {
+    "all_four": 7,
+    "alt_reply": {
+     "became_best": 5,
+     "checked": 5,
+     "modes": {
+      "TT": 6,
+      "cut_before": 2,
+      "unreduced": 5
+     },
+     "nodes": 0
+    },
+    "exit": {
+     "TT": 6,
+     "ended": 7
+    },
+    "last4": {
+     "0": 3,
+     "2": 1,
+     "3": 2,
+     "4": 7
+    },
+    "mean_other_move_rate": 0.9547182210119198,
+    "median": {
+     "bound_margin": 1,
+     "depth": 22,
+     "node_share": 0.0012728064161407911,
+     "nodes": 1056,
+     "played_nodes": 307330,
+     "rank": 5,
+     "requested": 17,
+     "root_moves": 35
+    },
+    "n": 13,
+    "only_reduced": {
+     "exit": {
+      "TT": 5,
+      "ended": 4
+     },
+     "median": {
+      "bound_margin": 1,
+      "depth": 20,
+      "node_share": 8.62009516585063e-06,
+      "nodes": 1,
+      "played_nodes": 424180,
+      "rank": 7,
+      "reduction": 3,
+      "requested": 16
+     },
+     "n": 9,
+     "quiet": 9
+    },
+    "other_than_last4": 3,
+    "played_reply": {
+     "became_best": 7,
+     "checked": 13,
+     "modes": {
+      "reduced": 1,
+      "unreduced": 3,
+      "wide": 9
+     },
+     "nodes": 112711
+    },
+    "rate": 0.6923076923076923,
+    "reduced_many": 0,
+    "reduced_only": 9,
+    "stages": {
+     "0": 9,
+     "1": 4
+    }
+   },
+   "many": {
+    "all_four": 27,
+    "alt_reply": {
+     "became_best": 18,
+     "checked": 18,
+     "modes": {
+      "TT": 17,
+      "cut_before": 10,
+      "null": 1,
+      "singular": 4,
+      "unreduced": 17,
+      "verify": 1,
+      "wide": 1
+     },
+     "nodes": 0
+    },
+    "exit": {
+     "TT": 17,
+     "ended": 28,
+     "null": 1,
+     "singular": 4,
+     "verify": 1
+    },
+    "last4": {
+     "0": 6,
+     "1": 3,
+     "2": 5,
+     "3": 10,
+     "4": 27
+    },
+    "mean_other_move_rate": 0.9685100297131843,
+    "median": {
+     "bound_margin": 1,
+     "depth": 21,
+     "node_share": 0.0009813724782747636,
+     "nodes": 222,
+     "played_nodes": 307267,
+     "rank": 4,
+     "requested": 18,
+     "root_moves": 38
+    },
+    "n": 51,
+    "only_reduced": {
+     "exit": {
+      "TT": 16,
+      "ended": 19,
+      "null": 1,
+      "singular": 4,
+      "verify": 1
+     },
+     "median": {
+      "bound_margin": 3,
+      "depth": 21,
+      "node_share": 0.00015601553347384186,
+      "nodes": 78,
+      "played_nodes": 306554,
+      "rank": 4,
+      "reduction": 2,
+      "requested": 17
+     },
+     "n": 41,
+     "quiet": 38
+    },
+    "other_than_last4": 6,
+    "played_reply": {
+     "became_best": 23,
+     "checked": 51,
+     "modes": {
+      "reduced": 11,
+      "unreduced": 11,
+      "wide": 29
+     },
+     "nodes": 78873
+    },
+    "rate": 0.803921568627451,
+    "reduced_many": 41,
+    "reduced_only": 41,
+    "stages": {
+     "0": 41,
+     "0-1-2": 3,
+     "1": 7
+    }
+   },
+   "middle_high": {
+    "all_four": 21,
+    "alt_reply": {
+     "became_best": 14,
+     "checked": 14,
+     "modes": {
+      "TT": 14,
+      "cut_before": 10,
+      "singular": 3,
+      "unreduced": 13,
+      "verify": 1,
+      "wide": 1
+     },
+     "nodes": 0.0
+    },
+    "exit": {
+     "TT": 14,
+     "ended": 24,
+     "singular": 3,
+     "verify": 1
+    },
+    "last4": {
+     "0": 5,
+     "1": 3,
+     "2": 5,
+     "3": 8,
+     "4": 21
+    },
+    "mean_other_move_rate": 0.9669994539366179,
+    "median": {
+     "bound_margin": 0.5,
+     "depth": 22.0,
+     "node_share": 0.0011891657154552175,
+     "nodes": 291.5,
+     "played_nodes": 321912.0,
+     "rank": 4.0,
+     "requested": 18.0,
+     "root_moves": 38.5
+    },
+    "n": 42,
+    "only_reduced": {
+     "exit": {
+      "TT": 13,
+      "ended": 16,
+      "singular": 3,
+      "verify": 1
+     },
+     "median": {
+      "bound_margin": 4,
+      "depth": 21,
+      "node_share": 0.00015601553347384186,
+      "nodes": 78,
+      "played_nodes": 307267,
+      "rank": 5,
+      "reduction": 2,
+      "requested": 17
+     },
+     "n": 33,
+     "quiet": 31
+    },
+    "other_than_last4": 5,
+    "played_reply": {
+     "became_best": 19,
+     "checked": 42,
+     "modes": {
+      "reduced": 9,
+      "unreduced": 9,
+      "wide": 24
+     },
+     "nodes": 76157.5
+    },
+    "rate": 0.7857142857142857,
+    "reduced_many": 33,
+    "reduced_only": 33,
+    "stages": {
+     "0": 33,
+     "0-1-2": 3,
+     "1": 6
+    }
+   },
+   "total": {
+    "all_four": 34,
+    "alt_reply": {
+     "became_best": 23,
+     "checked": 23,
+     "modes": {
+      "TT": 23,
+      "cut_before": 12,
+      "null": 1,
+      "singular": 4,
+      "unreduced": 22,
+      "verify": 1,
+      "wide": 1
+     },
+     "nodes": 0.0
+    },
+    "exit": {
+     "TT": 23,
+     "ended": 35,
+     "null": 1,
+     "singular": 4,
+     "verify": 1
+    },
+    "last4": {
+     "0": 9,
+     "1": 3,
+     "2": 6,
+     "3": 12,
+     "4": 34
+    },
+    "mean_other_move_rate": 0.96570856857074,
+    "median": {
+     "bound_margin": 1.0,
+     "depth": 21.0,
+     "node_share": 0.0011270894472077773,
+     "nodes": 291.5,
+     "played_nodes": 307298.5,
+     "rank": 4.0,
+     "requested": 18.0,
+     "root_moves": 37.0
+    },
+    "n": 64,
+    "only_reduced": {
+     "exit": {
+      "TT": 21,
+      "ended": 23,
+      "null": 1,
+      "singular": 4,
+      "verify": 1
+     },
+     "median": {
+      "bound_margin": 3.0,
+      "depth": 21.0,
+      "node_share": 0.00013624514227963302,
+      "nodes": 73.5,
+      "played_nodes": 319070.5,
+      "rank": 5.5,
+      "reduction": 2.5,
+      "requested": 17.0
+     },
+     "n": 50,
+     "quiet": 47
+    },
+    "other_than_last4": 9,
+    "played_reply": {
+     "became_best": 30,
+     "checked": 64,
+     "modes": {
+      "reduced": 12,
+      "unreduced": 14,
+      "wide": 38
+     },
+     "nodes": 96303.5
+    },
+    "rate": 0.78125,
+    "reduced_many": 41,
+    "reduced_only": 50,
+    "stages": {
+     "0": 50,
+     "0-1-2": 3,
+     "1": 11
+    }
+   }
+  },
+  "persistent": {
+   "fewer": {
+    "all_four": 7,
+    "alt_reply": {
+     "became_best": 4,
+     "checked": 4,
+     "modes": {
+      "TT": 5,
+      "cut_before": 2,
+      "unreduced": 4
+     },
+     "nodes": 0
+    },
+    "exit": {
+     "TT": 5,
+     "ended": 6
+    },
+    "last4": {
+     "0": 2,
+     "3": 2,
+     "4": 7
+    },
+    "mean_other_move_rate": 0.9628825659945549,
+    "median": {
+     "bound_margin": 1,
+     "depth": 22,
+     "node_share": 0.002013101106817645,
+     "nodes": 1056,
+     "played_nodes": 307330,
+     "rank": 5,
+     "requested": 17,
+     "root_moves": 35
+    },
+    "n": 11,
+    "only_reduced": {
+     "exit": {
+      "TT": 5,
+      "ended": 3
+     },
+     "median": {
+      "bound_margin": 3.0,
+      "depth": 20.5,
+      "node_share": 5.932144435084164e-06,
+      "nodes": 1.0,
+      "played_nodes": 377527.0,
+      "rank": 8.0,
+      "reduction": 3.0,
+      "requested": 16.0
+     },
+     "n": 8,
+     "quiet": 8
+    },
+    "other_than_last4": 2,
+    "played_reply": {
+     "became_best": 6,
+     "checked": 11,
+     "modes": {
+      "reduced": 1,
+      "unreduced": 2,
+      "wide": 8
+     },
+     "nodes": 129918
+    },
+    "rate": 0.7272727272727273,
+    "reduced_many": 0,
+    "reduced_only": 8,
+    "stages": {
+     "0": 8,
+     "1": 3
+    }
+   },
+   "many": {
+    "all_four": 23,
+    "alt_reply": {
+     "became_best": 12,
+     "checked": 12,
+     "modes": {
+      "TT": 12,
+      "cut_before": 10,
+      "null": 1,
+      "singular": 4,
+      "unreduced": 11,
+      "verify": 1,
+      "wide": 1
+     },
+     "nodes": 0.0
+    },
+    "exit": {
+     "TT": 12,
+     "ended": 22,
+     "null": 1,
+     "singular": 4,
+     "verify": 1
+    },
+    "last4": {
+     "0": 3,
+     "1": 2,
+     "2": 4,
+     "3": 8,
+     "4": 23
+    },
+    "mean_other_move_rate": 0.9702616560130695,
+    "median": {
+     "bound_margin": 1.0,
+     "depth": 21.0,
+     "node_share": 0.0007522878012724243,
+     "nodes": 198.0,
+     "played_nodes": 339098.0,
+     "rank": 4.0,
+     "requested": 18.0,
+     "root_moves": 37.5
+    },
+    "n": 40,
+    "only_reduced": {
+     "exit": {
+      "TT": 12,
+      "ended": 15,
+      "null": 1,
+      "singular": 4,
+      "verify": 1
+     },
+     "median": {
+      "bound_margin": 3,
+      "depth": 21,
+      "node_share": 0.00015601553347384186,
+      "nodes": 78,
+      "played_nodes": 336557,
+      "rank": 6,
+      "reduction": 2,
+      "requested": 18
+     },
+     "n": 33,
+     "quiet": 30
+    },
+    "other_than_last4": 3,
+    "played_reply": {
+     "became_best": 15,
+     "checked": 40,
+     "modes": {
+      "reduced": 10,
+      "unreduced": 10,
+      "wide": 20
+     },
+     "nodes": 53229.5
+    },
+    "rate": 0.825,
+    "reduced_many": 33,
+    "reduced_only": 33,
+    "stages": {
+     "0": 33,
+     "0-1-2": 3,
+     "1": 4
+    }
+   },
+   "middle_high": {
+    "all_four": 19,
+    "alt_reply": {
+     "became_best": 9,
+     "checked": 9,
+     "modes": {
+      "TT": 10,
+      "cut_before": 10,
+      "singular": 3,
+      "unreduced": 8,
+      "verify": 1,
+      "wide": 1
+     },
+     "nodes": 0
+    },
+    "exit": {
+     "TT": 10,
+     "ended": 19,
+     "singular": 3,
+     "verify": 1
+    },
+    "last4": {
+     "0": 2,
+     "1": 2,
+     "2": 4,
+     "3": 6,
+     "4": 19
+    },
+    "mean_other_move_rate": 0.9689811435283113,
+    "median": {
+     "bound_margin": 1,
+     "depth": 22,
+     "node_share": 0.0009813724782747636,
+     "nodes": 222,
+     "played_nodes": 341343,
+     "rank": 5,
+     "requested": 18,
+     "root_moves": 38
+    },
+    "n": 33,
+    "only_reduced": {
+     "exit": {
+      "TT": 10,
+      "ended": 13,
+      "singular": 3,
+      "verify": 1
+     },
+     "median": {
+      "bound_margin": 4,
+      "depth": 22,
+      "node_share": 0.00015601553347384186,
+      "nodes": 78,
+      "played_nodes": 336557,
+      "rank": 9,
+      "reduction": 2,
+      "requested": 18
+     },
+     "n": 27,
+     "quiet": 25
+    },
+    "other_than_last4": 2,
+    "played_reply": {
+     "became_best": 12,
+     "checked": 33,
+     "modes": {
+      "reduced": 9,
+      "unreduced": 8,
+      "wide": 16
+     },
+     "nodes": 38161
+    },
+    "rate": 0.8181818181818182,
+    "reduced_many": 27,
+    "reduced_only": 27,
+    "stages": {
+     "0": 27,
+     "0-1-2": 3,
+     "1": 3
+    }
+   },
+   "total": {
+    "all_four": 30,
+    "alt_reply": {
+     "became_best": 16,
+     "checked": 16,
+     "modes": {
+      "TT": 17,
+      "cut_before": 12,
+      "null": 1,
+      "singular": 4,
+      "unreduced": 15,
+      "verify": 1,
+      "wide": 1
+     },
+     "nodes": 0
+    },
+    "exit": {
+     "TT": 17,
+     "ended": 28,
+     "null": 1,
+     "singular": 4,
+     "verify": 1
+    },
+    "last4": {
+     "0": 5,
+     "1": 2,
+     "2": 4,
+     "3": 10,
+     "4": 30
+    },
+    "mean_other_move_rate": 0.9686700875777036,
+    "median": {
+     "bound_margin": 1,
+     "depth": 21,
+     "node_share": 0.0009813724782747636,
+     "nodes": 222,
+     "played_nodes": 336557,
+     "rank": 4,
+     "requested": 18,
+     "root_moves": 37
+    },
+    "n": 51,
+    "only_reduced": {
+     "exit": {
+      "TT": 17,
+      "ended": 18,
+      "null": 1,
+      "singular": 4,
+      "verify": 1
+     },
+     "median": {
+      "bound_margin": 3,
+      "depth": 21,
+      "node_share": 0.00011647475108542419,
+      "nodes": 69,
+      "played_nodes": 336557,
+      "rank": 7,
+      "reduction": 3,
+      "requested": 17
+     },
+     "n": 41,
+     "quiet": 38
+    },
+    "other_than_last4": 5,
+    "played_reply": {
+     "became_best": 21,
+     "checked": 51,
+     "modes": {
+      "reduced": 11,
+      "unreduced": 12,
+      "wide": 28
+     },
+     "nodes": 73442
+    },
+    "rate": 0.803921568627451,
+    "reduced_many": 33,
+    "reduced_only": 41,
+    "stages": {
+     "0": 41,
+     "0-1-2": 3,
+     "1": 7
+    }
+   }
+  },
+  "recovered": {
+   "fewer": {
+    "all_four": 0,
+    "alt_reply": {
+     "became_best": 1,
+     "checked": 1,
+     "modes": {
+      "TT": 1,
+      "unreduced": 1
+     },
+     "nodes": 754.5
+    },
+    "exit": {
+     "TT": 1,
+     "ended": 1
+    },
+    "last4": {
+     "0": 1,
+     "2": 1
+    },
+    "mean_other_move_rate": 0.9098143236074271,
+    "median": {
+     "bound_margin": 6.5,
+     "depth": 23.0,
+     "node_share": 0.000640626823147012,
+     "nodes": 809.0,
+     "played_nodes": 294799.0,
+     "rank": 4.5,
+     "requested": 20.5,
+     "root_moves": 22.0
+    },
+    "n": 2,
+    "only_reduced": {
+     "exit": {
+      "ended": 1
+     },
+     "median": {
+      "bound_margin": 0,
+      "depth": 19,
+      "node_share": 0.0012728064161407911,
+      "nodes": 1617,
+      "played_nodes": 472798,
+      "rank": 7,
+      "reduction": 3,
+      "requested": 15
+     },
+     "n": 1,
+     "quiet": 1
+    },
+    "other_than_last4": 1,
+    "played_reply": {
+     "became_best": 1,
+     "checked": 2,
+     "modes": {
+      "unreduced": 1,
+      "wide": 1
+     },
+     "nodes": 49763.0
+    },
+    "rate": 0.5,
+    "reduced_many": 0,
+    "reduced_only": 1,
+    "stages": {
+     "0": 1,
+     "1": 1
+    }
+   },
+   "many": {
+    "all_four": 4,
+    "alt_reply": {
+     "became_best": 6,
+     "checked": 6,
+     "modes": {
+      "TT": 5,
+      "unreduced": 6
+     },
+     "nodes": 3786
+    },
+    "exit": {
+     "TT": 5,
+     "ended": 6
+    },
+    "last4": {
+     "0": 3,
+     "1": 1,
+     "2": 1,
+     "3": 2,
+     "4": 4
+    },
+    "mean_other_move_rate": 0.9621404795317838,
+    "median": {
+     "bound_margin": 0,
+     "depth": 22,
+     "node_share": 0.008004013361355294,
+     "nodes": 3877,
+     "played_nodes": 162643,
+     "rank": 3,
+     "requested": 20,
+     "root_moves": 40
+    },
+    "n": 11,
+    "only_reduced": {
+     "exit": {
+      "TT": 4,
+      "ended": 4
+     },
+     "median": {
+      "bound_margin": 3.5,
+      "depth": 20.5,
+      "node_share": 0.004008157574402505,
+      "nodes": 1939.0,
+      "played_nodes": 184781.0,
+      "rank": 3.0,
+      "reduction": 2.0,
+      "requested": 17.0
+     },
+     "n": 8,
+     "quiet": 8
+    },
+    "other_than_last4": 3,
+    "played_reply": {
+     "became_best": 8,
+     "checked": 11,
+     "modes": {
+      "reduced": 1,
+      "unreduced": 1,
+      "wide": 9
+     },
+     "nodes": 145996
+    },
+    "rate": 0.7272727272727273,
+    "reduced_many": 8,
+    "reduced_only": 8,
+    "stages": {
+     "0": 8,
+     "1": 3
+    }
+   },
+   "middle_high": {
+    "all_four": 2,
+    "alt_reply": {
+     "became_best": 5,
+     "checked": 5,
+     "modes": {
+      "TT": 4,
+      "unreduced": 5
+     },
+     "nodes": 3786
+    },
+    "exit": {
+     "TT": 4,
+     "ended": 5
+    },
+    "last4": {
+     "0": 3,
+     "1": 1,
+     "2": 1,
+     "3": 2,
+     "4": 2
+    },
+    "mean_other_move_rate": 0.9597332587670752,
+    "median": {
+     "bound_margin": 0,
+     "depth": 22,
+     "node_share": 0.008004013361355294,
+     "nodes": 3877,
+     "played_nodes": 162643,
+     "rank": 3,
+     "requested": 21,
+     "root_moves": 40
+    },
+    "n": 9,
+    "only_reduced": {
+     "exit": {
+      "TT": 3,
+      "ended": 3
+     },
+     "median": {
+      "bound_margin": 3.5,
+      "depth": 20.5,
+      "node_share": 0.004008157574402505,
+      "nodes": 1939.0,
+      "played_nodes": 195028.5,
+      "rank": 3.0,
+      "reduction": 2.0,
+      "requested": 17.0
+     },
+     "n": 6,
+     "quiet": 6
+    },
+    "other_than_last4": 3,
+    "played_reply": {
+     "became_best": 7,
+     "checked": 9,
+     "modes": {
+      "unreduced": 1,
+      "wide": 8
+     },
+     "nodes": 161387
+    },
+    "rate": 0.6666666666666666,
+    "reduced_many": 6,
+    "reduced_only": 6,
+    "stages": {
+     "0": 6,
+     "1": 3
+    }
+   },
+   "total": {
+    "all_four": 4,
+    "alt_reply": {
+     "became_best": 7,
+     "checked": 7,
+     "modes": {
+      "TT": 6,
+      "unreduced": 7
+     },
+     "nodes": 1509
+    },
+    "exit": {
+     "TT": 6,
+     "ended": 7
+    },
+    "last4": {
+     "0": 4,
+     "1": 1,
+     "2": 2,
+     "3": 2,
+     "4": 4
+    },
+    "mean_other_move_rate": 0.9540903016972675,
+    "median": {
+     "bound_margin": 0,
+     "depth": 22,
+     "node_share": 0.0012728064161407911,
+     "nodes": 1617,
+     "played_nodes": 162643,
+     "rank": 3,
+     "requested": 20,
+     "root_moves": 38
+    },
+    "n": 13,
+    "only_reduced": {
+     "exit": {
+      "TT": 4,
+      "ended": 5
+     },
+     "median": {
+      "bound_margin": 0,
+      "depth": 20,
+      "node_share": 0.0012728064161407911,
+      "nodes": 1617,
+      "played_nodes": 223030,
+      "rank": 3,
+      "reduction": 2,
+      "requested": 17
+     },
+     "n": 9,
+     "quiet": 9
+    },
+    "other_than_last4": 4,
+    "played_reply": {
+     "became_best": 9,
+     "checked": 13,
+     "modes": {
+      "reduced": 1,
+      "unreduced": 2,
+      "wide": 10
+     },
+     "nodes": 126913
+    },
+    "rate": 0.6923076923076923,
+    "reduced_many": 8,
+    "reduced_only": 9,
+    "stages": {
+     "0": 9,
+     "1": 4
+    }
+   }
+  }
+ },
+ "lock": "cbfcd9cdc34995085cf344079e2bd251ff925965ce185001a635951dc2003fd9",
+ "paired": {
+  "all": {
+   "00": 3,
+   "01": 9,
+   "10": 11,
+   "11": 36
+  },
+  "both_21_plus": {
+   "01": 3,
+   "11": 11
+  },
+  "persistent": {
+   "00": 3,
+   "01": 5,
+   "10": 10,
+   "11": 28
+  }
+ },
+ "permit_targeted_test": true
+}

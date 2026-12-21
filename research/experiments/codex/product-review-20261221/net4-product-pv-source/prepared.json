@@ -1,0 +1,111 @@
+{
+  "blocked": {
+    "path": "blocked.npy",
+    "rows": 5272429,
+    "sha256": "6c1dfbf82b34c74e0a51d221101fa9a48464921e6c11c79047a7e574d9e34d44"
+  },
+  "extraction": "0fa262f42ec91c19149330d9a451411dc72a3a18dd93912acd5d6a98d601e892",
+  "finish": "df295a85c468cfd725ede260b1bab1a673824733340efa7458f37c33e6b68fa9",
+  "holdout": {
+    "counts": {
+      "candidates": 69538,
+      "excluded": 44431,
+      "repeated": 2231,
+      "retained": 22876
+    },
+    "distance": {
+      "2": 5605,
+      "4": 8232,
+      "6": 9039
+    },
+    "identities": 219620,
+    "keys": {
+      "path": "holdout.keys.npy",
+      "rows": 22876,
+      "sha256": "a4d3e6da968b0f58e2ba221c2c8a4ab45ff133fc2d41db35d46163313b002178"
+    },
+    "rows": {
+      "path": "holdout.rows.npy",
+      "rows": 22876,
+      "sha256": "1a2b7dac07cda47cc75e557009c262478ffedf5c9b1cf04727d2c4ad49c64364"
+    },
+    "seed": 20122624,
+    "source": {
+      "path": "holdout.source.npy",
+      "rows": 22876,
+      "sha256": "c8c96ed319aae57b1c8041ef7cd1980f46ea5b24126e00c91de178e88058a7e0"
+    },
+    "tactical": 22876,
+    "white": 11332
+  },
+  "lock": "cc8b8ac3da4f917d4b67d34fd55572c91e7392c658685e4a7d7c8f5ed54aed6b",
+  "prior": {
+    "batches": {
+      "000.json": "59a83707c33f04075d67fa4f4cac86b6402a461a1c88529d3720a42dfb8da65e",
+      "012.json": "6bf542ce89b0381226f25a448cbdf6a3014d7b5ccae6677eb5f6817169bc50b6",
+      "024.json": "914e6e0356ef721606bcf1fa576f842d51cd63a6467a70abc0f2c23ae93a4437",
+      "036.json": "93555c01ed83d09d4ff1eff23eb3ca46a340b89a8c5815893d08dca42351de04",
+      "048.json": "0aaa63435cf16177856a408d49ea3a7f6b56e6c52640f7e88bfdd66e5c1a413d",
+      "060.json": "8034a66dad5daf5d7e7ed60cf26bca713b913439a775cc718eda012a7b3faae1",
+      "072.json": "18f6a7605c6f1165ca14243f6324c584b600e6abfda3c5cb1b56f2fa6ee946e6",
+      "084.json": "03f66141cb485e0867c44478225b27a3cd9eab8124a1cbc0e4621656f251f678",
+      "096.json": "a7aac00d08b36c8ec0960d5b0a0731231f2e7a2925ce6bcce0ff2e7c72bf8553",
+      "108.json": "b36cb21bcd42565ae192ef7aef342ccc556859b320752121dd345416faddb4fa",
+      "120.json": "8da2d0fc32c06b7a8cbc420d940b820bb5dac630f3475a97362c951340f2e2ea",
+      "132.json": "1714439c7e9e070413ad4dee7da9abf59898a60d4ae3e0905a86fd051e3df849",
+      "144.json": "7a0d3b1c9ba6d17eaae8b91e118ec44b9432f3c3e5254160dff28fc2bc5a3405",
+      "156.json": "694c2c002070edac074123563410453582a9aa2c436f7349eb7f6a5740eafa24",
+      "168.json": "93acf228366eacf9dda96ab782420cb7ab888e9ac3ffa385f0692c4e10aa1202",
+      "180.json": "a32c14dbcbb93ce533c11818b226b26a12b5c6c0374d8cb55aa0b8c4c4811078",
+      "192.json": "ca8154c7d9689e94d64acc91feab2a849516e9ef4d84ffc8de2ea8810bdd8158",
+      "204.json": "a208a8276082e87db469c6d3b2832239797b624df04fc41d9474f1120e1e4476",
+      "216.json": "d236503f38e713353ee67537fa408bbb43eca68ad4499395265a0fa32e78054d",
+      "228.json": "66934a773c9625d15ab2a1c30af2b7f6eb5a3e7f779addad78e12ba7375127fd",
+      "240.json": "f6a65eb14ce8b5e833eec56cd55456df5bbf330a859f34bd717d9a6cda4348a5",
+      "252.json": "e5297d1bbbda55dfa508a711627dda9a30148c7f024558536ad05ab75d9dce6f",
+      "264.json": "3a5d048426eb3989fc4efc3a5e01add9686e202bfe3e738c134bfc3ef924cc73",
+      "276.json": "4dee5138acc5232f37199847ed1780d6ce5f73e690b6e2b3f445de121bda4ae7"
+    },
+    "probe_sha256": "70ea8bae27228118ce421bfa105258924dc85cf3cdf2df22395e1b2058d0f748",
+    "rows": 811597824,
+    "unique_holdout_hits": 50
+  },
+  "raw_held_identities": 588024,
+  "train": {
+    "counts": {
+      "candidates": 1068269,
+      "excluded": 663057,
+      "repeated": 39149,
+      "retained": 366063
+    },
+    "distance": {
+      "2": 90193,
+      "4": 132242,
+      "6": 143628
+    },
+    "identities": 3508307,
+    "keys": {
+      "path": "train.keys.npy",
+      "rows": 366063,
+      "sha256": "252569c4bc094f7b9fd0e329a61082205c2ff22e9bf7b81916a0c8b90172309b"
+    },
+    "rows": {
+      "path": "train.rows.npy",
+      "rows": 366063,
+      "sha256": "e8b31a1a036e60bfacc500eb9c66974e5c316834bc3e53cba252f264f82e2eec"
+    },
+    "seed": 20122623,
+    "source": {
+      "path": "train.source.npy",
+      "rows": 366063,
+      "sha256": "1e1beadf68c2c486f7eb52d37b24559e37a233357aa4da55a46d4b0f53605ddc"
+    },
+    "tactical": 359979,
+    "white": 184163
+  },
+  "train_blocked": {
+    "path": "train-blocked.npy",
+    "rows": 5745196,
+    "sha256": "711941b4cd23e912095b0becee5927df19db8d13c96f9317e69d2a1e3bb4e80f"
+  }
+}

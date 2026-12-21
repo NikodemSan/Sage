@@ -1,0 +1,10 @@
+# Cross 1024 training result
+
+Codex on the Ryzen desktop, 20 December 2026 UTC, 15:06-16:57. Local, see PLAN.md and ../net4-product1024-cross-cost/REPORT.md. One controlled change from Product 1024 on source 5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38. Add products between the two king-conditioned views, keeping the old products and parameter initialization. No change to the search. Fixed-tree speed cost 4.56%. Fresh four passes over 811,597,824 examples, 198,144 Adam updates. No intermediate export selected.
+
+- GTX 1660, torch 2.9.1+cu126, CPython 3.12.10. Use commands in PLAN.md. The sparse implementation agreed with dense on 98,304 preflight outputs with nonzero test coefficients. Initial scratch validation matched Product 1024. Trainer lock 8cd3f57cc40c3111076c451a818b071012bef71a5c5074b7a78fce6c0081b744.
+- Final network e129fbfe5aa2f9485434320f6f268214cce2a94ff9af7635a72d54fb6470f721. Complete optimizer 5f60c5935ab24a6225c64b7bf9f416b4f1ecacf716bf6469ae11121bc51852f4. Verified all 837 deployed values, 23,859 legal updates and 25,541 independent queries, including 24,704 with different results if the cross coefficients are dropped.
+- Validation loss 0.002110687 vs 0.002086855, up 1.14%. Protected MAE 45.164 vs 43.335 cp, up 1.829 [-0.113,3.806] or 4.22%. MAE rose in every material band. At 21-32 pieces this was 35.45 vs 32.99. See ../net4-product1024-cross-screen/gate.json. No convincing gain. Both measures satisfy the precommitted 5% limit.
+- On the additional 100,418 quiet pairs, cost fell by 0.031 [-0.059,0.118] cp. On the 1,536-pair 500k teacher subset it rose 0.065 [-0.807,0.948]. See ../net4-product-review12/cross.json. These are supporting measurements. Cost and technical gates allow one direct match against Product 1024 T13, no promotion.
+
+Use system Python with -B for stage.py assess from the screen directory and quality.py cross from the review directory. Threads on the spare cores were used for offline source preparation during part of fitting. No game-clock work overlapped this fit. Keep optimizer and all intermediate exports local.

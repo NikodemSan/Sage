@@ -1,0 +1,184 @@
+{
+  "counts": {
+    "holdout": [
+      {
+        "high": 44338,
+        "low": 46694,
+        "rows": 200836,
+        "target": 109804
+      },
+      {
+        "high": 0,
+        "low": 0,
+        "rows": 45752,
+        "target": 45752
+      }
+    ],
+    "train": [
+      {
+        "high": 695294,
+        "low": 708866,
+        "rows": 3071212,
+        "target": 1667052
+      },
+      {
+        "high": 0,
+        "low": 0,
+        "rows": 732126,
+        "target": 732126
+      }
+    ]
+  },
+  "old": {
+    "hi": {
+      "21-28": {
+        "archive": 17.795427196149216,
+        "ci": [
+          31.204892321615898,
+          36.72529689137268
+        ],
+        "earlier_preference": 52.32190132370638,
+        "gain": 34.099879663056555,
+        "pairs": 831,
+        "parent": 51.895306859205775
+      },
+      "29-32": {
+        "archive": 15.712209302325581,
+        "ci": [
+          21.45439632102503,
+          25.83887284211473
+        ],
+        "earlier_preference": 39.53343023255814,
+        "gain": 23.594476744186046,
+        "pairs": 344,
+        "parent": 39.30668604651163
+      },
+      "7-20": {
+        "archive": 16.804709141274238,
+        "ci": [
+          34.32141627312082,
+          42.028340078259006
+        ],
+        "earlier_preference": 55.0,
+        "gain": 38.25207756232687,
+        "pairs": 361,
+        "parent": 55.056786703601105
+      },
+      "all": {
+        "archive": 17.096028645833332,
+        "ci": [
+          30.396801757812497,
+          34.703784179687496
+        ],
+        "earlier_preference": 50.087239583333336,
+        "gain": 32.722981770833336,
+        "pairs": 1536,
+        "parent": 49.819010416666664
+      },
+      "black": {
+        "archive": 16.513106159895152,
+        "ci": [
+          30.10640896921017,
+          36.187667749404305
+        ],
+        "earlier_preference": 49.99672346002621,
+        "gain": 33.21363040629096,
+        "pairs": 763,
+        "parent": 49.726736566186105
+      },
+      "white": {
+        "archive": 17.671410090556275,
+        "ci": [
+          29.182422499201024,
+          35.06099757782719
+        ],
+        "earlier_preference": 50.176584734799484,
+        "gain": 32.238680465717984,
+        "pairs": 773,
+        "parent": 49.910090556274255
+      }
+    },
+    "lo": {
+      "21-28": {
+        "archive": 19.81829121540313,
+        "ci": [
+          27.937760614976124,
+          33.81502019084487
+        ],
+        "earlier_preference": 51.30746089049338,
+        "gain": 30.98676293622142,
+        "pairs": 831,
+        "parent": 50.805054151624546
+      },
+      "29-32": {
+        "archive": 16.838662790697676,
+        "ci": [
+          19.822522405426817,
+          24.03245492515094
+        ],
+        "earlier_preference": 39.89244186046512,
+        "gain": 21.94331395348837,
+        "pairs": 344,
+        "parent": 38.781976744186046
+      },
+      "7-20": {
+        "archive": 19.789473684210527,
+        "ci": [
+          29.707506187888487,
+          35.95030202704594
+        ],
+        "earlier_preference": 52.46675900277008,
+        "gain": 32.875346260387815,
+        "pairs": 361,
+        "parent": 52.664819944598335
+      },
+      "all": {
+        "archive": 19.144205729166668,
+        "ci": [
+          26.974593098958334,
+          31.51660970052083
+        ],
+        "earlier_preference": 49.0234375,
+        "gain": 29.4052734375,
+        "pairs": 1536,
+        "parent": 48.549479166666664
+      },
+      "black": {
+        "archive": 18.1913499344692,
+        "ci": [
+          26.844167637418966,
+          33.056073354611485
+        ],
+        "earlier_preference": 48.647444298820446,
+        "gain": 30.01834862385321,
+        "pairs": 763,
+        "parent": 48.20969855832241
+      },
+      "white": {
+        "archive": 20.084734799482536,
+        "ci": [
+          25.69571038440205,
+          31.741192513368983
+        ],
+        "earlier_preference": 49.394566623544634,
+        "gain": 28.80012936610608,
+        "pairs": 773,
+        "parent": 48.88486416558862
+      }
+    }
+  },
+  "pins": {
+    "net4-product-pv-quality/findings.json": "bc6ca300dec88b0bb8b492dc467bc3079542bd2688d00a5474bd31f679f7d29c",
+    "net4-product-pv-source/holdout.rows.npy": "1a2b7dac07cda47cc75e557009c262478ffedf5c9b1cf04727d2c4ad49c64364",
+    "net4-product-pv-source/manifest.json": "e25ebdaec863efe41f00560c886770d4bb54f1f724b6c22056995d02b9cb1a5e",
+    "net4-product-pv-source/prepared.json": "d05511d98efe6e9fab30c81ede5c8ccd1e149036c8cf9a940d4738106ba873dc",
+    "net4-product-pv-source/train.rows.npy": "e8b31a1a036e60bfacc500eb9c66974e5c316834bc3e53cba252f264f82e2eec",
+    "net4-product-review12/sources.py": "65cf3d10c061c50f060d05452de4c6c42ff804afb7fc093d75948f60a501dc24",
+    "net4-sibling-labels/probes.json": "945695a62928e0531f3ec491fe6a0512f9bdda7f148f0408bfdab804bf64d769",
+    "net4-sibling-source/pilot/holdout.npy": "c8f5cd3722db16b4d12e1845b5c68a92322edf5b5ed0c280739d2bb5978bc2b4",
+    "net4-sibling-source/pilot/manifest.json": "8228ff691c5b74ca4f546bb3aee71741ba75c2f94a38cddc96aaa8b8cad78f7a",
+    "net4-sibling-source/pilot/train.npy": "6389820f006b0f288ac0834e4bbc799a3e3bfb816f37327b5c6b088c25fb9508",
+    "net4-sibling-train/run/comparison.npz": "c680a2286a20f9b4949e2d496e80335b43d389ee9bd701d0e41f2ac4dbd602ba",
+    "net4-sibling-train/run/result.json": "98d5507b8c891df641ca4162a2e1c5bb566e192a39a921ae01c630121432069e"
+  }
+}

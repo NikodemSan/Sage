@@ -1,0 +1,85 @@
+{
+  "first_move_by_cpu": {
+    "0": {
+      "affinity_mask": 1,
+      "first_move": "d4c6",
+      "imports_ms": {
+        "control": 2242.643500001577,
+        "trial": 2500.381199999538
+      },
+      "opening": "D30-twic1600-6458",
+      "pid": 7040,
+      "round": 1
+    },
+    "2": {
+      "affinity_mask": 4,
+      "first_move": "d1b3",
+      "imports_ms": {
+        "control": 2449.1090000010445,
+        "trial": 2219.7899999991932
+      },
+      "opening": "C40-twic1600-6647",
+      "pid": 15040,
+      "round": 3
+    },
+    "4": {
+      "affinity_mask": 16,
+      "first_move": "h2h4",
+      "imports_ms": {
+        "control": 2455.46910000121,
+        "trial": 2593.8711000017065
+      },
+      "opening": "C05-twic1600-1200",
+      "pid": 18160,
+      "round": 5
+    },
+    "6": {
+      "affinity_mask": 64,
+      "first_move": "f3h4",
+      "imports_ms": {
+        "control": 2367.0547000001534,
+        "trial": 2106.8206999989343
+      },
+      "opening": "C50-twic1600-8880",
+      "pid": 19840,
+      "round": 7
+    },
+    "8": {
+      "affinity_mask": 256,
+      "first_move": "a4a5",
+      "imports_ms": {
+        "control": 2243.5058999981266,
+        "trial": 2533.3262999993167
+      },
+      "opening": "B07-twic1600-632",
+      "pid": 5172,
+      "round": 9
+    },
+    "10": {
+      "affinity_mask": 1024,
+      "first_move": "d4d5",
+      "imports_ms": {
+        "control": 2392.0313000016904,
+        "trial": 2430.1517000021704
+      },
+      "opening": "B00-twic1600-8062",
+      "pid": 16668,
+      "round": 11
+    }
+  },
+  "free_gib": 4.662235260009766,
+  "plan_sha256": "e5e03b39641598b2eaf2f2d7b01c02f14f2c5dd910a2f424542c2c8eb85398c3",
+  "supervisor": {
+    "cores": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "pid": 13888,
+    "status": "running"
+  },
+  "utc": "2026-12-20T17:00:20.304658+00:00"
+}

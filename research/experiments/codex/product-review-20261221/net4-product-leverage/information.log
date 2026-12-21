@@ -1,0 +1,15 @@
+P 41105
+512 41105
+2048 41105
+Cross 41105
+Traceback (most recent call last):
+  File "net4-product-leverage\information.py", line 115, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "net4-product-leverage\information.py", line 104, in main
+    root,extra=results(z,meta,t,f,b)
+               ~~~~~~~^^^^^^^^^^^^^^
+  File "net4-product-leverage\information.py", line 99, in results
+    assert abs(extra['quiet']['models']['P']['cost']-4.867)<.0005
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

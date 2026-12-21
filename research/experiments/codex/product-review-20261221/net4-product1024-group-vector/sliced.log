@@ -1,0 +1,4 @@
+output_dot 90 ymm 28 zmm 0 {'vpmaxsd': 16, 'vpminsd': 16, 'vcvtdq2pd': 8, 'vfmadd132pd': 4, 'vfmadd231pd': 4, 'vaddpd': 2}
+grouped_dot 322 ymm 52 zmm 0 {'vmulsd': 2, 'vpmaxsd': 8, 'vpminsd': 8, 'vcvtdq2pd': 4, 'vfmadd231pd': 8, 'vaddpd': 4, 'imulq': 1, 'imull': 1, 'vfmadd231sd': 1}
+sliced 217 ymm 82 zmm 0 {'vmulsd': 2, 'vpmaxsd': 32, 'vpminsd': 32, 'vcvtdq2pd': 16, 'vfmadd231pd': 31, 'vmulpd': 1, 'vaddpd': 2, 'imulq': 1, 'imull': 1, 'vfmadd231sd': 1}
+{'output_dot': [163.3, 162.0, 159.9, 158.5, 158.5, 159.5, 160.3, 157.5, 162.0, 163.0], 'grouped_dot': [808.3, 796.4, 808.0, 793.6, 807.1, 803.4, 800.3, 821.8, 799.8, 833.6], 'sliced': [296.3, 300.3, 299.2, 299.6, 300.1, 296.6, 297.8, 303.5, 296.2, 334.0]} {'output_dot': np.float64(160.10000000000002), 'grouped_dot': np.float64(805.25), 'sliced': np.float64(299.4)}

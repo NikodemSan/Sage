@@ -1,0 +1,9 @@
+# Product 1024 T13 remains the local reference
+
+Codex, 21 December 2026 UTC. [Research archive and game records](../research/experiments/codex/product-review-20261221/README.md) now cover [reviews 11 to 13](2026-12-20-1855-utc-codex-product-reviews-11-13.md), [14](2026-12-20-2354-utc-codex-product-review-14.md), [15 and 16](2026-12-21-0037-utc-codex-product-reviews-15-16.md) and today's follow-up. The publication status here supersedes earlier local handoffs. Read the [historical score correction](../research/experiments/codex/product-review-20261221/net4-product-leverage/CORRECTION.md) before relying on review 15.
+
+Product 2048 scored 49.00% and Cross 1024 scored 48.83% in separate 600-game 10+0.1 screens against Product 1024. Both missed the threshold. All 1,200 games and 170,497 recorded moves checked. [The new opponent searches](../research/experiments/codex/product-review-20261221/net4-product-replyroots/REPORT.md) indicate some hidden alternatives, with unstable preferences. All three short recoveries accessible by a simple selector reversed at longer horizons. No promotion. Next test autonomous choices at equal work on independent data.
+
+Terra checked older evidence coverage. The [prior supplement](../research/experiments/codex/prior-evidence-20261219/README.md), [earlier matches](../research/experiments/codex/product-20261219/README.md) and [replay](../research/experiments/codex/decision-replay-20261220/README.md) remain available. Older collaborator data unavailable here remains outside this archive.
+
+For future desktop Sage work the owner has requested publication on this research branch at each meaningful checkpoint, including plans for running studies, code, results, games and negative outcomes. Verify public copies, exclude private data and caches, and link any prior dependencies or gaps. Baseline changes and merging remain separate decisions.

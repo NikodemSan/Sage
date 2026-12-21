@@ -1,0 +1,65 @@
+{
+ "control": {
+  "agent.py": "0288add27b5706df18dde1eafaa40fd1edfcb5f7fed691fa83d603c7a67dc8e0",
+  "sl_spec.py": "b1d2c314d56a04937975e1ba6fcc5259d96510f3c2913c48d370b1e5e176cc8b",
+  "weights.npz": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+  "zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
+  "zengine.py": "48f0fc92af63c32ef8f9fbc97abd69bda30d86019e51909dbc066bae453fcb86",
+  "zeval.py": "59f7232437bc20324edab8d663e38e6c66bfd6a061e0fd9ce94a0969fc8c8e1c",
+  "zsearch.py": "917bce6faf8e4e142fc9c5ef4f472b21986529c0e5dae66dd7799e7346334762"
+ },
+ "cpus": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10
+ ],
+ "files": {
+  "PLAN.md": "8569ccec2236394e2212f81e3b273790e9c88fa8628a7296b062f6a7575e3712",
+  "analyse.py": "1ab7de0759b4cff15697a285730e3ccd523e62ca7f1b49e515856781e53ce33e",
+  "build.py": "d0865b269ffa9c830442a5df57673e025ecc7360cac2f3ce361f23ba94844c8f",
+  "policy.py": "310a95c71ac3543c636168dc8cf7d42a8e8cd7449f646775f6687df3464f1700",
+  "prepare.py": "5effbf65f4ccaf5169e02f764e286b4b6540a6126a78d7b775756ab1bad42cb9",
+  "probe/agent.py": "0288add27b5706df18dde1eafaa40fd1edfcb5f7fed691fa83d603c7a67dc8e0",
+  "probe/sl_spec.py": "b1d2c314d56a04937975e1ba6fcc5259d96510f3c2913c48d370b1e5e176cc8b",
+  "probe/weights.npz": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+  "probe/zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
+  "probe/zengine.py": "06c561b8d0e68b5d0b2204fe4d1eef664acac4698d29d5d121467eaede60fc9e",
+  "probe/zeval.py": "59f7232437bc20324edab8d663e38e6c66bfd6a061e0fd9ce94a0969fc8c8e1c",
+  "probe/zsearch.py": "8426586607c70455666e51a783367d3bd809bd3bf04063f818f91a701d90c424",
+  "sanity.py": "7a9f32940cb9d8219ed8f729404410b9e97c23bfb87f2ee4646d580838e02ddf",
+  "screen.py": "3c11472ebd0edd70aaa121e9a270438173efedcc27bdbed403a6324b6d2016f2",
+  "trial/agent.py": "0288add27b5706df18dde1eafaa40fd1edfcb5f7fed691fa83d603c7a67dc8e0",
+  "trial/sl_spec.py": "b1d2c314d56a04937975e1ba6fcc5259d96510f3c2913c48d370b1e5e176cc8b",
+  "trial/weights.npz": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+  "trial/zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
+  "trial/zengine.py": "48f0fc92af63c32ef8f9fbc97abd69bda30d86019e51909dbc066bae453fcb86",
+  "trial/zeval.py": "59f7232437bc20324edab8d663e38e6c66bfd6a061e0fd9ce94a0969fc8c8e1c",
+  "trial/zsearch.py": "0ce1ab7d2334c5644732856f329da6714404471e6dc67b394bedf2cfdd5680a0"
+ },
+ "inputs": {
+  "net4-product1024-match/pins.json": "d5a1a62b6a81b4d1751e4a8c9bcd6b41d5c9ee5e8d522642cf45e9b30365ac16",
+  "net4-search-scaling-inputs/stockfish/stockfish-windows-x86-64-avx2.exe": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+  "net4-width512-common/screen.json": "cbdd69aad9731a2930c0e182409fa1e61e1a667a0e30e2a6cb8f173d7416bede",
+  "net4-width512-phase/Stage1/sample.json": "51254dc2dbe9269616c6300ec576e4c0f423c29a31267cf63252a334065d4a42"
+ },
+ "nodes": 163840,
+ "source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38 + T13 + Product 1024",
+ "teacher_cap": 800000,
+ "verify_ids": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ]
+}

@@ -1,0 +1,12 @@
+ready 0 Stockfish 18 17676
+Traceback (most recent call last):
+  File "net4-product-pv-quality\grade_pv.py", line 91, in <module>
+    else:work(int(sys.argv[1]))
+         ~~~~^^^^^^^^^^^^^^^^^^
+  File "net4-product-pv-quality\grade_pv.py", line 69, in work
+    data.append([analyse(e,b,n) for n in BUDGETS])
+                 ~~~~~~~^^^^^^^
+  File "net4-product-pv-quality\grade_pv.py", line 38, in analyse
+    assert 'lowerbound' not in x and 'upperbound' not in x and x['nodes']>0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
