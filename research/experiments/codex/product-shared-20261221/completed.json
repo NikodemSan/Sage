@@ -1,0 +1,72 @@
+{
+  "steps": 198144,
+  "lock": "product-shared-988f8231916e280c8ce5dc665b92c0aa71346f29e6615e4fb3f756bd024dbde4",
+  "history": [
+    0.0024768018629401922,
+    0.0023133959621191025,
+    0.002197207883000374,
+    0.002103261649608612
+  ],
+  "optimizer": "de442e4f0250fc7188eb153e27906fcda8635b34628d2273bdb35b257b249ee3",
+  "status": "e8ef36f284f3400e7a677373866156ea515260d98fe76fb1b56065b5c538a07c",
+  "checks": "988f8231916e280c8ce5dc665b92c0aa71346f29e6615e4fb3f756bd024dbde4",
+  "exports": {
+    "epoch-1.npz": {
+      "sha256": "8b81e9035a24344cff6eb0b1e53694317c97234d8baf224c984b98b2ff935cfa",
+      "common_rms": 0.35807183384895325,
+      "residual_rms": 0.2455356866121292,
+      "folded_rms": 0.4888894557952881,
+      "loss": 0.0024768018629401922,
+      "steps": 49536,
+      "qat": false,
+      "lock": "product-shared-988f8231916e280c8ce5dc665b92c0aa71346f29e6615e4fb3f756bd024dbde4",
+      "abs_bound": 25049
+    },
+    "epoch-2.npz": {
+      "sha256": "5f2a09369a2993a470852da7b32b3c86041baae47429fb74ef5c8bf73b6c5637",
+      "common_rms": 0.4559798836708069,
+      "residual_rms": 0.32176193594932556,
+      "folded_rms": 0.5642299652099609,
+      "loss": 0.0023133959621191025,
+      "steps": 99072,
+      "qat": false,
+      "lock": "product-shared-988f8231916e280c8ce5dc665b92c0aa71346f29e6615e4fb3f756bd024dbde4",
+      "abs_bound": 25178
+    },
+    "epoch-3.npz": {
+      "sha256": "d1fa12786bb7c2d5c8931583ffbe3e25630613368165e4860aca60b750e7c9e4",
+      "common_rms": 0.4777156114578247,
+      "residual_rms": 0.3460783362388611,
+      "folded_rms": 0.5678590536117554,
+      "loss": 0.002197207883000374,
+      "steps": 148608,
+      "qat": false,
+      "lock": "product-shared-988f8231916e280c8ce5dc665b92c0aa71346f29e6615e4fb3f756bd024dbde4",
+      "abs_bound": 25195
+    },
+    "epoch-4.npz": {
+      "sha256": "325fcfc23f6711b0d89e51329380ba6c7c9370e8e87751c9a046a7da09f610d3",
+      "common_rms": 0.47828489542007446,
+      "residual_rms": 0.3486396372318268,
+      "folded_rms": 0.5651578903198242,
+      "loss": 0.002103261649608612,
+      "steps": 198144,
+      "qat": true,
+      "lock": "product-shared-988f8231916e280c8ce5dc665b92c0aa71346f29e6615e4fb3f756bd024dbde4",
+      "abs_bound": 25191
+    }
+  },
+  "code": "683ed0e325356a2835c2efd870ef5e72cf39c56f3132aa8201da80477f07dafc",
+  "environment": {
+    "device": "NVIDIA GeForce GTX 1660",
+    "torch": "2.9.1+cu126",
+    "cuda": "12.6"
+  },
+  "validation": {
+    "reference": 0.002086855238303542,
+    "shared": 0.002103261649608612,
+    "relative": 0.007861786962476192,
+    "passes": true
+  },
+  "folded_reload": true
+}
