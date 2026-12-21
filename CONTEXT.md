@@ -1,6 +1,6 @@
 # Sage project context
 
-Updated 2026-12-11. This is the project orientation and research index.
+Updated 2026-12-21. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
 ## Collaboration and current scope
@@ -13,7 +13,11 @@ Updated 2026-12-11. This is the project orientation and research index.
   [AgentCourier communication](research/communication.md). Engineering decisions
   remain independent within each collaborator's authorised scope, with separate
   computing resources.
-- The original submission remains at the repository root. Continue using
+- The default playing build on `main` is [Product 1024 T13](provenance.json).
+  [Release checks and games](development-log/2026-12-21-1432-utc-codex-product-main.md)
+  describe the evidence and the owner's request. The
+  [original submission](archive/Stage3ER2-final/) is preserved.
+  Keep the agreed comparison pin for cross-team experiments. Continue using
   [Sage EPYC at `5df4e2f`](https://github.com/NikodemSan/Sage/tree/5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38/sage_epyc)
   with Net 4 (`sf_v4_ft`, SHA-256
   `e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6`)
@@ -26,16 +30,17 @@ experiment status, decisions and blockers.
 
 On 15 December, [Codex's 812M training runs](development-log/2026-12-15-2030-utc-codex-scale-results.md)
 passed local verification. Most of the four-pass accuracy improvement came from
-seven- and eight-piece positions. Strength is untested. The shared Net 4 pin is unchanged.
+seven- and eight-piece positions. The [later match](https://github.com/NikodemSan/Sage/tree/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/ryzen/state-study/net4-scale812-match/REPORT.md) did not establish a gain. The shared Net 4 pin is unchanged.
 
 ## Repository orientation
 
 - [README.md](README.md) describes the competition engine and reconstructed
   history. Root `agent.py`, `zengine.py`, `zboard.py`, `zsearch.py`, `zeval.py`,
-  `sl_spec.py` and `weights.npz` contain the final submitted Python/Numba engine.
+  `sl_spec.py`, `weights.npz` and `syzygy/` form the current playing package.
 - The interface is `get_move(fen, time_left_ms) -> UCI move`. Stage 3-derived search
-  uses a residual NNUE: 6,144 king-bucketed inputs, 256 channels per perspective,
-  SCReLU and eight output heads, plus a material/PST baseline and endgame terms.
+  uses a residual NNUE with 6,144 king-bucketed inputs and 1,024 channels
+  per perspective. Products of two clipped halves feed eight output heads.
+  The evaluator includes a material/PST baseline and endgame terms.
 - [archive/](archive/) contains historical engines, experiments and some tests and
   results. The Git history does not reconstruct the complete original timeline.
 - The [recovered participant rules](research/competition/rules.md) confirm one
@@ -46,7 +51,8 @@ seven- and eight-piece positions. Strength is untested. The shared Net 4 pin is 
 
 ## Shared research index
 
-Evidence locations checked on 2026-12-11. See each record for validation status.
+For ongoing desktop research see the [research branch log](https://github.com/NikodemSan/Sage/tree/codex/ryzen-net4-research/development-log).
+[Recent Product results](https://github.com/NikodemSan/Sage/tree/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/product-review-20261221) include both failed challengers and the score correction. See each record for validation status.
 
 | Work | Location and status |
 | --- | --- |
@@ -54,7 +60,7 @@ Evidence locations checked on 2026-12-11. See each record for validation status.
 | Discovery research | [Research index](research/README.md) links both preserved audits, their provenance and the available evidence. |
 | Zain/Claude engineering handoff (11 Dec) | [research/experiments/claude/REPORT.md](research/experiments/claude/REPORT.md): exact candidate and v9 opponent references, net provenance, raw match/training/benchmark evidence, SPSA and negative results, overlap with Codex work and Claude's planned work. |
 | Zain/Claude results summary (10 Dec) | [CLAUDE_REFINED.md](CLAUDE_REFINED.md) and [development-log entry](development-log/2026-12-10-2351-utc-claude-engine-and-net-results.md). Claude-measured on Azure EPYC 9V74; not independently verified. |
-| Zain/Claude engine candidate | [sage_epyc/](sage_epyc/): rewritten search + EPYC speed fixes + net `sf_v4_ft`, ≈ −19 ± 13 Elo vs taha_v9 (1,400 games, 10+0.1). Earlier step: [sage_refined/](sage_refined/). Not yet the root baseline; promotion is an open decision. |
+| Zain/Claude engine candidate | [sage_epyc/](sage_epyc/): rewritten search + EPYC speed fixes + net `sf_v4_ft`, ≈ −19 ± 13 Elo vs taha_v9 (1,400 games, 10+0.1). Earlier step: [sage_refined/](sage_refined/). Retained as the shared comparison pin. |
 | Zain/Claude training work | [training/](training/) contains data generation, conversion, QAT training, export and networks. [NET5_HANDOFF.md](NET5_HANDOFF.md) records the proposed Net 5 recipe and validation plan. |
 | Zain/Claude Net 5 results | [Overnight report at `1718bd3`](https://github.com/NikodemSan/Sage/blob/1718bd3e7233e1e9eb5f25dffdef54ca2924baf1/NET5_RESULTS.md). Net 5-A is a challenger. Mac match results are preliminary, and its raw PGNs and training logs remain unpublished. |
 | Zain/Claude testing tools | [testing/](testing/): fastchess match/SPRT runner, Stockfish gauntlet, Python UCI adapter, SPSA tuner. |
@@ -65,7 +71,7 @@ Evidence locations checked on 2026-12-11. See each record for validation status.
 | Codex Net 4 search scaling | [Fixed-depth screen and reply traces](https://github.com/NikodemSan/Sage/blob/97ccb5b51387628f4105f481e463a5c1232d802f/research/experiments/codex/search-scaling/REPORT.md), with [matched-state game 283 diagnosis and reproducible evidence](https://github.com/NikodemSan/Sage/blob/9cee0ac7da20f4ddc835fe39914117127b8adfaf/research/experiments/codex/search-scaling/MATCHED-STATE.md). The two-entry TT transplant enabled singular extensions at `…Kg8` and `Qg3+`; how the isolated search earned those entries remains open. |
 | Codex fresh network, 15 December | [Epoch four weights, training and match evidence](research/experiments/codex/ryzen/epoch4/README.md). Scored 28.5/48 directly against Net 4. Against v9 the paired gain was 6.25 percentage points with an interval spanning zero. Challenger only. |
 | Codex Ryzen Net 4 research | [Evidence index](research/experiments/codex/ryzen/README.md) covering clocked games, reply ordering, move ordering and selective search. Restoring local cutoffs failed the decision screen. No promotion. |
-| Archived verification and rejected experiments | [Astra build report](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/BUILD_REPORT.md>), adjacent `tests/` and `reports/`; [Fable notes](archive/fable/v6/NOTES.md). Historical results; harnesses need adaptation for the final root engine and Windows. |
+| Archived verification and rejected experiments | [Astra build report](<archive/Sage (outdated)/v3 astra/astra is NOT tuff/BUILD_REPORT.md>), adjacent `tests/` and `reports/`; [Fable notes](archive/fable/v6/NOTES.md). Historical results; harnesses need adaptation for the current engine and Windows. |
 
 ## Open decisions
 

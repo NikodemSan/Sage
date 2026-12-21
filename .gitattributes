@@ -1,0 +1,12 @@
+# Keep the playing package reproducible on Git for Windows.
+/agent.py text eol=lf
+/sl_spec.py text eol=lf
+/zboard.py text eol=lf
+/zengine.py text eol=lf
+/zeval.py text eol=lf
+/zsearch.py text eol=lf
+/provenance.json text eol=lf
+/weights.npz binary
+/syzygy/*.rtbw binary
+/syzygy/*.rtbz binary
+/archive/Stage3ER2-final/** -text

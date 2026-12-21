@@ -5,7 +5,7 @@ No third-party engine source is included or translated.
 """
 import numpy as np
 import os
-from numba import njit, int8, int16, int32, int64
+from numba import njit, int8, int16, int32, int64, float64
 from zboard import (fixed,SQ120,SQ64,EMPTY,ST_SIDE,ST_HALF,ST_KSQ_W,ST_KSQ_B,WHITE,BLACK,
                     M_FROM,M_TO,M_PROMO,F_EP,F_CASTLE,PIECE_TYPE,PIECE_VAL)
 from sl_spec import MG,EG,PHASE,QA,QB,CP_SCALE
@@ -31,9 +31,28 @@ for p in range(1,13):
     TBL_MG[p]=MG[(p-1)*64:p*64]
     TBL_EG[p]=EG[(p-1)*64:p*64]
 
+def king_region_table(weights_path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'weights.npz')):
+    """King region per (side-relative) square. Read from the net's metadata contract
+    ('king_region', an arithmetic formula in rank and file) so a net with a different king
+    bucketing can be dropped in; defaults to the sl-v1 8-region layout."""
+    expr='2*(rank//2)+(file//4)'
+    try:
+        import json
+        meta=json.loads(str(np.load(weights_path)['metadata']))
+        cand=str(meta.get('contract',{}).get('king_region',expr))
+        if cand and set(cand)<=set('0123456789+-*/%() rankfile'):
+            expr=cand
+    except Exception:
+        pass
+    table=np.zeros(64,np.int64)
+    for sq in range(64):
+        table[sq]=int(eval(expr,{'__builtins__':{}},{'rank':sq//8,'file':sq%8}))
+    return table
+KING_REGION=king_region_table()
+
 @fixed((int64, int64))
 def region(sq,nb):
-    return 0 if nb==1 else 2*((sq//8)//2)+(sq%8)//4
+    return 0 if nb==1 else KING_REGION[sq]
 
 @fixed((int64, int64, int64, int64))
 def feature(p,sq,side,bucket):
@@ -44,12 +63,14 @@ def feature(p,sq,side,bucket):
 @fixed((int8[::1], int32[:, :, ::1], int64, int64, int16[:, ::1]))
 def rebuild_side(bd,acc,ply,side,w1):
     h=w1.shape[1]; bucket=acc[ply,side,h+1]
-    for k in range(h): acc[ply,side,k]=w1[-1,k]
+    # contiguous 1-D row views keep the inner loops vectorisable
+    dst=acc[ply,side]; bias=w1[w1.shape[0]-1]
+    for k in range(h): dst[k]=bias[k]
     for sq in range(64):
         p=bd[SQ120[sq]]
         if p!=EMPTY:
-            idx=feature(p,sq,side,bucket)
-            for k in range(h): acc[ply,side,k]+=w1[idx,k]
+            row=w1[feature(p,sq,side,bucket)]
+            for k in range(h): dst[k]+=row[k]
     acc[ply,side,h]=1
 
 @fixed((int8[::1], int32[:, :, ::1], int64, int16[:, ::1], int16[::1]))
@@ -118,6 +139,42 @@ def nn_push(bd,st,m,acc,ply,w1):
         record_delta(acc,child,h,bd[rf],SQ64[rf],-1)
         record_delta(acc,child,h,bd[rf],SQ64[rt],1)
 
+@fixed((int32[:, :, ::1], int64, int64, int64, int16[:, ::1]))
+def apply_deltas(acc,node,side,h,w1):
+    """acc[node] = acc[node-1] + feature deltas recorded for node (one fused pass)."""
+    dst=acc[node,side]; src=acc[node-1,side]
+    nd=acc[node,side,h+3]
+    a0=-1; a1=-1; r0=-1; r1=-1; r2=-1
+    for d in range(nd):
+        idx=acc[node,side,h+4+d]
+        if acc[node,side,h+8+d]>0:
+            if a0<0: a0=idx
+            else: a1=idx
+        else:
+            if r0<0: r0=idx
+            elif r1<0: r1=idx
+            else: r2=idx
+    if a0<0 or r0<0 or r2>=0:
+        # generic path (never taken for ordinary chess moves)
+        for k in range(h): dst[k]=src[k]
+        for d in range(nd):
+            row=w1[acc[node,side,h+4+d]]; sign=acc[node,side,h+8+d]
+            for k in range(h): dst[k]+=sign*row[k]
+        return
+    ra=w1[a0]; rs=w1[r0]
+    if a1<0 and r1<0:
+        for k in range(h): dst[k]=src[k]+ra[k]-rs[k]
+    elif a1<0:
+        rs1=w1[r1]
+        for k in range(h): dst[k]=src[k]+ra[k]-rs[k]-rs1[k]
+    else:
+        ra1=w1[a1]
+        if r1<0:
+            for k in range(h): dst[k]=src[k]+ra[k]+ra1[k]-rs[k]
+        else:
+            rs1=w1[r1]
+            for k in range(h): dst[k]=src[k]+ra[k]+ra1[k]-rs[k]-rs1[k]
+
 @fixed((int8[::1], int32[:, :, ::1], int64, int64, int16[:, ::1]))
 def ensure(bd,acc,ply,side,w1):
     h=w1.shape[1]
@@ -126,24 +183,13 @@ def ensure(bd,acc,ply,side,w1):
     while ancestor>0 and not acc[ancestor,side,h]:
         if acc[ancestor,side,h+2]: refresh=True
         ancestor-=1
-    if refresh:
+    if refresh or not acc[ancestor,side,h]:
         rebuild_side(bd,acc,ply,side,w1); return
-    if CACHE_CHAINS:
-        # All regions in this chain match, so each ancestor can be reconstructed
-        # from feature deltas without restoring its board. Cache it for siblings.
-        for node in range(ancestor+1,ply+1):
-            for k in range(h): acc[node,side,k]=acc[node-1,side,k]
-            for d in range(acc[node,side,h+3]):
-                idx=acc[node,side,h+4+d]; sign=acc[node,side,h+8+d]
-                for k in range(h): acc[node,side,k]+=sign*w1[idx,k]
-            acc[node,side,h]=1
-        return
-    for k in range(h): acc[ply,side,k]=acc[ancestor,side,k]
+    # All regions in this chain match, so each ancestor can be reconstructed
+    # from feature deltas without restoring its board. Cache it for siblings.
     for node in range(ancestor+1,ply+1):
-        for d in range(acc[node,side,h+3]):
-            idx=acc[node,side,h+4+d]; sign=acc[node,side,h+8+d]
-            for k in range(h): acc[ply,side,k]+=sign*w1[idx,k]
-    acc[ply,side,h]=1
+        apply_deltas(acc,node,side,h,w1)
+        acc[node,side,h]=1
 
 @njit(cache=False, inline='always')
 def mop_up_term(bd,st,acc,ply,h,count):
@@ -193,7 +239,25 @@ def mop_up_term(bd,st,acc,ply,h,count):
         bonus+=24*(7-d)
     return bonus if st[ST_SIDE]==winner else -bonus
 
-@fixed((int8[::1], int32[::1], int64, int32[:, ::1], int32[:, ::1], int32[:, :, ::1], int64, int16[:, ::1], int16[::1], int32))
+@fixed((int32[::1], int32[::1], float64[::1], float64[::1], int64), fastmath=True)
+def output_dot(us,them,wu,wt,h):
+    """Sum of paired clipped channels (squared for legacy models). Computed in float64 so it vectorises; every
+    term is an integer below 2**31 and the total stays far below 2**53, so it is exact.
+    Compiled as its own function: numba's IR-level inline='always' drops the fastmath flags
+    into the non-fastmath caller, leaving a scalar add chain (5x slower on Zen 4)."""
+    t=0.0
+    if h==1024:
+        for k in range(512):
+            a=min(QA,max(0,us[k])); b=min(QA,max(0,them[k]))
+            c=min(QA,max(0,us[k+512])); d=min(QA,max(0,them[k+512]))
+            t+=float(a*c)*wu[k]+float(b*d)*wt[k]
+        return np.int64(t)
+    for k in range(h):
+        a=min(QA,max(0,us[k])); b=min(QA,max(0,them[k]))
+        t+=float(a*a)*wu[k]+float(b*b)*wt[k]
+    return np.int64(t)
+
+@fixed((int8[::1], int32[::1], int64, int32[:, ::1], int32[:, ::1], int32[:, :, ::1], int64, int16[:, ::1], float64[::1], int32))
 def evaluate(bd,st,mode,tbl_mg,tbl_eg,acc,ply,w1,w2,b2):
     h=w1.shape[1]
     ensure(bd,acc,ply,0,w1); ensure(bd,acc,ply,1,w1)
@@ -201,12 +265,9 @@ def evaluate(bd,st,mode,tbl_mg,tbl_eg,acc,ply,w1,w2,b2):
     base=(acc[ply,0,h+12]*phase+acc[ply,0,h+13]*(24-phase))//24
     side=st[ST_SIDE]
     if side: base=-base
-    bucket=min(7,max(0,(count-2)//4)); offset=bucket*(2*h+1)
-    total=np.int64(w2[offset+2*h])*QA*QA
-    for k in range(h):
-        a=np.int64(min(QA,max(0,acc[ply,side,k])))
-        b=np.int64(min(QA,max(0,acc[ply,side^1,k])))
-        total+=a*a*np.int64(w2[offset+k])+b*b*np.int64(w2[offset+h+k])
+    out=512 if h==1024 else h
+    bucket=min(7,max(0,(count-2)//4)); offset=bucket*(2*out+1)
+    total=np.int64(w2[offset+2*out])*QA*QA+output_dot(acc[ply,side],acc[ply,side^1],w2[offset:offset+out],w2[offset+out:offset+2*out],h)
     result=base+(total*CP_SCALE)//(QA*QA*QB)
     # Scale with material left on the board (trade when ahead, keep pieces when behind) and
     # fade toward zero as the fifty-move counter grows so a winning side keeps making progress.
@@ -218,4 +279,4 @@ def evaluate(bd,st,mode,tbl_mg,tbl_eg,acc,ply,w1,w2,b2):
     return min(20000,max(-20000,result))
 
 def dummy_nn():
-    return np.zeros((769,256),np.int16),np.zeros(256,np.int16),np.zeros(8*513,np.int16),np.int32(0)
+    return np.zeros((769,256),np.int16),np.zeros(256,np.int16),np.zeros(8*513,np.float64),np.int32(0)

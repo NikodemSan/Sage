@@ -8,7 +8,20 @@ Sage is a Python/Numba chess engine built for the AI Chessathon. This repository
 
 
 
-The version of Sage in the root of the repository is the final submitted build. Older engines and experiments are in the `archive/` folder.
+## Play the current version
+
+The root of `main` runs **Product 1024 T13**. It scored 35 wins, 313 draws and 12 losses against the original conventional 512 build on 180 fresh openings with colours reversed, on a desktop Ryzen at 120 seconds + 0.5 seconds per move. That is **+22 match Elo** with a paired 95% interval of +11 to +34 against that opponent. [Games and verification](https://github.com/NikodemSan/Sage/tree/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/product-20261219/net4-product1024-independent) ? [Training](https://github.com/NikodemSan/Sage/tree/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/product-20261219/net4-product1024) ? [Latest research](https://github.com/NikodemSan/Sage/tree/codex/ryzen-net4-research/development-log)
+
+The public entry point is `agent.get_move(fen, time_left_ms)`. For a clean playing package run the following from the repository root. The ZIP builder needs only Python 3.12 or later. The search check also uses NumPy, Numba and python-chess.
+
+```sh
+python -B testing/package_engine.py --zip Sage.zip
+python -B testing/check_product1024.py
+```
+
+The generated ZIP contains the source, weights, small endgame tables and [file hashes](provenance.json). The full repository includes the research archive and exceeds the tournament size limit.
+
+The [September competition submission](archive/Stage3ER2-final/) is preserved separately. The history below describes the builds we used during the event.
 
 
 

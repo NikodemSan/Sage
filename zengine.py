@@ -26,12 +26,17 @@ class Engine:
         self.mvbuf = np.zeros((zb.MAX_PLY + 2, 256), dtype=np.int32)
         self.scbuf = np.zeros((zb.MAX_PLY + 2, 256), dtype=np.int32)
         self.killers = np.zeros((zb.MAX_PLY + 2, 2), dtype=np.int32)
-        self.history = np.zeros((13, 120), dtype=np.int32)
+        self.history = np.zeros((2, 120 * 120), dtype=np.int32)
+        self.cont = np.zeros((zs.PT_SIZE, zs.PT_SIZE), dtype=np.int16)
+        self.caphist = np.zeros((zs.PT_SIZE, 13), dtype=np.int32)
+        self.counter = np.zeros(zs.PT_SIZE, dtype=np.int32)
+        self.ss = np.zeros((zs.SS_ROWS, 4), dtype=np.int64)
+        self.sbuf = np.zeros(128, dtype=np.int32)
+        self.corr = np.zeros((2, zs.CORR_SIZE), dtype=np.int32)
         size = 1 << tt_bits
         assert size == zs.TT_SIZE, "TT size is compiled into the search"
-        self.tt_key = np.zeros(size, dtype=np.int64)
-        self.tt_data = np.zeros(size, dtype=np.int64)
-        self.sinfo = np.zeros(11, dtype=np.int64)
+        self.tt = np.zeros(2 * size, dtype=np.int64)
+        self.sinfo = np.zeros(zs.SI_SIZE, dtype=np.int64)
         self.contempt = 0
         self.tinfo = np.zeros(2, dtype=np.float64)
         self.tbl_mg = ze.TBL_MG.copy()
@@ -54,8 +59,10 @@ class Engine:
         z = np.load(path)
         self.w1 = np.ascontiguousarray(z["w1"].astype(np.int16))
         self.b1 = np.ascontiguousarray(z["b1"].astype(np.int16))
-        self.w2 = np.ascontiguousarray(z["w2"].astype(np.int16))
+        self.w2 = np.ascontiguousarray(z["w2"].astype(np.int16).astype(np.float64))
         self.b2 = np.int32(int(z["b2"]))
+        if self.w1.shape!=(6145,1024) or self.w2.shape!=(8200,) or self.b1.shape!=(1024,):
+            raise ValueError("This engine requires the 1024 paired network and eight direct heads")
         self.acc = np.zeros((zb.MAX_PLY + 2, 2, self.w1.shape[1] + 16), dtype=np.int32)
         self.mode = 1 if self.blend == 0 else 2
 
@@ -117,9 +124,12 @@ class Engine:
 
     def new_game(self) -> None:
         self.game_hashes = []
-        self.tt_key[:] = 0
-        self.tt_data[:] = 0
+        self.tt[:] = 0
         self.history[:] = 0
+        self.cont[:] = 0
+        self.caphist[:] = 0
+        self.counter[:] = 0
+        self.corr[:] = 0
 
     # --- search --------------------------------------------------------------------------------
     def search(self, fen: str, soft_ms: float, hard_ms: float, max_depth: int = 64, verbose: bool = False,
@@ -134,7 +144,7 @@ class Engine:
         self.sinfo[zs.SI_AVOID_REVISIT] = 1 if avoid_revisit else 0
         self.tinfo[0] = 0.0 if self.abort else t0 + hard_ms / 1000.0
         self.killers[:] = 0
-        self.history //= 2
+        self.ss[:] = 0
         n = zb.gen_moves(self.bd, self.st, self.mvbuf[0], False)
         legal = []
         for i in range(n):
@@ -159,15 +169,18 @@ class Engine:
         iterations=[]
         while depth <= max_depth and not self.abort:
             iter_prev = prev_score
-            window = 25 if depth >= 5 else zs.INF
+            window = zs.ASP_WINDOW if depth >= 5 else zs.INF
             alpha = max(-zs.INF, prev_score - window)
             beta = min(zs.INF, prev_score + window)
             while True:
                 self.sinfo[zs.SI_ROOT_BEST] = 0
+                self.sinfo[zs.SI_BEST_NODES] = 0
                 self.st[zb.ST_PLY] = 0
+                search_n0 = int(self.sinfo[zs.SI_NODES])
                 score = zs.negamax(self.bd, self.st, self.undo, self.hs, self.mvbuf, self.scbuf, depth, alpha, beta,
-                                   self.sinfo, self.tinfo, self.tt_key, self.tt_data, self.killers, self.history,
-                                   self.mode, self.tbl_mg, self.tbl_eg, self.acc, self.w1, self.w2, self.b2, True)
+                                   self.sinfo, self.tinfo, self.tt, self.killers,
+                                   self.history, self.cont, self.caphist, self.counter, self.ss, self.sbuf, self.corr,
+                                   self.mode, self.tbl_mg, self.tbl_eg, self.acc, self.w1, self.w2, self.b2, True, False)
                 if self.sinfo[zs.SI_STOP]:
                     break
                 if score <= alpha:
@@ -195,7 +208,7 @@ class Engine:
             iterations.append({'depth':depth,'move':zb.move_to_uci(best_move),'score_cp':best_score,
                                'nodes':int(self.sinfo[0]),'ms':round(elapsed,3)})
             if verbose:
-                pv = zs.find_pv(self.bd, self.st, self.undo, self.hs, self.tt_key, self.tt_data)
+                pv = zs.find_pv(self.bd, self.st, self.undo, self.hs, self.tt)
                 print(f"d{depth} s={score} n={int(self.sinfo[zs.SI_NODES])} t={elapsed:.0f}ms nps={int(self.sinfo[zs.SI_NODES]) / max(elapsed, 1) * 1000:.0f} pv={' '.join(pv)}")
             if abs(score) > zs.MATE_BOUND and depth >= 4 and not self.pondering:
                 break
@@ -211,6 +224,13 @@ class Engine:
                 factor = 1.0
             else:
                 factor = 0.5 if stable < 3 else 0.4
+            if depth >= TM_NODE_MIN_DEPTH:
+                # share of the last search spent under the best move: a dominant best move
+                # needs less confirmation, a contested root deserves more time
+                searched = int(self.sinfo[zs.SI_NODES]) - search_n0
+                if searched > 0:
+                    frac = int(self.sinfo[zs.SI_BEST_NODES]) / searched
+                    factor *= min(TM_NODE_MAX, max(TM_NODE_MIN, (TM_NODE_BASE - frac) * TM_NODE_MULT))
             limit = soft_ms * factor
             if elapsed > limit:
                 break
@@ -268,11 +288,23 @@ class Engine:
 
 
 
+# Time management: expected moves left shrinks with game ply, floored at TM_MOVES_MIN.
+TM_MOVES_BASE = 32
+TM_MOVES_MIN = 14
+TM_INC_FRACTION = 0.9
+# Node-fraction scaling of the soft limit (applied from TM_NODE_MIN_DEPTH on)
+TM_NODE_MIN_DEPTH = 8
+TM_NODE_BASE = 1.5
+TM_NODE_MULT = 1.4
+TM_NODE_MIN = 0.6
+TM_NODE_MAX = 1.6
+
+
 def budget(time_left_ms: int, increment_ms: int = 500, ply: int = 0) -> tuple[float, float]:
     """Soft/hard budgets in ms. Keeps a reserve so the clock never runs out."""
     tl = max(time_left_ms - 150, 50)
-    moves_left = max(18, 40 - ply // 4)
-    soft = tl / moves_left + increment_ms * 0.8
+    moves_left = max(TM_MOVES_MIN, TM_MOVES_BASE - ply // 4)
+    soft = tl / moves_left + increment_ms * TM_INC_FRACTION
     soft = min(soft, tl * 0.25)
     hard = min(tl * 0.4, soft * 4.0)
     if tl < 3000:
