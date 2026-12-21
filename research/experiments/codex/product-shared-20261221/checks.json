@@ -1,0 +1,129 @@
+{
+  "checks_passed": true,
+  "inputs": {
+    "shared.py": "769999aa72afac4013806493ae9c1f6cd059146b5204f0eb38df83dbaf752b40",
+    "check.py": "5dea78323d022105b828ee2c46287b41ab59ee8e7b5a5c65a4636777bc11e0ca",
+    "PLAN.md": "87ca949d804b92cac91c201597a5055580e2519549895a7981eae1c8a5a0c406"
+  },
+  "environment": {
+    "device": "NVIDIA GeForce GTX 1660",
+    "torch": "2.9.1+cu126",
+    "cuda": "12.6",
+    "python": "3.12.10",
+    "numpy": "2.2.6"
+  },
+  "parent": "0cf10700f26691d2b4cf16ab58cf0960f0bec542810cd9f0da9712e712a0d579-epochs-4",
+  "initial": 0.007077254820615053,
+  "original_batch": {
+    "file": "0-13.bin",
+    "count": 2818048,
+    "input": {
+      "source": "data_pv-2_diff-100_nodes-5000.binpack",
+      "rev": "1e095a758c630bc58d0b6dac4da44fcd38ac89c2",
+      "start": 4382422266,
+      "stop_exclusive": 4448487571,
+      "chunks": 63,
+      "sha256": "81ada93e5aeffad7c70f7def89b4a1caceb0fc1527730b261e4d57cbae6b37ec"
+    },
+    "sha256": "010dd17c38f01bc0d4bd9dfdb8e2a66f6f2b22af661c5836060ea51a4109242c",
+    "removed_until_quota": 130499,
+    "decoded_counts": [
+      15965157,
+      3668048,
+      0,
+      146273,
+      884359,
+      3934895,
+      0
+    ],
+    "black": 1406783,
+    "result_ldw": [
+      768493,
+      1287517,
+      762038
+    ],
+    "score_quantiles": [
+      -2540.0,
+      -1098.0,
+      0.0,
+      1121.0,
+      2553.529999999795
+    ],
+    "piece_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      71576,
+      152686,
+      147489,
+      164097,
+      168453,
+      159702,
+      145959,
+      137726,
+      130368,
+      125755,
+      113930,
+      113781,
+      101733,
+      108288,
+      93961,
+      110856,
+      88769,
+      120511,
+      78334,
+      125793,
+      60287,
+      119583,
+      32520,
+      86022,
+      9534,
+      40156,
+      1161,
+      9018
+    ]
+  },
+  "first_loss": 0.010169394314289093,
+  "comparisons": [
+    {
+      "qat": false,
+      "count": 16384,
+      "max_abs_cp": 0.0,
+      "folded_fused_exact": true,
+      "dense_exact": 16384,
+      "relative_norm_error": {
+        "w1": 6.00236546688393e-07,
+        "b1": 7.658915990305104e-08,
+        "w2": 1.1316351589130136e-07,
+        "b2": 1.0717776888213848e-07,
+        "common": 5.12641179284401e-07
+      },
+      "loss": 0.009990815073251724
+    },
+    {
+      "qat": true,
+      "count": 16384,
+      "max_abs_cp": 0.0,
+      "folded_fused_exact": true,
+      "dense_exact": 16384,
+      "relative_norm_error": {
+        "w1": 6.051317882338481e-07,
+        "b1": 7.958865921864344e-08,
+        "w2": 1.1749406070293844e-07,
+        "b2": 1.5726203628219082e-07,
+        "common": 5.072784006188158e-07
+      },
+      "loss": 0.00999049749225378
+    }
+  ],
+  "roundtrip": {
+    "model_exact": true,
+    "adam_exact": true,
+    "weights_exact": true,
+    "acc_bound": 612
+  },
+  "max_abs_clip_error": 0.0,
+  "peak_allocated": 554486784
+}
