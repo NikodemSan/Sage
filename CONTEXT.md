@@ -28,6 +28,10 @@ Updated 2026-12-21. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+The [21 December strategy review](development-log/2026-12-21-1618-utc-codex-strategy.md)
+prioritises testing a different training source at the same playing cost.
+The first data check passed. The playing build and comparison pin are unchanged.
+
 On 15 December, [Codex's 812M training runs](development-log/2026-12-15-2030-utc-codex-scale-results.md)
 passed local verification. Most of the four-pass accuracy improvement came from
 seven- and eight-piece positions. The [later match](https://github.com/NikodemSan/Sage/tree/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/ryzen/state-study/net4-scale812-match/REPORT.md) did not establish a gain. The shared Net 4 pin is unchanged.
