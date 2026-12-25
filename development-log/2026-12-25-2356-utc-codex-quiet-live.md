@@ -1,0 +1,1 @@
+[Equal-node search](../research/experiments/codex/product-quiet-live-20261225/FIXED.md) changed 76 of 328 choices. Stockfish change +1.12 cp [-1.04, +3.63], driven by two large gains. All controls and integer scores matched. Await a clean release timing and startup check before deciding on games. No playing change on main.
