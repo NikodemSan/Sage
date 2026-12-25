@@ -1,0 +1,1 @@
+[Quiet ranking](../research/experiments/codex/product-quiet-policy-20261225/) passed the predeclared held-out test. In 8,123 menus with a stable option, first success rose from 52.53% to 61.66%. The old search still supplies these labels. Test the same table in play and account for latency before crediting any strength. Main remains Product 1024 T13.
