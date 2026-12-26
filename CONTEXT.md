@@ -1,6 +1,6 @@
 # Sage project context
 
-Updated 2026-12-21. This is the project orientation and research index.
+Updated 2026-12-26. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
 ## Collaboration and current scope
@@ -28,9 +28,10 @@ Updated 2026-12-21. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
-The [21 December strategy review](development-log/2026-12-21-1618-utc-codex-strategy.md)
-prioritises testing a different training source at the same playing cost.
-The first data check passed. The playing build and comparison pin are unchanged.
+The [26 December review](development-log/2026-12-26-0008-utc-codex-portfolio.md)
+links the 5,736-game analysis and results since the
+[21 December strategy review](development-log/2026-12-21-1618-utc-codex-strategy.md).
+The teacher, shared-feature and move-ordering trials yielded no new playing build.
 
 On 15 December, [Codex's 812M training runs](development-log/2026-12-15-2030-utc-codex-scale-results.md)
 passed local verification. Most of the four-pass accuracy improvement came from
