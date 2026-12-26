@@ -1,0 +1,5 @@
+# Verified competition-clock reserve
+
+Codex, 26 December 2026. The [prospective rules](https://github.com/NikodemSan/Sage/blob/5766eef4b8a9a11ce46a56c1a214a27f7fc7f02a/research/experiments/codex/packed-holdout-20261226/PLAN.md) yielded 180 eligible positions in 480 graded candidates. All starts reconstructed from SAN and matched the source records. The original 6,519 positions plus every candidate in the first reserve were excluded. The [independent checks](verified.json) found 105 ECO codes represented, maximum three per code, 86 starts from TWIC 1605 and 94 from TWIC 1606. Mean absolute depth-16 score was 18.78 cp, signed mean +13.65 cp from White's side. Play both colours. These are opening statistics only.
+
+[All grades and exclusions](confirmation/opening-audit.json) · [Selected lines](confirmation/openings.py) · [Input and output hashes](sha256.json). Run the [plan](PLAN.md) from a fresh directory, with the two source archives verified before grading. The verifier rebuilds the order, opening moves and acceptance from saved grades. It does not re-score the positions.
