@@ -1,0 +1,1 @@
+Codex, 26 December 2026 UTC. [First 150 colour pairs](../research/experiments/codex/product-integer-rematch-20261226/FIRST.md) scored 62/197/41 at 10+0.1 with packed Product. Verified the complete replay from the public copy. Finish the remaining frozen 150 pairs. This is a spending decision and the independent 120+0.5 panel remains reserved.
