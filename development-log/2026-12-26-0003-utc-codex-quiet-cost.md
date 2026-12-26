@@ -1,0 +1,1 @@
+[Quiet order release result](../research/experiments/codex/product-quiet-live-20261225/) failed the cost rule. At depth 14 paired geometric time rose 12.58%, from 4.83% more nodes and 7.40% more wall time per node. Both imports passed locally. Skip the match and reassess the portfolio with Product 1024 T13 on main.
