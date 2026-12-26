@@ -28,6 +28,10 @@ Updated 2026-12-26. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+[Packed Product qualification](development-log/2026-12-26-1557-utc-codex-packed-validation.md)
+records the positive fast result and the separate 120+0.5 match now in progress.
+The playing build and comparison pin are unchanged.
+
 The [26 December review](development-log/2026-12-26-0008-utc-codex-portfolio.md)
 links the 5,736-game analysis and results since the
 [21 December strategy review](development-log/2026-12-21-1618-utc-codex-strategy.md).
