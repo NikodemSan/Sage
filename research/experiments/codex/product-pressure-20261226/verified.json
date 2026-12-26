@@ -1,0 +1,31 @@
+{
+ "cost_checks": 96,
+ "decision": {
+  "full": {
+   "checks": {
+    "archive": false,
+    "high": false,
+    "historical_control": false,
+    "historical_parent": false,
+    "incremental": true,
+    "lower": true,
+    "middle": true
+   },
+   "price_implementation": false
+  },
+  "short": {
+   "checks": {
+    "archive": false,
+    "high": true,
+    "historical_control": true,
+    "historical_parent": false,
+    "lower": true,
+    "middle": true
+   },
+   "price_implementation": false
+  }
+ },
+ "groups_and_primary_intervals": true,
+ "independent_regret": true,
+ "result": "0c36c8cce4d1c649ae714838bc019aabd1ce98b940f80fd79243ecb8b5fbca46"
+}
