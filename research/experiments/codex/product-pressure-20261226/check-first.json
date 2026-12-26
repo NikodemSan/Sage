@@ -1,0 +1,300 @@
+{
+ "historical_by_root_colour_white_black": [
+  3159,
+  3604
+ ],
+ "inputs": {
+  "net4-product-contacts/evidence-sha256.json": "e79c0f93bec3cb1f922726a3e146b0880249f405a9ca56c6776f7226a4065d9a",
+  "net4-product-contacts/fit.npz": "53bb090acf5d4d31ba3e578648c69d1066e51546a56747439b0171e1e3d9c534",
+  "net4-product-contacts/holdout.npz": "2be04276f30386f63162bcfef5be48b9783e9134b4cd14294aa3613b6671e811",
+  "net4-product-contacts/longer.py": "23badb4d859d936ec5b12eb3163b7a4f9b4999308f9868deaddc2fc1f06553a4",
+  "net4-product-contacts/result.json": "910c818e2ce8360eac22fafda6dd662c5001b0426be1cdbb23296ede623e7688",
+  "net4-product-decisions/decisions.json": "1916f0ba6bca356c9c375dcc4fa7c01bd6198c9781c6f6ea423eaacb90108c9e",
+  "net4-product-leverage/corrected-transfer.json": "688182c8cad02f263249b80625e9a727639d8f686fa1b30dc8171b0ce6a830fb",
+  "net4-product-pressure/PLAN.md": "22c0d6dbb6492defa7d78fb391888b1998af79d92db31dcfe35707f54a051c99",
+  "net4-product-pressure/audit.py": "f795d82a658c4223cc0738ada9912fa916a457ed80e2d546140d117011e7f6c8",
+  "net4-product-pressure/features.py": "d224f0c9380fe95de8f1bf6e9cb2e63b5e1df796686d17937a14b96e668ec4dd",
+  "net4-product-pressure/panels.py": "ff4f5c3cb90139507210dde78ec76dbbd87f4434452bea786e467efcee59c523",
+  "net4-product-pressure/study.py": "4a41f4c20f886685d27b917daacf688fd490e648ea74a00df77a076b2254879b",
+  "net4-product-review14/quality.py": "5c3c3a7ff84c60565a1c4316e2728c522953b49a11a74184a62ff23ce28efc93",
+  "net4-product-transfer/evidence-sha256.json": "ad7d1132cedcce67a23cadfd1daa226d7289dd0f81247e689d5aa5bb0d00176c",
+  "net4-product-transfer/scores.npz": "af315838991aa92cedffd060d022f41b9fca6133ee705b5c65e88eac434a2855",
+  "net4-product1024/fast/run-4/epoch-4.npz": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+  "net4-product1024/fast/run-4/verified.json": "283e5fecc342e3b465b7de7ab5ca7f031bcfb5d19b3670d65acfb6655e06e242",
+  "net4-sibling-labels/probes.json": "945695a62928e0531f3ec491fe6a0512f9bdda7f148f0408bfdab804bf64d769",
+  "net4-sibling-labels/sampled.json": "03ad0e2338256a5e6d96afa4fbde69d365cb08de4485901e3293a847cf3066b9",
+  "net4-sibling-source/pilot/holdout.npy": "c8f5cd3722db16b4d12e1845b5c68a92322edf5b5ed0c280739d2bb5978bc2b4",
+  "net4-sibling-source/pilot/holdout.source.npy": "b5968207c52737919243003b2f8a0e1e7403c3f2c9efefa1b04f6a85d6442241",
+  "net4-sibling-source/pilot/lock.json": "aafb2edb65413349b33a099c2434cbb5a0831979b236036dd479d5d24b4179e7",
+  "net4-sibling-source/pilot/manifest.json": "8228ff691c5b74ca4f546bb3aee71741ba75c2f94a38cddc96aaa8b8cad78f7a",
+  "net4-sibling-source/pilot/sources.json": "157e8e8a46211425a060329a8a09be25cbcab773665d695874da4e27ec2bf86c",
+  "net4-sibling-source/pilot/train.npy": "6389820f006b0f288ac0834e4bbc799a3e3bfb816f37327b5c6b088c25fb9508",
+  "net4-sibling-source/pilot/train.source.npy": "84d10b476dad9a8f0b4883164644113ec690aae75609a05ee79ccd91c85ef4d8",
+  "net4-sibling-train/run/comparison.npz": "c680a2286a20f9b4949e2d496e80335b43d389ee9bd701d0e41f2ac4dbd602ba",
+  "net4-sibling-train/run/result.json": "98d5507b8c891df641ca4162a2e1c5bb566e192a39a921ae01c630121432069e",
+  "net4-width512/test.json": "bc4ee21d3f80346a2cfe179212eb1bd0413b5d24d40b89c063f1bbaa0984e2f9"
+ },
+ "numerical": {
+  "full": {
+   "iterations": 10,
+   "max_deviation": 1.4366792237357996e-07,
+   "n": 128
+  },
+  "placement": {
+   "iterations": 7,
+   "max_deviation": 3.339601130661839e-07,
+   "n": 128
+  },
+  "short": {
+   "iterations": 9,
+   "max_deviation": 6.554410583736476e-08,
+   "n": 128
+  }
+ },
+ "oracle": 218271,
+ "versions": {
+  "chess": "1.11.2",
+  "numba": "0.64.0",
+  "numpy": "2.4.3",
+  "os": "Windows",
+  "python": "3.14.2"
+ },
+ "witness": {
+  "archive": {
+   "full": {
+    "marked_differences": 330,
+    "nnz": 7331,
+    "pairs": 334,
+    "status": [
+     [
+      1358,
+      4628,
+      155,
+      1257
+     ],
+     [
+      1318,
+      4625,
+      63,
+      1230
+     ]
+    ]
+   },
+   "placement": {
+    "marked_differences": 0,
+    "nnz": 4252,
+    "pairs": 334,
+    "status": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "short": {
+    "marked_differences": 249,
+    "nnz": 5759,
+    "pairs": 334,
+    "status": [
+     [
+      4727,
+      2189,
+      205,
+      277
+     ],
+     [
+      4631,
+      2161,
+      152,
+      292
+     ]
+    ]
+   }
+  },
+  "historical": {
+   "full": {
+    "marked_differences": 247,
+    "nnz": 5636,
+    "pairs": 282,
+    "status": [
+     [
+      905,
+      2620,
+      103,
+      863
+     ],
+     [
+      952,
+      2700,
+      46,
+      798
+     ]
+    ]
+   },
+   "placement": {
+    "marked_differences": 0,
+    "nnz": 3669,
+    "pairs": 282,
+    "status": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "short": {
+    "marked_differences": 153,
+    "nnz": 4476,
+    "pairs": 282,
+    "status": [
+     [
+      2844,
+      1352,
+      118,
+      177
+     ],
+     [
+      2856,
+      1358,
+      88,
+      194
+     ]
+    ]
+   }
+  },
+  "regrade": {
+   "full": {
+    "marked_differences": 217,
+    "nnz": 4624,
+    "pairs": 220,
+    "status": [
+     [
+      873,
+      3041,
+      82,
+      822
+     ],
+     [
+      896,
+      3027,
+      63,
+      804
+     ]
+    ]
+   },
+   "placement": {
+    "marked_differences": 0,
+    "nnz": 2634,
+    "pairs": 220,
+    "status": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "short": {
+    "marked_differences": 163,
+    "nnz": 3551,
+    "pairs": 220,
+    "status": [
+     [
+      3134,
+      1368,
+      124,
+      192
+     ],
+     [
+      3126,
+      1396,
+      94,
+      174
+     ]
+    ]
+   }
+  },
+  "train": {
+   "full": {
+    "marked_differences": 501,
+    "nnz": 11011,
+    "pairs": 508,
+    "status": [
+     [
+      1904,
+      7562,
+      219,
+      1953
+     ],
+     [
+      2024,
+      7575,
+      94,
+      1929
+     ]
+    ]
+   },
+   "placement": {
+    "marked_differences": 0,
+    "nnz": 6484,
+    "pairs": 508,
+    "status": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "short": {
+    "marked_differences": 420,
+    "nnz": 8971,
+    "pairs": 508,
+    "status": [
+     [
+      7307,
+      3575,
+      245,
+      511
+     ],
+     [
+      7277,
+      3645,
+      217,
+      483
+     ]
+    ]
+   }
+  }
+ }
+}

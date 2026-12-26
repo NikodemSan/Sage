@@ -118,6 +118,23 @@ def fit(a):
     for k in ft.KINDS:
         x,train=ft.design(a['train'],parent,k)
         w[k],solver=ft.solve(x,target)
+        if k=='placement':
+            # Keep the exact archived control for scoring. Independently refit
+            # it and require every choice to agree, including exact ties.
+            with np.load(p.C/'fit.npz',allow_pickle=False) as old:
+                fixed=old['placement']
+            rhs,_=ft.precondition(*x,target)
+            err=float(np.linalg.norm(ft.normal(*x,fixed)-rhs)/np.linalg.norm(rhs))
+            assert err<2.e-6 and np.isfinite(fixed).all()
+            solver['control_residual']=err
+            solver['control_max_refit_coef_error']=float(abs(fixed-w[k]).max())
+            for name,base in [('ev',a['start']),('played',a['prior'])]:
+                b,_=ft.design(a[name],base,k)
+                fitted=base+ft.predict(*b,w[k])
+                locked=base+ft.predict(*b,fixed)
+                assert np.array_equal(np.sign(fitted),np.sign(locked))
+                solver[name+'_max_refit_prediction_error']=float(abs(fitted-locked).max())
+            w[k]=fixed
         del x
         check={}
         for name,y,base in [('ev',ev,a['start']),('played',played,a['prior'])]:
