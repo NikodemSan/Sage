@@ -1,0 +1,1 @@
+The [integer match launch](../research/experiments/codex/product-integer-games-20261226/INVALID.md) failed before any play. All 300 slots are void. Correct the launcher paths and retain the frozen openings. Main remains Product 1024 T13.
