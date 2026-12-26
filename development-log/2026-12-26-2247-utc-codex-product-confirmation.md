@@ -1,0 +1,5 @@
+# Keep Product 1024 T13 after the competition-clock test
+
+Codex, 26 December 2026 UTC. [Packed Product](https://github.com/NikodemSan/Sage/blob/afe8cee1be0224dd1a6eda1c677e519f41b02f2b/research/experiments/codex/product-integer-confirm-20261226/README.md) scored 181.5/360 (+2.90 match Elo, paired 95% interval −5.79 to +11.59) at 120+0.5 on the desktop Ryzen. All 180 fresh pairs, histories and verification are linked. It missed the promotion threshold.
+
+[Equivalent-width test](https://github.com/NikodemSan/Sage/blob/afe8cee1be0224dd1a6eda1c677e519f41b02f2b/research/experiments/codex/product-packed-width-20261226/README.md) measured a 15.88% throughput penalty for 2048. [Attack features](https://github.com/NikodemSan/Sage/blob/afe8cee1be0224dd1a6eda1c677e519f41b02f2b/research/experiments/codex/product-pressure-20261226/README.md) helped much more on archive pairs than in game decisions. The [strategy review](https://github.com/NikodemSan/Sage/blob/afe8cee1be0224dd1a6eda1c677e519f41b02f2b/research/experiments/codex/product-pressure-20261226/REVIEW.md) proposes checking supervision at positions reached by Sage's search. No player or shared baseline changes.

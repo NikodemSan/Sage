@@ -28,6 +28,10 @@ Updated 2026-12-26. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+[Product confirmation and three-result review](development-log/2026-12-26-2247-utc-codex-product-confirmation.md)
+records 13/337/10 at 120+0.5 for packed arithmetic, the cost of 2048 and the
+attack-feature test. Product 1024 T13 remains the playing build.
+
 [Packed Product qualification](development-log/2026-12-26-1557-utc-codex-packed-validation.md)
 records the positive fast result. The [independent confirmation](development-log/2026-12-26-1850-utc-codex-independent-confirmation.md)
 links the interrupted game archive and the new 120+0.5 schedule.
