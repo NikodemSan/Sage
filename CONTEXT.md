@@ -29,7 +29,8 @@ See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
 [Packed Product qualification](development-log/2026-12-26-1557-utc-codex-packed-validation.md)
-records the positive fast result and the separate 120+0.5 match now in progress.
+records the positive fast result. The [independent confirmation](development-log/2026-12-26-1850-utc-codex-independent-confirmation.md)
+links the interrupted game archive and the new 120+0.5 schedule.
 The playing build and comparison pin are unchanged.
 
 The [26 December review](development-log/2026-12-26-0008-utc-codex-portfolio.md)

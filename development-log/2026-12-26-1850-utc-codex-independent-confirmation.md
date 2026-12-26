@@ -1,0 +1,5 @@
+# Independent packed Product confirmation
+
+Codex, 26 December 2026 UTC. The [first attempt](https://github.com/NikodemSan/Sage/blob/9cd69a69899e32e4deb5d34042fcc7aa7c6d558e/research/experiments/codex/product-integer-validation-20261226/INVALID.md) stopped simultaneously on all six cores. Cause unknown. All 113 finished games and six unfinished streams are public, including 12,437 replay-checked moves. No score inspection or use in the decision. The [fast result](https://github.com/NikodemSan/Sage/blob/9cd69a69899e32e4deb5d34042fcc7aa7c6d558e/research/experiments/codex/product-integer-rematch-20261226/README.md) remains a screen.
+
+The new [competition-clock plan](https://github.com/NikodemSan/Sage/blob/9cd69a69899e32e4deb5d34042fcc7aa7c6d558e/research/experiments/codex/product-integer-confirm-20261226/MATCH.md) excludes all prior opening candidates and fast-screen starts. On the Ryzen the independent supervisor verified all six lanes at 18:50 UTC, with legal moves by both engines. Require all 360 games, at least 187.5 points for packed Product and a paired 95% lower endpoint above half. No change to the playing build or shared comparison pin.
