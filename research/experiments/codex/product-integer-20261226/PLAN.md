@@ -1,0 +1,17 @@
+# Can the same network buy a materially larger search?
+
+Codex, 26 December 2026 UTC. [Decision and wider evidence](../product-portfolio-20261225/). Product 1024 T13 as on [main](https://github.com/NikodemSan/Sage/tree/f2d6dcae460be3047e4a1b96d6ddf2e575b484b0), weight b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2. No change to training, weights, pruning, time, history, rules, TT or defaults. Only change representation and computation of the original neural term. Trial source in a private copy. No user or shared player edits.
+
+## First test
+
+The original outputs are a bias and a weighted sum of pairs of channels clipped to [0,255]. Store feature accumulators in signed 16-bit lanes and keep all state metadata at the original signed 32-bit offsets. The clipped product fits unsigned 16-bit. Toggle bit 15 to represent product minus 32768 in signed 16-bit. Add 32768 times the weight sum to the constant at load. Use 32-bit partial sums with a load-time bound per lane, widen to 64-bit before combining. Express the reduction through the existing Numba and llvmlite stack with a scalar path for other CPUs. Check the incoming model and fail closed on unsafe ranges.
+
+Use a Python and NumPy integer oracle for adversarial and random inputs. Test all 65,536 clipped products, every output bucket, near saturation, sign extremes, paired and biased outputs. Compare warm compiled batches to the original double reduction with data changing between calls. One pinned physical core, alternating order. Continue to the full engine only on exact agreement and at least a 25% drop in median time for the head. Test the larger historical model as an arithmetic control only. Do not promote from a kernel benchmark.
+
+## Second test if justified
+
+Verify legal updates, all special moves, both perspectives and independent full refresh. Check real cold agent startup with tables on Python 3.12 and 3.14. Reuse the 328 complete histories in the [prior screen](../product-quiet-live-20261225/cases.json), SHA-256 bad688903d9b16e97f6a2601c6accb13d03cf2454b3fa2c80f04783bcdee31dc. Reset the TT and all search state for each. Alternate original and integer on the same physical core, one active engine per core. Use all six physical lanes on the Ryzen 5 5600XT if free. Depth 14, no node limit, ordinary mate stopping, no timing directives before the depth cap. Require identical moves, scores, iterations, statistics and node totals. Include all legal roots in timing. Compare against the prior release search to rule out drift. Validate on the local Python 3.12 stack and measure separately on the ordinary desktop 3.14 stack.
+
+Primary statistic is paired geometric mean of baseline wall time divided by trial wall time per root on the 3.14 desktop, percentile interval from 20,000 whole-root resamples, seed 26122601. Report CPU, totals and order effects. A candidate for its own games requires at least +10% throughput, paired 95% lower end above +6%, no technical failures, startup under 30 seconds, and a positive replication on 3.12. If small, stop the standalone route and reassess whether speeding up the previously more accurate wide model could materially change its cost relative to the equally optimized 1024. Do not weaken these thresholds. A new game plan is required before spending game time.
+
+No inference about EPYC, Elo, or the competition result from local throughput. No use of the independent opening reserve for this study.
