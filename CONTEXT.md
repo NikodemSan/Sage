@@ -5,6 +5,7 @@ Updated 2026-12-26. This is the project orientation and research index.
 
 ## Latest research
 
+- [Three-result review](research/experiments/codex/product-pressure-20261226/REVIEW.md) records packed Product 13/337/10 at 120+0.5, the 2048 cost and weak transfer of attack features. Keep Product 1024 T13. Next proposal tests the leaves selected by Sage.
 - [Packed Product independent confirmation](research/experiments/codex/product-integer-confirm-20261226/MATCH.md) uses 180 fresh pairs. The [interrupted attempt](research/experiments/codex/product-integer-validation-20261226/INVALID.md) is excluded. [Screen, replays and games](research/experiments/codex/product-integer-rematch-20261226/README.md) scored 122/391/87 at 10+0.1. [Three-test review](research/experiments/codex/product-integer-rematch-20261226/REVIEW.md). [Current main](https://github.com/NikodemSan/Sage/tree/16281758c24f4d186b9320b82013eb75f6948c2d/) keeps the same weights and playing code.
 - [26 December strategy review and experiment index](research/experiments/codex/product-portfolio-20261225/). Product 1024 T13 remains the [playing build on main](https://github.com/NikodemSan/Sage/tree/7ac4c3f19278086039192a2c8206e1c7d6beef04/). The live quiet policy missed its cost limit. [5,736 game trajectories](research/experiments/codex/product-portfolio-20261225/LEADS.md) and the original matches are available for review.
 
