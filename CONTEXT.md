@@ -1,9 +1,11 @@
 # Sage project context
 
-Updated 2026-12-11. This is the project orientation and research index.
+Updated 2026-12-26. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
 ## Latest research
+
+- [26 December strategy review and experiment index](research/experiments/codex/product-portfolio-20261225/). Product 1024 T13 remains the [playing build on main](https://github.com/NikodemSan/Sage/tree/7ac4c3f19278086039192a2c8206e1c7d6beef04/). The live quiet policy missed its cost limit. [5,736 game trajectories](research/experiments/codex/product-portfolio-20261225/LEADS.md) and the original matches are available for review.
 
 - [512-wide results and all 144 competition-clock games](research/experiments/codex/width512-20261216/competition/README.md) on 16 December. The 512 scored 12/125/7 against epoch four at 120+0.5, +12.1 Elo (paired 95% interval -7.2 to +31.5). Inconclusive. The +54.9 fast result was on different, uneven openings. No promotion or v9 follow-up.
 
