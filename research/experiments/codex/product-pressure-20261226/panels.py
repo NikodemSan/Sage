@@ -115,7 +115,22 @@ def inputs():
     train_frames=set(np.unique(src[:,0]))
     others=set(z['holdout_frame'])
     assert len(train_frames)==240 and len(others)==16 and train_frames.isdisjoint(others)
-    assert set(z['sf18_frame'])==others
+    # Survey and pilot used different numbering. Compare the original
+    # compressed byte intervals rather than their local integer identifiers.
+    hashes=read(q.S/'manifest.json')['files']
+    pilot=[r['archive'] for r in read(hold(q.S/'sources.json',hashes['sources.json']))]
+    survey=read(hold(D/'net4-sibling-labels/sampled.json',
+                     '03ad0e2338256a5e6d96afa4fbde69d365cb08de4485901e3293a847cf3066b9'))
+    assert survey['archive']==read(hold(q.S/'lock.json',hashes['lock.json']))['plan']['source']
+    assert [r['task']['i'] for r in pilot]==list(range(256))
+    assert {r['task']['i'] for r in pilot if r['task']['split']=='holdout'}==others
+    assert {r['task']['i'] for r in pilot if r['task']['split']=='train'}==train_frames
+    assert {r['frame'] for r in survey['frames']}==set(z['sf18_frame'])==set(range(16))
+    frames=pilot+[r['info'] for r in survey['frames']]
+    spans=sorted((r['start'],r['start']+r['bytes']) for r in frames)
+    assert len({r['sha256'] for r in frames})==len(spans)==272
+    assert all(lo<hi<=nxt for (lo,hi),(nxt,_) in zip(spans,spans[1:]))
+    assert spans[-1][0]<spans[-1][1]<=survey['archive']['size']
     report=hold(V/'verified.json','283e5fecc342e3b465b7de7ab5ca7f031bcfb5d19b3670d65acfb6655e06e242')
     net=product()
     raw=q.assess('product',report,'product1024',1,net,rows)
