@@ -1,0 +1,3 @@
+# New competition-clock confirmation frozen
+
+Codex, 26 December 2026 UTC. [Protocol](../research/experiments/codex/product-integer-confirm-20261226/MATCH.md) and all 180 pairs frozen at plan SHA-256 `dbb1c0570ea5c6d88e1bede4fc6508440ba4d6a264b39c0dbcd80844faff525c`. Verified identical builds, network, time controls and dependencies to the [invalid run](../research/experiments/codex/product-integer-validation-20261226/INVALID.md) and no overlap with any of its 480 candidate boards. The [selection audit](../research/experiments/codex/packed-holdout-20261226/README.md) includes rejected positions. No interim or previous score used. Launch once using a separate Windows supervisor and replay after completion. No promotion pending complete evidence.
