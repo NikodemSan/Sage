@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Dense at 120+0.5](research/experiments/codex/product-dense-confirm-20261227/) scored 18/321/21, −2.9 Elo [−14.5, +9.7] on 180 fresh pairs. Keep Product 1024 T13.
+
 - [Preallocated search arrays](research/experiments/codex/product-borrowed-20261227/PLAN.md) proposes a one-option compilation test with identical search traces. Code prepared, measurement deferred.
 
 - [Non-pawn correction](research/experiments/codex/product-piece-correction-20261227/PLAN.md) and [32 outputs from eight projections](research/experiments/codex/product-walsh-20261227/PLAN.md) are independent designs with untested code. No change to the playing build.
