@@ -1,0 +1,24 @@
+# Sage playing-strength handover
+
+Codex, 27 December 2026 UTC. Paused after saving the full dense fit. Resume only on the owner's instruction. The objective is the highest competition Elo. Any part of the engine is open to challenge. Review the portfolio after every three substantive tests. The next review is due after grading this fit, before spending hours on games.
+
+## Where to start
+
+- Read AGENTS.md, CONTEXT.md, [competition rules](../research/competition/rules.md) and later development logs. Refresh remote heads and check open work. Main at handoff is [023cdee](https://github.com/NikodemSan/Sage/tree/023cdee3e20a1d7af3aa1855372ea0f28f8f5337), Product 1024 T13, release network SHA-256 b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2. Keep separate from the original submission and the joint Net 4 comparison pin. Keep changes isolated and preserve staged work.
+- [Product vs conventional 512](../research/experiments/codex/product-20261219/net4-product1024-independent/REPORT.md) scored 35 wins, 313 draws, 12 losses at 120+0.5, +22.2 Elo [10.6, 33.9]. This is a comparison of whole players. The next target is the incumbent on main. No adding ratings across different opponents or clocks.
+- Competition uses one offline CPU core, Python 3.12, 2 GB, 50 MB, 30 s startup and 120+0.5. Practical proxy is the desktop Ryzen 5 5600XT. Use six independent single-core game lanes when feasible, reversed colours on the same physical core. Avoid simultaneous load during timed comparisons. GTX 1660 for training.
+
+## Exact resumption point
+
+[Saved run](../research/experiments/codex/product-dense-train-20261227/fit/fast/run-4/) at 821a761 completed all 198,144 steps. The local fourth export matches 63ade73e27df9f834624c9fdfc5683bb655efaff8f1e210ab07524cdf7042a85. No candidate grading or games yet. The earlier failed launch did zero updates. Do not restart training.
+
+1. Verify current files and processes. Read [plan](../research/experiments/codex/product-dense-train-20261227/PLAN.md), [launch fix](../research/experiments/codex/product-dense-train-20261227/LAUNCH.md) and [grading method](../research/experiments/codex/product-dense-train-20261227/choices/METHOD.md). Use sibling net4-product-dense-fit for outputs and net4-product-dense-choices for checks. Only checked.json existed there at handoff, from the control.
+2. In the choices directory, run package_check.py with Python 3.12.10 then 3.14.2, separately. Then 3.14.2 choices.py final and audit.py, all with -B. Check cold startup, memory, package, integer parity and the signed panel results. Preserve failures. Follow the original decision rule for this fit. No picking epochs or changing thresholds after seeing results.
+3. Review the cycle. [Shallow supervision](../research/experiments/codex/product-search-leaves-20261226/README.md) improved child scores but worsened error on reached leaves. [Dense cost](../research/experiments/codex/product-dense-20261226/README.md) passed with an equal-function control. The third result is the trained dense head with eight projections per material bucket. Its playing strength is unknown.
+4. If justified, use the [paired fast protocol](../research/experiments/codex/product-integer-rematch-20261226/MATCH.md) adapted to the actual candidate, freeze its identity and stopping rules first. Use [unused starts](../research/experiments/codex/product-third-reserve-20261227/PLAN.md) for a qualifying independent confirmation. Only availability was checked. Preserve all games and verify scores independently.
+
+## What changes the strategy
+
+[Portfolio](../research/experiments/codex/product-portfolio-20261225/README.md) and [last review](../research/experiments/codex/product-pressure-20261226/REVIEW.md) cover the main wins, failed ideas and costs. Engine-game training data, 512 and Product are the strongest historical leads. More rows alone, 2048, Cross, Shared, Group, TT fixes, rechecks and broad time shifts have weak or negative returns. Quiet ordering improved frozen rankings but added 12.58% live cost. Packed evaluation won the fast screen yet scored only 13/337/10 at the competition clock. Reopen old directions when conditions or mechanisms change.
+
+[Retrospective panel check](../research/experiments/codex/product-panel-review-20261227/README.md) found that quiet choice scores would have rejected two past winners. All seven intervals included zero. Retire that veto for future designs. Treat static accuracy, nodes, speed and fast games as diagnostics. Choose the strongest plausible next lever across search, evaluation, data, architecture, runtime and clock use. Prefer an inexpensive test that can eliminate a weak idea. Publish reproducible results, negatives, games and source on the research branch with an index and log. Protect private data. Keep main on the best demonstrated legal player and respect joint adoption boundaries.

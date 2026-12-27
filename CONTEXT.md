@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Sage handover](development-log/2026-12-27-1627-utc-codex-sage-handover.md) covers the saved dense fit, pending checks, next portfolio review and match protocol. Product 1024 T13 remains the playing build.
+
 - [Leaf targets](research/experiments/codex/product-search-leaves-20261226/README.md) increased error on the positions actually reached. [Dense Product](research/experiments/codex/product-dense-20261226/README.md) passed equal-search cost. [One matched fit](research/experiments/codex/product-dense-train-20261227/PLAN.md) started after a [worker path correction](research/experiments/codex/product-dense-train-20261227/LAUNCH.md). No change to the playing build.
 
 - [Three-result review](research/experiments/codex/product-pressure-20261226/REVIEW.md) records packed Product 13/337/10 at 120+0.5, the 2048 cost and weak transfer of attack features. Keep Product 1024 T13. Next proposal tests the leaves selected by Sage.
