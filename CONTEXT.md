@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Paired search games](research/experiments/codex/product-piece-games-20261227/MATCH.md) freeze both halves of the 10+0.1 non-pawn correction test.
+
 - [Dense at 120+0.5](research/experiments/codex/product-dense-confirm-20261227/) scored 18/321/21, −2.9 Elo [−14.5, +9.7] on 180 fresh pairs. Keep Product 1024 T13.
 
 - [Preallocated search arrays](research/experiments/codex/product-borrowed-20261227/PLAN.md) proposes a one-option compilation test with identical search traces. Code prepared, measurement deferred.
