@@ -1,6 +1,6 @@
 # Sage project context
 
-Updated 2026-12-26. This is the project orientation and research index.
+Updated 2026-12-27. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
 ## Collaboration and current scope
@@ -27,6 +27,10 @@ Updated 2026-12-26. This is the project orientation and research index.
 
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
+
+[Dense Product and transfer checks](development-log/2026-12-27-1251-utc-codex-dense-product-preflight.md)
+link the failed leaf target, full 328-position timings and the single matched fit.
+Product 1024 T13 remains the playing build.
 
 [Product confirmation and three-result review](development-log/2026-12-26-2247-utc-codex-product-confirmation.md)
 records 13/337/10 at 120+0.5 for packed arithmetic, the cost of 2048 and the
