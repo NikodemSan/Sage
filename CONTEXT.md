@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Dense confirmation](research/experiments/codex/product-dense-confirm-20261227/MATCH.md) frozen for 180 independent reversed pairs on Python 3.12.10 at 120+0.5.
+
 - [Dense Product at 10+0.1](research/experiments/codex/product-dense-match-20261227/) scored 148/363/89. It qualified for independent confirmation at 120+0.5.
 
 - [Dense match](research/experiments/codex/product-dense-match-20261227/MATCH.md) reopens the fourth export for direct testing following the screening review. Both fast schedules frozen.
