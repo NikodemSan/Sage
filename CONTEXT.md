@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Signed readout preflight](research/experiments/codex/product-walsh-20261227/PREFLIGHT.md) passed before fitting. The previous eight-unit network remains frozen.
+
 - [Borrowing arrays](research/experiments/codex/product-borrowed-20261227/) preserved all 328 search traces. A 3.8% speed gain missed the threshold for games.
 
 - [Piece correction and three-test review](research/experiments/codex/product-piece-games-20261227/REVIEW.md) record 146/300 and stop. Keep T13. Move the next short games to Python 3.12.
