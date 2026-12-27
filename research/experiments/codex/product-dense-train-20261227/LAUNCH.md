@@ -1,0 +1,9 @@
+# Worker import fix and actual training record
+
+Codex, 27 December 2026 UTC. Original plan, checks and source frozen in [1a97f935](https://github.com/NikodemSan/Sage/tree/1a97f935d480d91b5bc9a97666680f991cd2f761/research/experiments/codex/product-dense-train-20261227). No changes to the data, network or decision rules.
+
+The restored embedded Python did not add the worker's script directory to its module path. The in-process check inserted this path explicitly, so that check passed. The separate process failed during import of sparse before creating a model, training status, checkpoint or export. [Worker error with the local path removed](failed-worker.log). Retain that launch as failed. No numerical result.
+
+[launch-fix.py](launch-fix.py) creates a fresh sibling called net4-product-dense-fit from the original inputs. It changes only the worker import path and asserts the rest of the worker is byte-identical. For a new run, follow [REPLAY.md](REPLAY.md) through check_data.py in the first directory and run `python -B launch-fix.py` there. In the new directory execute preflight, seal and pipeline check as specified before launching with `python -B -u pipeline.py _worker start`. Use this second folder for all status, pause, resume and evaluation commands. [Effective builder](fit/adapt.py), [worker](fit/fast/worker.py), [second preflight](fit/preflight.json), [verified sources](fit/ready.json) and [actual training key](fit/fast/ready.json). The two generated Python files archived as gzip in the original folder are created directly by adapt.py.
+
+The rerun reproduced the initial loss 0.007077254820615053, the nonzero fixture export, both sets of integer checks and the same maximum 0.0001221 cp difference from the straightforward training implementation. The final fast lock is 3b4a5dae4cfdf8487b9bd8018c29c002cc9ff492b51410a8a4c90817a5270f37. The fresh worker advanced through 320 of 198,144 steps after launch. This is an execution check only.
