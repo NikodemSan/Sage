@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Static gain history](research/experiments/codex/product-gain-20261227/PLAN.md) tests feedback from quiet moves using raw evaluations already computed by search.
+
 - [Signed readout preflight](research/experiments/codex/product-walsh-20261227/PREFLIGHT.md) passed before fitting. The previous eight-unit network remains frozen.
 
 - [Borrowing arrays](research/experiments/codex/product-borrowed-20261227/) preserved all 328 search traces. A 3.8% speed gain missed the threshold for games.
