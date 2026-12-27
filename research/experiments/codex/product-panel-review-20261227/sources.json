@@ -1,0 +1,78 @@
+{
+ "code": "3834e5cd62cde51a60711ce37f01dfd95823d84b85f3ffae43163c8be1870528",
+ "colours": [
+  3159,
+  3604
+ ],
+ "inputs": {
+  "net4-data-rebuild/assessment/static.json": "0cddd4e073831e686d13d91667f8913cb12cc5dada8576e4add86703e3c384da",
+  "net4-data-rebuild/fast/run/epoch-4.npz": "e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194",
+  "net4-product-decisions/decisions.json": "1916f0ba6bca356c9c375dcc4fa7c01bd6198c9781c6f6ea423eaacb90108c9e",
+  "net4-product-dense/resource_lane.py": "ffac39669e17b401e86031655a956ccdd0af10249460c0cfaea41f4eaf028714",
+  "net4-product-pressure/features.py": "d224f0c9380fe95de8f1bf6e9cb2e63b5e1df796686d17937a14b96e668ec4dd",
+  "net4-product-pressure/panels.py": "ff4f5c3cb90139507210dde78ec76dbbd87f4434452bea786e467efcee59c523",
+  "net4-product-review12/earlier.json": "ce5f0b5f0063a36aea456920a04e0eebf0dc6509b7697d6b5552581bee7a1a68",
+  "net4-product-review12/earlier.npz": "2f2e75806372f2329ebfded8322d939c2aebd57bf198cb1794e2dce8e9740ec1",
+  "net4-product-review14/quality.py": "5c3c3a7ff84c60565a1c4316e2728c522953b49a11a74184a62ff23ce28efc93",
+  "net4-product-shared/fit/epoch-4.npz": "325fcfc23f6711b0d89e51329380ba6c7c9370e8e87751c9a046a7da09f610d3",
+  "net4-product-shared/predictions.csv": "71f8fdb50201884083106548a24b045f04755a8a6104a5ce202be7aa4038225c",
+  "net4-product-transfer/evidence-sha256.json": "ad7d1132cedcce67a23cadfd1daa226d7289dd0f81247e689d5aa5bb0d00176c",
+  "net4-product-transfer/scores.npz": "af315838991aa92cedffd060d022f41b9fca6133ee705b5c65e88eac434a2855",
+  "net4-product1024-cross/fast/run-4/epoch-4.npz": "e129fbfe5aa2f9485434320f6f268214cce2a94ff9af7635a72d54fb6470f721",
+  "net4-product1024-cross/fast/run-4/verified.json": "c179fd7661ff3b4a4a127274514cf4d83b95184717174f8af5b05362a6d7b229",
+  "net4-product1024/fast/run-4/epoch-4.npz": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+  "net4-product2048/fast/run-4/epoch-4.npz": "0bd1ff918b24f04a14f76285b950b9e5e25bbf563dadf87c4142d7b997795166",
+  "net4-scale812/fast/run-4/epoch-4.npz": "9e1c1eb0c2ecd174b3b38571e4be5d815ce6d707798af309b3e3913533beedc4",
+  "net4-sibling-labels/probes.json": "945695a62928e0531f3ec491fe6a0512f9bdda7f148f0408bfdab804bf64d769",
+  "net4-sibling-source/pilot/holdout.npy": "c8f5cd3722db16b4d12e1845b5c68a92322edf5b5ed0c280739d2bb5978bc2b4",
+  "net4-sibling-source/pilot/holdout.source.npy": "b5968207c52737919243003b2f8a0e1e7403c3f2c9efefa1b04f6a85d6442241",
+  "net4-sibling-source/pilot/manifest.json": "8228ff691c5b74ca4f546bb3aee71741ba75c2f94a38cddc96aaa8b8cad78f7a",
+  "net4-sibling-train/run/comparison.npz": "c680a2286a20f9b4949e2d496e80335b43d389ee9bd701d0e41f2ac4dbd602ba",
+  "net4-sibling-train/run/result.json": "98d5507b8c891df641ca4162a2e1c5bb566e192a39a921ae01c630121432069e",
+  "net4-width512/fast/run-4/epoch-4.npz": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982",
+  "net4-width512/test.json": "bc4ee21d3f80346a2cfe179212eb1bd0413b5d24d40b89c063f1bbaa0984e2f9",
+  "sage-public-research/sage_epyc/weights.npz": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6"
+ },
+ "known": {
+  "cross": 837,
+  "double": 204745,
+  "epoch4": 204745,
+  "net4": 837,
+  "product": 204745,
+  "scaled": 204745,
+  "shared": 837,
+  "wide": 204745
+ },
+ "lane": {
+  "cpu": 8,
+  "priority": 64
+ },
+ "nets": {
+  "cross": "e129fbfe5aa2f9485434320f6f268214cce2a94ff9af7635a72d54fb6470f721",
+  "double": "0bd1ff918b24f04a14f76285b950b9e5e25bbf563dadf87c4142d7b997795166",
+  "epoch4": "e6ddee59172260668b4bb16c4a2ec58bb2e718eb93fb973739431511354b3194",
+  "net4": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6",
+  "product": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+  "scaled": "9e1c1eb0c2ecd174b3b38571e4be5d815ce6d707798af309b3e3913533beedc4",
+  "shared": "325fcfc23f6711b0d89e51329380ba6c7c9370e8e87751c9a046a7da09f610d3",
+  "wide": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982"
+ },
+ "order": [
+  "net4",
+  "epoch4",
+  "scaled",
+  "wide",
+  "product",
+  "double",
+  "cross",
+  "shared"
+ ],
+ "outputs": "d827b1b1032644958d597ca6d288c559170ae54599a5e27c385b8a752144fc5e",
+ "rows": "b15ccb5f88c339d3d7ef6cf344a2a83e7ff20dd779ad69a0d711e0b8426a5830",
+ "versions": [
+  "3.14.2",
+  "2.4.3",
+  "0.64.0",
+  "1.11.2"
+ ]
+}

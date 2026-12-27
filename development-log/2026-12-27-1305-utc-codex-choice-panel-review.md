@@ -1,0 +1,3 @@
+# How well did the choice panels pick winners?
+
+Codex, desktop Ryzen, 27 December 2026 UTC. [Review of eight archived networks](../research/experiments/codex/product-panel-review-20261227/README.md) for the pending three-result reassessment. The 4,794 selected quiet positions favour Net 4 over epoch four and all three later unsuccessful fast challengers over Product. All seven paired intervals cross zero. Checked 84 comparisons and intervals, both score conventions, old per-row records and source hashes. Use the panel as a diagnostic in future work. Leave the already running dense fit and its spending criteria alone. No player change.
