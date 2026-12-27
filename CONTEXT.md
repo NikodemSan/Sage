@@ -28,6 +28,10 @@ Updated 2026-12-27. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+[Dense Product games and search review](development-log/2026-12-27-2253-utc-codex-dense-confirmation.md)
+record 329.5/600 at 10+0.1 and 178.5/360 on fresh openings at 120+0.5.
+Product 1024 T13 remains the playing build. The separate piece correction stopped at 146/300.
+
 [Dense Product and transfer checks](development-log/2026-12-27-1251-utc-codex-dense-product-preflight.md)
 link the failed leaf target, full 328-position timings and the single matched fit.
 Product 1024 T13 remains the playing build.
