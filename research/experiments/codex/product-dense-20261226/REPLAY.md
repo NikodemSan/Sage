@@ -1,0 +1,15 @@
+# Dense Product cost comparison
+
+Codex, 27 December 2026 UTC. [Question, units and decision rule](COST.md). The release, the prior packed implementation and the extra layer share the same 1024-wide Product features. This test measures the price of allowing every unit to see both sides and every pair of features. **No new playing weights yet.**
+
+## Reproduction
+
+Use Windows on the Ryzen 5 5600XT with six independent physical lanes. Preserve byte content and line endings. Use a fresh directory for all generated files, separate from archived results. Use the versions from [3.12](kernel-12.json) and [3.14](kernel-14.json). The latter is also used for materialising the private players. The four directories below are siblings.
+
+1. Use [f2d6dca](https://github.com/NikodemSan/Sage/tree/f2d6dcae460be3047e4a1b96d6ddf2e575b484b0) as `sage-main-product`, including the 70 table files. Use [these histories and earlier timing1.json](../product-quiet-live-20261225/) under `net4-product-quiet-live`.
+2. Use [the packed work](../product-integer-20261226/) as `net4-product-integer`. Run its `python -B build.py` with its saved micro and fixed results. This reconstructs both private players. Check the SHA-256 of its inputs.json against PIN in [this builder](build.py).
+3. In `net4-product-dense` put the code here, including COST.md and schedule.json. To repeat the arithmetic check run `python -B kernel.py` on both versions and compare digest, count and changes. For reproduction of the exact timing inputs, retain the published kernel JSON with its original speed measurements. Run `python -B build.py` and verify [inputs.json](inputs.json) including all three weights files. The created extra neurons are paired to cancel only after computation. The arithmetic check uses different, non-cancelling weights.
+4. For each runtime in turn (3.12 then 3.14) run `python -B cold.py dense`, then repeat for base and packed. Run `python -B oracle.py dense`, repeat for packed and base. The agent compiles with a new cache per player and Python version. Prove the same search fingerprint and independent board reconstruction across all six. Only the corresponding cache is used for subsequent searches.
+5. Without running other experiments, run `python -B timing.py` once each on 3.12 and 3.14. Then run `python -B assess.py` on 3.14. Python assertions must be enabled. No retry after a performance miss. Keep technical failures separate.
+
+[Schedule](schedule.json) assigns a single physical core to all three executions of each position. In each of three phases all six processes load and warm before any starts its block. Each phase has two of each player and each core sees a different permutation. This spreads timing drift and avoids holding eighteen engines in RAM. Input preparation, scheduling, compilation, output writing and verification are outside the measured search. The confidence limits quantify root sampling variation in this run. They do not cover machine variation or a different processor.
