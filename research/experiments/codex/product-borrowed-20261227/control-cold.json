@@ -1,0 +1,115 @@
+{
+ "chess": "1.11.2",
+ "cpu": {
+  "cpu": 10,
+  "priority": 16384
+ },
+ "example": {
+  "depth": 14,
+  "iterations": [
+   {
+    "depth": 1,
+    "move": "e4c4",
+    "nodes": 43,
+    "score_cp": -20
+   },
+   {
+    "depth": 2,
+    "move": "e4c4",
+    "nodes": 94,
+    "score_cp": 38
+   },
+   {
+    "depth": 3,
+    "move": "e4f4",
+    "nodes": 183,
+    "score_cp": 23
+   },
+   {
+    "depth": 4,
+    "move": "e4f4",
+    "nodes": 321,
+    "score_cp": 89
+   },
+   {
+    "depth": 5,
+    "move": "e4f4",
+    "nodes": 830,
+    "score_cp": 26
+   },
+   {
+    "depth": 6,
+    "move": "e4g4",
+    "nodes": 1813,
+    "score_cp": 35
+   },
+   {
+    "depth": 7,
+    "move": "e4g4",
+    "nodes": 2982,
+    "score_cp": 30
+   },
+   {
+    "depth": 8,
+    "move": "e4g4",
+    "nodes": 4366,
+    "score_cp": 22
+   },
+   {
+    "depth": 9,
+    "move": "e4g4",
+    "nodes": 8942,
+    "score_cp": 26
+   },
+   {
+    "depth": 10,
+    "move": "e4g4",
+    "nodes": 11819,
+    "score_cp": 24
+   },
+   {
+    "depth": 11,
+    "move": "e4g4",
+    "nodes": 20187,
+    "score_cp": 18
+   },
+   {
+    "depth": 12,
+    "move": "e4g4",
+    "nodes": 42223,
+    "score_cp": 0
+   },
+   {
+    "depth": 13,
+    "move": "e4g4",
+    "nodes": 64062,
+    "score_cp": 5
+   },
+   {
+    "depth": 14,
+    "move": "e4g4",
+    "nodes": 119446,
+    "score_cp": 19
+   }
+  ],
+  "move": "e4g4",
+  "nodes": 119446,
+  "partial": false,
+  "score_cp": 19,
+  "stats": {
+   "nodes": 119446,
+   "seldepth": 26,
+   "stop": 0
+  }
+ },
+ "numba": "0.61.2",
+ "numpy": "2.2.6",
+ "peak": {
+  "peak_commit": 339656704,
+  "peak_working_set": 363352064,
+  "private": 328114176
+ },
+ "python": "3.12.10",
+ "seconds": 22.39633280000271,
+ "spec": "f4cfa24b36ac9f763de3932ba77f783b5fe5f575d73319d40d92fd88a6c01322"
+}

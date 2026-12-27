@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Borrowing arrays](research/experiments/codex/product-borrowed-20261227/) preserved all 328 search traces. A 3.8% speed gain missed the threshold for games.
+
 - [Piece correction and three-test review](research/experiments/codex/product-piece-games-20261227/REVIEW.md) record 146/300 and stop. Keep T13. Move the next short games to Python 3.12.
 
 - [Paired search games](research/experiments/codex/product-piece-games-20261227/MATCH.md) freeze both halves of the 10+0.1 non-pawn correction test.
