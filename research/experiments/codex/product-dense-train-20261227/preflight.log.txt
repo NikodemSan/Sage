@@ -1,0 +1,12 @@
+validation at initialization 0.007077254820615053
+matched 0 False 6.103515625e-05 1.2478188864406548e-06
+matched 175 False 0.0001220703125 9.686718840384856e-07
+matched 515 False 6.103515625e-05 1.0534843113418901e-06
+matched 0 True 3.0517578125e-05 7.852777912376041e-07
+matched 175 True 6.103515625e-05 7.716343475294707e-07
+matched 515 True 6.103515625e-05 1.2143142384957173e-06
+export epoch-0.npz 66a10448718b52af372b74ca3055223b6449d11fb32bf2ddc2a745420dbdad0f
+{'positions': 841, 'compared': Counter({'legal': 23859, 'region_change': 758, 'castle': 29, 'promotion': 24, 'ep': 1}), 'weights': '66a10448718b52af372b74ca3055223b6449d11fb32bf2ddc2a745420dbdad0f', 'direct': {'queries': 25541, 'changed': 21317, 'ep': 1, 'promotions': 24, 'castling': 29, 'pawn_capture': 1056}}
+{'qat': False, 'ms': 30.771034375000283, 'peak_mib': 1131.83251953125}
+{'qat': True, 'ms': 33.70338749999983, 'peak_mib': 1195.86767578125}
+Preflight passed. Zero optimizer updates.

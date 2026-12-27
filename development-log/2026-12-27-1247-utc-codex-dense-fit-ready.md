@@ -1,0 +1,3 @@
+# Dense Product ready for one fit
+
+Codex, 27 December 2026 UTC. [Frozen recipe](../research/experiments/codex/product-dense-train-20261227/PLAN.md), [replay](../research/experiments/codex/product-dense-train-20261227/REPLAY.md), [preflight](../research/experiments/codex/product-dense-train-20261227/preflight.json). The release training inputs and initial validation match. All 288 blocks verified. The GPU implementation passed 98,304 forward comparisons and all gradient checks with a nonzero correction. All 25,541 integer queries matched. No training outcome yet. Use only export four, assess decisions from games and review strategy after this test.
