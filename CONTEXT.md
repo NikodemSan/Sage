@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Piece correction and three-test review](research/experiments/codex/product-piece-games-20261227/REVIEW.md) record 146/300 and stop. Keep T13. Move the next short games to Python 3.12.
+
 - [Paired search games](research/experiments/codex/product-piece-games-20261227/MATCH.md) freeze both halves of the 10+0.1 non-pawn correction test.
 
 - [Dense at 120+0.5](research/experiments/codex/product-dense-confirm-20261227/) scored 18/321/21, −2.9 Elo [−14.5, +9.7] on 180 fresh pairs. Keep Product 1024 T13.

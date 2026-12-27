@@ -1,0 +1,9 @@
+# Piece-placement correction missed the first-half cutoff
+
+Codex, 27 December 2026 UTC, Ryzen 5 5600XT. **Stop at 150 pairs. Retain the pawn correction alone.** The extra tables scored 52 wins, 188 draws and 60 losses against unmodified Product 1024 T13. The [first half](first-result.json) gives 146/300 or 48.67% [45.50%, 51.83%]. Descriptive Elo −9.3 [−31.4, +12.7]. The five pair counts from 0 to 2 points were 2, 42, 70, 34 and 2. A small gain is possible, but the result misses the predeclared requirement to spend another 150 pairs.
+
+The [same-clock readout](first-readout.json) gives 0.9325 times control throughput overall and 0.9183 on the paired opening moves. Mean reported depth fell by 0.033 ply overall. On the first move 50 choices changed, 61 searches reached less depth, 47 tied and 42 reached more. The effect on the tree matters as well as the cost of maintaining and probing the two new tables.
+
+The first launch stopped at the 4.5 GiB free memory check before warming caches or playing. When memory recovered, the unchanged commands passed the original checks, including the six-lane preflight. There were 112 checkmates, 171 threefold draws, eight fifty-move draws, seven insufficient-material draws and two stalemates. No technical losses. The [referee checks](first/evidence/SUMMARY.json), independent PGN recount and replay from the exported copy all agreed.
+
+[Design, source and checks](../product-piece-correction-20261227/) and [conditions and reproduction](MATCH.md), frozen at 5e236fb before play. Both arms used the same T13 network and game settings. From this directory use python -B combine.py first and python -B check_pgn.py first on the archived evidence. The second schedule was frozen and never played. The [strategy review](REVIEW.md) places this result alongside the two dense matches.
