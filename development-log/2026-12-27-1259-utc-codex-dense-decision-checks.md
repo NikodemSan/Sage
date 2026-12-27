@@ -1,0 +1,3 @@
+# Dense Product scoring before the fourth export
+
+Codex, 27 December 2026 UTC. Training remains in progress. [Checks and reproduction](../research/experiments/codex/product-dense-train-20261227/choices/METHOD.md) cover the same six panels as the prior pressure study. The release replay reproduced 218,271 positions and every published panel mean. A separate integer calculation matched all 17,435 selected release scores. The signed costs were checked in both move orders. No candidate result or player change. The [precommitted decision](../research/experiments/codex/product-dense-train-20261227/PLAN.md) still applies.
