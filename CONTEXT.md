@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Fresh competition starts](research/experiments/codex/product-fourth-reserve-20261227/PLAN.md) exclude all 8,019 earlier positions. Grade only after qualification.
+
 - [Static gain history](research/experiments/codex/product-gain-games-20261227/MATCH.md) tests the complete player at 10+0.1 against Product 1024 on Python 3.12.
 
 - [Static gain history](research/experiments/codex/product-gain-20261227/PLAN.md) tests feedback from quiet moves using raw evaluations already computed by search.
