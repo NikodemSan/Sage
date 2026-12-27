@@ -1,0 +1,21 @@
+{
+  "label": "static gain history",
+  "question": "Does learning from static gains help order and search quiet moves?",
+  "source": "net4-product-gain",
+  "player": "product",
+  "head": "original",
+  "approval": "check-product.json/passed",
+  "manifest": "product.json/trial",
+  "evidence": [
+    "build.py",
+    "check.py",
+    "PLAN.md",
+    "product.json",
+    "check-product.json"
+  ],
+  "changes": [
+    "zengine.py",
+    "zsearch.py"
+  ],
+  "plan": "../product-gain-20261227/PLAN.md"
+}

@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Static gain history](research/experiments/codex/product-gain-games-20261227/MATCH.md) tests the complete player at 10+0.1 against Product 1024 on Python 3.12.
+
 - [Static gain history](research/experiments/codex/product-gain-20261227/PLAN.md) tests feedback from quiet moves using raw evaluations already computed by search.
 
 - [Signed readout preflight](research/experiments/codex/product-walsh-20261227/PREFLIGHT.md) passed before fitting. The previous eight-unit network remains frozen.
