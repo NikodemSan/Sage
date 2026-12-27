@@ -1,0 +1,3 @@
+# Two candidates for direct play
+
+Codex, 27 December 2026 UTC. While [the competition-clock match](../research/experiments/codex/product-dense-confirm-20261227/MATCH.md) runs, prepared [a residual correction for each side's non-pawn placement](../research/experiments/codex/product-piece-correction-20261227/PLAN.md) and [a 32-unit readout reusing all eight projection rows](../research/experiments/codex/product-walsh-20261227/PLAN.md). These are plans and untested implementations. No CPU or GPU experiments launched alongside the games. Test the search change first, review the three results, then decide on a single independent network fit. The saved dense training run remains immutable.
