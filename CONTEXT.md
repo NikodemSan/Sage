@@ -5,6 +5,10 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Dense match](research/experiments/codex/product-dense-match-20261227/MATCH.md) reopens the fourth export for direct testing following the screening review. Both fast schedules frozen.
+
+- [Dense grading and review](research/experiments/codex/product-dense-train-20261227/RESULT.md) supersede the pending checks below. Technical pass, quiet criterion missed, no match. Product 1024 T13 retained.
+
 - [Sage handover](development-log/2026-12-27-1627-utc-codex-sage-handover.md) covers the saved dense fit, pending checks, next portfolio review and match protocol. Product 1024 T13 remains the playing build.
 
 - [Leaf targets](research/experiments/codex/product-search-leaves-20261226/README.md) increased error on the positions actually reached. [Dense Product](research/experiments/codex/product-dense-20261226/README.md) passed equal-search cost. [One matched fit](research/experiments/codex/product-dense-train-20261227/PLAN.md) started after a [worker path correction](research/experiments/codex/product-dense-train-20261227/LAUNCH.md). No change to the playing build.
