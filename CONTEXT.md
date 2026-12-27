@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Dense Product at 10+0.1](research/experiments/codex/product-dense-match-20261227/) scored 148/363/89. It qualified for independent confirmation at 120+0.5.
+
 - [Dense match](research/experiments/codex/product-dense-match-20261227/MATCH.md) reopens the fourth export for direct testing following the screening review. Both fast schedules frozen.
 
 - [Dense grading and review](research/experiments/codex/product-dense-train-20261227/RESULT.md) supersede the pending checks below. Technical pass, quiet criterion missed, no match. Product 1024 T13 retained.
