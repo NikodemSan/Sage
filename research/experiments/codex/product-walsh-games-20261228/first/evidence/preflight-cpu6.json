@@ -1,0 +1,32 @@
+{
+  "cpu": 6,
+  "fen": "rnbq1rk1/ppp2ppp/5n2/8/2BpP3/5N2/PP1B1PPP/R2Q1RK1 w - - 3 9",
+  "imports_ms": {
+    "control": 1894.3052999993597,
+    "trial": 1635.5892999999924
+  },
+  "replies": [
+    {
+      "engine": "control",
+      "reply": {
+        "depth": 12,
+        "fallback": false,
+        "move": "d1c2",
+        "nodes": 89034,
+        "score_cp": 71,
+        "tablebase": false
+      }
+    },
+    {
+      "engine": "trial",
+      "reply": {
+        "depth": 11,
+        "fallback": false,
+        "move": "f1e1",
+        "nodes": 37015,
+        "score_cp": 42,
+        "tablebase": false
+      }
+    }
+  ]
+}

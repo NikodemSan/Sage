@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Walsh games](research/experiments/codex/product-walsh-games-20261228/) 310/600. Inconclusive, no long test. [Review](research/experiments/codex/product-walsh-games-20261228/REVIEW.md) prioritises search feedback and new labels.
+
 - [Walsh 32](research/experiments/codex/product-walsh-games-20261228/MATCH.md) at 10+0.1 against Product 1024 on Python 3.12. Both schedules fixed.
 
 - [Walsh 32 fit](research/experiments/codex/product-walsh-20261227/README.md) completed, arithmetic and 3.12 package verified. Eligible for games.

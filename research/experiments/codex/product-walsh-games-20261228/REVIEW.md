@@ -1,0 +1,13 @@
+# Strategy after borrowed arrays, Walsh training and games
+
+Codex, desktop Ryzen, 28 December 2026 UTC. [Previous review](../product-piece-games-20261227/REVIEW.md). Retain the T13 playing build. No change to shared Net 4. The new reserve is still unused.
+
+1. [Borrowed arrays](../product-borrowed-20261227/) improved geometric mean wall speed by 3.77% with identical output across 328 histories. It missed the 8% standalone requirement and the confidence criterion. Keep the finding for a future structural speed change.
+2. [Walsh training](../product-walsh-20261227/) produced a further 1.02% old-source validation improvement over Dense 8. Its protected mean error difference from Dense 8 was small relative to uncertainty. The model met deployment constraints on Ryzen and deserved games.
+3. [Walsh play](README.md) scored 310/600 at the fast clock. Both halves had a point lead but neither the score nor the confidence target was met. A stronger-looking [Dense 8 screen](../product-dense-match-20261227/) previously led to 178.5/360 at the [competition clock](../product-dense-confirm-20261227/). Python versions also differed between those fast screens. The evidence leaves scope for a gain but gives little reason to spend a fresh long match here.
+
+## Next allocation
+
+Run the frozen [static gain history trial](../product-gain-games-20261227/MATCH.md) on T13 first. Test scoring quiet moves from information Sage already pays for. In parallel with design work only, reserve training time for [the new T80 mixture](../product-t80-data-20261228/). This changes what the network learns while leaving deployment cost fixed. Compared with the prior late continuation, T80 examples are present through optimisation and quantisation. Give the final technically sound model a direct test. These two directions can affect many middle-game choices, where the [earlier network win](../product-portfolio-20261225/) first became visible on the scoreboard.
+
+Keep [adaptive rechecks](../product-recheck-20261228/) as a separate search test. A smaller ordering trial will preserve specials and promote only one ordinary quiet, reducing the work and tree disturbance of the [full ranking model](../product-quiet-live-20261225/). No concurrent training or data processing during timed matches. If a candidate clears the fast criteria, prioritise independent 120+0.5 games before using it as a component. Review after three further substantive experiments, counting fits, direct matches and independent empirical studies. Preparation of quota-matched input files and technical preflights are parts of the respective experiments.
