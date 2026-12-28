@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Direct-test opening protocol](research/experiments/codex/product-direct-reserve-20261228/PLAN.md) excludes 8,019 boards and replaces the ungraded fourth stream.
+
 - [Archive review and change to direct game testing](research/experiments/codex/portfolio-20261228/) recounts 10,784 paired games, traces 508,368 incumbent searches and analyses 50.7M training examples. [New ordinal objective](research/experiments/codex/product-ordinal-fit-20261228/PLAN.md) sealed before fitting. T13 retained.
 
 - [Adaptive recheck games](research/experiments/codex/product-recheck-games-20261228/) scored 308.5/600, missing the fixed fast criterion. Timing caveat recorded.
