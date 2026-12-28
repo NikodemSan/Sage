@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Sixteen king regions](research/experiments/codex/product-king-cost-20261228/PLAN.md), proposed exact-cost comparison. Additional capacity near home without widening the active network.
+
 - [T80 mixture](research/experiments/codex/product-t80-games-20261228/MATCH.md) at 10+0.1 against Product 1024 on Python 3.12. Both schedules fixed.
 
 - [Mixed T80 Product](research/experiments/codex/product-t80-fit-20261228/) completed 198,144 steps. All checks passed. Validation +12.70%, protected error +2.68%. [Strategy](research/experiments/codex/product-t80-fit-20261228/REVIEW.md) calls for paired play.
