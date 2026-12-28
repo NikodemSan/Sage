@@ -1,0 +1,20 @@
+{
+  "label": "adaptive recheck",
+  "question": "Does adjusting the depth of rechecks after a reduced scout improve decisions?",
+  "source": "net4-product-recheck",
+  "player": "product",
+  "head": "original",
+  "approval": "check-product.json/passed",
+  "manifest": "product.json/trial",
+  "evidence": [
+    "build.py",
+    "check.py",
+    "PLAN.md",
+    "product.json",
+    "check-product.json"
+  ],
+  "changes": [
+    "zsearch.py"
+  ],
+  "plan": "../product-recheck-20261228/PLAN.md"
+}
