@@ -7,6 +7,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 [Move targets for a search prior](research/experiments/codex/product-policy-data-20261228/PLAN.md) will reuse T80 annotations for depth allocation. Extraction protocol only.
 
+- [Ordinal match interrupted and development checkpoint](research/experiments/codex/product-ordinal-games-20261228/interrupted/README.md) preserves 215 games and the prospective policy code. Ineligible for promotion. T13 remains on main.
+
 - [When to spend additional time](research/experiments/codex/product-clock-review-20261228/README.md) revisits all 132 historical move logs from both sides, cross-checks the teacher panel and provides a [candidate](research/experiments/codex/product-clock-review-20261228/CANDIDATE.md) for a decline since the last turn. No new strength result.
 
 - [Combined runtime protocol](research/experiments/codex/product-runtime-20261228/PLAN.md) commits to fixed-work comparisons against T13 and both components, with full-clock play only after technical qualification.
