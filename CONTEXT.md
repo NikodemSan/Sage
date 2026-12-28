@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Promoting a single quiet move](research/experiments/codex/product-quiet-lead-games-20261228/) earned 302.5/600 against T13. Inconclusive with a 2.26% throughput cost.
+
 - [one quiet promotion](research/experiments/codex/product-quiet-lead-games-20261228/MATCH.md) at 10+0.1 against Product 1024 on Python 3.12. Both schedules fixed.
 
 - [T80 mixed model in play](research/experiments/codex/product-t80-games-20261228/) stopped at 142.5/300 at 10+0.1 with similar speed to T13. No longer match.
