@@ -28,6 +28,9 @@ Updated 2026-12-28. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+[Review of 34 comparisons](development-log/2026-12-28-1822-utc-codex-portfolio-review.md) examines where Product lost points and the limits of the fast filter.
+A new training objective and direct competition-clock test are in progress. The playing files are unchanged.
+
 [Product trials on Python 3.12](development-log/2026-12-28-1621-utc-codex-product-trials.md) cover Walsh 32 at 310/600,
 static gain history at 302/600 and the new T80 mixture at 142.5/300.
 None qualified for a competition-clock match.
