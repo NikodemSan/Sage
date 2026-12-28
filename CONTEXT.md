@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Combined runtime protocol](research/experiments/codex/product-runtime-20261228/PLAN.md) commits to fixed-work comparisons against T13 and both components, with full-clock play only after technical qualification.
+
 - [Compact recursive state](research/experiments/codex/product-frame-20261228/) gained 18.1% throughput on one lane. [Quiet compaction](research/experiments/codex/product-suffix-20261228/) lost 7%. [Runtime review](research/experiments/codex/product-frame-20261228/REVIEW.md) supports checking the combination with Packed.
 
 - [Ordinal Product](research/experiments/codex/product-ordinal-games-20261228/MATCH.md) at 120+0.5 against Product 1024. All 180 pairs fixed in advance.
