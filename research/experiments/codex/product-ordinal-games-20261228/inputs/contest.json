@@ -1,0 +1,20 @@
+{
+  "label": "ordinal Product",
+  "question": "Can a material-dependent win and loss objective beat the same network trained with a fixed score transform?",
+  "source": "net4-product-ordinal-check",
+  "player": "stage/12",
+  "head": "original",
+  "approval": "audit.json/play",
+  "manifest": "cold-12.json/files",
+  "evidence": [
+    "package_check.py",
+    "deploy.py",
+    "control.json",
+    "audit.json",
+    "cold-12.json"
+  ],
+  "changes": [
+    "weights.npz"
+  ],
+  "plan": "../product-ordinal-fit-20261228/PLAN.md"
+}

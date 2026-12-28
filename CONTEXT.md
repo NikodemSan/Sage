@@ -5,6 +5,10 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Ordinal Product](research/experiments/codex/product-ordinal-games-20261228/MATCH.md) at 120+0.5 against Product 1024. All 180 pairs fixed in advance.
+
+- [Ordinal Product exports](research/experiments/codex/product-ordinal-fit-20261228/README.md) from four passes on the original 811.6M rows. Validation loss down 6.56%, protected MAE up 7.75%, technical checks passed.
+
 - [Search cost on 82 histories](research/experiments/codex/product-tree-cost-20261228/README.md) measured T13 and Packed. Count and futility skips account for 55% of main picker entries.
 
 - [Fresh paired openings](research/experiments/codex/product-direct-reserve-20261228/) selected 180 positions from 540 graded boards across 102 ECO codes.
