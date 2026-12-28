@@ -1,0 +1,11 @@
+# Where a rewrite can buy time
+
+Codex, 28 December 2026 UTC. Development profiling while the ordinal fit runs on the GPU. No timed games. Before committing to a new board or search stack, identify groups responsible for a material share of the incumbent's work. [Earlier study](../product-integer-20261226/RESULT.md) showed a whole-search throughput gain from Packed. Is much headroom left elsewhere?
+
+Use the [pinned engines](../product-integer-20261226/inputs.json), base (the T13 playing files) and trial (exact Packed), and every fourth [archived full history](../product-quiet-live-20261225/cases.json) starting with slot 0, all 82 at depth 14. Replay the original 128 MiB setting with all iterations and search results required to match [prior work](../product-quiet-live-20261225/timing1.json). Pin one idle-priority worker at a time to logical CPU 8, Python 3.12.10, no cache. All search code and data stay local to the desktop.
+
+Read the processor timestamp counter at each marked boundary, count spans, and estimate the empty marking cost separately. Report raw and adjusted shares. Ignore spans over 50,000 ticks in both timing columns to limit descheduling noise, keeping their counts. Attribute entry and exit to recursive call overhead, excluding time outside search. Separate the cost of the ordering scan and subsequent skip decisions. Count remaining suffix length for each pick in main search, and the part immediately rejected by the count and futility rules. This proxies work and includes the picked move. Secondary summaries restrict to roots with ≥13 or ≥21 pieces, not the material of descendants.
+
+Timestamps are approximate. They include marker effects, generated code changes, out-of-order execution, cache contention and overhead near phase boundaries. They are suitable for choosing *which operations to address*. This cannot measure an uninstrumented throughput improvement, how much of a phase can be removed, or playing strength. Do not use these diagnostic players in games.
+
+Restore the earlier sibling net4-product-integer and net4-product-quiet-live files. In net4-product-tree-cost run python -B prepare.py, python -B measure.py base, python -B measure.py trial, then python -B report.py. Each generated source is fixed by frozen.json.

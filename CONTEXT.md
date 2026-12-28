@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Search cost on 82 histories](research/experiments/codex/product-tree-cost-20261228/README.md) measured T13 and Packed. Count and futility skips account for 55% of main picker entries.
+
 - [Fresh paired openings](research/experiments/codex/product-direct-reserve-20261228/) selected 180 positions from 540 graded boards across 102 ECO codes.
 
 - [Direct-test opening protocol](research/experiments/codex/product-direct-reserve-20261228/PLAN.md) excludes 8,019 boards and replaces the ungraded fourth stream.
