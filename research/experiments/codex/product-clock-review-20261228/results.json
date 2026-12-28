@@ -1,0 +1,420 @@
+{
+ "calls": [7680,1062922,508368],
+ "clock": {
+  "long|T13|loss": [
+   [43,16.663,17.827],
+   [43,62.267,65.952],
+   [43,66.155,68.267],
+   [43,83.826,79.475],
+   [43,145.405,144.456],
+   [43,11.049,11.979]
+  ],
+  "long|T13|win": [
+   [66,30.87,32.483],
+   [66,72.569,68.495],
+   [66,72.569,70.176],
+   [66,85.475,81.971],
+   [66,127.708,128.115],
+   [66,25.099,26.942]
+  ],
+  "long|T13|draw": [
+   [971,42.789,46.335],
+   [971,42.402,46.184],
+   [971,59.492,59.487],
+   [971,85.169,82.155],
+   [971,100.738,102.229],
+   [971,42.402,46.083]
+  ]
+ },
+ "crossings": {
+  "dense-long|T13|loss|100": {
+   "opp by 5+": 8,
+   "first": 0,
+   "self by 5+": 3,
+   "opp by 1": 4,
+   "self by 1": 3
+  },
+  "long|T13|loss|100": {
+   "opp by 5+": 12,
+   "first": 0,
+   "self by 5+": 6,
+   "opp by 1": 15,
+   "self by 1": 6,
+   "self by 3": 2,
+   "opp by 3": 2
+  },
+  "dense-long|other|loss|100": {
+   "opp by 3": 8,
+   "first": 0,
+   "opp by 1": 4,
+   "opp by 5+": 6,
+   "self by 1": 2,
+   "self by 5+": 1
+  },
+  "long|other|loss|100": {
+   "opp by 3": 14,
+   "first": 0,
+   "opp by 1": 17,
+   "opp by 5+": 21,
+   "self by 1": 7,
+   "self by 5+": 3,
+   "self by 3": 4
+  },
+  "packed-long|T13|loss|100": {
+   "opp by 1": 9,
+   "first": 0,
+   "self by 3": 2,
+   "self by 1": 1,
+   "opp by 3": 1
+  },
+  "packed-long|other|loss|100": {
+   "opp by 1": 4,
+   "first": 0,
+   "opp by 5+": 2,
+   "self by 1": 3,
+   "opp by 3": 1
+  },
+  "product-fresh|T13|loss|100": {
+   "opp by 5+": 4,
+   "first": 0,
+   "opp by 1": 2,
+   "self by 5+": 3,
+   "self by 1": 2,
+   "opp by 3": 1
+  },
+  "product-fresh|other|loss|100": {
+   "opp by 3": 5,
+   "first": 0,
+   "opp by 1": 9,
+   "self by 3": 4,
+   "opp by 5+": 13,
+   "self by 1": 2,
+   "self by 5+": 2
+  }
+ },
+ "divergence": {
+  "2048|initial": {
+   "pairs": 95,
+   "endDiff": 41,
+   "swing": 0
+  },
+  "fast|initial": {
+   "pairs": 879,
+   "endDiff": 445,
+   "swing": 6
+  },
+  "cross|initial": {
+   "pairs": 93,
+   "endDiff": 56,
+   "swing": 3
+  },
+  "dense|initial": {
+   "pairs": 79,
+   "endDiff": 36,
+   "swing": -18
+  },
+  "long|1-2": {
+   "pairs": 151,
+   "endDiff": 29,
+   "swing": 6
+  },
+  "long|3-6": {
+   "pairs": 134,
+   "endDiff": 29,
+   "swing": 7
+  },
+  "dense-long|initial": {
+   "pairs": 54,
+   "endDiff": 9,
+   "swing": 1
+  },
+  "long|initial": {
+   "pairs": 101,
+   "endDiff": 22,
+   "swing": 10
+  },
+  "long|15+": {
+   "pairs": 35,
+   "endDiff": 3,
+   "swing": 1
+  },
+  "long|7-14": {
+   "pairs": 117,
+   "endDiff": 13,
+   "swing": -1
+  },
+  "gain|initial": {
+   "pairs": 73,
+   "endDiff": 40,
+   "swing": -4
+  },
+  "packed|initial": {
+   "pairs": 6,
+   "endDiff": 3,
+   "swing": -1
+  },
+  "long|same": {
+   "pairs": 2,
+   "endDiff": 0,
+   "swing": 0
+  },
+  "packed-long|initial": {
+   "pairs": 3,
+   "endDiff": 0,
+   "swing": 0
+  },
+  "piece|initial": {
+   "pairs": 50,
+   "endDiff": 31,
+   "swing": 8
+  },
+  "product|initial": {
+   "pairs": 94,
+   "endDiff": 55,
+   "swing": 22
+  },
+  "product-fresh|initial": {
+   "pairs": 44,
+   "endDiff": 13,
+   "swing": 9
+  },
+  "quiet|initial": {
+   "pairs": 71,
+   "endDiff": 33,
+   "swing": -3
+  },
+  "recheck|initial": {
+   "pairs": 83,
+   "endDiff": 39,
+   "swing": -8
+  },
+  "shared|initial": {
+   "pairs": 91,
+   "endDiff": 41,
+   "swing": 15
+  },
+  "t80|initial": {
+   "pairs": 54,
+   "endDiff": 23,
+   "swing": 3
+  },
+  "walsh|initial": {
+   "pairs": 90,
+   "endDiff": 47,
+   "swing": -11
+  }
+ },
+ "shocks": {
+  "fast|all": { "moves": 542509, "time": 113390670, "jump": 7407, "valid": 523602, "persist": 5351, "over": 3878, "anyOver": 9190, "finalOver": 4313, "loses": 47370, "losePersist": 2172, "loseOver": 1700, "wins": 43489, "winPersist": 173, "bothScored": 538355, "oppLow": 73150, "priorLow": 73983, "afterLow": 73970, "oppBetter": 35562, "consistent": 14194, "overSeen": 2361, "persistentSeen": 3556 },
+  "fast|middle": { "moves": 407524, "time": 85534605, "jump": 4071, "valid": 403572, "persist": 2937, "over": 2662, "anyOver": 7064, "finalOver": 2765, "loses": 37393, "losePersist": 1172, "loseOver": 1096, "wins": 34663, "winPersist": 93, "bothScored": 405260, "oppLow": 48922, "priorLow": 48209, "afterLow": 52143, "oppBetter": 24908, "consistent": 2815, "overSeen": 1545, "persistentSeen": 1728 },
+  "fast|rise": { "moves": 33743, "time": 7473463, "jump": 2522, "valid": 33260, "persist": 1846, "over": 648, "anyOver": 648, "finalOver": 980, "loses": 5168, "losePersist": 758, "loseOver": 362, "wins": 3727, "winPersist": 72, "bothScored": 33573, "oppLow": 17932, "priorLow": 3193, "afterLow": 14768, "oppBetter": 3602, "consistent": 11379, "overSeen": 536, "persistentSeen": 1548 },
+  "fast|fall": { "moves": 33955, "time": 9079863, "jump": 589, "valid": 33538, "persist": 417, "over": 417, "anyOver": 1119, "finalOver": 417, "loses": 4144, "losePersist": 192, "loseOver": 192, "wins": 4517, "winPersist": 7, "bothScored": 33717, "oppLow": 2871, "priorLow": 19156, "afterLow": 3901, "oppBetter": 5680, "consistent": 0, "overSeen": 201, "persistentSeen": 201 },
+  "fast|zero": { "moves": 67287, "time": 11302739, "jump": 225, "valid": 53232, "persist": 151, "over": 151, "anyOver": 359, "finalOver": 151, "loses": 665, "losePersist": 50, "loseOver": 50, "wins": 582, "winPersist": 1, "bothScored": 65805, "oppLow": 3425, "priorLow": 3425, "afterLow": 3158, "oppBetter": 1372, "consistent": 0, "overSeen": 79, "persistentSeen": 79 },
+  "long|all": { "moves": 100534, "time": 197434589, "jump": 449, "valid": 96241, "persist": 321, "over": 226, "anyOver": 720, "finalOver": 250, "loses": 2940, "losePersist": 118, "loseOver": 96, "wins": 2764, "winPersist": 4, "bothScored": 99729, "oppLow": 9173, "priorLow": 9239, "afterLow": 9218, "oppBetter": 3159, "consistent": 1412, "overSeen": 141, "persistentSeen": 214 },
+  "long|middle": { "moves": 70260, "time": 139098106, "jump": 256, "valid": 69749, "persist": 175, "over": 155, "anyOver": 568, "finalOver": 162, "loses": 2374, "losePersist": 67, "loseOver": 63, "wins": 2243, "winPersist": 3, "bothScored": 69948, "oppLow": 6479, "priorLow": 6452, "afterLow": 6805, "oppBetter": 2294, "consistent": 343, "overSeen": 89, "persistentSeen": 102 },
+  "dense-long|all": { "moves": 34479, "time": 67393770, "jump": 166, "valid": 33042, "persist": 120, "over": 87, "anyOver": 254, "finalOver": 93, "loses": 1093, "losePersist": 39, "loseOver": 31, "wins": 1028, "winPersist": 1, "bothScored": 34173, "oppLow": 3333, "priorLow": 3360, "afterLow": 3359, "oppBetter": 1033, "consistent": 471, "overSeen": 57, "persistentSeen": 82 },
+  "dense-long|middle": { "moves": 24824, "time": 48860804, "jump": 94, "valid": 24639, "persist": 68, "over": 64, "anyOver": 203, "finalOver": 66, "loses": 912, "losePersist": 23, "loseOver": 22, "wins": 847, "winPersist": 1, "bothScored": 24700, "oppLow": 2427, "priorLow": 2397, "afterLow": 2546, "oppBetter": 777, "consistent": 127, "overSeen": 38, "persistentSeen": 41 },
+  "long|zero": { "moves": 24191, "time": 43956496, "jump": 28, "valid": 20462, "persist": 22, "over": 22, "anyOver": 64, "finalOver": 22, "loses": 113, "losePersist": 9, "loseOver": 9, "wins": 88, "winPersist": 0, "bothScored": 23723, "oppLow": 1004, "priorLow": 1004, "afterLow": 992, "oppBetter": 270, "consistent": 0, "overSeen": 15, "persistentSeen": 15 },
+  "dense-long|zero": { "moves": 7643, "time": 13787819, "jump": 14, "valid": 6413, "persist": 10, "over": 10, "anyOver": 22, "finalOver": 10, "loses": 46, "losePersist": 4, "loseOver": 4, "wins": 35, "winPersist": 0, "bothScored": 7473, "oppLow": 343, "priorLow": 343, "afterLow": 342, "oppBetter": 89, "consistent": 0, "overSeen": 6, "persistentSeen": 6 },
+  "long|fall": { "moves": 3022, "time": 7784025, "jump": 20, "valid": 2996, "persist": 17, "over": 17, "anyOver": 56, "finalOver": 17, "loses": 243, "losePersist": 9, "loseOver": 9, "wins": 185, "winPersist": 0, "bothScored": 3008, "oppLow": 167, "priorLow": 1604, "afterLow": 203, "oppBetter": 355, "consistent": 0, "overSeen": 7, "persistentSeen": 7 },
+  "dense-long|fall": { "moves": 1025, "time": 2624585, "jump": 3, "valid": 1014, "persist": 2, "over": 2, "anyOver": 18, "finalOver": 2, "loses": 70, "losePersist": 1, "loseOver": 1, "wins": 70, "winPersist": 0, "bothScored": 1019, "oppLow": 58, "priorLow": 551, "afterLow": 62, "oppBetter": 93, "consistent": 0, "overSeen": 2, "persistentSeen": 2 },
+  "long|rise": { "moves": 3061, "time": 6595962, "jump": 145, "valid": 3034, "persist": 107, "over": 32, "anyOver": 32, "finalOver": 49, "loses": 210, "losePersist": 33, "loseOver": 15, "wins": 248, "winPersist": 1, "bothScored": 3050, "oppLow": 1523, "priorLow": 179, "afterLow": 1218, "oppBetter": 240, "consistent": 1069, "overSeen": 30, "persistentSeen": 90 },
+  "dense-long|rise": { "moves": 987, "time": 2120562, "jump": 55, "valid": 976, "persist": 40, "over": 11, "anyOver": 11, "finalOver": 15, "loses": 65, "losePersist": 11, "loseOver": 4, "wins": 76, "winPersist": 0, "bothScored": 981, "oppLow": 505, "priorLow": 69, "afterLow": 409, "oppBetter": 74, "consistent": 344, "overSeen": 11, "persistentSeen": 33 },
+  "packed-long|all": { "moves": 31122, "time": 63421168, "jump": 111, "valid": 29657, "persist": 77, "over": 47, "anyOver": 186, "finalOver": 57, "loses": 621, "losePersist": 24, "loseOver": 19, "wins": 592, "winPersist": 1, "bothScored": 30851, "oppLow": 1925, "priorLow": 1965, "afterLow": 1919, "oppBetter": 994, "consistent": 423, "overSeen": 26, "persistentSeen": 49 },
+  "packed-long|middle": { "moves": 20906, "time": 43224419, "jump": 62, "valid": 20753, "persist": 40, "over": 35, "anyOver": 154, "finalOver": 38, "loses": 496, "losePersist": 17, "loseOver": 16, "wins": 475, "winPersist": 0, "bothScored": 20823, "oppLow": 1248, "priorLow": 1260, "afterLow": 1338, "oppBetter": 708, "consistent": 82, "overSeen": 18, "persistentSeen": 21 },
+  "packed-long|rise": { "moves": 977, "time": 2122538, "jump": 41, "valid": 967, "persist": 32, "over": 7, "anyOver": 7, "finalOver": 14, "loses": 44, "losePersist": 5, "loseOver": 1, "wins": 65, "winPersist": 1, "bothScored": 975, "oppLow": 443, "priorLow": 32, "afterLow": 334, "oppBetter": 73, "consistent": 341, "overSeen": 7, "persistentSeen": 27 },
+  "packed-long|zero": { "moves": 8301, "time": 15640991, "jump": 4, "valid": 7006, "persist": 3, "over": 3, "anyOver": 12, "finalOver": 3, "loses": 18, "losePersist": 1, "loseOver": 1, "wins": 13, "winPersist": 0, "bothScored": 8121, "oppLow": 193, "priorLow": 193, "afterLow": 187, "oppBetter": 72, "consistent": 0, "overSeen": 1, "persistentSeen": 1 },
+  "packed-long|fall": { "moves": 938, "time": 2433220, "jump": 4, "valid": 931, "persist": 2, "over": 2, "anyOver": 13, "finalOver": 2, "loses": 63, "losePersist": 1, "loseOver": 1, "wins": 39, "winPersist": 0, "bothScored": 932, "oppLow": 41, "priorLow": 480, "afterLow": 60, "oppBetter": 141, "consistent": 0, "overSeen": 0, "persistentSeen": 0 },
+  "product-fresh|all": { "moves": 34933, "time": 66619651, "jump": 172, "valid": 33542, "persist": 124, "over": 92, "anyOver": 280, "finalOver": 100, "loses": 1226, "losePersist": 55, "loseOver": 46, "wins": 1144, "winPersist": 2, "bothScored": 34705, "oppLow": 3915, "priorLow": 3914, "afterLow": 3940, "oppBetter": 1132, "consistent": 518, "overSeen": 58, "persistentSeen": 83 },
+  "product-fresh|middle": { "moves": 24530, "time": 47012883, "jump": 100, "valid": 24357, "persist": 67, "over": 56, "anyOver": 211, "finalOver": 58, "loses": 966, "losePersist": 27, "loseOver": 25, "wins": 921, "winPersist": 2, "bothScored": 24425, "oppLow": 2804, "priorLow": 2795, "afterLow": 2921, "oppBetter": 809, "consistent": 134, "overSeen": 33, "persistentSeen": 40 },
+  "product-fresh|zero": { "moves": 8247, "time": 14527686, "jump": 10, "valid": 7043, "persist": 9, "over": 9, "anyOver": 30, "finalOver": 9, "loses": 49, "losePersist": 4, "loseOver": 4, "wins": 40, "winPersist": 0, "bothScored": 8129, "oppLow": 468, "priorLow": 468, "afterLow": 463, "oppBetter": 109, "consistent": 0, "overSeen": 8, "persistentSeen": 8 },
+  "product-fresh|rise": { "moves": 1097, "time": 2352862, "jump": 49, "valid": 1091, "persist": 35, "over": 14, "anyOver": 14, "finalOver": 20, "loses": 101, "losePersist": 17, "loseOver": 10, "wins": 107, "winPersist": 0, "bothScored": 1094, "oppLow": 575, "priorLow": 78, "afterLow": 475, "oppBetter": 93, "consistent": 384, "overSeen": 12, "persistentSeen": 30 },
+  "product-fresh|fall": { "moves": 1059, "time": 2726220, "jump": 13, "valid": 1051, "persist": 13, "over": 13, "anyOver": 25, "finalOver": 13, "loses": 110, "losePersist": 7, "loseOver": 7, "wins": 76, "winPersist": 0, "bothScored": 1057, "oppLow": 68, "priorLow": 573, "afterLow": 81, "oppBetter": 121, "consistent": 0, "overSeen": 5, "persistentSeen": 5 }
+ },
+ "matched": {
+  "fast": [33743,372.0526737952655,339.8990134223916,837.9037196925578,33743,1846,648,648],
+  "long": [3060,17.609072611400812,16.269241979035975,42.86099645847796,3060,107,32,32]
+ },
+ "teacher": {
+  "reports": {
+   "all": [20648,39116291,8738,324,100,65,74,64,13,49619,57562,60,5],
+   "outside": [4382,6186769,1756,127,26,12,15,11,2,18451,16297,23,2],
+   "crowded": [7779,18867712,2821,190,70,51,55,51,11,43398,36023,19,2],
+   "mid": [7232,16183841,2539,130,41,26,29,25,5,18498,24367,13,0],
+   "effMid": [7452,15193184,2608,115,38,24,27,23,4,11122,22737,17,0],
+   "equal": [10096,21018673,4306,70,15,11,12,11,2,7225,9448,21,2],
+   "included": [16266,32929522,6982,197,74,53,59,53,11,31168,41265,37,3],
+   "middle": [10974,22330390,4804,130,48,35,36,35,5,24066,25109,25,2],
+   "low": [5280,8166382,2253,136,49,34,39,34,6,23942,25730,29,5],
+   "effLow": [5318,11613787,2294,155,54,38,43,38,8,32497,28874,24,5],
+   "alert": [5568,11925264,2170,158,61,45,48,45,10,21664,30816,17,4],
+   "edge": [6578,12777006,2824,129,59,42,47,42,9,25189,31817,17,1],
+   "active": [3935,8239656,1492,112,53,39,44,39,8,23253,27902,10,1],
+   "swing": [3248,7575427,1118,107,45,33,36,33,9,13442,23450,11,3],
+   "selected15": [3014,6762548,1000,101,42,31,35,31,8,14237,22369,10,3],
+   "selected15up": [1569,3334538,509,50,22,15,16,15,2,6945,12837,5,2],
+   "selected20": [1936,4330345,617,76,31,21,27,21,7,12135,16801,8,2],
+   "selected20up": [1015,2134592,319,38,15,9,11,9,1,4604,8939,3,1],
+   "deep": [8136,14766068,3946,58,10,5,6,5,2,7179,7465,18,0],
+   "medium": [5392,11380109,1944,73,19,11,11,11,2,-2060,13604,9,2],
+   "effHigh": [7878,12309320,3836,54,8,3,4,3,1,6000,5951,19,0],
+   "zero": [4037,7642926,1762,14,4,3,4,3,1,-1880,3570,6,0],
+   "selected15down": [1445,3428010,491,51,20,16,19,16,6,7292,9532,5,1],
+   "rise": [629,1326692,202,25,9,5,6,5,0,2056,5967,1,0],
+   "selected25": [1271,2851447,400,60,25,17,21,17,7,8707,14554,6,2],
+   "selected25up": [658,1365450,208,28,11,6,7,6,1,1946,7280,2,1],
+   "fall": [626,1629514,214,28,13,10,13,10,5,6926,6619,5,1],
+   "selected20down": [921,2195753,298,38,16,12,16,12,6,7531,7862,5,1],
+   "selected25down": [613,1485997,192,32,14,11,14,11,6,6761,7274,4,1],
+   "sparse": [7477,8868470,3973,61,11,3,8,2,0,8281,7935,32,1],
+   "large": [3974,5320612,1608,125,26,12,15,11,2,17205,16297,22,2]
+  },
+  "saves": [
+   [37,91,-92,0,17,669354,22,1058.416,39444.774,0.163],
+   [45,65,128,101,21,1290012,22,1888.34,72764.867,0.281],
+   [50,47,-75,-30,20,1541116,24,2435.086,93947.429,0.387],
+   [93,85,-40,-9,20,1673864,24,2921.308,52750.318,0.095],
+   [134,24,0,29,23,3642840,27,6227.723,115229.492,0.317],
+   [164,99,-94,-108,27,2197669,16,3187.823,40082.452,0.4155],
+   [175,35,-125,-89,22,2580547,26,3922.179,96745.892,0.3275],
+   [177,104,55,70,19,2584873,13,4185.003,37350.166,0.1065],
+   [214,52,-78,-53,22,1433592,24,2129.979,86485.458,0.2505],
+   [221,64,0,0,26,6201175,22,9948.841,72445.178,0.499],
+   [239,30,-39,-33,20,1359969,32,2510.557,108256.857,0.1065],
+   [276,52,72,57,23,2063413,30,2798.058,79749.393,0.1795],
+   [339,69,47,60,23,1558719,21,2012.447,69566.013,0.3165]
+  ]
+ },
+ "table": {
+  "all": [119297,228064185,3887677,1876979,433,426,1017,436,436,452,326,105234,59248.672199999884],
+  "depth 18": [9018,9579973,339044,173768,45,43,150,64,52,68,47,4227,3648.376000000022],
+  "depth 20": [16302,31327430,898859,480935,134,120,197,125,113,139,99,13471,7736.637000000016],
+  "delta gain": [18891,37825575,552665,253955,71,64,139,65,64,63,43,16860,8947.217600000038],
+  "depth 24": [18807,43545634,840214,412082,77,89,171,74,89,58,41,17233,10120.891999999976],
+  "delta even": [44178,69619814,241792,85029,26,19,128,22,20,43,33,42791,20575.250100000078],
+  "depth 22": [23307,51148397,1177948,548988,140,117,259,126,123,128,93,20711,11873.734799999986],
+  "delta drop": [19193,40672702,632299,274303,77,62,189,79,57,46,30,17424,9868.356200000011],
+  "delta drop10": [11375,26586677,747161,331254,82,84,183,74,77,36,25,9801,6282.399399999995],
+  "delta gain10": [11491,23796304,644953,322035,73,73,131,60,79,96,67,9713,5579.583699999979],
+  "depth 26": [12134,27064133,302401,150272,30,41,64,29,36,30,22,11354,6583.043100000007],
+  "delta drop25": [5622,12918615,555614,275614,45,52,126,62,52,20,17,3044,3821.4591999999852],
+  "delta gain25": [5940,10922167,474632,316663,53,64,115,65,85,145,108,3078,2918.1592000000037],
+  "depth 28": [39729,65398618,329211,110934,7,16,176,18,23,29,24,38238,19285.989299999932]
+ },
+ "simulation": [
+  {
+   "mode": "both",
+   "threshold": 15,
+   "mult": 2.5,
+   "total": [119297,228064185,241631617,14614,1876,3887677,5031755,872,1876979,2345277,452,987077,1352116],
+   "boost": [14614,33568162,72287389,14614,659,1496401,3058479,350,770758,1490148,210,458248,924888],
+   "base": [104683,194496023,169344228,0,1217,2391276,1973277,522,1106221,855129,242,528829,427228],
+   "runs": [
+    [2160,6,6.766,0,22],
+    [2160,106290,105585.271,7844,217197],
+    [2160,18763.137,19956.627,0,56247.624],
+    [2160,5222.152,6281.219,-257.247,26147.397],
+    [2160,28510.483,35391.505,2147.474,112885],
+    [2160,29489.337,35858.179,3098.955,112885],
+    [2160,0,0.305,0,4],
+    [2160,0,0.162,0,4],
+    [2160,0,0.005,0,1]
+   ]
+  },
+  {
+   "mode": "both",
+   "threshold": 20,
+   "mult": 2.5,
+   "total": [119297,228064185,236947457,9337,1876,3887677,4857285,872,1876979,2284045,452,987077,1330227],
+   "boost": [9337,21334956,47550627,9337,509,1142962,2442917,267,582099,1197560,178,379646,805711],
+   "base": [109960,206729229,189396829,0,1367,2744715,2414368,605,1294880,1086486,274,607431,524516],
+   "runs": [
+    [2160,3,4.323,0,21],
+    [2160,106290,105585.271,7844,217197],
+    [2160,11183.396,13122.566,0,51545.584],
+    [2160,2878.676,4112.626,-341.514,24396.378],
+    [2160,31527.064,37573.38,2490.826,114156],
+    [2160,31878.861,38026.771,3394.251,114156],
+    [2160,0,0.236,0,4],
+    [2160,0,0.124,0,4],
+    [2160,0,0.004,0,1]
+   ]
+  },
+  {
+   "mode": "both",
+   "threshold": 25,
+   "mult": 2.5,
+   "total": [119297,228064185,233682855,5876,1876,3887677,4697786,872,1876979,2250847,452,987077,1270178],
+   "boost": [5876,13324634,30448432,5876,390,863199,1915607,209,457349,990298,142,289802,642023],
+   "base": [113421,214739551,203234423,0,1486,3024478,2782179,663,1419630,1260550,310,697275,628155],
+   "runs": [
+    [2160,2,2.72,0,17],
+    [2160,106290,105585.271,7844,217197],
+    [2160,6036.84,8397.648,0,46212.577],
+    [2160,1558.489,2601.236,-391.878,19875.131],
+    [2160,33396.5,39091.768,2506,114156],
+    [2160,33982.278,39538.161,3632.36,114156],
+    [2160,0,0.181,0,4],
+    [2160,0,0.097,0,4],
+    [2160,0,0.003,0,1]
+   ]
+  },
+  {
+   "mode": "down",
+   "threshold": 15,
+   "mult": 3,
+   "total": [119297,228064185,237902817,7415,1876,3887677,4806986,872,1876979,2213725,452,987077,986293],
+   "boost": [7415,17876598,47354900,7415,359,826357,2112027,173,396580,975750,35,79071,202818],
+   "base": [111882,210187587,190547917,0,1517,3061320,2694959,699,1480399,1237975,417,908006,783476],
+   "runs": [
+    [2160,3,3.433,0,14],
+    [2160,106290,105585.271,7844,217197],
+    [2160,13201.389,14378.037,0,49771.71],
+    [2160,3708.509,4554.922,-380.619,21269.781],
+    [2160,31386.838,37129.29,2319.849,112885],
+    [2160,31844.51,37584.475,3428.352,112885],
+    [2160,0,0.166,0,3],
+    [2160,0,0.08,0,3],
+    [2160,0,0.004,0,1]
+   ]
+  },
+  {
+   "mode": "down",
+   "threshold": 20,
+   "mult": 3,
+   "total": [119297,228064185,234391651,4677,1876,3887677,4602327,872,1876979,2127298,452,987077,993586],
+   "boost": [4677,11333782,30745065,4677,252,599085,1581729,121,277045,708403,26,60627,162566],
+   "base": [114620,216730403,203646586,0,1624,3288592,3020598,751,1599934,1418895,426,926450,831020],
+   "runs": [
+    [2160,2,2.165,0,11],
+    [2160,106290,105585.271,7844,217197],
+    [2160,7828.016,9323.349,0,43236.551],
+    [2160,2053.54,2929.383,-470.105,17423.613],
+    [2160,33476.164,38763.155,2425.54,114156],
+    [2160,34263.663,39210.015,3630.726,114156],
+    [2160,0,0.117,0,3],
+    [2160,0,0.056,0,3],
+    [2160,0,0.002,0,1]
+   ]
+  },
+  {
+   "mode": "down",
+   "threshold": 25,
+   "mult": 3,
+   "total": [119297,228064185,231989057,2915,1876,3887677,4466100,872,1876979,2100448,452,987077,991451],
+   "boost": [2915,7068314,19466892,2915,189,448685,1208083,93,214559,569314,18,42407,116216],
+   "base": [116382,220995871,212522165,0,1687,3438992,3258017,779,1662420,1531134,434,944670,875236],
+   "runs": [
+    [2160,1,1.35,0,10],
+    [2160,106290,105585.271,7844,217197],
+    [2160,4070,5896.527,0,39538.358],
+    [2160,780.396,1817.07,-470.105,16841.548],
+    [2160,34595.972,39879.821,2425.54,114156],
+    [2160,35143.322,40322.327,3785.968,114156],
+    [2160,0,0.087,0,2],
+    [2160,0,0.043,0,2],
+    [2160,0,0.002,0,1]
+   ]
+  }
+ ]
+}

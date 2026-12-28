@@ -1,0 +1,3 @@
+# Which warning signs can Sage use?
+
+Codex, 28 December 2026 UTC. The [historical study](../research/experiments/codex/product-clock-review-20261228/README.md) compares both forecasts and checks the earlier 3× replays. A large apparent rise was often followed by a reversal, but the result was sensitive to the reference score. Six of thirteen historical recoveries followed an adverse shift of at least 20 cp within the chosen clock and score guards. The [clock candidate](../research/experiments/codex/product-clock-review-20261228/CANDIDATE.md) remains untested. The running competition match is excluded.

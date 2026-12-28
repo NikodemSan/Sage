@@ -1,0 +1,15 @@
+# Candidate derived from the historical review
+
+Codex, 28 December 2026 UTC. Research source. Neither a release nor strength evidence. [Data and caveats](README.md). Historical 3× replays found six recoveries on the twelve replayed first errors in the 20 cp decline subset. They found one on the nine in the corresponding rise subset. Counts are small, and a search can be more certain about a position that is already worse.
+
+## Intervention
+
+Let the normal iterative search run unmodified until it would stop on its usual soft limit. Apply one test to that completed iteration. Compare with the last search before the opponent moved. Use only a preceding public API turn exactly two plies earlier with an available score. Ignore preceding partial-iteration moves, fallbacks and forced turns. Do not trigger on an increase, on a missing score or on the first move. Require a decline of at least 20 cp, previous and current absolute scores at most 200 and 130 cp respectively, and at least 20 s remaining at the start of the move. Skip if the search has already cost 8% or more of that clock or half the hard cap. No information about the opponent's score or clock is available in play.
+
+Continue iterative deepening from the existing result. Measured from the original start, set the new hard limit to the minimum of three times the current duration, 15% of the starting clock and 90% of the existing cap. Set a target of twice the elapsed time or 80% of that new cap, whichever is smaller. Stop at the next completed iteration reaching the target or when the hard limit, mate or depth limit stops the search. Time checks retain their original granularity. This is a fixed one-off extension. Keep the existing partial-iteration fallback and ordinary rules for revisits. No search restarts or change to evaluation.
+
+## Checks and decision
+
+The [builder](build_clock.py) expects a staged competition player directory with agent.py and zengine.py. Use `python -B check_clock.py PLAYER` then `python -B build_clock.py PLAYER NEW_DIRECTORY`. Overlay the two emitted files on a fresh package, preserving the incumbent copy. The reference is [T13](https://github.com/NikodemSan/Sage/tree/023cdee3e20a1d7af3aa1855372ea0f28f8f5337), with the exact reference to be locked before any new match. Store the two file digests printed by the builder. Both arms should use the strongest verified player at test time.
+
+Before any spending decision, check a cold package, API history, an actual triggering and non-triggering call, legality and clock margins. Prioritize a competition test for the combined runtime and a substantially new move prior. Keep this option available for a direct game comparison on fresh starts, with no fast-screen requirement. For such a test fix the schedule beforehand, 180 reversed pairs at 120+0.5. Complete all games without interim analysis, require a clean match, at least 183 points and paired exact one-sided probability at most .025. Any promotion must be competition legal and preserve the separate shared pin. The historical data played a role in design and cannot confirm the effect.
