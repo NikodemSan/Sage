@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Mixed T80 fit](research/experiments/codex/product-t80-fit-20261228/PLAN.md). Same architecture and step count, new third stream. Data and optimiser inputs locked.
+
 - [Static gain games](research/experiments/codex/product-gain-games-20261227/) 302/600. More depth, little point difference. Park.
 
 - [One ordinary quiet](research/experiments/codex/product-quiet-lead-20261228/PLAN.md) with displacement and pawn hints. Training on saved search probes planned.

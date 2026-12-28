@@ -1,0 +1,26 @@
+{
+  "cuda": "12.6",
+  "device": "NVIDIA GeForce GTX 1660",
+  "inputs": [
+    {
+      "file": "2-12.bin",
+      "n": 16384,
+      "score_mean": 2.7015626430511475
+    },
+    {
+      "file": "2-34.bin",
+      "n": 16384,
+      "score_mean": 0.2734377980232239
+    },
+    {
+      "file": "t80-66.bin",
+      "n": 16384,
+      "score_mean": 1.8409373760223389
+    }
+  ],
+  "manifest": "62b50457ff180cc7c79c65bb672b62183d8e9b7327119c813e0a85f441d6b9ec",
+  "parent_preflight": "49830ce7c62ca8f57da71d7298c63d97b14804cb06bc7546dd03a0847fa81714",
+  "scratch_init_loss": 0.007077254820615053,
+  "steps": 0,
+  "torch": "2.9.1+cu126"
+}
