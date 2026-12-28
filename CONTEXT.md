@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [T80 mixed model in play](research/experiments/codex/product-t80-games-20261228/) stopped at 142.5/300 at 10+0.1 with similar speed to T13. No longer match.
+
 - [Sixteen king regions](research/experiments/codex/product-king-cost-20261228/PLAN.md), proposed exact-cost comparison. Additional capacity near home without widening the active network.
 
 - [T80 mixture](research/experiments/codex/product-t80-games-20261228/MATCH.md) at 10+0.1 against Product 1024 on Python 3.12. Both schedules fixed.
