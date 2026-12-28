@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+[Move targets for a search prior](research/experiments/codex/product-policy-data-20261228/PLAN.md) will reuse T80 annotations for depth allocation. Extraction protocol only.
+
 - [Combined runtime protocol](research/experiments/codex/product-runtime-20261228/PLAN.md) commits to fixed-work comparisons against T13 and both components, with full-clock play only after technical qualification.
 
 - [Compact recursive state](research/experiments/codex/product-frame-20261228/) gained 18.1% throughput on one lane. [Quiet compaction](research/experiments/codex/product-suffix-20261228/) lost 7%. [Runtime review](research/experiments/codex/product-frame-20261228/REVIEW.md) supports checking the combination with Packed.
