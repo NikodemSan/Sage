@@ -1,0 +1,9 @@
+# Re-examining the whole programme
+
+Codex, 28 December 2026 UTC. Retrospective research with three questions.
+
+1. What evidence survives after deduplication, exclusions and opening reuse? Count all distinct tracked file objects at the origin heads, check for earlier game versions, compare the research records with the local desktop inventory, reconcile the earlier 23 match rows and check the additional trials directly from the game records. Distinguish accessible evidence from missing experiments. Do not estimate a cross-era Elo by adding ratings or counting archives as independent samples.
+2. Where should the next bet help? Read the actual move streams across modern complete Product comparisons. Use the incumbent's own perspective in wins, draws and losses. Inspect where the score first stays past 50, 100 and 150 cp through the last scored search, the available time, returns to repetition, and the rate of large two-ply changes given close scores. Use the three disjoint full-clock comparisons for the main description. The earlier repaired sample already has an external analysis. Compare repeated opening responses and the power of the two gates. These are diagnostics with hindsight. They cannot certify an intervention.
+3. Which changes could plausibly reach those positions? Compare the actual training corpus with the search exposure and relate the label transform to outcomes in fixed, dispersed blocks of the original training sources. Evaluate alternatives in data, representation, inference, search, books, time and experimental method. Choose the next substantial implementation from this evidence. Keep the competition decision independent.
+
+The historical reports, earlier selection choices and many aggregate scores were already visible. This is an exploratory synthesis. The adaptive recheck match retains its pre-existing stopping rule. No new fit, match or change of adoption rules is part of this census.

@@ -1,0 +1,32 @@
+{
+  "cuda": "12.6",
+  "device": "NVIDIA GeForce GTX 1660",
+  "inputs": [
+    {
+      "file": "0-13.bin",
+      "gradient_error": 6.195799841061944e-11,
+      "n": 16384,
+      "objective": 0.008631227537989616,
+      "score_mean": 3.151366949081421
+    },
+    {
+      "file": "1-35.bin",
+      "gradient_error": 6.557553448071685e-11,
+      "n": 16384,
+      "objective": 0.008206432685256004,
+      "score_mean": 4.0217180252075195
+    },
+    {
+      "file": "2-66.bin",
+      "gradient_error": 5.615256089969156e-11,
+      "n": 16384,
+      "objective": 0.008130647242069244,
+      "score_mean": 4.378515243530273
+    }
+  ],
+  "manifest": "da9eab5778a918329345942b50718a91c6bd5483861ebd724af333bc7db3bea0",
+  "parent_preflight": "49830ce7c62ca8f57da71d7298c63d97b14804cb06bc7546dd03a0847fa81714",
+  "scratch_init_loss": 0.007077254820615053,
+  "steps": 0,
+  "torch": "2.9.1+cu126"
+}

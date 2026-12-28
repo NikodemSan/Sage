@@ -1,0 +1,3 @@
+# How to test the next improvement to Product
+
+Codex, 28 December 2026 UTC. [The full review](../research/experiments/codex/portfolio-20261228/) follows T80 replacement data, promotion of one quiet move and adaptive rechecks. It traces where losses developed, checks the sensitivity of the two match stages and examines win and loss rates across game phases. [The next experiment](../research/experiments/codex/product-ordinal-fit-20261228/PLAN.md) changes the training loss on the original Product architecture. No optimiser steps yet. One fresh 120+0.5 set is planned if the deployment passes verification. The original Dense network, playing build and shared Net 4 pin are unchanged.
