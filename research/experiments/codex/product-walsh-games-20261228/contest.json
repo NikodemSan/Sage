@@ -1,0 +1,24 @@
+{
+  "label": "Walsh 32",
+  "question": "Do signed sums improve the playing build at the same clock?",
+  "source": "net4-product-walsh-check",
+  "player": "stage/12",
+  "head": "walsh",
+  "approval": "audit.json/play",
+  "manifest": "cold-12.json/files",
+  "evidence": [
+    "package_check.py",
+    "deploy.py",
+    "audit.json",
+    "cold-12.json"
+  ],
+  "changes": [
+    "weights.npz",
+    "zdense.py",
+    "zengine.py",
+    "zeval.py",
+    "zpaired.py",
+    "zsearch.py"
+  ],
+  "plan": "../product-walsh-20261227/PLAN.md"
+}
