@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Mixed T80 Product](research/experiments/codex/product-t80-fit-20261228/) completed 198,144 steps. All checks passed. Validation +12.70%, protected error +2.68%. [Strategy](research/experiments/codex/product-t80-fit-20261228/REVIEW.md) calls for paired play.
+
 - [One ordinary quiet](research/experiments/codex/product-quiet-lead-20261228/) improves first-choice success by 4.03 points in a reused diagnostic. Technically ready for games.
 
 - [Mixed T80 fit](research/experiments/codex/product-t80-fit-20261228/PLAN.md). Same architecture and step count, new third stream. Data and optimiser inputs locked.
