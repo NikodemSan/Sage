@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [One ordinary quiet](research/experiments/codex/product-quiet-lead-20261228/PLAN.md) with displacement and pawn hints. Training on saved search probes planned.
+
 - [Walsh games](research/experiments/codex/product-walsh-games-20261228/) 310/600. Inconclusive, no long test. [Review](research/experiments/codex/product-walsh-games-20261228/REVIEW.md) prioritises search feedback and new labels.
 
 - [Walsh 32](research/experiments/codex/product-walsh-games-20261228/MATCH.md) at 10+0.1 against Product 1024 on Python 3.12. Both schedules fixed.
