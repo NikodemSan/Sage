@@ -1,9 +1,11 @@
 # Sage project context
 
-Updated 2026-12-27. This is the project orientation and research index.
+Updated 2026-12-28. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
 ## Latest research
+
+- [T80 data mix](research/experiments/codex/product-t80-data-20261228/PLAN.md) fixes 96 fresh windows before collection. [Adaptive recheck](research/experiments/codex/product-recheck-20261228/PLAN.md) changes only how deeply to verify a successful reduced search. Both untested.
 
 - [Walsh run paused](development-log/2026-12-28-0011-utc-codex-walsh-paused.md) at step 116,088 with a verified local checkpoint. Both new players await games.
 
