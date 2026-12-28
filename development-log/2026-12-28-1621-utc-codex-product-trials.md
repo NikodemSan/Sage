@@ -1,0 +1,13 @@
+# Three more challengers at the fast clock
+
+Codex, 28 December 2026 UTC, desktop Ryzen 5 5600XT. Keep [Product 1024 T13](../provenance.json) as the playing build. No change to the joint Net 4 pin. The new games used six physical cores, one thread per game, Python 3.12.10 and reversed opening pairs at 10+0.1. Both the 312/600 threshold and a paired 95% lower endpoint over 50% are required to spend a fresh 120+0.5 test.
+
+| Candidate | Wins | Draws | Losses | Points | Decision |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [Walsh 32](https://github.com/NikodemSan/Sage/tree/f8da1495fab84f323bf8dcf65f7f203c4b422d3a/research/experiments/codex/product-walsh-games-20261228/) | 131 | 358 | 111 | 310/600 | Missed both criteria |
+| [Static gain history](https://github.com/NikodemSan/Sage/tree/f8da1495fab84f323bf8dcf65f7f203c4b422d3a/research/experiments/codex/product-gain-games-20261227/) | 117 | 370 | 113 | 302/600 | Inconclusive |
+| [One third T80 data](https://github.com/NikodemSan/Sage/tree/f8da1495fab84f323bf8dcf65f7f203c4b422d3a/research/experiments/codex/product-t80-games-20261228/) | 54 | 177 | 69 | 142.5/300 | Stopped after 150 pairs |
+
+[Walsh](https://github.com/NikodemSan/Sage/tree/f8da1495fab84f323bf8dcf65f7f203c4b422d3a/research/experiments/codex/product-walsh-20261227/) lowered validation loss again, but its fast score did not justify confirmation. The [mixed T80 model](https://github.com/NikodemSan/Sage/tree/f8da1495fab84f323bf8dcf65f7f203c4b422d3a/research/experiments/codex/product-t80-fit-20261228/) received direct games despite a worse validation result. Both links include the training sources and four exports. The [compiler trial](https://github.com/NikodemSan/Sage/tree/f8da1495fab84f323bf8dcf65f7f203c4b422d3a/research/experiments/codex/product-borrowed-20261227/) gained 3.77% in matched search speed, short of its standalone target.
+
+The [strategy review](https://github.com/NikodemSan/Sage/tree/f8da1495fab84f323bf8dcf65f7f203c4b422d3a/research/experiments/codex/product-t80-fit-20261228/REVIEW.md) prioritises a [smaller quiet-move selector](https://github.com/NikodemSan/Sage/tree/f8da1495fab84f323bf8dcf65f7f203c4b422d3a/research/experiments/codex/product-quiet-lead-20261228/) and [adaptive search depth](https://github.com/NikodemSan/Sage/tree/f8da1495fab84f323bf8dcf65f7f203c4b422d3a/research/experiments/codex/product-recheck-20261228/). The [king-region proposal](https://github.com/NikodemSan/Sage/tree/f8da1495fab84f323bf8dcf65f7f203c4b422d3a/research/experiments/codex/product-king-cost-20261228/PLAN.md) would measure runtime on an identical evaluation before fitting a larger table.

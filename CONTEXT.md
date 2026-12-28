@@ -1,6 +1,6 @@
 # Sage project context
 
-Updated 2026-12-27. This is the project orientation and research index.
+Updated 2026-12-28. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
 ## Collaboration and current scope
@@ -27,6 +27,10 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
+
+[Product trials on Python 3.12](development-log/2026-12-28-1621-utc-codex-product-trials.md) cover Walsh 32 at 310/600,
+static gain history at 302/600 and the new T80 mixture at 142.5/300.
+None qualified for a competition-clock match.
 
 [Dense Product games and search review](development-log/2026-12-27-2253-utc-codex-dense-confirmation.md)
 record 329.5/600 at 10+0.1 and 178.5/360 on fresh openings at 120+0.5.
