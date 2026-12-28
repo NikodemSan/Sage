@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Static gain games](research/experiments/codex/product-gain-games-20261227/) 302/600. More depth, little point difference. Park.
+
 - [One ordinary quiet](research/experiments/codex/product-quiet-lead-20261228/PLAN.md) with displacement and pawn hints. Training on saved search probes planned.
 
 - [Walsh games](research/experiments/codex/product-walsh-games-20261228/) 310/600. Inconclusive, no long test. [Review](research/experiments/codex/product-walsh-games-20261228/REVIEW.md) prioritises search feedback and new labels.
