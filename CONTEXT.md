@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Recheck depth change](research/experiments/codex/product-recheck-20261228/README.md) passed resource and legal search checks. Games pending.
+
 - [Mixed dataset ready](research/experiments/codex/product-t80-data-20261228/README.md) with 270,532,608 new positions after exclusion of old and protected boards. No optimizer steps.
 
 - [T80 data mix](research/experiments/codex/product-t80-data-20261228/PLAN.md) fixes 96 fresh windows before collection. [Adaptive recheck](research/experiments/codex/product-recheck-20261228/PLAN.md) changes only how deeply to verify a successful reduced search. Both untested.
