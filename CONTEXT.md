@@ -5,6 +5,8 @@ Updated 2026-12-27. This is the project orientation and research index.
 
 ## Latest research
 
+- [Walsh run paused](development-log/2026-12-28-0011-utc-codex-walsh-paused.md) at step 116,088 with a verified local checkpoint. Both new players await games.
+
 - [Fresh competition starts](research/experiments/codex/product-fourth-reserve-20261227/PLAN.md) exclude all 8,019 earlier positions. Grade only after qualification.
 
 - [Static gain history](research/experiments/codex/product-gain-games-20261227/MATCH.md) tests the complete player at 10+0.1 against Product 1024 on Python 3.12.

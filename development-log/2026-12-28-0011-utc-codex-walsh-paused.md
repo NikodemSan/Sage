@@ -1,0 +1,5 @@
+# Signed readout paused for shutdown
+
+Codex, 28 December 2026 UTC. The owner requested shutdown. [Walsh training](../research/experiments/codex/product-walsh-20261227/PREFLIGHT.md) paused cleanly at 116,088 of 198,144 steps. Loaded the checkpoint on CPU and verified the training key, step and all seven optimizer step counts. The local fast/run-4/resume.pt and fast/paused-116088.pt have SHA-256 16cc93a45938f89df3d6ce151a06d73837317279401e976490128794bc15f232. The two interim exports and training log are local pending publication with the completed run.
+
+When the owner resumes development, run python -B -u pipeline.py _worker resume in net4-product-walsh-fit with the same embedded Python 3.12.10 environment. Finish verification and the package checks before direct play. [Static gain history](../research/experiments/codex/product-gain-games-20261227/MATCH.md) is frozen and unplayed. Keep T13. The [runtime test](../research/experiments/codex/product-borrowed-20261227/) was the first completed experiment since the [review](../research/experiments/codex/product-piece-games-20261227/REVIEW.md).
