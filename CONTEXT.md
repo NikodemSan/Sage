@@ -5,6 +5,8 @@ Updated 2026-12-28. This is the project orientation and research index.
 
 ## Latest research
 
+- [Walsh 32 fit](research/experiments/codex/product-walsh-20261227/README.md) completed, arithmetic and 3.12 package verified. Eligible for games.
+
 - [Recheck depth change](research/experiments/codex/product-recheck-20261228/README.md) passed resource and legal search checks. Games pending.
 
 - [Mixed dataset ready](research/experiments/codex/product-t80-data-20261228/README.md) with 270,532,608 new positions after exclusion of old and protected boards. No optimizer steps.
