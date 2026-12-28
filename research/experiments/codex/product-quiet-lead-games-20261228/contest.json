@@ -1,0 +1,22 @@
+{
+  "label": "one quiet promotion",
+  "question": "Does promoting one ordinary quiet move help play without the cost of the full attack map?",
+  "source": "net4-product-quiet-lead",
+  "player": "product",
+  "head": "original",
+  "approval": "check-product.json/passed",
+  "manifest": "product.json/trial",
+  "evidence": [
+    "build.py",
+    "check.py",
+    "PLAN.md",
+    "product.json",
+    "check-product.json",
+    "coefficients.json",
+    "diagnostic.json"
+  ],
+  "changes": [
+    "zsearch.py"
+  ],
+  "plan": "../product-quiet-lead-20261228/PLAN.md"
+}
