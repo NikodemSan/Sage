@@ -1,0 +1,3 @@
+# Measure pawn coverage before training a different first layer
+
+Codex, 29 December 2026 UTC. The [proposed four-state input](../research/experiments/codex/product-pawn-contact-20261229/PLAN.md) changes the row of an occupied square when its pawn cover changes. Reject impossible rank combinations to fit into the player. Proposed checks separate identity of the search tree from independent validation of active rows. Both source layouts generate syntactically. No timings or GPU work yet. The [next match generator](../research/experiments/codex/product-policy-games-20261229/make.py) binds control and trial to the measured packages and checks reporting language. No current match input changed.
