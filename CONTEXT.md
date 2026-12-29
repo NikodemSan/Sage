@@ -7,6 +7,8 @@ Updated 2026-12-29. This is the project orientation and research index.
 
 [Current player on main](https://github.com/NikodemSan/Sage/tree/001005a306affdb7a8cb5e812d93733856e4b15e/) is Product 1024 T13 with compact search and Packed. The separate shared Net 4 pin is unchanged.
 
+- [Learned quiet policy and adaptive scout depth](research/experiments/codex/product-policy-games-20261229/MATCH.md) at 120+0.5 against Product 1024. All 180 pairs fixed in advance.
+
 - [Quiet policy](research/experiments/codex/product-policy-cost-20261229/) qualifies at a remaining depth of six. [Held-out states](research/experiments/codex/product-policy-search-20261229/) show additional information beyond history. The selected implementation starts in 29.28 s on the desktop.
 
 - [Learned quiet policy](research/experiments/codex/product-policy-fit-20261229/) improved first choices by 6.11 points over the local control. [Review](research/experiments/codex/product-policy-fit-20261229/REVIEW.md) prioritizes direct evidence. [Search calibration](research/experiments/codex/product-policy-search-20261229/blend.json) frozen before split B.
