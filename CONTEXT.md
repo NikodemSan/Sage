@@ -7,6 +7,8 @@ Updated 2026-12-29. This is the project orientation and research index.
 
 [Current player on main](https://github.com/NikodemSan/Sage/tree/001005a306affdb7a8cb5e812d93733856e4b15e/) is Product 1024 T13 with compact search and Packed. The separate shared Net 4 pin is unchanged.
 
+- [Conversion review and interruption](research/experiments/codex/product-new-ordinal-games-20261229/REVIEW.md) compares 900 disjoint paired starts. Compact T13 stays on main. Ordinal stopped unscored after 208 games. Four unrun study drafts are linked.
+
 - [Pawn coverage price](research/experiments/codex/product-pawn-contact-20261229/) matched all reference searches but delivered 92.32% paired and 92.45% CPU throughput. Missed 93%.
 
 - [Ordinal Product in compact search](research/experiments/codex/product-new-ordinal-games-20261229/MATCH.md) at 120+0.5 against Product 1024. All 180 pairs fixed in advance.
