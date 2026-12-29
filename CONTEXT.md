@@ -7,6 +7,8 @@ Updated 2026-12-29. This is the project orientation and research index.
 
 [Move targets for a search prior](research/experiments/codex/product-policy-data-20261228/PLAN.md) will reuse T80 annotations for depth allocation. Extraction protocol only.
 
+- [Fresh reserve protocol](research/experiments/codex/product-policy-reserve-20261229/PLAN.md) with 9,039 exclusions. [Runtime reporting clarification](research/experiments/codex/product-runtime-games-20261229/CLARIFICATION.md) documents a stale sentence before reviewing outcomes.
+
 - [Pricing a learned search prior](research/experiments/codex/product-policy-cost-20261229/PLAN.md) sets the depth and cost rule before fitting. [Clock analysis reproduced](research/experiments/codex/product-clock-review-20261228/REPRODUCTION.md) with the original data.
 
 - [Compact search with Packed](research/experiments/codex/product-runtime-games-20261229/MATCH.md) at 120+0.5 against Product 1024. All 180 pairs fixed in advance.
