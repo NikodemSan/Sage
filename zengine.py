@@ -20,25 +20,42 @@ ANTI_REPEAT_MAX_DEPTH = 8
 ANTI_REPEAT_MAX_MS = 80.0
 
 
+def _board_field(name):
+    # Replacing a board array must update the original storage seen by Numba.
+    def get(engine):
+        return engine._storage[name]
+
+    def set_field(engine, value):
+        engine._storage[name][:] = value
+
+    return property(get, set_field)
+
+
 class Engine:
+    bd = _board_field("bd")
+    st = _board_field("st")
+    undo = _board_field("undo")
+    hs = _board_field("hs")
+
     def __init__(self, nnue_path: str | None = None, tt_bits: int = zs.TT_BITS) -> None:
+        assert 1 << tt_bits == zs.TT_SIZE, "TT size is compiled into the search"
+        self._work = np.zeros(1, dtype=zs.WORK_DTYPE)
+        self._storage = self._work[0]
         self.bd, self.st, self.undo, self.hs = zb.new_state()
-        self.mvbuf = np.zeros((zb.MAX_PLY + 2, 256), dtype=np.int32)
-        self.scbuf = np.zeros((zb.MAX_PLY + 2, 256), dtype=np.int32)
-        self.killers = np.zeros((zb.MAX_PLY + 2, 2), dtype=np.int32)
-        self.history = np.zeros((2, 120 * 120), dtype=np.int32)
-        self.cont = np.zeros((zs.PT_SIZE, zs.PT_SIZE), dtype=np.int16)
-        self.caphist = np.zeros((zs.PT_SIZE, 13), dtype=np.int32)
-        self.counter = np.zeros(zs.PT_SIZE, dtype=np.int32)
-        self.ss = np.zeros((zs.SS_ROWS, 4), dtype=np.int64)
-        self.sbuf = np.zeros(128, dtype=np.int32)
-        self.corr = np.zeros((2, zs.CORR_SIZE), dtype=np.int32)
-        size = 1 << tt_bits
-        assert size == zs.TT_SIZE, "TT size is compiled into the search"
-        self.tt = np.zeros(2 * size, dtype=np.int64)
-        self.sinfo = np.zeros(zs.SI_SIZE, dtype=np.int64)
         self.contempt = 0
-        self.tinfo = np.zeros(2, dtype=np.float64)
+        self.sinfo = self._storage["sinfo"]
+        self.tinfo = self._storage["tinfo"]
+        self.ss = self._storage["ss"]
+        self.sbuf = self._storage["sbuf"]
+        self.mvbuf = self._storage["mvbuf"]
+        self.scbuf = self._storage["scbuf"]
+        self.killers = self._storage["killers"]
+        self.history = self._storage["history"]
+        self.counter = self._storage["counter"]
+        self.caphist = self._storage["caphist"]
+        self.cont = self._storage["cont"]
+        self.corr = self._storage["corr"]
+        self.tt = self._storage["tt"]
         self.tbl_mg = ze.TBL_MG.copy()
         self.tbl_eg = ze.TBL_EG.copy()
         self.mode = 0
@@ -57,13 +74,14 @@ class Engine:
 
     def load_nnue(self, path: str) -> None:
         z = np.load(path)
-        self.w1 = np.ascontiguousarray(z["w1"].astype(np.int16))
+        self.w1 = np.ascontiguousarray(z["w1"])
         self.b1 = np.ascontiguousarray(z["b1"].astype(np.int16))
-        self.w2 = np.ascontiguousarray(z["w2"].astype(np.int16).astype(np.float64))
+        self.w2 = np.ascontiguousarray(z["w2"])
         self.b2 = np.int32(int(z["b2"]))
         if self.w1.shape!=(6145,1024) or self.w2.shape!=(8200,) or self.b1.shape!=(1024,):
             raise ValueError("This engine requires the 1024 paired network and eight direct heads")
         self.acc = np.zeros((zb.MAX_PLY + 2, 2, self.w1.shape[1] + 16), dtype=np.int32)
+        self.w2 = ze.pack(self.w1, self.w2)
         self.mode = 1 if self.blend == 0 else 2
 
     def load_psqt(self, path: str) -> None:
@@ -177,10 +195,8 @@ class Engine:
                 self.sinfo[zs.SI_BEST_NODES] = 0
                 self.st[zb.ST_PLY] = 0
                 search_n0 = int(self.sinfo[zs.SI_NODES])
-                score = zs.negamax(self.bd, self.st, self.undo, self.hs, self.mvbuf, self.scbuf, depth, alpha, beta,
-                                   self.sinfo, self.tinfo, self.tt, self.killers,
-                                   self.history, self.cont, self.caphist, self.counter, self.ss, self.sbuf, self.corr,
-                                   self.mode, self.tbl_mg, self.tbl_eg, self.acc, self.w1, self.w2, self.b2, True, False)
+                score = zs.negamax(self._work, depth, alpha, beta, self.mode,
+                                   self.acc, self.w1, self.w2, True, False)
                 if self.sinfo[zs.SI_STOP]:
                     break
                 if score <= alpha:

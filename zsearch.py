@@ -19,7 +19,7 @@ from zboard import (
     ST_HISTLEN, ST_KSQ_B, ST_KSQ_W, ST_PLY, ST_SIDE, WHITE, WK, WN, WP, attacked, gen_moves,
     PAWN_KEY_MASK, ST_PAWN_KEY, make_move, make_null, unmake_move, unmake_null, K_OFF, N_OFF, PIECE_COLOR, SQ64, Z_PIECE,
 )
-from zeval import evaluate, nn_push
+from zeval import evaluate_net, nn_push
 
 MATE = 30000
 MATE_BOUND = 29000
@@ -483,11 +483,48 @@ def legal_checking_move(bd,st,undo,hs,m):
     return check
 
 
-@fixed(int64(int8[::1], int32[::1], int32[:, ::1], int64[::1], int32[:, ::1], int32[:, ::1], int64, int64, int64[::1], float64[::1],
-             int64[::1], int32[:, ::1], int32[::1], int32[:, ::1],
-             int64, int32[:, ::1], int32[:, ::1], int32[:, :, ::1], int16[:, ::1], float64[::1], int32))
-def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphist, sbuf, corr,
-            mode, tbl_mg, tbl_eg, acc, w1, w2, b2):
+# Work varies by engine, not by recursive call. Pass a single owner and
+# take short-lived typed views. Neural parameters can have different shapes.
+from numba import from_dtype
+from zboard import HIST, MAX_PLY
+
+WORK_DTYPE = np.dtype([
+    ("bd", np.int8, (120,)),
+    ("st", np.int32, (16,)),
+    ("undo", np.int32, (MAX_PLY + 2, 9)),
+    ("hs", np.int64, (HIST,)),
+    ("sinfo", np.int64, (SI_SIZE,)),
+    ("tinfo", np.float64, (2,)),
+    ("ss", np.int64, (SS_ROWS, 4)),
+    ("sbuf", np.int32, (128,)),
+    ("mvbuf", np.int32, (MAX_PLY + 2, 256)),
+    ("scbuf", np.int32, (MAX_PLY + 2, 256)),
+    ("killers", np.int32, (MAX_PLY + 2, 2)),
+    ("history", np.int32, (2, 120 * 120)),
+    ("counter", np.int32, (PT_SIZE,)),
+    ("caphist", np.int32, (PT_SIZE, 13)),
+    ("cont", np.int16, (PT_SIZE, PT_SIZE)),
+    ("corr", np.int32, (2, CORR_SIZE)),
+    ("tt", np.int64, (2 * TT_SIZE,)),
+], align=True)
+WORK = from_dtype(WORK_DTYPE)
+
+
+@fixed(int64(WORK[::1], int64, int64, int64, int32[:, :, ::1], int16[:, ::1], int16[::1]))
+def qsearch(work, alpha, beta, mode, acc, w1, w2):
+    state = work[0]
+    bd = state["bd"][:]
+    st = state["st"][:]
+    undo = state["undo"][:]
+    hs = state["hs"][:]
+    sinfo = state["sinfo"][:]
+    tinfo = state["tinfo"][:]
+    sbuf = state["sbuf"][:]
+    mvbuf = state["mvbuf"][:]
+    scbuf = state["scbuf"][:]
+    caphist = state["caphist"][:]
+    corr = state["corr"][:]
+    tt = state["tt"][:]
     sinfo[SI_NODES] += 1
     check_time(sinfo, tinfo)
     if sinfo[SI_STOP]:
@@ -498,7 +535,7 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
     if ply > sinfo[SI_SELDEPTH]:
         sinfo[SI_SELDEPTH] = ply
     if ply >= 120:
-        return evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
+        return evaluate_net(bd, st, acc, ply, w1, w2)
     if st[ST_HALF] >= 100:
         return 0
     pv_node = beta - alpha > 1
@@ -535,7 +572,7 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
         n = gen_moves(bd, st, mv, False)
     else:
         if raw == EVAL_NONE:
-            raw = evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
+            raw = evaluate_net(bd, st, acc, ply, w1, w2)
         stand = corrected(corr, side, st[ST_PAWN_KEY], raw)
         if tt_hit and ((tt_flag == TT_LOWER and tt_score > stand) or (tt_flag == TT_UPPER and tt_score < stand) or tt_flag == TT_EXACT):
             stand = tt_score
@@ -589,8 +626,7 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
         if not make_move(bd, st, undo, hs, m):
             continue
         legal += 1
-        score = -qsearch(bd, st, undo, hs, mvbuf, scbuf, -beta, -alpha, sinfo, tinfo, tt, caphist, sbuf, corr,
-                         mode, tbl_mg, tbl_eg, acc, w1, w2, b2)
+        score = -qsearch(work, -beta, -alpha, mode, acc, w1, w2)
         unmake_move(bd, st, undo, m)
         if sinfo[SI_STOP]:
             return 0
@@ -608,12 +644,26 @@ def qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphi
     return best
 
 
-@fixed(int64(int8[::1], int32[::1], int32[:, ::1], int64[::1], int32[:, ::1], int32[:, ::1], int64, int64, int64, int64[::1], float64[::1],
-             int64[::1], int32[:, ::1], int32[:, ::1], int16[:, ::1], int32[:, ::1], int32[::1], int64[:, ::1], int32[::1], int32[:, ::1],
-             int64, int32[:, ::1], int32[:, ::1], int32[:, :, ::1], int16[:, ::1], float64[::1], int32, boolean, boolean))
-def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
-            tt, killers, history, cont, caphist, counter, ss, sbuf, corr,
-            mode, tbl_mg, tbl_eg, acc, w1, w2, b2, can_null, cut_node):  # noqa: E501
+@fixed(int64(WORK[::1], int64, int64, int64, int64, int32[:, :, ::1], int16[:, ::1], int16[::1], boolean, boolean))
+def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
+    state = work[0]
+    bd = state["bd"][:]
+    st = state["st"][:]
+    undo = state["undo"][:]
+    hs = state["hs"][:]
+    sinfo = state["sinfo"][:]
+    tinfo = state["tinfo"][:]
+    ss = state["ss"][:]
+    sbuf = state["sbuf"][:]
+    mvbuf = state["mvbuf"][:]
+    scbuf = state["scbuf"][:]
+    killers = state["killers"][:]
+    history = state["history"][:]
+    counter = state["counter"][:]
+    caphist = state["caphist"][:]
+    cont = state["cont"][:]
+    corr = state["corr"][:]
+    tt = state["tt"][:]
     ply = st[ST_PLY]
     if CORRECTIONS and common_dead_material(bd, acc, ply, w1):
         return 0
@@ -631,7 +681,7 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
                 return -MATE + ply
             return 0
         if ply >= 120:
-            return evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
+            return evaluate_net(bd, st, acc, ply, w1, w2)
         # mate distance pruning
         a = -MATE + ply
         if a > alpha:
@@ -652,8 +702,7 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
     no = ply < 0
 
     if depth <= 0:
-        return qsearch(bd, st, undo, hs, mvbuf, scbuf, alpha, beta, sinfo, tinfo, tt, caphist, sbuf, corr,
-                       mode, tbl_mg, tbl_eg, acc, w1, w2, b2)
+        return qsearch(work, alpha, beta, mode, acc, w1, w2)
 
     sinfo[SI_NODES] += 1
     check_time(sinfo, tinfo)
@@ -697,7 +746,7 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
         static_eval = ss[row, SS_EVAL]
     else:
         if raw == EVAL_NONE:
-            raw = evaluate(bd, st, mode, tbl_mg, tbl_eg, acc, ply, w1, w2, b2)
+            raw = evaluate_net(bd, st, acc, ply, w1, w2)
         pkey = st[ST_PAWN_KEY]
         static_eval = corrected(corr, side, pkey, raw)
         ss[row, SS_EVAL] = static_eval
@@ -775,9 +824,7 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
             a_alpha = se_beta - 1
             a_beta = se_beta
             a_cut = cut_node
-        v = negamax(bd, st, undo, hs, mvbuf, scbuf, a_depth, a_alpha, a_beta, sinfo, tinfo,
-                    tt, killers, history, cont, caphist, counter, ss, sbuf, corr,
-                    mode, tbl_mg, tbl_eg, acc, w1, w2, b2, no, a_cut)
+        v = negamax(work, a_depth, a_alpha, a_beta, mode, acc, w1, w2, no, a_cut)
         if aux == 1:
             unmake_null(st, undo)
             if sinfo[SI_STOP]:
@@ -927,9 +974,7 @@ def negamax(bd, st, undo, hs, mvbuf, scbuf, depth, alpha, beta, sinfo, tinfo,
             else:
                 c_alpha = -beta
                 c_cut = (not pv_node) and (not cut_node) and legal == 1
-            score = -negamax(bd, st, undo, hs, mvbuf, scbuf, c_depth, c_alpha, c_beta, sinfo, tinfo,
-                             tt, killers, history, cont, caphist, counter, ss, sbuf, corr,
-                             mode, tbl_mg, tbl_eg, acc, w1, w2, b2, yes, c_cut)
+            score = -negamax(work, c_depth, c_alpha, c_beta, mode, acc, w1, w2, yes, c_cut)
             if sinfo[SI_STOP] or score <= alpha:
                 break
             if stage == 0:

@@ -5,6 +5,7 @@ No third-party engine source is included or translated.
 """
 import numpy as np
 import os
+from zpaired import paired, pack
 from numba import njit, int8, int16, int32, int64, float64
 from zboard import (fixed,SQ120,SQ64,EMPTY,ST_SIDE,ST_HALF,ST_KSQ_W,ST_KSQ_B,WHITE,BLACK,
                     M_FROM,M_TO,M_PROMO,F_EP,F_CASTLE,PIECE_TYPE,PIECE_VAL)
@@ -64,7 +65,7 @@ def feature(p,sq,side,bucket):
 def rebuild_side(bd,acc,ply,side,w1):
     h=w1.shape[1]; bucket=acc[ply,side,h+1]
     # contiguous 1-D row views keep the inner loops vectorisable
-    dst=acc[ply,side]; bias=w1[w1.shape[0]-1]
+    dst=acc[ply,side].view(np.int16); bias=w1[w1.shape[0]-1]
     for k in range(h): dst[k]=bias[k]
     for sq in range(64):
         p=bd[SQ120[sq]]
@@ -142,7 +143,7 @@ def nn_push(bd,st,m,acc,ply,w1):
 @fixed((int32[:, :, ::1], int64, int64, int64, int16[:, ::1]))
 def apply_deltas(acc,node,side,h,w1):
     """acc[node] = acc[node-1] + feature deltas recorded for node (one fused pass)."""
-    dst=acc[node,side]; src=acc[node-1,side]
+    dst=acc[node,side].view(np.int16); src=acc[node-1,side].view(np.int16)
     nd=acc[node,side,h+3]
     a0=-1; a1=-1; r0=-1; r1=-1; r2=-1
     for d in range(nd):
@@ -239,35 +240,22 @@ def mop_up_term(bd,st,acc,ply,h,count):
         bonus+=24*(7-d)
     return bonus if st[ST_SIDE]==winner else -bonus
 
-@fixed((int32[::1], int32[::1], float64[::1], float64[::1], int64), fastmath=True)
-def output_dot(us,them,wu,wt,h):
-    """Sum of paired clipped channels (squared for legacy models). Computed in float64 so it vectorises; every
-    term is an integer below 2**31 and the total stays far below 2**53, so it is exact.
-    Compiled as its own function: numba's IR-level inline='always' drops the fastmath flags
-    into the non-fastmath caller, leaving a scalar add chain (5x slower on Zen 4)."""
-    t=0.0
-    if h==1024:
-        for k in range(512):
-            a=min(QA,max(0,us[k])); b=min(QA,max(0,them[k]))
-            c=min(QA,max(0,us[k+512])); d=min(QA,max(0,them[k+512]))
-            t+=float(a*c)*wu[k]+float(b*d)*wt[k]
-        return np.int64(t)
-    for k in range(h):
-        a=min(QA,max(0,us[k])); b=min(QA,max(0,them[k]))
-        t+=float(a*a)*wu[k]+float(b*b)*wt[k]
-    return np.int64(t)
-
-@fixed((int8[::1], int32[::1], int64, int32[:, ::1], int32[:, ::1], int32[:, :, ::1], int64, int16[:, ::1], float64[::1], int32))
-def evaluate(bd,st,mode,tbl_mg,tbl_eg,acc,ply,w1,w2,b2):
+@fixed((int8[::1], int32[::1], int32[:, :, ::1], int64, int16[:, ::1], int16[::1]))
+def evaluate_net(bd, st, acc, ply, w1, w2):
     h=w1.shape[1]
     ensure(bd,acc,ply,0,w1); ensure(bd,acc,ply,1,w1)
     count=acc[ply,0,h+15]; phase=min(24,acc[ply,0,h+14])
     base=(acc[ply,0,h+12]*phase+acc[ply,0,h+13]*(24-phase))//24
     side=st[ST_SIDE]
     if side: base=-base
-    out=512 if h==1024 else h
-    bucket=min(7,max(0,(count-2)//4)); offset=bucket*(2*out+1)
-    total=np.int64(w2[offset+2*out])*QA*QA+output_dot(acc[ply,side],acc[ply,side^1],w2[offset:offset+out],w2[offset+out:offset+2*out],h)
+    # Neural channels occupy the first h int16 cells of each int32 row.
+    # The original metadata at int32 indices h through h+15 is untouched.
+    total=np.int64(0)
+    if h==1024:
+        bucket=min(7,max(0,(count-2)//4))
+        offset=bucket*(h+4)
+        total=paired(acc[ply,side].view(np.int16),acc[ply,side^1].view(np.int16),
+                     w2[offset:offset+h+4],h)
     result=base+(total*CP_SCALE)//(QA*QA*QB)
     # Scale with material left on the board (trade when ahead, keep pieces when behind) and
     # fade toward zero as the fifty-move counter grows so a winning side keeps making progress.
@@ -279,4 +267,9 @@ def evaluate(bd,st,mode,tbl_mg,tbl_eg,acc,ply,w1,w2,b2):
     return min(20000,max(-20000,result))
 
 def dummy_nn():
-    return np.zeros((769,256),np.int16),np.zeros(256,np.int16),np.zeros(8*513,np.float64),np.int32(0)
+    return np.zeros((769,256),np.int16),np.zeros(256,np.int16),np.zeros(8*513,np.int16),np.int32(0)
+
+
+@fixed((int8[::1], int32[::1], int64, int32[:, ::1], int32[:, ::1], int32[:, :, ::1], int64, int16[:, ::1], int16[::1], int32))
+def evaluate(bd,st,mode,tbl_mg,tbl_eg,acc,ply,w1,w2,b2):
+    return evaluate_net(bd, st, acc, ply, w1, w2)

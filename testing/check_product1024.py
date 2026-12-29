@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import time
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from package_engine import ROOT, check, payload
 
 FIXTURES = Path(__file__).with_name("product1024-fixtures.json")
@@ -27,12 +28,14 @@ def run(root):
     import numpy
 
     payload(root)
-    for name in ("agent", "zsearch", "zengine", "zboard", "zeval", "sl_spec"):
+    for name in ("agent", "zsearch", "zengine", "zboard", "zeval", "zpaired", "sl_spec"):
         check(Path(sys.modules[name].__file__).resolve() == root / (name + ".py"), name)
     data = json.loads(FIXTURES.read_bytes())
     e = agent.ENGINE
     check(agent.WEIGHTS == data["weight"] and e.w1.shape == (6145, 1024), "Unexpected network")
     check(agent.TB is not None and e.tt.nbytes == 128 * 1024 ** 2, "Tables missing")
+    check(e.w2.dtype == numpy.int16 and e.w2.shape == (8224,), "Packed head missing")
+    check(hasattr(sys.modules["zsearch"], "WORK_DTYPE"), "Compact search missing")
     fixtures = data["fixtures"]
     check(len(fixtures) == len({x["id"] for x in fixtures}) == 24, "Incorrect fixture list")
     nodes = 0
@@ -65,7 +68,8 @@ def run(root):
     check(end.parse_uci(tb_move) and e.last_info.get("tablebase"), "Syzygy probe failed")
     print(json.dumps(dict(python=sys.version.split()[0], numpy=numpy.__version__, numba=numba.__version__,
                           llvmlite=llvmlite.__version__, chess=chess.__version__, sha256=agent.WEIGHTS,
-                          import_seconds=elapsed, nodes=nodes, iterations=iterations, histories=len(fixtures),
+                          avx2=bool(sys.modules["zpaired"].AVX2), import_seconds=elapsed,
+                          nodes=nodes, iterations=iterations, histories=len(fixtures),
                           searched=move, seconds=seconds, tablebase=tb_move), sort_keys=True))
 
 

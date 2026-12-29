@@ -1,22 +1,24 @@
 {
   "comparison": {
     "clock": "120+0.5",
-    "descriptive_elo": 22.227549238913653,
-    "evidence": "https://github.com/NikodemSan/Sage/tree/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/product-20261219/net4-product1024-independent",
+    "descriptive_elo": 15.451760942452403,
+    "evidence": "https://github.com/NikodemSan/Sage/tree/93b85dc7db941d58c6ece3ea265cc73cb97de3c7/research/experiments/codex/product-runtime-games-20261229",
     "host": "Desktop Ryzen 5 5600XT",
-    "opponent": "Original conventional 512",
-    "opponent_weights_sha256": "04384baf00ee8e6cd9b7362168939c95d9a13893fdc8fe68425a2a5cbdd01982",
+    "one_sided_pair_p": 0.0018595829606056213,
+    "opponent": "Product 1024 T13",
+    "opponent_weights_sha256": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
     "paired_95_elo": [
-      10.619393062346372,
-      33.88549385903439
+      5.791129347449122,
+      25.136335144076178
     ],
     "pairs": 180,
-    "plan_sha256": "a1329144f0ffac163f0d1aa91f7d60b99172b461c352f046c926ad3c6d4ba575",
-    "summary_sha256": "8d62c5e0badb455808242860bee16a37014ca22519874b0bad8207f4527bf4e8",
+    "plan_sha256": "6e05272f2251d533d0246d9399ac90d82f6dd6afa90de02a416c81c59f6490fb",
+    "result_sha256": "a2191091fcfa7e44cc4ad5464549aab4719ff9008224cb2db9bf3a27a51f519b",
+    "summary_sha256": "56e7e3033c05445d9e07c73197ef7b570cd2fd1dbdb98561d55a3ac069164b51",
     "wdl": {
-      "draw": 313,
-      "loss": 12,
-      "win": 35
+      "draw": 330,
+      "loss": 7,
+      "win": 23
     }
   },
   "comparison_pin": {
@@ -24,7 +26,7 @@
     "path": "sage_epyc",
     "weights_sha256": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6"
   },
-  "date_utc": "2026-12-21",
+  "date_utc": "2026-12-29",
   "file_sha256": {
     "agent.py": "0288add27b5706df18dde1eafaa40fd1edfcb5f7fed691fa83d603c7a67dc8e0",
     "sl_spec.py": "b1d2c314d56a04937975e1ba6fcc5259d96510f3c2913c48d370b1e5e176cc8b",
@@ -100,18 +102,21 @@
     "syzygy/KRvKR.rtbz": "c23fa5a0209204b847232ed49e079c099cf603b43d6ace9e27257793b1839850",
     "weights.npz": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
     "zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
-    "zengine.py": "48f0fc92af63c32ef8f9fbc97abd69bda30d86019e51909dbc066bae453fcb86",
-    "zeval.py": "59f7232437bc20324edab8d663e38e6c66bfd6a061e0fd9ce94a0969fc8c8e1c",
-    "zsearch.py": "917bce6faf8e4e142fc9c5ef4f472b21986529c0e5dae66dd7799e7346334762"
+    "zengine.py": "d54f3cb5321f16d46a952886175ab8365084b1ba7bd37f6716d7e6c27f92a4df",
+    "zeval.py": "22779af8ef5e24ca5bb42aa015135fbd5321d3a137a32019d78a958f70f1e1a9",
+    "zpaired.py": "d88f4d1a3c168557ccac988f710d129320fc6f3f1cfdce659364889db9e516b5",
+    "zsearch.py": "9071e11197d764e2f3065b6a9ec2d0df7e14e21dd237751f627a2907bab40a06"
   },
+  "previous_player": "023cdee3e20a1d7af3aa1855372ea0f28f8f5337",
   "runtime": {
     "build_label": "Historical driver identifier is unchanged. Identify this package by file_sha256.",
     "entry": "agent.get_move(fen, time_left_ms)",
+    "search": "Aligned NumPy record for search state. Packed int16 Product with Numba AVX2 and scalar paths.",
     "syzygy": "3 and 4 pieces at the root",
     "threads": 1,
     "tt_mib": 128
   },
-  "source": "5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38 + T13 + Product 1024",
+  "source": "023cdee3e20a1d7af3aa1855372ea0f28f8f5337 with https://github.com/NikodemSan/Sage/tree/93b85dc7db941d58c6ece3ea265cc73cb97de3c7/research/experiments/codex/product-runtime-20261228",
   "status": "Default playing build on main. The agreed research comparison remains Net 4.",
   "submission": {
     "commit": "79530967e5e7152586efc74832265972729a853c",
@@ -127,7 +132,7 @@
     },
     "path": "archive/Stage3ER2-final"
   },
-  "superseded_metadata_sha256": "812ce3eecad839fdc7c8e51e0c0ae5f1b3bb65738444ed26638e6323a79244ae",
+  "superseded_metadata_sha256": "7f42f493f574c84a15066cab4307e7aff2867e7a08e540f83d08bf471331dc63",
   "training": {
     "activation": "Product of two clipped 512-channel halves per perspective",
     "evidence": "https://github.com/NikodemSan/Sage/tree/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/product-20261219/net4-product1024",
@@ -135,6 +140,6 @@
     "positions": 811597824,
     "seed": 151226
   },
-  "variant": "Sage Product 1024 T13",
+  "variant": "Sage Product 1024 T13, compact search with Packed",
   "weights_sha256": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2"
 }

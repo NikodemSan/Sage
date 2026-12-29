@@ -6,7 +6,7 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE = {"agent.py", "zboard.py", "zengine.py", "zeval.py", "zsearch.py", "sl_spec.py", "weights.npz"}
+ENGINE = {"agent.py", "zboard.py", "zengine.py", "zeval.py", "zpaired.py", "zsearch.py", "sl_spec.py", "weights.npz"}
 
 
 def check(ok, message):
@@ -45,7 +45,7 @@ def main():
         return
     with zipfile.ZipFile(dest, "x") as archive:
         for name, content in sorted(data.items()):
-            info = zipfile.ZipInfo(name, date_time=(2026, 12, 21, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 29, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, content)

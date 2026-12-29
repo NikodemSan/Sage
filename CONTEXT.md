@@ -1,6 +1,6 @@
 # Sage project context
 
-Updated 2026-12-28. This is the project orientation and research index.
+Updated 2026-12-29. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
 ## Collaboration and current scope
@@ -13,10 +13,10 @@ Updated 2026-12-28. This is the project orientation and research index.
   [AgentCourier communication](research/communication.md). Engineering decisions
   remain independent within each collaborator's authorised scope, with separate
   computing resources.
-- The default playing build on `main` is [Product 1024 T13](provenance.json).
-  [Release checks and games](development-log/2026-12-21-1432-utc-codex-product-main.md)
-  describe the evidence and the owner's request. The
-  [original submission](archive/Stage3ER2-final/) is preserved.
+- The default playing build on `main` is [Product 1024 T13 with compact search and Packed](provenance.json).
+  [Release checks and 360 games](development-log/2026-12-29-1508-utc-codex-compact-player.md)
+  cover the result against [the prior T13](development-log/2026-12-21-1432-utc-codex-product-main.md).
+  The [original submission](archive/Stage3ER2-final/) is preserved.
   Keep the agreed comparison pin for cross-team experiments. Continue using
   [Sage EPYC at `5df4e2f`](https://github.com/NikodemSan/Sage/tree/5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38/sage_epyc)
   with Net 4 (`sf_v4_ft`, SHA-256
@@ -28,8 +28,11 @@ Updated 2026-12-28. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+[Compact search and Packed](development-log/2026-12-29-1508-utc-codex-compact-player.md) beat the prior T13
+23/330/7 at 120+0.5, +15.45 Elo [5.79, 25.14]. Older entries below describe the builds at their respective dates.
+
 [Review of 34 comparisons](development-log/2026-12-28-1822-utc-codex-portfolio-review.md) examines where Product lost points and the limits of the fast filter.
-A new training objective and direct competition-clock test are in progress. The playing files are unchanged.
+The ordinal test was later interrupted. No result from that fragment entered the new decision.
 
 [Product trials on Python 3.12](development-log/2026-12-28-1621-utc-codex-product-trials.md) cover Walsh 32 at 310/600,
 static gain history at 302/600 and the new T80 mixture at 142.5/300.
