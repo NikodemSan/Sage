@@ -1,11 +1,13 @@
 # Sage project context
 
-Updated 2026-12-28. This is the project orientation and research index.
+Updated 2026-12-29. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
 ## Latest research
 
 [Move targets for a search prior](research/experiments/codex/product-policy-data-20261228/PLAN.md) will reuse T80 annotations for depth allocation. Extraction protocol only.
+
+- [Runtime openings](research/experiments/codex/product-runtime-reserve-20261228/PLAN.md) exclude the 8,559 prior candidates. Shuffles fixed before grading.
 
 - [Ordinal match interrupted and development checkpoint](research/experiments/codex/product-ordinal-games-20261228/interrupted/README.md) preserves 215 games and the prospective policy code. Ineligible for promotion. T13 remains on main.
 
