@@ -7,6 +7,8 @@ Updated 2026-12-29. This is the project orientation and research index.
 
 [Move targets for a search prior](research/experiments/codex/product-policy-data-20261228/PLAN.md) will reuse T80 annotations for depth allocation. Extraction protocol only.
 
+- [Compact search with Packed](research/experiments/codex/product-runtime-games-20261229/README.md) beat the previous T13 23/330/7 in 180 fresh pairs at 120+0.5, +15.45 Elo [5.79, 25.14]. Passed the playing-build criterion.
+
 - [Pawn coverage inside Product](research/experiments/codex/product-pawn-contact-20261229/PLAN.md) tests a different feature map with copied weights before training. [Policy match generator](research/experiments/codex/product-policy-games-20261229/make.py) now checks both decision fields.
 
 - [Fresh reserve protocol](research/experiments/codex/product-policy-reserve-20261229/PLAN.md) with 9,039 exclusions. [Runtime reporting clarification](research/experiments/codex/product-runtime-games-20261229/CLARIFICATION.md) documents a stale sentence before reviewing outcomes.
