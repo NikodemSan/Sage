@@ -5,7 +5,9 @@ Updated 2026-12-29. This is the project orientation and research index.
 
 ## Latest research
 
-[Move targets for a search prior](research/experiments/codex/product-policy-data-20261228/PLAN.md) will reuse T80 annotations for depth allocation. Extraction protocol only.
+[Current player on main](https://github.com/NikodemSan/Sage/tree/001005a306affdb7a8cb5e812d93733856e4b15e/) is Product 1024 T13 with compact search and Packed. The separate shared Net 4 pin is unchanged.
+
+- [Recovered moves](research/experiments/codex/product-policy-data-20261228/) for 96,468,386 fit and 262,144 check positions. [Fresh starts](research/experiments/codex/product-policy-reserve-20261229/) verified for a possible 180-pair policy match.
 
 - [Compact search with Packed](research/experiments/codex/product-runtime-games-20261229/README.md) beat the previous T13 23/330/7 in 180 fresh pairs at 120+0.5, +15.45 Elo [5.79, 25.14]. Passed the playing-build criterion.
 

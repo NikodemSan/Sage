@@ -1,0 +1,32 @@
+{
+  "chess": "1.11.2",
+  "compiler": "Zig 0.14.1 c++",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-DNDEBUG",
+    "-march=native",
+    "-fconstexpr-steps=100000000"
+  ],
+  "headers": {
+    "arithmetic.h": "ce9f9d9a622028388d84abf9b5c6872b9430242cdaa722487fdc9bb73d4adf34",
+    "binpack.h": "b7125cce92d3bab79830cd162d7a68fb8984c34d8594e7152c2c50438b0205ee",
+    "chess.h": "0cfcd2698f1d3b7fcf8e5cd491dab9ddf5f0e92c6d00973fb310619c3b0e17fd",
+    "nodchip.h": "419f39486cd93698572fb164c52c4cddea442b2129e3f055ce8ff08a5504eb5c",
+    "training_data_entry.h": "2bf25ca8c3b30b39db5d7cccf0efd0668dfb3014011762543e84f0bc638c3be2"
+  },
+  "numba": "0.61.2",
+  "numpy": "2.2.6",
+  "python": "3.12.10",
+  "reader": "80a2cfa5f90db116a2cf99a4872a0cd2416edcbc7654775542e807d44d87bef3",
+  "selection": "3be67ec0c7daaff0bd1173344464ad41ec6bbd0a407ca4ea7d2ab41f07d33928",
+  "source": "8fd2e402220a5340d1565f2486ac4f591940cadaf30c6b13d160400a26544aa6",
+  "sources": {
+    "PLAN.md": "943b5f30db3ee84b0231365148d6f91f065fd4af39adcac31c1ab7ff96af86b7",
+    "geometry.py": "e02c207fb318f6e779fd9a5e4c8b081e27d8be4424fbf6053aa1c24ec5fd3497",
+    "independent.py": "eb3b140394c5ba95f02f8e06e0b17833d908775757b1de5f76c81172562c8990",
+    "prepare.py": "7ba7ba27b5ccf16ae10859fdec8d68fe37fff31d1ef5a82646983f8bbcc05060",
+    "read_moves.cpp": "73026e9324ba817d418693f58efc02d08d7e013594fc6a06228093d15fc8bdf5"
+  },
+  "zstandard": "0.26.0"
+}
