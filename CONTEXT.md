@@ -7,6 +7,8 @@ Updated 2026-12-29. This is the project orientation and research index.
 
 [Move targets for a search prior](research/experiments/codex/product-policy-data-20261228/PLAN.md) will reuse T80 annotations for depth allocation. Extraction protocol only.
 
+- [Pricing a learned search prior](research/experiments/codex/product-policy-cost-20261229/PLAN.md) sets the depth and cost rule before fitting. [Clock analysis reproduced](research/experiments/codex/product-clock-review-20261228/REPRODUCTION.md) with the original data.
+
 - [Compact search with Packed](research/experiments/codex/product-runtime-games-20261229/MATCH.md) at 120+0.5 against Product 1024. All 180 pairs fixed in advance.
 
 - [Compact search with Packed](research/experiments/codex/product-runtime-20261228/) gained 32.3% paired throughput at identical work. [Review](research/experiments/codex/product-runtime-20261228/REVIEW.md) selects a direct test on [180 fresh boards](research/experiments/codex/product-runtime-reserve-20261228/). No match yet.
