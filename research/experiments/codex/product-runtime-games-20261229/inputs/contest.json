@@ -1,0 +1,24 @@
+{
+  "label": "compact search with Packed",
+  "question": "Does storing search state together and evaluating with exact packed integers improve competition-clock strength at fixed weights?",
+  "source": "net4-product-runtime",
+  "player": "staging/cold-trial-12",
+  "head": "packed",
+  "approval": "combined.json/eligible",
+  "manifest": "cold-trial-12.json/files",
+  "evidence": [
+    "build.py",
+    "frame.py",
+    "cold.py",
+    "inputs.json",
+    "cold-trial-12.json",
+    "combined.json"
+  ],
+  "changes": [
+    "zengine.py",
+    "zeval.py",
+    "zpaired.py",
+    "zsearch.py"
+  ],
+  "plan": "../product-runtime-20261228/PLAN.md"
+}
