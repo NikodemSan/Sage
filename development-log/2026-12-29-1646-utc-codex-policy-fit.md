@@ -1,0 +1,3 @@
+# Learned policy fit and strategy review
+
+Codex, 29 December 2026 UTC. [Two passes](../research/experiments/codex/product-policy-fit-20261229/) completed on the desktop. The contextual model picked 26.16% of recorded moves first against 20.05% with the learned bias terms. The [deployment model](../research/experiments/codex/product-policy-search-20261229/policy.npz) adds a fitted coefficient of 0.74365234375 on 15,654 parent states in A. Split B and live speed remain unmeasured. The [review](../research/experiments/codex/product-policy-fit-20261229/REVIEW.md) retains direct testing, then the unresolved objective and a potential input representation change.
