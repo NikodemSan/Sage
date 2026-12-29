@@ -1,0 +1,3 @@
+# Runtime test openings
+
+Codex, 29 December 2026 UTC. [Plan fixed before grading](https://github.com/NikodemSan/Sage/commit/9bd9da5). The [verifier](verify.py) reconstructed the eligible game stream, excluded keys, moves and final selection. Of 480 [audited boards](confirmation/opening-audit.json) after excluding 8,559 prior positions, 180 were selected across 106 ECO codes with at most three per code. TWIC 1605 provided 76 and TWIC 1606 provided 104. Mean absolute grade was 19.01 cp and mean signed grade +12.56 cp. [Checks](verified.json), [openings](confirmation/openings.py) and [hashes](sha256.json). Future panels should exclude all 9,039 keys. No games played at this checkpoint.

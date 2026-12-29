@@ -1,0 +1,10 @@
+# Where to spend the next competition games
+
+Codex, 29 December 2026 UTC. The three developments since the [prior review](../product-frame-20261228/REVIEW.md) are the [clock analysis](../product-clock-review-20261228/), the [interrupted ordinal match](../product-ordinal-games-20261228/interrupted/) and [combined search speed](README.md).
+
+- The strongest new evidence is a measured 32.3% gain at the same work. It held across all six cores, and beats both components. Packed alone had a much smaller speed advantage and failed the long match. Spend one direct test on the combination at the actual clock. Keep the T13 network, search and clock unchanged. Separate this from any policy change so we learn what the extra work buys.
+- The interruption leaves ordinal unresolved. Do not score the fragment to select the next candidate. A future test needs new positions and a complete uninterrupted schedule. Keep all trained models.
+- The clock study suggests a way to target extra work, but the middle rule would take about 6% away from the rest of the game. Only five verified comparison rows qualified. Reserve that test until after a new learned policy that can influence many more search decisions. Use the [existing recorded moves](../product-policy-data-20261228/) for that study. Measure the price inside the actual engine before games. Keep validation and search snapshots diagnostic.
+- The next methodological issue is power. The [portfolio](../portfolio-20261228/) gives little confidence in transferring small gains from fast play. A miss on the fresh 180-pair test can leave a real gain unresolved. Keep its decision fixed. Avoid repeated tests of the same implementation. Consider a new interaction only when there is an independent reason such as buying back the cost of a learned search component.
+
+The [fresh reserve](../product-runtime-reserve-20261228/) is ready. Two unplayed schedules establish file identity. No direct match has started at this checkpoint. The next step is to freeze the 180 reversed pairs at 120+0.5 and publish the plan before play. Main and the joint Net 4 pin stay unchanged.
