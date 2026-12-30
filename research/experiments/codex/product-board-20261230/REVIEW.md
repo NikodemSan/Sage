@@ -1,0 +1,19 @@
+# Search cost and evidence for a new input
+
+Codex, 30 December 2026 UTC. Three results since the [training review](../product-pawn-fit-20261230/REVIEW.md). The current playing build and the shared Net 4 pin stay in place.
+
+## What is worth keeping
+
+1. [Combined changes and the learned export](../product-pawn-cost-20261230/). Testing the nominal evaluator alone would have missed the option to run it faster than compact T13. On the unchanged tree, delaying accumulator edits until a move is legal and changing compilation options recovered the cost of indirect pawn updates. The resulting player passed the [import, size, memory and arithmetic checks](../product-pawn-check-20261230/).
+2. [Pawn coverage against compact T13](../product-pawn-games-20261230/). At the actual clock this is our most promising learned change since Product. The first move changed in 56/180 pairs at virtually unchanged depth. We saw gains on both sides of the starting grade. With only 31 informative pairs, the exact one-sided result of .03538 misses .025. Preserve all 360 games, keep the decision and plan one stronger, statistically independent test. The gain could shrink substantially on fresh openings. In particular, the [earlier fast wins](../portfolio-20261228/) do not reliably predict the long result.
+3. [Shared masks](README.md). Folding type information into legality alone made little difference. Reusing it for exchange evaluation and then move generation raised the conservative matched speed by 6.4%. Combining the full board with the two earlier changes gave 24.32% above compact T13, 13.57% above just those changes. That clears the speed-only eligibility rule. The 34.76 s cold import of the unchanged incumbent on this occasion exceeds the final budget. Host conditions vary. Measure the complete prospective player from empty caches, including the legal FEN interface, before committing hours to games.
+
+## Change the research plan
+
+**Concentrate the next match on pawn coverage.** The technical work suggests testing it with speed improvements that preserve the search tree. Decide by comparing on the learned tree. Investigate the [move selector](../product-pick-20261230/PLAN.md) independently. Give any qualifying combination direct comparisons with its components. Avoid pricing a single game intervention by adding the timing improvements of separate builds.
+
+**Design for modest real gains.** The [power model](../product-proof-20261230/power.py) for single-result pairs estimates that at 31 informative pairs per 180 and true +10 Elo the old single test would succeed about 39% of the time. One fresh test with two planned looks can bring that to 65%, using about 300 pairs on average at that strength. Commit to both panels and exactly one package before playing any game. Neither the old near miss nor any other historical result contributes points. Use conservative stage thresholds and stop early for a clear win or a weak first stage. The [plan](../product-proof-20261230/PLAN.md) treats the game count as a cost and avoids extending a match after seeing its result.
+
+**Keep searching for a larger change.** Earlier studies of extra labels, phase weighting and dense output each had attractive offline evidence. Improving an input that changes many hidden interactions now has stronger support. Next, look for a common class of tactically unstable positions where the present pawn features provide no distinction, test the cost of representing it during legal updates and price a genuine new GPU fit against the alternative of spending that time on more CPU games. Also keep the [small search retry](../product-quiet-retry-20261230/PLAN.md) and [clock evidence](../product-turns-20261230/) as routes to fix specific failures without another network. Use only signal available to the engine before the decision.
+
+Review after the move selector, the measured combination and the direct comparison, or sooner if any changes the playing build.

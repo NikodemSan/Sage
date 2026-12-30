@@ -7,6 +7,8 @@ Updated 2026-12-30. This is the project orientation and research index.
 
 [Current player on main](https://github.com/NikodemSan/Sage/tree/001005a306affdb7a8cb5e812d93733856e4b15e/) is Product 1024 T13 with compact search and Packed. The separate shared Net 4 pin is unchanged.
 
+- [Hybrid board](research/experiments/codex/product-board-20261230/) and earlier speed work together improved paired throughput 24.32% on the same 42,072,194 nodes. [Review](research/experiments/codex/product-board-20261230/REVIEW.md) and [prospective two-stage test](research/experiments/codex/product-proof-20261230/PLAN.md). No playing decision.
+
 - [Pawn coverage scored 185.5/360](research/experiments/codex/product-pawn-games-20261230/). The paired p of .03538 missed .025. Keep compact T13 and retain the candidate for further testing.
 
 - [Pawn coverage comparison](research/experiments/codex/product-pawn-games-20261230/MATCH.md) frozen for 180 new pairs at 120+0.5. [Combined code](research/experiments/codex/product-pawn-cost-20261230/) recovered the cost of pawn coverage and the [learned export](research/experiments/codex/product-pawn-check-20261230/) passed qualification.
