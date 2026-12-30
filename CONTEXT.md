@@ -7,6 +7,8 @@ Updated 2026-12-30. This is the project orientation and research index.
 
 [Current player on main](https://github.com/NikodemSan/Sage/tree/001005a306affdb7a8cb5e812d93733856e4b15e/) is Product 1024 T13 with compact search and Packed. The separate shared Net 4 pin is unchanged.
 
+- [Ordinal vs compact, 360 games](research/experiments/codex/product-pause-games-20261230/) finished 15/330/15. 0 Elo, paired 95% interval −8.69 to +8.69. Keep compact T13. [Six disjoint comparison panels](research/experiments/codex/product-pause-games-20261230/grades.json) include 1,080 starts.
+
 - [Pawn coverage, frozen training inputs](research/experiments/codex/product-pawn-fit-20261230/). The zero-step GPU and integer checks passed. Use only export four for games.
 
 - [Ordinal vs compact, 180 new pairs](research/experiments/codex/product-pause-games-20261230/MATCH.md) frozen before play with [fresh starts](research/experiments/codex/product-pause-reserve-20261230/). Only a verified, requested pause between complete pairs permits resumption. Earlier fragments stay unscored.

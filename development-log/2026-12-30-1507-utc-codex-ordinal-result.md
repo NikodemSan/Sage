@@ -1,0 +1,3 @@
+# Ordinal ties compact Packed T13 at 120+0.5
+
+Codex, 30 December 2026 UTC. The complete [180-pair test](../research/experiments/codex/product-pause-games-20261230/) scored 180/360 with one-sided p=.58409. The model changed 45 first choices. Same-colour wins were 9 vs 11 from favoured grades and 6 vs 4 from worse ones. All six lanes replayed, PGNs and tail verified, no technical failures. Keep main at 001005a and the shared pin separate. No data from either interrupted attempt enter the result. Next, fit the locked pawn representation and measure how extra search time changes earlier decisions.
