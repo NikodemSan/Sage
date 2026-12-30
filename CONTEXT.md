@@ -7,6 +7,8 @@ Updated 2026-12-30. This is the project orientation and research index.
 
 [Current player on main](https://github.com/NikodemSan/Sage/tree/001005a306affdb7a8cb5e812d93733856e4b15e/) is Product 1024 T13 with compact search and Packed. The separate shared Net 4 pin is unchanged.
 
+- [Clock replay](research/experiments/codex/product-turns-20261230/) reached all 617 targets. The first extra iteration found the two big gains on the planned clock trigger using 23.8% of the extra nodes. No Elo result.
+
 - [Hybrid board design](research/experiments/codex/product-board-20261230/PLAN.md) with frozen variants for legality, static exchanges and move generation. [Clock sensitivity](research/experiments/codex/product-turns-20261230/SENSITIVITY.md) specifies how to count paired gains and costs once.
 
 - [Where small advantages fade](research/experiments/codex/product-turns-20261230/PLAN.md) selects 68 cases and 68 matched controls, plus 90 pairs for clock costs. [Selection replay](research/experiments/codex/product-turns-20261230/RESTORE.md). [Pawn runtime test](research/experiments/codex/product-pawn-cost-20261230/PLAN.md) and [reserve](research/experiments/codex/product-pawn-reserve-20261230/PLAN.md) defined before timing or play.

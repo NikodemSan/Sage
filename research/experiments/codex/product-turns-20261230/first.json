@@ -1,0 +1,137 @@
+{
+  "counts": {
+    "fade": {
+      "complete": 67,
+      "extra_at_first": 39307878,
+      "extra_at_limit": 254123946,
+      "final_changes": 8,
+      "first_changes": 2,
+      "partial": 1,
+      "same_change": 2,
+      "shared_gain": 0
+    },
+    "fade-previous": {
+      "complete": 63,
+      "extra_at_first": 62610739,
+      "extra_at_limit": 231267127,
+      "final_changes": 10,
+      "first_changes": 5,
+      "partial": 5,
+      "same_change": 5,
+      "shared_gain": 1808
+    },
+    "funded": {
+      "complete": 353,
+      "extra_at_first": 272092106,
+      "extra_at_limit": 1143069032,
+      "final_changes": 25,
+      "first_changes": 16,
+      "other_choice": 3,
+      "partial": 7,
+      "same_change": 13,
+      "shared_gain": 883
+    },
+    "held": {
+      "complete": 66,
+      "extra_at_first": 55161123,
+      "extra_at_limit": 258072314,
+      "final_changes": 4,
+      "first_changes": 2,
+      "partial": 2,
+      "same_change": 2,
+      "shared_gain": 1
+    },
+    "held-previous": {
+      "complete": 65,
+      "extra_at_first": 65222418,
+      "extra_at_limit": 236483712,
+      "final_changes": 3,
+      "first_changes": 3,
+      "partial": 3,
+      "same_change": 3,
+      "shared_gain": -423
+    }
+  },
+  "large": [
+    {
+      "after_depth": 23,
+      "before_depth": 19,
+      "final": "c4c5",
+      "first": "c4c5",
+      "first_factor": 1.306,
+      "gain": 0.227,
+      "game": "runtime/134",
+      "group": "funded",
+      "original": "g3h2",
+      "ply": 68,
+      "score": [
+        47,
+        21
+      ]
+    },
+    {
+      "after_depth": 26,
+      "before_depth": 25,
+      "final": "b2b3",
+      "first": "b2b3",
+      "first_factor": 2.309,
+      "gain": 0.479,
+      "game": "runtime/245",
+      "group": "fade-previous",
+      "original": "e1e4",
+      "ply": 46,
+      "score": [
+        38,
+        26
+      ]
+    },
+    {
+      "after_depth": 24,
+      "before_depth": 22,
+      "final": "b1d1",
+      "first": "b1d1",
+      "first_factor": 1.379,
+      "gain": -0.23,
+      "game": "runtime/358",
+      "group": "held-previous",
+      "original": "g2c6",
+      "ply": 54,
+      "score": [
+        42,
+        79
+      ]
+    },
+    {
+      "after_depth": 20,
+      "before_depth": 18,
+      "final": "f6e7",
+      "first": "f6e7",
+      "first_factor": 1.196,
+      "gain": 0.103,
+      "game": "policy/36",
+      "group": "funded",
+      "original": "a3b2",
+      "ply": 97,
+      "score": [
+        -47,
+        -114
+      ]
+    },
+    {
+      "after_depth": 26,
+      "before_depth": 21,
+      "final": "e5e8",
+      "first": "e5e8",
+      "first_factor": 1.229,
+      "gain": 0.3885,
+      "game": "policy/141",
+      "group": "fade-previous",
+      "original": "e1d1",
+      "ply": 94,
+      "score": [
+        119,
+        104
+      ]
+    }
+  ]
+}

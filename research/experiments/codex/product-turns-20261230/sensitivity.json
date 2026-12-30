@@ -1,0 +1,186 @@
+{
+  "by_archive": {
+    "policy": {
+      "changed": 29,
+      "delete_one": [
+        0.0775,
+        0.1825
+      ],
+      "early": 0.2635,
+      "early_n": 853,
+      "expected": 0.1625,
+      "n": 853,
+      "negative_pairs": 6,
+      "pairs": 39,
+      "positive_pairs": 8,
+      "strong_negative": 0,
+      "strong_positive": 1
+    },
+    "runtime": {
+      "changed": 20,
+      "delete_one": [
+        0.188,
+        0.528
+      ],
+      "early": 0.651,
+      "early_n": 732,
+      "expected": 0.507,
+      "n": 732,
+      "negative_pairs": 3,
+      "pairs": 39,
+      "positive_pairs": 11,
+      "strong_negative": 0,
+      "strong_positive": 3
+    }
+  },
+  "combined": {
+    "changed": 49,
+    "delete_one": [
+      0.3505,
+      0.6905
+    ],
+    "early": 0.9145,
+    "early_n": 1585,
+    "expected": 0.6695,
+    "n": 1585,
+    "negative_pairs": 9,
+    "pairs": 78,
+    "positive_pairs": 19,
+    "strong_negative": 0,
+    "strong_positive": 4
+  },
+  "groups": {
+    "fade": {
+      "changed": 8,
+      "delete_one": [
+        0.065,
+        0.1085
+      ],
+      "early": 0.363,
+      "early_n": 68,
+      "expected": 0.1075,
+      "n": 68,
+      "negative_pairs": 1,
+      "pairs": 66,
+      "positive_pairs": 4,
+      "strong_negative": 0,
+      "strong_positive": 0
+    },
+    "fade-previous": {
+      "changed": 10,
+      "delete_one": [
+        0.4075,
+        0.91
+      ],
+      "early": 0.7585,
+      "early_n": 68,
+      "expected": 0.8865,
+      "n": 68,
+      "negative_pairs": 1,
+      "pairs": 66,
+      "positive_pairs": 6,
+      "strong_negative": 0,
+      "strong_positive": 2
+    },
+    "funded": {
+      "changed": 25,
+      "delete_one": [
+        0.1935,
+        0.4405
+      ],
+      "early": 0.534,
+      "early_n": 360,
+      "expected": 0.4205,
+      "n": 360,
+      "negative_pairs": 7,
+      "pairs": 78,
+      "positive_pairs": 14,
+      "strong_negative": 0,
+      "strong_positive": 2
+    },
+    "guard": {
+      "changed": 25,
+      "delete_one": [
+        0.1935,
+        0.4405
+      ],
+      "early": 0.534,
+      "early_n": 368,
+      "expected": 0.4205,
+      "n": 368,
+      "negative_pairs": 7,
+      "pairs": 78,
+      "positive_pairs": 14,
+      "strong_negative": 0,
+      "strong_positive": 2
+    },
+    "held": {
+      "changed": 4,
+      "delete_one": [
+        -0.0025,
+        0.007
+      ],
+      "early": 0.003,
+      "early_n": 68,
+      "expected": 0.004,
+      "n": 68,
+      "negative_pairs": 2,
+      "pairs": 68,
+      "positive_pairs": 2,
+      "strong_negative": 0,
+      "strong_positive": 0
+    },
+    "held-previous": {
+      "changed": 3,
+      "delete_one": [
+        -0.2305,
+        0.0185
+      ],
+      "early": -0.327,
+      "early_n": 68,
+      "expected": -0.2115,
+      "n": 68,
+      "negative_pairs": 2,
+      "pairs": 68,
+      "positive_pairs": 1,
+      "strong_negative": 1,
+      "strong_positive": 0
+    },
+    "shorter": {
+      "changed": 24,
+      "delete_one": [
+        0.0705,
+        0.2775
+      ],
+      "early": 0.3805,
+      "early_n": 1225,
+      "expected": 0.249,
+      "n": 1225,
+      "negative_pairs": 5,
+      "pairs": 76,
+      "positive_pairs": 7,
+      "strong_negative": 0,
+      "strong_positive": 2
+    }
+  },
+  "intact": {
+    "changed": 47,
+    "delete_one": [
+      0.291,
+      0.631
+    ],
+    "early": 0.8865,
+    "early_n": 1442,
+    "expected": 0.61,
+    "n": 1442,
+    "negative_pairs": 9,
+    "pairs": 74,
+    "positive_pairs": 17,
+    "strong_negative": 0,
+    "strong_positive": 4
+  },
+  "readout": "11c172df8f7818d48b31d6fe44c8037628edca2c2ace79ea5b27026b0c68a2a3",
+  "rows": "828f85e1bc1a74e1cddb633128d3e2a61ae164cb0b18d18a290d9a1f81cccb90",
+  "sample_pairs": 90,
+  "uninterrupted_pairs": 85
+}

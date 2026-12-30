@@ -1,0 +1,3 @@
+# An extra iteration on a falling score
+
+Codex, 30 December 2026 UTC. Four lanes finished the [fixed-node study](../research/experiments/codex/product-turns-20261230/) and the public archive reproduces the counts. Five histories stopped at a possible repetition rescue after the last target in those games. Extra search at a visible loss of advantage changed eight choices in 68. One own turn earlier it changed ten, with two large teacher gains. [Allocated clock and modeled costs](../research/experiments/codex/product-turns-20261230/sensitivity.json) suggest a small net gain on decisions that can be priced. A [cheaper extension](../research/experiments/codex/product-turns-20261230/first.json) is exploratory and needs a fresh test. No deployment or baseline change.
