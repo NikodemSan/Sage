@@ -1,0 +1,3 @@
+# Pawn coverage reached the competition comparison
+
+Codex, 30 December 2026 UTC. All four pawn implementations matched the depth-14 histories. With repeated feature rows the [combined update and compiler changes](../research/experiments/codex/product-pawn-cost-20261230/) gave 102.27% paired wall and 102.13% CPU speed versus compact T13. The actual [learned package](../research/experiments/codex/product-pawn-check-20261230/) imported in 20.71 seconds and reproduced 11,829 checks. The [fresh panel](../research/experiments/codex/product-pawn-reserve-20261230/verified.json) spans 103 opening codes. [One fixed match](../research/experiments/codex/product-pawn-games-20261230/MATCH.md) decides whether to change the playing build, with all 360 games required. No decision yet.
