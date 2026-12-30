@@ -1,0 +1,92 @@
+{
+  "device": "NVIDIA GeForce GTX 1660",
+  "torch": "2.9.1+cu126",
+  "cuda": "12.6",
+  "scratch_init_loss": 0.007077254820615053,
+  "checked_rows": 18432,
+  "comparisons": [
+    {
+      "qat": false,
+      "batch": 0,
+      "loss": 0.00880465842783451,
+      "gradient_relative_error": [
+        5.123440587340156e-07,
+        0.0,
+        4.214015802972426e-07,
+        0.0,
+        3.344713661590504e-07
+      ]
+    },
+    {
+      "qat": false,
+      "batch": 515,
+      "loss": 0.00860869325697422,
+      "gradient_relative_error": [
+        4.668313238198607e-07,
+        0.0,
+        4.377282607492816e-07,
+        0.0,
+        3.2535700711378013e-07
+      ]
+    },
+    {
+      "qat": true,
+      "batch": 0,
+      "loss": 0.008804529905319214,
+      "gradient_relative_error": [
+        5.012385031477606e-07,
+        0.0,
+        4.299491251913423e-07,
+        0.0,
+        3.254886848935712e-07
+      ]
+    },
+    {
+      "qat": true,
+      "batch": 515,
+      "loss": 0.008608633652329445,
+      "gradient_relative_error": [
+        4.521689618286473e-07,
+        0.0,
+        4.371174497919128e-07,
+        0.0,
+        3.2421957030237536e-07
+      ]
+    }
+  ],
+  "exact_outputs": 65536,
+  "steps": 0,
+  "parity": {
+    "positions": 837,
+    "exact": 837,
+    "sha256": "b543ae2736bc15e53defb03b9862e91e8e8951a8e0acdfe00658c10e4f0c95c4",
+    "mae": 89.36798088410991,
+    "median_ae": 57.0,
+    "mse": 0.005476625603591401
+  },
+  "deltas": {
+    "positions": 841,
+    "compared": {
+      "legal": 23859,
+      "castle": 29,
+      "ep": 1,
+      "promotion": 24,
+      "region_change": 758
+    },
+    "weights": "b543ae2736bc15e53defb03b9862e91e8e8951a8e0acdfe00658c10e4f0c95c4"
+  },
+  "timings": [
+    {
+      "width": 1024,
+      "qat": false,
+      "ms": 34.16825729166817,
+      "peak_mib": 1068.9462890625
+    },
+    {
+      "width": 1024,
+      "qat": true,
+      "ms": 38.96395624999845,
+      "peak_mib": 1068.9814453125
+    }
+  ]
+}
