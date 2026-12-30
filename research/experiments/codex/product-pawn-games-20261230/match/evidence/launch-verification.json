@@ -1,0 +1,105 @@
+{
+  "first_move_by_cpu": {
+    "0": {
+      "affinity_mask": 1,
+      "before_gib": 10.686107635498047,
+      "first_move": "f1d3",
+      "free_gib": 10.086612701416016,
+      "imports_ms": {
+        "control": 1167.7954000006139,
+        "trial": 1081.6336999996565
+      },
+      "opening": "A50-twic1608-2614",
+      "pid": 18220,
+      "round": 1,
+      "utc": "2026-12-30T17:31:34.175731+00:00"
+    },
+    "2": {
+      "affinity_mask": 4,
+      "before_gib": 10.114070892333984,
+      "first_move": "f1h3",
+      "free_gib": 9.597705841064453,
+      "imports_ms": {
+        "control": 1146.1329000012483,
+        "trial": 1113.6269999988144
+      },
+      "opening": "B12-twic1608-2696",
+      "pid": 15524,
+      "round": 3,
+      "utc": "2026-12-30T17:31:52.216580+00:00"
+    },
+    "4": {
+      "affinity_mask": 16,
+      "before_gib": 9.576080322265625,
+      "first_move": "d1d3",
+      "free_gib": 8.775875091552734,
+      "imports_ms": {
+        "control": 1249.3720999991638,
+        "trial": 1382.18710000001
+      },
+      "opening": "B23-twic1607-3497",
+      "pid": 14384,
+      "round": 5,
+      "utc": "2026-12-30T17:32:11.261649+00:00"
+    },
+    "6": {
+      "affinity_mask": 64,
+      "before_gib": 8.842826843261719,
+      "first_move": "h2h3",
+      "free_gib": 8.363037109375,
+      "imports_ms": {
+        "control": 1071.499899997434,
+        "trial": 1053.9663000017754
+      },
+      "opening": "B57-twic1608-6187",
+      "pid": 12652,
+      "round": 7,
+      "utc": "2026-12-30T17:32:29.301928+00:00"
+    },
+    "8": {
+      "affinity_mask": 256,
+      "before_gib": 8.332660675048828,
+      "first_move": "h4f6",
+      "free_gib": 7.796009063720703,
+      "imports_ms": {
+        "control": 1173.3497999994142,
+        "trial": 1166.2498999976378
+      },
+      "opening": "D38-twic1607-9280",
+      "pid": 7992,
+      "round": 9,
+      "utc": "2026-12-30T17:32:47.345958+00:00"
+    },
+    "10": {
+      "affinity_mask": 1024,
+      "before_gib": 7.8121337890625,
+      "first_move": "a2a4",
+      "free_gib": 7.248363494873047,
+      "imports_ms": {
+        "control": 1325.2978999989864,
+        "trial": 1293.1282999998075
+      },
+      "opening": "C78-twic1607-7591",
+      "pid": 17568,
+      "round": 11,
+      "utc": "2026-12-30T17:33:06.399959+00:00"
+    }
+  },
+  "free_gib": 7.2484588623046875,
+  "plan_sha256": "c9ef0cdc05951d8411715d7eee6f0a5b95f6c667766051c7d28aad6ae75d564f",
+  "supervisor": {
+    "cores": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "pid": 5636,
+    "previous": null,
+    "segment": 0,
+    "status": "running"
+  },
+  "utc": "2026-12-30T17:33:06.401976+00:00"
+}

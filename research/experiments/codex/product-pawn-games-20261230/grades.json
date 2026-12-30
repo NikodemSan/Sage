@@ -1,0 +1,444 @@
+{
+  "comparisons": 38,
+  "disjoint_starts": 1260,
+  "games": 12224,
+  "long_games": 3696,
+  "sources": {
+    "portfolio-20261228/matches.tsv": "5256476d0be549dd7a8ce1e6362bc85b5b8aa01b87d43483e713e836317fac3e",
+    "product-20261219/net4-product1024-independent/pairs.json": "713dd4e64ff732c2cf83e96a1fc024e23022cb3d36b5e0d5b4ff686cab17b566",
+    "product-dense-confirm-20261227/match-scores.json": "3be255dea3682e484bd5643e26e724785ed79ac68f52b4457b9cd996c323dded",
+    "product-dense-confirm-20261227/opening-audit.json": "dc9050cbac1b14158a52a0be7643822c32e5f520428294be38339a77436234d5",
+    "product-integer-confirm-20261226/match-scores.json": "0d4f6a4bcab4d24a6f9011426a3b781a2ef6aa4411d9ed7bc8e6fe9f8e1647f3",
+    "product-integer-confirm-20261226/opening-audit.json": "6c9717394aad580070d22dadf4eeac33ff9abad2a3e66a262fadd20eadeae3d8",
+    "product-pause-games-20261230/match-scores.json": "84a3b7a8735bfdc22b1c8038baa97db24163eb1197bdf1c4199f7e769bbe8dc1",
+    "product-pause-games-20261230/opening-audit.json": "84a8dcff42bf4c6a541cdb1feeb7725faf1edf1047e5020492423513e86e9804",
+    "product-pawn-games-20261230/match-scores.json": "de4b054a2409b20e0bba35aec95368efed0758958a146d0c38a394e3959d4fc8",
+    "product-pawn-games-20261230/opening-audit.json": "3b49fdad53d8b446814c9353f674086f7d1c89a53834bd21ff2b1842ddc1314a",
+    "product-policy-games-20261229/match-scores.json": "66d1ed5539fb09831eea1d6ed1b7f5af76e4a139670644dc87b32cdb7aee761c",
+    "product-policy-games-20261229/opening-audit.json": "57962ce9d6771f9c526938487329cbb3a5334556549b6ed9a9f20f8df68ff060",
+    "product-runtime-games-20261229/match-scores.json": "70d0604ec9e430170c31f9d1b2595e86220fe1d0039167701084ef400e24c58d",
+    "product-runtime-games-20261229/opening-audit.json": "0c89f6c1c859cc8b1e7b7f81ebe1323fe01f4b55cafdb9e7a4ae7a7ac2f4369f"
+  },
+  "split": {
+    "Compact": {
+      "1-19": {
+        "candidate_favoured_wins": 10,
+        "candidate_upsets": 1,
+        "control_favoured_wins": 4,
+        "control_upsets": 1,
+        "favoured_win_difference": 6,
+        "net": 6,
+        "pairs": 84,
+        "upset_difference": 0
+      },
+      "20+": {
+        "candidate_favoured_wins": 10,
+        "candidate_upsets": 2,
+        "control_favoured_wins": 2,
+        "control_upsets": 0,
+        "favoured_win_difference": 8,
+        "net": 10,
+        "pairs": 88,
+        "upset_difference": 2
+      },
+      "B": {
+        "candidate_favoured_wins": 5,
+        "candidate_upsets": 0,
+        "control_favoured_wins": 1,
+        "control_upsets": 0,
+        "favoured_win_difference": 4,
+        "net": 4,
+        "pairs": 35,
+        "upset_difference": 0
+      },
+      "W": {
+        "candidate_favoured_wins": 15,
+        "candidate_upsets": 3,
+        "control_favoured_wins": 5,
+        "control_upsets": 1,
+        "favoured_win_difference": 10,
+        "net": 12,
+        "pairs": 137,
+        "upset_difference": 2
+      },
+      "all": {
+        "candidate_favoured_wins": 20,
+        "candidate_upsets": 3,
+        "control_favoured_wins": 6,
+        "control_upsets": 1,
+        "favoured_win_difference": 14,
+        "net": 16,
+        "pairs": 180,
+        "upset_difference": 2
+      },
+      "equal": {
+        "net": 0,
+        "pairs": 8
+      },
+      "zero": {
+        "net": 0,
+        "pairs": 8
+      }
+    },
+    "Dense": {
+      "1-19": {
+        "candidate_favoured_wins": 5,
+        "candidate_upsets": 4,
+        "control_favoured_wins": 4,
+        "control_upsets": 4,
+        "favoured_win_difference": 1,
+        "net": 1,
+        "pairs": 77,
+        "upset_difference": 0
+      },
+      "20+": {
+        "candidate_favoured_wins": 8,
+        "candidate_upsets": 1,
+        "control_favoured_wins": 13,
+        "control_upsets": 0,
+        "favoured_win_difference": -5,
+        "net": -4,
+        "pairs": 101,
+        "upset_difference": 1
+      },
+      "B": {
+        "candidate_favoured_wins": 3,
+        "candidate_upsets": 2,
+        "control_favoured_wins": 4,
+        "control_upsets": 1,
+        "favoured_win_difference": -1,
+        "net": 0,
+        "pairs": 43,
+        "upset_difference": 1
+      },
+      "W": {
+        "candidate_favoured_wins": 10,
+        "candidate_upsets": 3,
+        "control_favoured_wins": 13,
+        "control_upsets": 3,
+        "favoured_win_difference": -3,
+        "net": -3,
+        "pairs": 135,
+        "upset_difference": 0
+      },
+      "all": {
+        "candidate_favoured_wins": 13,
+        "candidate_upsets": 5,
+        "control_favoured_wins": 17,
+        "control_upsets": 4,
+        "favoured_win_difference": -4,
+        "net": -3,
+        "pairs": 180,
+        "upset_difference": 1
+      },
+      "equal": {
+        "net": 0,
+        "pairs": 2
+      },
+      "zero": {
+        "net": 0,
+        "pairs": 2
+      }
+    },
+    "Ordinal": {
+      "1-19": {
+        "candidate_favoured_wins": 2,
+        "candidate_upsets": 4,
+        "control_favoured_wins": 3,
+        "control_upsets": 2,
+        "favoured_win_difference": -1,
+        "net": 1,
+        "pairs": 89,
+        "upset_difference": 2
+      },
+      "20+": {
+        "candidate_favoured_wins": 7,
+        "candidate_upsets": 2,
+        "control_favoured_wins": 8,
+        "control_upsets": 2,
+        "favoured_win_difference": -1,
+        "net": -1,
+        "pairs": 89,
+        "upset_difference": 0
+      },
+      "B": {
+        "candidate_favoured_wins": 4,
+        "candidate_upsets": 2,
+        "control_favoured_wins": 1,
+        "control_upsets": 2,
+        "favoured_win_difference": 3,
+        "net": 3,
+        "pairs": 51,
+        "upset_difference": 0
+      },
+      "W": {
+        "candidate_favoured_wins": 5,
+        "candidate_upsets": 4,
+        "control_favoured_wins": 10,
+        "control_upsets": 2,
+        "favoured_win_difference": -5,
+        "net": -3,
+        "pairs": 127,
+        "upset_difference": 2
+      },
+      "all": {
+        "candidate_favoured_wins": 9,
+        "candidate_upsets": 6,
+        "control_favoured_wins": 11,
+        "control_upsets": 4,
+        "favoured_win_difference": -2,
+        "net": 0,
+        "pairs": 180,
+        "upset_difference": 2
+      },
+      "equal": {
+        "net": 0,
+        "pairs": 2
+      },
+      "zero": {
+        "net": 0,
+        "pairs": 2
+      }
+    },
+    "Packed": {
+      "1-19": {
+        "candidate_favoured_wins": 4,
+        "candidate_upsets": 3,
+        "control_favoured_wins": 3,
+        "control_upsets": 0,
+        "favoured_win_difference": 1,
+        "net": 4,
+        "pairs": 80,
+        "upset_difference": 3
+      },
+      "20+": {
+        "candidate_favoured_wins": 3,
+        "candidate_upsets": 2,
+        "control_favoured_wins": 3,
+        "control_upsets": 2,
+        "favoured_win_difference": 0,
+        "net": 0,
+        "pairs": 92,
+        "upset_difference": 0
+      },
+      "B": {
+        "candidate_favoured_wins": 2,
+        "candidate_upsets": 0,
+        "control_favoured_wins": 0,
+        "control_upsets": 0,
+        "favoured_win_difference": 2,
+        "net": 2,
+        "pairs": 34,
+        "upset_difference": 0
+      },
+      "W": {
+        "candidate_favoured_wins": 5,
+        "candidate_upsets": 5,
+        "control_favoured_wins": 6,
+        "control_upsets": 2,
+        "favoured_win_difference": -1,
+        "net": 2,
+        "pairs": 138,
+        "upset_difference": 3
+      },
+      "all": {
+        "candidate_favoured_wins": 7,
+        "candidate_upsets": 5,
+        "control_favoured_wins": 6,
+        "control_upsets": 2,
+        "favoured_win_difference": 1,
+        "net": 3,
+        "pairs": 180,
+        "upset_difference": 3
+      },
+      "equal": {
+        "net": -1,
+        "pairs": 8
+      },
+      "zero": {
+        "net": -1,
+        "pairs": 8
+      }
+    },
+    "Pawn": {
+      "1-19": {
+        "candidate_favoured_wins": 2,
+        "candidate_upsets": 6,
+        "control_favoured_wins": 1,
+        "control_upsets": 1,
+        "favoured_win_difference": 1,
+        "net": 6,
+        "pairs": 82,
+        "upset_difference": 5
+      },
+      "20+": {
+        "candidate_favoured_wins": 11,
+        "candidate_upsets": 3,
+        "control_favoured_wins": 7,
+        "control_upsets": 3,
+        "favoured_win_difference": 4,
+        "net": 4,
+        "pairs": 94,
+        "upset_difference": 0
+      },
+      "B": {
+        "candidate_favoured_wins": 2,
+        "candidate_upsets": 2,
+        "control_favoured_wins": 0,
+        "control_upsets": 1,
+        "favoured_win_difference": 2,
+        "net": 3,
+        "pairs": 37,
+        "upset_difference": 1
+      },
+      "W": {
+        "candidate_favoured_wins": 11,
+        "candidate_upsets": 7,
+        "control_favoured_wins": 8,
+        "control_upsets": 3,
+        "favoured_win_difference": 3,
+        "net": 7,
+        "pairs": 139,
+        "upset_difference": 4
+      },
+      "all": {
+        "candidate_favoured_wins": 13,
+        "candidate_upsets": 9,
+        "control_favoured_wins": 8,
+        "control_upsets": 4,
+        "favoured_win_difference": 5,
+        "net": 11,
+        "pairs": 180,
+        "upset_difference": 5
+      },
+      "equal": {
+        "net": 1,
+        "pairs": 4
+      },
+      "zero": {
+        "net": 1,
+        "pairs": 4
+      }
+    },
+    "Policy": {
+      "1-19": {
+        "candidate_favoured_wins": 0,
+        "candidate_upsets": 3,
+        "control_favoured_wins": 0,
+        "control_upsets": 3,
+        "favoured_win_difference": 0,
+        "net": 0,
+        "pairs": 75,
+        "upset_difference": 0
+      },
+      "20+": {
+        "candidate_favoured_wins": 3,
+        "candidate_upsets": 0,
+        "control_favoured_wins": 10,
+        "control_upsets": 2,
+        "favoured_win_difference": -7,
+        "net": -9,
+        "pairs": 103,
+        "upset_difference": -2
+      },
+      "B": {
+        "candidate_favoured_wins": 0,
+        "candidate_upsets": 1,
+        "control_favoured_wins": 1,
+        "control_upsets": 3,
+        "favoured_win_difference": -1,
+        "net": -3,
+        "pairs": 39,
+        "upset_difference": -2
+      },
+      "W": {
+        "candidate_favoured_wins": 3,
+        "candidate_upsets": 2,
+        "control_favoured_wins": 9,
+        "control_upsets": 2,
+        "favoured_win_difference": -6,
+        "net": -6,
+        "pairs": 139,
+        "upset_difference": 0
+      },
+      "all": {
+        "candidate_favoured_wins": 3,
+        "candidate_upsets": 3,
+        "control_favoured_wins": 10,
+        "control_upsets": 5,
+        "favoured_win_difference": -7,
+        "net": -9,
+        "pairs": 180,
+        "upset_difference": -2
+      },
+      "equal": {
+        "net": 0,
+        "pairs": 2
+      },
+      "zero": {
+        "net": 0,
+        "pairs": 2
+      }
+    },
+    "Product": {
+      "1-19": {
+        "candidate_favoured_wins": 9,
+        "candidate_upsets": 8,
+        "control_favoured_wins": 3,
+        "control_upsets": 2,
+        "favoured_win_difference": 6,
+        "net": 12,
+        "pairs": 82,
+        "upset_difference": 6
+      },
+      "20+": {
+        "candidate_favoured_wins": 15,
+        "candidate_upsets": 2,
+        "control_favoured_wins": 5,
+        "control_upsets": 2,
+        "favoured_win_difference": 10,
+        "net": 10,
+        "pairs": 94,
+        "upset_difference": 0
+      },
+      "B": {
+        "candidate_favoured_wins": 6,
+        "candidate_upsets": 1,
+        "control_favoured_wins": 3,
+        "control_upsets": 0,
+        "favoured_win_difference": 3,
+        "net": 4,
+        "pairs": 40,
+        "upset_difference": 1
+      },
+      "W": {
+        "candidate_favoured_wins": 18,
+        "candidate_upsets": 9,
+        "control_favoured_wins": 5,
+        "control_upsets": 4,
+        "favoured_win_difference": 13,
+        "net": 18,
+        "pairs": 136,
+        "upset_difference": 5
+      },
+      "all": {
+        "candidate_favoured_wins": 24,
+        "candidate_upsets": 10,
+        "control_favoured_wins": 8,
+        "control_upsets": 4,
+        "favoured_win_difference": 16,
+        "net": 23,
+        "pairs": 180,
+        "upset_difference": 6
+      },
+      "equal": {
+        "net": 1,
+        "pairs": 4
+      },
+      "zero": {
+        "net": 1,
+        "pairs": 4
+      }
+    }
+  }
+}
