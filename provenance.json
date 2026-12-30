@@ -1,24 +1,20 @@
 {
   "comparison": {
-    "clock": "120+0.5",
-    "descriptive_elo": 15.451760942452403,
-    "evidence": "https://github.com/NikodemSan/Sage/tree/93b85dc7db941d58c6ece3ea265cc73cb97de3c7/research/experiments/codex/product-runtime-games-20261229",
-    "host": "Desktop Ryzen 5 5600XT",
-    "one_sided_pair_p": 0.0018595829606056213,
-    "opponent": "Product 1024 T13",
-    "opponent_weights_sha256": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
+    "clock": "10+0.1",
+    "descriptive_elo": 29.1,
+    "evidence": "research/experiments/claude/sage5-20261230",
+    "games": 287,
+    "host": "Apple M5 Max, 5 games at once, other work running",
+    "note": "Stopped early by choice, not by its stopping rule. Descriptive only.",
+    "opponent": "main 001005a with the same non-AVX2 kernel",
     "paired_95_elo": [
-      5.791129347449122,
-      25.136335144076178
+      7.6,
+      51.1
     ],
-    "pairs": 180,
-    "plan_sha256": "6e05272f2251d533d0246d9399ac90d82f6dd6afa90de02a416c81c59f6490fb",
-    "result_sha256": "a2191091fcfa7e44cc4ad5464549aab4719ff9008224cb2db9bf3a27a51f519b",
-    "summary_sha256": "56e7e3033c05445d9e07c73197ef7b570cd2fd1dbdb98561d55a3ac069164b51",
     "wdl": {
-      "draw": 330,
-      "loss": 7,
-      "win": 23
+      "draw": 153,
+      "loss": 55,
+      "win": 79
     }
   },
   "comparison_pin": {
@@ -26,7 +22,7 @@
     "path": "sage_epyc",
     "weights_sha256": "e828d392dd77208ca1d5da81e8dfead9183acd71e94d1537035eb12f53f865e6"
   },
-  "date_utc": "2026-12-29",
+  "date_utc": "2026-12-30",
   "file_sha256": {
     "agent.py": "0288add27b5706df18dde1eafaa40fd1edfcb5f7fed691fa83d603c7a67dc8e0",
     "sl_spec.py": "b1d2c314d56a04937975e1ba6fcc5259d96510f3c2913c48d370b1e5e176cc8b",
@@ -100,24 +96,24 @@
     "syzygy/KRvKP.rtbz": "6d4b1389832854119df815ff89ed2cb0786e8887f000009f0db3484457f7f6ff",
     "syzygy/KRvKR.rtbw": "797081b5b3fbac20c4baa5453d68bdae1425b63895f5c9a5ac5c68ea63a97712",
     "syzygy/KRvKR.rtbz": "c23fa5a0209204b847232ed49e079c099cf603b43d6ace9e27257793b1839850",
-    "weights.npz": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2",
-    "zboard.py": "ff52f3d09f74cad08c609f5f0abb7a5abec1d1aef21b28a053c0be8b9a04b85f",
-    "zengine.py": "d54f3cb5321f16d46a952886175ab8365084b1ba7bd37f6716d7e6c27f92a4df",
-    "zeval.py": "22779af8ef5e24ca5bb42aa015135fbd5321d3a137a32019d78a958f70f1e1a9",
-    "zpaired.py": "d88f4d1a3c168557ccac988f710d129320fc6f3f1cfdce659364889db9e516b5",
-    "zsearch.py": "9071e11197d764e2f3065b6a9ec2d0df7e14e21dd237751f627a2907bab40a06"
+    "weights.npz": "3dd599836f939410a226616c0609137882a0cec6f7ed7538c8bcc9a03e971c2a",
+    "zboard.py": "7e09419e26054d6490830d75f8ec83ebb4197811a3e6544e8112042b94b9943d",
+    "zengine.py": "90897c6c42d41b9734c1e4674ab85b9ddc5ee702995ce2408ecc5f08ee830361",
+    "zeval.py": "c513afeba318f4ca4fa6a0f9b9e48bdce0c78bb8d12735384a70be5b8cfe5167",
+    "zpaired.py": "311e0f9fc3c6c9bd6548fde8bd42ba3b11675df3f44a9ca11155008ed2a6c7ef",
+    "zsearch.py": "918860660d8a4807ccbf5f283416f3cd472a3e18120fdac9342e8fc561473de3"
   },
-  "previous_player": "023cdee3e20a1d7af3aa1855372ea0f28f8f5337",
+  "previous_player": "001005a306affdb7a8cb5e812d93733856e4b15e",
   "runtime": {
     "build_label": "Historical driver identifier is unchanged. Identify this package by file_sha256.",
     "entry": "agent.get_move(fen, time_left_ms)",
-    "search": "Aligned NumPy record for search state. Packed int16 Product with Numba AVX2 and scalar paths.",
+    "search": "Shared piece masks, deferred accumulator updates. Packed int16 Product with AVX2, 64-bit ARM vector and scalar paths.",
     "syzygy": "3 and 4 pieces at the root",
     "threads": 1,
     "tt_mib": 128
   },
-  "source": "023cdee3e20a1d7af3aa1855372ea0f28f8f5337 with https://github.com/NikodemSan/Sage/tree/93b85dc7db941d58c6ece3ea265cc73cb97de3c7/research/experiments/codex/product-runtime-20261228",
-  "status": "Default playing build on main. The agreed research comparison remains Net 4.",
+  "source": "001005a306affdb7a8cb5e812d93733856e4b15e with product-board-20261230/late-moves, product-pawn-cost-20261230/joined, product-pawn-direct-20261230/contact and product-pawn-fit-20261230/fast/run-4/epoch-4.npz from a2386b9",
+  "status": "Candidate on a branch. Not promoted. No games at 120+0.5 yet.",
   "submission": {
     "commit": "79530967e5e7152586efc74832265972729a853c",
     "file_sha256": {
@@ -135,11 +131,12 @@
   "superseded_metadata_sha256": "7f42f493f574c84a15066cab4307e7aff2867e7a08e540f83d08bf471331dc63",
   "training": {
     "activation": "Product of two clipped 512-channel halves per perspective",
-    "evidence": "https://github.com/NikodemSan/Sage/tree/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/product-20261219/net4-product1024",
+    "evidence": "https://github.com/NikodemSan/Sage/tree/a2386b9/research/experiments/codex/product-pawn-fit-20261230",
+    "inputs": "18,433 rows with pawn coverage",
     "passes": 4,
     "positions": 811597824,
     "seed": 151226
   },
-  "variant": "Sage Product 1024 T13, compact search with Packed",
-  "weights_sha256": "b79b436f52db150db3ebed71172d80c88e9c16dee2babf6f78708534df212bd2"
+  "variant": "Sage 5 candidate: pawn coverage network with shared-mask board",
+  "weights_sha256": "3dd599836f939410a226616c0609137882a0cec6f7ed7538c8bcc9a03e971c2a"
 }

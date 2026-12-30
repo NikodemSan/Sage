@@ -10,6 +10,8 @@ Sage is a Python/Numba chess engine built for the AI Chessathon. This repository
 
 ## Play the current version
 
+> **This branch holds the Sage 5 candidate, not the official version.** It adds the pawn coverage network and a faster board. It is ahead in fast games and untested at 120+0.5. See the [record](research/experiments/claude/sage5-20261230/README.md). Check it with `python -B testing/check_sage5.py`. The text below describes `main`.
+
 The root of `main` runs **Product 1024 T13 with compact search and Packed**. It scored 23 wins, 330 draws and 7 losses against [the previous T13](https://github.com/NikodemSan/Sage/tree/023cdee3e20a1d7af3aa1855372ea0f28f8f5337) on 180 fresh openings with colours reversed. At 120 seconds + 0.5 seconds per move on a desktop Ryzen that is **+15.45 match Elo**, with a paired 95% interval of +5.79 to +25.14. Each side had one physical core. The competition server and its openings may differ.
 
 The trained network is unchanged. A compact search state and a packed integer evaluator raised the measured search rate by 32.3% in the games. [Replay and games](https://github.com/NikodemSan/Sage/tree/93b85dc7db941d58c6ece3ea265cc73cb97de3c7/research/experiments/codex/product-runtime-games-20261229) · [Implementation and parity checks](https://github.com/NikodemSan/Sage/tree/93b85dc7db941d58c6ece3ea265cc73cb97de3c7/research/experiments/codex/product-runtime-20261228) · [Network training](https://github.com/NikodemSan/Sage/tree/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/product-20261219/net4-product1024) · [Latest research](https://github.com/NikodemSan/Sage/tree/codex/ryzen-net4-research/development-log)

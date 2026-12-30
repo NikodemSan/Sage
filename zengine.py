@@ -46,7 +46,6 @@ class Engine:
         self.sinfo = self._storage["sinfo"]
         self.tinfo = self._storage["tinfo"]
         self.ss = self._storage["ss"]
-        self.sbuf = self._storage["sbuf"]
         self.mvbuf = self._storage["mvbuf"]
         self.scbuf = self._storage["scbuf"]
         self.killers = self._storage["killers"]
@@ -61,7 +60,7 @@ class Engine:
         self.mode = 0
         self.blend = 0
         self.w1, self.b1, self.w2, self.b2 = ze.dummy_nn()
-        self.acc = np.zeros((zb.MAX_PLY + 2, 2, self.w1.shape[1] + 16), dtype=np.int32)
+        self.acc = np.zeros((zb.MAX_PLY + 2, 2, self.w1.shape[1] + 32), dtype=np.int32)
         if nnue_path and os.path.exists(nnue_path):
             self.load_nnue(nnue_path)
         self.game_hashes: list[int] = []
@@ -78,9 +77,9 @@ class Engine:
         self.b1 = np.ascontiguousarray(z["b1"].astype(np.int16))
         self.w2 = np.ascontiguousarray(z["w2"])
         self.b2 = np.int32(int(z["b2"]))
-        if self.w1.shape!=(6145,1024) or self.w2.shape!=(8200,) or self.b1.shape!=(1024,):
+        if self.w1.shape!=(18433,1024) or self.w2.shape!=(8200,) or self.b1.shape!=(1024,):
             raise ValueError("This engine requires the 1024 paired network and eight direct heads")
-        self.acc = np.zeros((zb.MAX_PLY + 2, 2, self.w1.shape[1] + 16), dtype=np.int32)
+        self.acc = np.zeros((zb.MAX_PLY + 2, 2, self.w1.shape[1] + 32), dtype=np.int32)
         self.w2 = ze.pack(self.w1, self.w2)
         self.mode = 1 if self.blend == 0 else 2
 

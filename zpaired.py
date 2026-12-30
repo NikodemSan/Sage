@@ -26,7 +26,7 @@ AVX2 = _avx2()
 def pack(w1, original):
     """Return eight padded rows, each holding h coefficients and an int64 constant."""
     h = w1.shape[1]
-    if (h not in (1024, 2048) or w1.shape != (6145, h)
+    if (h not in (1024, 2048) or w1.shape != (18433, h)
             or original.shape != (8 * (h + 1),)
             or w1.dtype != np.int16 or original.dtype != np.int16):
         raise ValueError('unexpected paired network')
@@ -125,6 +125,65 @@ def _centered(ctx, us, them, row, width):
     return sig, emit
 
 
+NEON = (not AVX2) and binding.get_process_triple().startswith(('arm64', 'aarch64'))
+
+
+@intrinsic
+def _wide(ctx, us, them, row, width):
+    """Same reduction for processors without AVX2: widening multiplies on 8-wide vectors."""
+    sig = types.int64(us, them, row, width)
+
+    def emit(context, builder, signature, values):
+        b = builder
+        i16, i32, i64 = (ir.IntType(n) for n in (16, 32, 64))
+        words, ints, wide = ir.VectorType(i16, 8), ir.VectorType(i32, 8), ir.VectorType(i64, 8)
+        zero, ceiling, flip = (ir.Constant(words, [v] * 8) for v in (0, 255, -32768))
+
+        def load(ptr, index):
+            return b.load(b.bitcast(b.gep(ptr, [index]), words.as_pointer()), align=2)
+
+        def clip(v):
+            v = b.select(b.icmp_signed('>', v, zero), v, zero)
+            return b.select(b.icmp_signed('<', v, ceiling), v, ceiling)
+
+        white, black, weights = [context.make_array(t)(context, b, value=v).data
+                                 for t, v in zip(signature.args[:3], values[:3])]
+        half = b.lshr(values[3], i64(1))
+        start = b.block
+        loop, finish = b.append_basic_block('wide'), b.append_basic_block('done')
+        b.branch(loop)
+        b.position_at_end(loop)
+        index = b.phi(i64)
+        index.add_incoming(i64(0), start)
+        sums = [b.phi(ints) for _ in range(4)]
+        for s in sums:
+            s.add_incoming(ir.Constant(ints, [0] * 8), start)
+        updates = []
+        for side, ptr in enumerate((white, black)):
+            for part in range(2):
+                k = b.add(index, i64(8 * part))
+                high = b.add(k, half)
+                signed = b.xor(b.mul(clip(load(ptr, k)), clip(load(ptr, high))), flip)
+                product = b.mul(b.sext(signed, ints), b.sext(load(weights, high if side else k), ints))
+                s = sums[2 * side + part]
+                updated = b.add(s, product)
+                s.add_incoming(updated, loop)
+                updates.append(updated)
+        nxt = b.add(index, i64(16))
+        index.add_incoming(nxt, loop)
+        b.cbranch(b.icmp_unsigned('<', nxt, half), loop, finish)
+        b.position_at_end(finish)
+        total = ir.Constant(wide, [0] * 8)
+        for partial in updates:
+            total = b.add(total, b.sext(partial, wide))
+        answer = i64(0)
+        for lane in range(8):
+            answer = b.add(answer, b.extract_element(total, i32(lane)))
+        return answer
+
+    return sig, emit
+
+
 @njit(inline='always')
 def scalar(us, them, row, h):
     """Portable calculation in signed 64 bits with the same packed constant."""
@@ -146,4 +205,6 @@ def paired(us, them, row, h):
         raise ValueError('paired output length')
     if AVX2:
         return row.view(np.int64)[h // 4] + _centered(us, them, row, np.int64(h))
+    if NEON:
+        return row.view(np.int64)[h // 4] + _wide(us, them, row, np.int64(h))
     return scalar(us, them, row, h)

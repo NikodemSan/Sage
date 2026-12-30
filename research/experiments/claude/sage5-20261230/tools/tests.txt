@@ -1,0 +1,15 @@
+corrall	CORR_MODE=1	Learn from its own misjudgements	Remembers which kinds of position it scored wrongly before, and corrects for it.
+razor	RAZOR=150	Give up on hopeless lines	Checks quickly whether a bad position is truly bad, then moves on.
+softcut	RFP_MID=1,QS_MID=1	Less overconfident scores	Reports a more careful score when it cuts a line short.
+sprob	SPROB=300	Trust strong past results	Skips a line when an earlier, slightly shallower look was already winning easily.
+deeper	DEEPER=1	Look again, but deeper	When a dismissed move turns out good, checks it further ahead.
+cont4	CONT4=1	Longer memory for plans	Connects a move with what it played two turns earlier.
+prior	PRIOR_BONUS=60	Credit the opponent's good moves	Remembers which replies caused it trouble.
+pawnhist	PAWNHIST=1	Moves that suit the pawns	Learns which moves work well in each pawn structure.
+ttpv	TTPV=1,LMR_CUT=2	Protect the important lines	Searches lines that once mattered more carefully, and the rest less.
+negext	NEGEXT=1	Less time on obvious moves	Looks less far when several moves already win.
+capfut	CAPFUT=150	Skip pointless captures	Ignores captures that cannot rescue a bad position.
+oppw	OPPW=25,HINDSIGHT=1	React to the opponent slipping	Changes how far it looks when the opponent's position gets worse.
+asp	ASP_MID=1,ASP_MULT=1.6	Tighter guesses	Starts each search with a narrower guess at the score.
+ttway2	TT_WAY2=1	Tidier memory	Keeps two results per memory slot instead of one, so good work is thrown away less often.
+tt24	TT_WAY2=1,TT_BITS=24	Bigger memory	Twice the memory for positions already looked at. The rules allow far more than Sage uses.

@@ -12,14 +12,15 @@ import os
 import time
 
 import numpy as np
-from numba import int8, int16, int32, int64, float64, boolean, njit, objmode
+from numba import uint64, int8, int16, int32, int64, float64, boolean, njit, objmode
 
 from zboard import (
+    BIT, COLOUR, TYPE, PAWNS, FIRST_PAWN, JUMPS, STEPS, DIAG, ORTH, BETWEEN, PRIORITY, WB, WR, WQ, lowest_set_bit,
     fixed,    BK, BP, EMPTY, OFF, F_CAPTURE, F_CASTLE, F_EP, M_FROM, M_PROMO, M_TO, PIECE_TYPE, PIECE_VAL, SQ120, ST_HALF,
     ST_HISTLEN, ST_KSQ_B, ST_KSQ_W, ST_PLY, ST_SIDE, WHITE, WK, WN, WP, attacked, gen_moves,
     PAWN_KEY_MASK, ST_PAWN_KEY, make_move, make_null, unmake_move, unmake_null, K_OFF, N_OFF, PIECE_COLOR, SQ64, Z_PIECE,
 )
-from zeval import evaluate_net, nn_push
+from zeval import evaluate_net, nn_commit
 
 MATE = 30000
 MATE_BOUND = 29000
@@ -147,58 +148,46 @@ def tt_store(tt, key, move, score, depth, flag, ply, gen, raw_eval):
     tt[2 * idx + 1] = tt_pack(move, score, depth, flag, gen)
 
 
-@fixed((int8[::1], int64, int64))
-def least_attacker(bd, to, side):
-    """Square of the least valuable piece of `side` attacking `to` (0 when there is none)."""
-    if side == WHITE:
-        if bd[to - 11] == WP:
-            return to - 11
-        if bd[to - 9] == WP:
-            return to - 9
-        off = 0
-    else:
-        if bd[to + 11] == BP:
-            return to + 11
-        if bd[to + 9] == BP:
-            return to + 9
-        off = 6
-    kn = WN + off
-    for i in range(8):
-        s = to + N_OFF[i]
-        if bd[s] == kn:
-            return s
+@fixed((int32[::1], int64, int64, uint64))
+def least_attacker(st, to, side, occupied):
+    # Retain the original tie order including the first black pawn
+    # and the order of rays when there are several equal attackers.
+    bb = st.view(np.uint64)
+    us = bb[COLOUR + side] & occupied
+    s = SQ64[to]
+    pawns = us & bb[TYPE + WP] & PAWNS[side, s]
+    if pawns:
+        if pawns & FIRST_PAWN[side, s]:
+            return to - 11 if side == WHITE else to + 11
+        return to - 9 if side == WHITE else to + 9
+    knights = us & bb[TYPE + WN] & JUMPS[s]
+    if knights:
+        return SQ120[lowest_set_bit(knights)]
+    queen = bb[TYPE + WQ]
+    line = us & ((DIAG[s] & (queen | bb[TYPE + WB])) | (ORTH[s] & (queen | bb[TYPE + WR])))
     best = 0
-    best_t = 99
-    for i in range(8):
-        d = K_OFF[i]
-        diag = (d == -11) or (d == -9) or (d == 9) or (d == 11)
-        t = to + d
-        while True:
-            p = bd[t]
-            if p == OFF:
-                break
-            if p != EMPTY:
-                if PIECE_COLOR[p] == side:
-                    tp = PIECE_TYPE[p]
-                    if (tp == 5 or (diag and tp == 3) or ((not diag) and tp == 4)) and tp < best_t:
-                        best = t
-                        best_t = tp
-                break
-            t += d
-    if best != 0:
+    rank = 64
+    while line:
+        t = lowest_set_bit(line)
+        if not (BETWEEN[s, t] & occupied):
+            bit = BIT[SQ120[t]]
+            group = 2 if queen & bit else (0 if bb[TYPE + WB] & bit else 1)
+            key = 8 * group + PRIORITY[s, t]
+            if key < rank:
+                best, rank = SQ120[t], key
+        line &= line - np.uint64(1)
+    if best:
         return best
-    kg = WK + off
-    for i in range(8):
-        s = to + K_OFF[i]
-        if bd[s] == kg:
-            return s
+    kings = us & bb[TYPE + WK] & STEPS[s]
+    if kings:
+        return SQ120[lowest_set_bit(kings)]
     return 0
 
 
 @fixed((int8[::1], int64, int64, int32[::1]))
-def see_ge(bd, m, threshold, sbuf):
+def see_ge(bd, m, threshold, st):
     """Static exchange evaluation: does move m win at least `threshold` centipawns?
-    Pieces are lifted off the board while exchanging (so x-rays appear) and restored."""
+    Clear local occupancy bits for x-rays without changing the board."""
     if m & F_CASTLE:
         return threshold <= 0
     fr = m & M_FROM
@@ -217,40 +206,29 @@ def see_ge(bd, m, threshold, sbuf):
     if swap <= 0:
         return True
     side = PIECE_COLOR[att]
-    n = 0
-    sbuf[0] = fr
-    sbuf[1] = att
-    n = 1
-    bd[fr] = EMPTY
+    bb = st.view(np.uint64)
+    occupied = (bb[COLOUR] | bb[COLOUR + 1]) ^ BIT[fr]
     if m & F_EP:
         csq = to - 10 if side == WHITE else to + 10
-        sbuf[2] = csq
-        sbuf[3] = bd[csq]
-        bd[csq] = EMPTY
-        n = 2
+        occupied ^= BIT[csq]
     stm = side
     res = 1
     while True:
         stm ^= 1
-        s = least_attacker(bd, to, stm)
+        s = least_attacker(st, to, stm, occupied)
         if s == 0:
             break
         p = bd[s]
         res ^= 1
         if PIECE_TYPE[p] == 6:
             # the king may only capture when the other side has nothing left to recapture with
-            if least_attacker(bd, to, stm ^ 1) != 0:
+            if least_attacker(st, to, stm ^ 1, occupied) != 0:
                 res ^= 1
             break
         swap = PIECE_VAL[p] - swap
         if swap < res:
             break
-        sbuf[2 * n] = s
-        sbuf[2 * n + 1] = p
-        n += 1
-        bd[s] = EMPTY
-    for k in range(n - 1, -1, -1):
-        bd[sbuf[2 * k]] = sbuf[2 * k + 1]
+        occupied ^= BIT[s]
     return res == 1
 
 
@@ -270,7 +248,7 @@ CORR_MAX = 64 * CORR_GRAIN
 assert (CORR_SIZE - 1) <= PAWN_KEY_MASK
 
 
-@fixed((int8[::1],))
+@njit(cache=False, nogil=True, error_model="numpy")
 def pawn_key(bd):
     h = np.int64(0)
     for s in range(64):
@@ -345,7 +323,7 @@ def score_moves(bd, mv, sc, n, tt_move, killers, history, cont, caphist, ply, pr
 
 
 @fixed((int8[::1], int32[::1], int32[::1], int64, int64, int32[::1]))
-def pick_next(bd, mv, sc, n, i, sbuf):
+def pick_next(bd, mv, sc, n, i, st):
     """Selection-sort step. Captures that look good by MVV but lose material by SEE are
     demoted below the quiet moves the first time they reach the front."""
     while True:
@@ -367,7 +345,7 @@ def pick_next(bd, mv, sc, n, i, sbuf):
             fr = m & M_FROM
             to = (m & M_TO) >> 7
             vic = bd[to]
-            if vic != EMPTY and PIECE_VAL[bd[fr]] > PIECE_VAL[vic] and not see_ge(bd, m, 0, sbuf):
+            if vic != EMPTY and PIECE_VAL[bd[fr]] > PIECE_VAL[vic] and not see_ge(bd, m, 0, st):
                 sc[i] = SC_BAD_CAP + PIECE_VAL[vic] * 100
                 continue
         return m
@@ -474,11 +452,11 @@ def common_dead_material(bd,acc,ply,w1):
             colour=c
     return minors<=1 or knights==0
 
-@fixed((int8[::1], int32[::1], int32[:, ::1], int64[::1], int64))
+@njit(cache=False, nogil=True, error_model="numpy")
 def legal_checking_move(bd,st,undo,hs,m):
     if not make_move(bd,st,undo,hs,m): return False
     side=st[ST_SIDE]; king=st[ST_KSQ_W] if side==WHITE else st[ST_KSQ_B]
-    check=attacked(bd,king,side^1)
+    check=attacked(st,king,side^1)
     unmake_move(bd,st,undo,m)
     return check
 
@@ -490,13 +468,12 @@ from zboard import HIST, MAX_PLY
 
 WORK_DTYPE = np.dtype([
     ("bd", np.int8, (120,)),
-    ("st", np.int32, (16,)),
-    ("undo", np.int32, (MAX_PLY + 2, 9)),
+    ("st", np.int32, (26,)),
+    ("undo", np.int32, (MAX_PLY + 2, 22)),
     ("hs", np.int64, (HIST,)),
     ("sinfo", np.int64, (SI_SIZE,)),
     ("tinfo", np.float64, (2,)),
     ("ss", np.int64, (SS_ROWS, 4)),
-    ("sbuf", np.int32, (128,)),
     ("mvbuf", np.int32, (MAX_PLY + 2, 256)),
     ("scbuf", np.int32, (MAX_PLY + 2, 256)),
     ("killers", np.int32, (MAX_PLY + 2, 2)),
@@ -519,7 +496,6 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
     hs = state["hs"][:]
     sinfo = state["sinfo"][:]
     tinfo = state["tinfo"][:]
-    sbuf = state["sbuf"][:]
     mvbuf = state["mvbuf"][:]
     scbuf = state["scbuf"][:]
     caphist = state["caphist"][:]
@@ -541,7 +517,7 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
     pv_node = beta - alpha > 1
     side = st[ST_SIDE]
     ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
-    incheck = attacked(bd, ksq, side ^ 1)
+    incheck = attacked(st, ksq, side ^ 1)
 
     key = hs[st[ST_HISTLEN] + ply]
     idx = key & TT_MASK
@@ -603,7 +579,7 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
     legal = 0
     fut_base = stand + QS_FUTILITY
     for i in range(n):
-        m = pick_next(bd, mv, sc, n, i, sbuf)
+        m = pick_next(bd, mv, sc, n, i, st)
         if not incheck:
             promo = (m & M_PROMO) >> 14
             if promo != 0 and promo != 5:
@@ -615,16 +591,17 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
                     if fut_base + gain > best:
                         best = fut_base + gain
                     continue
-            if not see_ge(bd, m, 0, sbuf):
+            if not see_ge(bd, m, 0, st):
                 continue
         elif legal > 0 and best > -MATE_BOUND and not (m & F_CAPTURE) and not (m & M_PROMO):
             # once an evasion is known, quiet evasions are rarely needed in qsearch
             if legal >= 2:
                 continue
-        if mode >= 1:
-            nn_push(bd, st, m, acc, ply, w1)
+        p = bd[m & M_FROM]
         if not make_move(bd, st, undo, hs, m):
             continue
+        if mode >= 1:
+            nn_commit(bd, p, undo[ply, 0], m, acc, ply, w1, 1)
         legal += 1
         score = -qsearch(work, -beta, -alpha, mode, acc, w1, w2)
         unmake_move(bd, st, undo, m)
@@ -654,7 +631,6 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
     sinfo = state["sinfo"][:]
     tinfo = state["tinfo"][:]
     ss = state["ss"][:]
-    sbuf = state["sbuf"][:]
     mvbuf = state["mvbuf"][:]
     scbuf = state["scbuf"][:]
     killers = state["killers"][:]
@@ -677,7 +653,7 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
     if not is_root:
         if st[ST_HALF] >= 100 or is_repetition(hs, hl, ply, st[ST_HALF]):
             k = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
-            if attacked(bd, k, side ^ 1) and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
+            if attacked(st, k, side ^ 1) and not has_legal_move(bd, st, undo, hs, mvbuf[ply]):
                 return -MATE + ply
             return 0
         if ply >= 120:
@@ -693,7 +669,7 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
             return alpha
 
     ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
-    incheck = attacked(bd, ksq, side ^ 1)
+    incheck = attacked(st, ksq, side ^ 1)
     if incheck:
         depth += 1
     # Runtime booleans (not literals): numba would otherwise specialise the recursive call
@@ -876,7 +852,7 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
     lmp_limit = (LMP_BASE + depth * depth) // (1 if improving else 2)
 
     for i in range(n):
-        m = pick_next(bd, mv, sc, n, i, sbuf)
+        m = pick_next(bd, mv, sc, n, i, st)
         move_score = sc[i]
         sc[i] = SC_SKIPPED
         if m == excluded:
@@ -907,15 +883,15 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
                     continue
                 if lmr_d <= 4 and hscore < -HIST_PRUNE * depth:
                     continue
-                if lmr_d <= 8 and not see_ge(bd, m, -SEE_QUIET * lmr_d * lmr_d, sbuf):
+                if lmr_d <= 8 and not see_ge(bd, m, -SEE_QUIET * lmr_d * lmr_d, st):
                     continue
-            elif depth <= 8 and move_score < SC_GOOD_CAP and not see_ge(bd, m, -SEE_CAPTURE * depth, sbuf):
+            elif depth <= 8 and move_score < SC_GOOD_CAP and not see_ge(bd, m, -SEE_CAPTURE * depth, st):
                 continue
 
-        if mode >= 1:
-            nn_push(bd, st, m, acc, ply, w1)
         if not make_move(bd, st, undo, hs, m):
             continue
+        if mode >= 1:
+            nn_commit(bd, p, undo[ply, 0], m, acc, ply, w1, 1)
         if is_root:
             if sinfo[SI_AVOID_REVISIT] and is_revisit(hs, st[ST_HISTLEN], ply + 1, st[ST_HALF]):
                 unmake_move(bd, st, undo, m)
@@ -926,7 +902,7 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
         sc[i] = SC_TRIED
         ss[row, SS_PT] = pt
         nksq = st[ST_KSQ_W] if st[ST_SIDE] == WHITE else st[ST_KSQ_B]
-        gives_check = attacked(bd, nksq, side)
+        gives_check = attacked(st, nksq, side)
         ext = tt_ext if m == tt_move else 0
         new_depth = depth - 1 + ext
         ss[row + 1, SS_DEXT] = ss[row, SS_DEXT] + (1 if ext >= 2 else 0)

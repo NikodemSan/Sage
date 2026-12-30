@@ -28,6 +28,9 @@ Updated 2026-12-29. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+[Sage 5 candidate](development-log/2026-12-30-2325-utc-claude-sage5-candidate.md) (branch `claude/elo-push`, not promoted) runs the pawn coverage
+network on the shared-mask board. +29 Elo [8, 51] against main in 287 fast games. No 120+0.5 games yet.
+
 [Compact search and Packed](development-log/2026-12-29-1508-utc-codex-compact-player.md) beat the prior T13
 23/330/7 at 120+0.5, +15.45 Elo [5.79, 25.14]. Older entries below describe the builds at their respective dates.
 

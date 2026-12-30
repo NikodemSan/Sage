@@ -2,8 +2,8 @@
 
 Everything hot is jitted with numba. Layout:
   bd    int8[120]   piece codes, 0 empty, 1..6 = white PNBRQK, 7..12 = black PNBRQK, -1 off board
-  st    int32[16]   scalar state, see ST_* below
-  undo  int32[MAX_PLY, 4]  captured piece, castle rights, ep square, halfmove counter
+  st    int32[26]   scalar state and eight packed masks
+  undo  int32[MAX_PLY + 2, 22]  captured piece, rights, ep, halfmove, pawn key and masks
   hs    int64[HIST]  zobrist hash per ply (game history first, then search plies)
 """
 
@@ -73,7 +73,7 @@ try:
 except Exception:
     pass
 from llvmlite import ir  # noqa: E402
-from numba import boolean, int8, int16, int32, int64, float64, njit  # noqa: E402
+from numba import uint64, boolean, int8, int16, int32, int64, float64, njit  # noqa: E402
 from numba.extending import intrinsic  # noqa: E402
 
 
@@ -85,6 +85,11 @@ def fixed(sig, **kw):
     The on-disk cache is best effort: any failure to read or write it falls back to a plain
     in-memory compile of the same function."""
     def deco(fn):
+        # The engine only needs Python and nopython entry points.
+        kw["no_cfunc_wrapper"] = True
+        # Arrays are caller-owned. Keep NRT at the Python clock boundary.
+        if fn.__name__ != "check_time":
+            kw["_nrt"] = False
         d = None
         if NUMBA_CACHE:
             try:
@@ -105,7 +110,7 @@ WHITE, BLACK = 0, 1
 
 ST_SIDE, ST_EP, ST_CASTLE, ST_HALF, ST_KSQ_W, ST_KSQ_B, ST_PLY, ST_HISTLEN = 0, 1, 2, 3, 4, 5, 6, 7
 ST_PAWN_KEY = 8
-ST_OCCUPANCY = 9  # Two consecutive 32-bit words per colour.
+ST_OCCUPANCY = 10  # Aligned start of eight uint64 words.
 PAWN_KEY_MASK = (1 << 31) - 1
 MAX_PLY = 128
 HIST = 1024
@@ -118,17 +123,8 @@ F_CAPTURE, F_EP, F_CASTLE, F_DOUBLE = 1 << 17, 1 << 18, 1 << 19, 1 << 20
 
 SQ120 = np.array([21 + (s & 7) + 10 * (s >> 3) for s in range(64)], dtype=np.int32)
 SQ64 = np.full(120, -1, dtype=np.int32)
-OCC_WORD = np.zeros(120, dtype=np.int32)
-OCC_BIT = np.zeros(120, dtype=np.int32)
 for _s in range(64):
-    _sq = SQ120[_s]
-    SQ64[_sq] = _s
-    OCC_WORD[_sq] = _s >> 5
-    OCC_BIT[_sq] = np.uint32(1 << (_s & 31)).view(np.int32)
-
-CASTLE_OCC_XOR = np.zeros(120, dtype=np.int32)
-for _king, _rook_from, _rook_to in ((27, 28, 26), (23, 21, 24), (97, 98, 96), (93, 91, 94)):
-    CASTLE_OCC_XOR[_king] = OCC_BIT[_rook_from] ^ OCC_BIT[_rook_to]
+    SQ64[SQ120[_s]] = _s
 
 N_OFF = np.array([-21, -19, -12, -8, 8, 12, 19, 21], dtype=np.int32)
 B_OFF = np.array([-11, -9, 9, 11], dtype=np.int32)
@@ -147,6 +143,45 @@ PIECE_VAL = np.array([0, 100, 320, 330, 500, 900, 20000, 100, 320, 330, 500, 900
 PIECE_TYPE = np.array([0, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6], dtype=np.int32)
 PIECE_COLOR = np.array([-1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1], dtype=np.int32)
 
+# Six type bitboards share a word array with the two colour bitboards.
+# The mailbox remains the source of move encoding, hashing and evaluation.
+COLOUR = ST_OCCUPANCY // 2
+TYPE = COLOUR + 1  # TYPE + 1..6
+BIT = np.zeros(120, dtype=np.uint64)
+BIT[SQ120] = np.left_shift(np.uint64(1), np.arange(64, dtype=np.uint64))
+CASTLE_ROOK = np.zeros(120, dtype=np.uint64)
+for _k, _fr, _to in ((27, 28, 26), (23, 21, 24), (97, 98, 96), (93, 91, 94)):
+    CASTLE_ROOK[_k] = BIT[_fr] | BIT[_to]
+
+PAWNS = np.zeros((2, 64), dtype=np.uint64)
+FIRST_PAWN = np.zeros((2, 64), dtype=np.uint64)
+JUMPS = np.zeros(64, dtype=np.uint64)
+STEPS = np.zeros(64, dtype=np.uint64)
+DIAG = np.zeros(64, dtype=np.uint64)
+ORTH = np.zeros(64, dtype=np.uint64)
+BETWEEN = np.zeros((64, 64), dtype=np.uint64)
+PRIORITY = np.zeros((64, 64), dtype=np.uint8)
+for _ix, _center in enumerate(SQ120):
+    for _by, _step in ((WHITE, -1), (BLACK, 1)):
+        FIRST_PAWN[_by, _ix] = BIT[_center + _step * 11]
+        PAWNS[_by, _ix] = FIRST_PAWN[_by, _ix] | BIT[_center + _step * 9]
+    for _step in N_OFF:
+        JUMPS[_ix] |= BIT[_center + _step]
+    for _order, _step in enumerate(K_OFF):
+        _sq = _center + _step
+        STEPS[_ix] |= BIT[_sq]
+        _path = np.uint64(0)
+        while BIT[_sq]:
+            BETWEEN[_ix, SQ64[_sq]] = _path
+            PRIORITY[_ix, SQ64[_sq]] = _order
+            _path |= BIT[_sq]
+            _sq += _step
+        if abs(_step) in (9, 11):
+            DIAG[_ix] |= _path
+        else:
+            ORTH[_ix] |= _path
+
+
 _rng = np.random.default_rng(20260904)
 Z_PIECE = _rng.integers(-(2**63), 2**63 - 1, size=(13, 120), dtype=np.int64)
 Z_CASTLE = _rng.integers(-(2**63), 2**63 - 1, size=16, dtype=np.int64)
@@ -158,8 +193,8 @@ def new_state() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     bd = np.full(120, OFF, dtype=np.int8)
     for s in range(64):
         bd[SQ120[s]] = EMPTY
-    st = np.zeros(16, dtype=np.int32)
-    undo = np.zeros((MAX_PLY + 2, 9), dtype=np.int32)
+    st = np.zeros(26, dtype=np.int32)
+    undo = np.zeros((MAX_PLY + 2, 22), dtype=np.int32)
     hs = np.zeros(HIST, dtype=np.int64)
     return bd, st, undo, hs
 
@@ -173,7 +208,8 @@ def set_fen(bd: np.ndarray, st: np.ndarray, fen: str) -> None:
     parts = fen.split()
     rows = parts[0].split("/")
     pawn_key = 0
-    st[ST_OCCUPANCY:ST_OCCUPANCY + 4] = 0
+    st[ST_OCCUPANCY:] = 0
+    bb = st.view(np.uint64)
     for s in range(64):
         bd[SQ120[s]] = EMPTY
     for r, row in enumerate(rows):
@@ -186,7 +222,8 @@ def set_fen(bd: np.ndarray, st: np.ndarray, fen: str) -> None:
                 p = CHAR_TO_PIECE[ch]
                 square = SQ120[rank * 8 + f]
                 bd[square] = p
-                st[ST_OCCUPANCY + 2 * int(p >= BP) + OCC_WORD[square]] |= OCC_BIT[square]
+                bb[COLOUR + int(p >= BP)] |= BIT[square]
+                bb[TYPE + PIECE_TYPE[p]] |= BIT[square]
                 if p == WP or p == BP:
                     pawn_key ^= int(Z_PIECE[p, square]) & PAWN_KEY_MASK
                 if p == WK:
@@ -224,50 +261,51 @@ def move_to_uci(m: int) -> str:
 
 
 # --- attack detection --------------------------------------------------------------------------
-@fixed((int8[::1], int64, int64))
-def attacked(bd, sq, by):
-    """Is square sq attacked by side `by`?"""
-    if by == WHITE:
-        if bd[sq - 11] == WP or bd[sq - 9] == WP:
+@intrinsic
+def lowest_set_bit(typing_context, mask):
+    signature = int32(mask)
+
+    def emit(context, builder, signature, arguments):
+        (value,) = arguments
+        flag = ir.IntType(1)
+        function_type = ir.FunctionType(value.type, [value.type, flag])
+        intrinsic_fn = builder.module.declare_intrinsic("llvm.cttz", [value.type], fnty=function_type)
+        count = builder.call(intrinsic_fn, [value, ir.Constant(flag, 1)])
+        return builder.trunc(count, ir.IntType(32))
+
+    return signature, emit
+
+
+@fixed((int32[::1], int64, int64, uint64, uint64))
+def threatened(st, sq, by, enemy, occupied):
+    # The colour mask may already exclude the victim of a proposed move.
+    # Only enemy type bits can be read, so no board edits are needed.
+    bb = st.view(np.uint64)
+    s = SQ64[sq]
+    direct = (PAWNS[by, s] & bb[TYPE + WP]) | (JUMPS[s] & bb[TYPE + WN]) | (STEPS[s] & bb[TYPE + WK])
+    if direct & enemy:
+        return True
+    queens = bb[TYPE + WQ]
+    line = enemy & ((DIAG[s] & (queens | bb[TYPE + WB])) | (ORTH[s] & (queens | bb[TYPE + WR])))
+    while line:
+        t = lowest_set_bit(line)
+        if not (BETWEEN[s, t] & occupied):
             return True
-        off = 0
-    else:
-        if bd[sq + 11] == BP or bd[sq + 9] == BP:
-            return True
-        off = 6
-    kn = WN + off
-    kg = WK + off
-    bi = WB + off
-    ro = WR + off
-    qu = WQ + off
-    for i in range(8):
-        if bd[sq + N_OFF[i]] == kn:
-            return True
-    for i in range(8):
-        if bd[sq + K_OFF[i]] == kg:
-            return True
-    for i in range(8):
-        d = K_OFF[i]
-        diag = (d == -11) or (d == -9) or (d == 9) or (d == 11)
-        slider = bi if diag else ro
-        t = sq + d
-        while True:
-            p = bd[t]
-            if p == OFF:
-                break
-            if p != EMPTY:
-                if p == slider or p == qu:
-                    return True
-                break
-            t += d
+        line &= line - np.uint64(1)
     return False
 
 
-@fixed((int8[::1], int32[::1]))
+@fixed((int32[::1], int64, int64))
+def attacked(st, sq, by):
+    bb = st.view(np.uint64)
+    return threatened(st, sq, by, bb[COLOUR + by], bb[COLOUR] | bb[COLOUR + 1])
+
+
+@njit(cache=False, nogil=True, error_model="numpy")
 def in_check(bd, st):
     side = st[ST_SIDE]
     ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
-    return attacked(bd, ksq, side ^ 1)
+    return attacked(st, ksq, side ^ 1)
 
 
 # --- hashing -------------------------------------------------------------------------------------
@@ -295,21 +333,6 @@ def compute_hash(bd, st):
 
 
 # --- move generation ------------------------------------------------------------------------------
-@intrinsic
-def lowest_set_bit(typing_context, mask):
-    signature = int32(mask)
-
-    def emit(context, builder, signature, arguments):
-        (value,) = arguments
-        flag = ir.IntType(1)
-        function_type = ir.FunctionType(value.type, [value.type, flag])
-        intrinsic_fn = builder.module.declare_intrinsic("llvm.cttz", [value.type], fnty=function_type)
-        count = builder.call(intrinsic_fn, [value, ir.Constant(flag, 1)])
-        return builder.trunc(count, ir.IntType(32))
-
-    return signature, emit
-
-
 @fixed((int8[::1], int32[::1], int32[::1], boolean))
 def gen_moves(bd, st, mv, captures_only):
     """Pseudo-legal moves into mv[0:n]; returns n. Captures-only also yields promotions."""
@@ -342,8 +365,11 @@ def gen_moves(bd, st, mv, captures_only):
         c2 = CASTLE_BQ
         ksq0 = 95
         rook = BR
-    base = ST_OCCUPANCY + 2 * side
-    pieces = np.uint64(np.uint32(st[base])) | (np.uint64(np.uint32(st[base + 1])) << np.uint64(32))
+    bb = st.view(np.uint64)
+    pieces = bb[COLOUR + side]
+    enemy = bb[COLOUR + (side ^ 1)]
+    occupied = pieces | enemy
+    targets = enemy if captures_only else ~pieces
     while pieces != 0:
         sq = SQ120[lowest_set_bit(pieces)]
         pieces &= pieces - np.uint64(1)
@@ -377,27 +403,38 @@ def gen_moves(bd, st, mv, captures_only):
                     mv[n] = sq | (t << 7) | F_CAPTURE | F_EP
                     n += 1
         elif pt == 2 or pt == 6:
-            for i in range(8):
-                t = sq + (N_OFF[i] if pt == 2 else K_OFF[i])
-                q = bd[t]
-                if q == EMPTY:
-                    if not captures_only:
-                        mv[n] = sq | (t << 7)
-                        n += 1
-                elif q >= elo and q <= ehi:
-                    mv[n] = sq | (t << 7) | F_CAPTURE
-                    n += 1
+            s = SQ64[sq]
+            moves = (JUMPS[s] if pt == 2 else STEPS[s]) & targets
+            # Mailbox offset order matches increasing square number.
+            while moves:
+                t = SQ120[lowest_set_bit(moves)]
+                mv[n] = sq | (t << 7) | (F_CAPTURE if enemy & BIT[t] else 0)
+                n += 1
+                moves &= moves - np.uint64(1)
             if pt == 6 and not captures_only and sq == ksq0:
                 c = st[ST_CASTLE]
                 if (c & c1) and bd[sq + 1] == EMPTY and bd[sq + 2] == EMPTY and bd[sq + 3] == rook:
-                    if not attacked(bd, sq, side ^ 1) and not attacked(bd, sq + 1, side ^ 1) and not attacked(bd, sq + 2, side ^ 1):
+                    if not attacked(st, sq, side ^ 1) and not attacked(st, sq + 1, side ^ 1) and not attacked(st, sq + 2, side ^ 1):
                         mv[n] = sq | ((sq + 2) << 7) | F_CASTLE
                         n += 1
                 if (c & c2) and bd[sq - 1] == EMPTY and bd[sq - 2] == EMPTY and bd[sq - 3] == EMPTY and bd[sq - 4] == rook:
-                    if not attacked(bd, sq, side ^ 1) and not attacked(bd, sq - 1, side ^ 1) and not attacked(bd, sq - 2, side ^ 1):
+                    if not attacked(st, sq, side ^ 1) and not attacked(st, sq - 1, side ^ 1) and not attacked(st, sq - 2, side ^ 1):
                         mv[n] = sq | ((sq - 2) << 7) | F_CASTLE
                         n += 1
         else:
+            if captures_only:
+                # Most sliders have at most one opposing piece on their
+                # lines. Fall through for multiple targets to keep ray order.
+                s = SQ64[sq]
+                hits = enemy & (DIAG[s] if pt == 3 else (ORTH[s] if pt == 4 else DIAG[s] | ORTH[s]))
+                if not hits:
+                    continue
+                if not (hits & (hits - np.uint64(1))):
+                    j = lowest_set_bit(hits)
+                    if not (BETWEEN[s, j] & occupied):
+                        mv[n] = sq | (SQ120[j] << 7) | F_CAPTURE
+                        n += 1
+                    continue
             d0 = 0 if pt == 3 else (4 if pt == 4 else 0)
             d1 = 4 if pt == 3 else 8
             for i in range(d0, d1):
@@ -433,8 +470,8 @@ def unmake_move(bd, st, undo, m):
     st[ST_EP] = undo[ply, 2]
     st[ST_HALF] = undo[ply, 3]
     st[ST_PAWN_KEY] = undo[ply, 4]
-    for word in range(4):
-        st[ST_OCCUPANCY + word] = undo[ply, 5 + word]
+    for word in range(16):
+        st[ST_OCCUPANCY + word] = undo[ply, 6 + word]
 
     p = bd[to]
     if promo:
@@ -478,18 +515,36 @@ def make_move(bd, st, undo, hs, m):
     cap = bd[to]
     h = hs[st[ST_HISTLEN] + ply]
 
+    bb = st.view(np.uint64)
+    ours = COLOUR + side
+    theirs = COLOUR + (side ^ 1)
+    moving = BIT[fr] | BIT[to]
+    friendly = bb[ours] ^ moving
+    if m & F_CASTLE:
+        friendly ^= CASTLE_ROOK[to]
+    victim = to
+    if m & F_EP:
+        victim += -10 if side == WHITE else 10
+    enemy = bb[theirs] & ~BIT[victim]
+    ksq = to if p == WK or p == BK else st[ST_KSQ_W + side]
+    if threatened(st, ksq, side ^ 1, enemy, friendly | enemy):
+        return False
+
     undo[ply, 0] = cap
     undo[ply, 1] = st[ST_CASTLE]
     undo[ply, 2] = st[ST_EP]
     undo[ply, 3] = st[ST_HALF]
     pawn_key = st[ST_PAWN_KEY]
     undo[ply, 4] = pawn_key
-    for word in range(4):
-        undo[ply, 5 + word] = st[ST_OCCUPANCY + word]
-    ours = ST_OCCUPANCY + 2 * side
-    theirs = ST_OCCUPANCY + 2 * (side ^ 1)
-    st[ours + OCC_WORD[fr]] ^= OCC_BIT[fr]
-    st[ours + OCC_WORD[to]] ^= OCC_BIT[to]
+    for word in range(16):
+        undo[ply, 6 + word] = st[ST_OCCUPANCY + word]
+    bb[ours] = friendly
+    bb[theirs] = enemy
+    # XOR also handles captures by a piece of the same type.
+    bb[TYPE + PIECE_TYPE[p]] ^= moving
+    if promo:
+        bb[TYPE + WP] ^= BIT[to]
+        bb[TYPE + promo] ^= BIT[to]
 
     h ^= Z_CASTLE[st[ST_CASTLE]]
     ep = st[ST_EP]
@@ -508,10 +563,10 @@ def make_move(bd, st, undo, hs, m):
         h ^= captured_key
         pawn_key ^= captured_key & PAWN_KEY_MASK
         bd[csq] = EMPTY
-        st[theirs + OCC_WORD[csq]] ^= OCC_BIT[csq]
+        bb[TYPE + WP] ^= BIT[csq]
         undo[ply, 0] = BP if side == WHITE else WP
     elif cap != EMPTY:
-        st[theirs + OCC_WORD[to]] ^= OCC_BIT[to]
+        bb[TYPE + PIECE_TYPE[cap]] ^= BIT[to]
         captured_key = Z_PIECE[cap, to]
         h ^= captured_key
         if cap == WP or cap == BP:
@@ -536,7 +591,7 @@ def make_move(bd, st, undo, hs, m):
         h ^= Z_PIECE[p, to]
 
     if m & F_CASTLE:
-        st[ours + OCC_WORD[to]] ^= CASTLE_OCC_XOR[to]
+        bb[TYPE + WR] ^= CASTLE_ROOK[to]
         if to == 27:
             bd[28] = EMPTY
             bd[26] = WR
@@ -579,10 +634,6 @@ def make_move(bd, st, undo, hs, m):
     st[ST_PLY] = ply + 1
     hs[st[ST_HISTLEN] + ply + 1] = h
 
-    ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
-    if attacked(bd, ksq, side ^ 1):
-        unmake_move(bd, st, undo, m)
-        return False
     return True
 
 
