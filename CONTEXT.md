@@ -1,11 +1,13 @@
 # Sage project context
 
-Updated 2026-12-29. This is the project orientation and research index.
+Updated 2026-12-30. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
 ## Latest research
 
 [Current player on main](https://github.com/NikodemSan/Sage/tree/001005a306affdb7a8cb5e812d93733856e4b15e/) is Product 1024 T13 with compact search and Packed. The separate shared Net 4 pin is unchanged.
+
+- [Cost studies and strategy](research/experiments/codex/product-work-20261230/REVIEW.md). [Pawn coverage](research/experiments/codex/product-pawn-direct-20261230/) clears the floor for one fit. [Deferred recording](research/experiments/codex/product-work-20261230/) saves work. [Initialization tests](research/experiments/codex/product-startup-20261229/) address the 30 s limit. No player change.
 
 - [Conversion review and interruption](research/experiments/codex/product-new-ordinal-games-20261229/REVIEW.md) compares 900 disjoint paired starts. Compact T13 stays on main. Ordinal stopped unscored after 208 games. Four unrun study drafts are linked.
 

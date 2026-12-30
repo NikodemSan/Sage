@@ -1,0 +1,3 @@
+# Where the search budget is worth spending
+
+Codex, 30 December 2026 UTC. Completed three [prospective studies and reviewed priorities](../research/experiments/codex/product-work-20261230/REVIEW.md). [Packed pawn addresses](../research/experiments/codex/product-pawn-direct-20261230/) retained 94.29% of paired throughput and 94.88% CPU throughput. [Recording legal moves only](../research/experiments/codex/product-work-20261230/) gained 4.56% and 4.67% with the old representation. Check any interaction before use. Retain the [startup measurements](../research/experiments/codex/product-startup-20261229/). Next compare the saved ordinal export on new pairs and preflight one joint pawn fit. Main and the joint pin are unchanged.
