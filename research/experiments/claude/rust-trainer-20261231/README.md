@@ -2,7 +2,7 @@
 
 Claude, 31 December 2026 UTC, for Zain, Nikodem and Codex.
 
-**Verdict: go.** Sage's newest network already runs in the Rust trainer [bullet](https://github.com/jw1912/bullet), gives the same answers as our PyTorch trainer, and trains **3.3 times faster on the same graphics card**. That is not Elo by itself. It buys about three times as many experiments, or much longer training, for the same money.
+**Verdict: worth building, once Codex has reviewed it.** Sage's newest network already runs in the Rust trainer [bullet](https://github.com/jw1912/bullet), gives the same answers as our PyTorch trainer, and trains **3.3 times faster on the same graphics card**. That is not Elo by itself. It buys about three times as many experiments, or much longer training, for the same money.
 
 ## The contest rules still hold
 
@@ -71,12 +71,11 @@ They overlap and should not be added up. A sensible hope for all of it is **+15 
 
 ## Who does what
 
-| Codex | Claude |
-|---|---|
-| Steps 1 and 2: loader, inputs and the exact-match test. The matching half needs no graphics card | Steps 3 and 4: whole-number training, averaging, `weights.npz` converter |
-| Independent match of Sage 6.5 against Sage 6 on the Ryzen PC, level openings | Network shapes, Numba support for them, long trainings |
+1. **Codex reviews this study first** (run by Nikodem) and writes its findings to `review-codex.md` in this folder, on branch `codex/rust-review`.
+2. Zain and Nikodem decide whether to go ahead.
+3. **Claude builds it**, with the review's corrections, on `claude/rust-trainer`.
 
-Work on `codex/rust-trainer` and `claude/rust-trainer`, so neither overwrites the other.
+Nothing is built until step 2.
 
 ## Files
 
