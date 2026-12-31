@@ -93,6 +93,8 @@ seven- and eight-piece positions. The [later match](https://github.com/NikodemSa
 
 ## Shared research index
 
+[Search sweep against Sage 6.5](research/experiments/codex/search-push-20261231/README.md) covers attack-map reuse, deferred quiet scoring and a 15-factor playing test. Research only.
+
 For ongoing desktop research see the [research branch log](https://github.com/NikodemSan/Sage/tree/codex/ryzen-net4-research/development-log).
 [Recent Product results](https://github.com/NikodemSan/Sage/tree/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/product-review-20261221) include both failed challengers and the score correction. See each record for validation status.
 
