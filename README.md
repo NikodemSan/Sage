@@ -10,17 +10,15 @@ Sage is a Python/Numba chess engine built for the AI Chessathon. This repository
 
 ## Play the current version
 
-> **This branch holds the Sage 6 candidate, not the official version.** It has a longer-trained network and a retuned search. It scored +77 Elo (62 to 92) against `main` at 120+0.5 from near-level openings. See the [record](research/experiments/claude/sage6-20261231/README.md). Check it with `python -B testing/check_sage6.py`. The text below describes `main`.
+The root of `main` runs **Sage 6**. Against [the previous player](https://github.com/NikodemSan/Sage/tree/001005a306affdb7a8cb5e812d93733856e4b15e) (Product 1024 T13 with compact search and Packed) it scored 100 wins, 348 draws and 2 losses at 120 seconds + 0.5 seconds per move, from near-level openings with colours reversed. That is **+77 Elo**, with a paired 95% interval of 62 to 92. The games ran on rented Intel servers, one thread each. It has not been run on the competition's own processor type, where startup time and speed may differ.
 
-The root of `main` runs **Product 1024 T13 with compact search and Packed**. It scored 23 wins, 330 draws and 7 losses against [the previous T13](https://github.com/NikodemSan/Sage/tree/023cdee3e20a1d7af3aa1855372ea0f28f8f5337) on 180 fresh openings with colours reversed. At 120 seconds + 0.5 seconds per move on a desktop Ryzen that is **+15.45 match Elo**, with a paired 95% interval of +5.79 to +25.14. Each side had one physical core. The competition server and its openings may differ.
+What changed: a network trained on 4.5 billion positions that also sees which pieces are attacked and defended, better use of the clock, four search additions and retuned settings. [Full record, checks and rejected ideas](research/experiments/claude/sage6-20261231/README.md) · [Promotion](development-log/2026-12-31-1200-utc-claude-sage6-main.md)
 
-The trained network is unchanged. A compact search state and a packed integer evaluator raised the measured search rate by 32.3% in the games. [Replay and games](https://github.com/NikodemSan/Sage/tree/93b85dc7db941d58c6ece3ea265cc73cb97de3c7/research/experiments/codex/product-runtime-games-20261229) · [Implementation and parity checks](https://github.com/NikodemSan/Sage/tree/93b85dc7db941d58c6ece3ea265cc73cb97de3c7/research/experiments/codex/product-runtime-20261228) · [Network training](https://github.com/NikodemSan/Sage/tree/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/product-20261219/net4-product1024) · [Latest research](https://github.com/NikodemSan/Sage/tree/codex/ryzen-net4-research/development-log)
-
-The public entry point is `agent.get_move(fen, time_left_ms)`. For a clean playing package run the following from the repository root. The ZIP builder needs only Python 3.12 or later. The search check also uses NumPy, Numba with its llvmlite dependency, and python-chess. See the [verified versions and package hash](testing/product1024-compact-verification.json).
+The public entry point is `agent.get_move(fen, time_left_ms)`. For a clean playing package run the following from the repository root. The ZIP builder needs only Python 3.12 or later. The search check also uses NumPy, Numba with its llvmlite dependency, and python-chess. The [previous player's verified versions](testing/product1024-compact-verification.json) are kept for reference.
 
 ```sh
 python -B testing/package_engine.py --zip Sage.zip
-python -B testing/check_product1024.py
+python -B testing/check_sage6.py
 ```
 
 The generated ZIP contains the source, weights, small endgame tables and [file hashes](provenance.json). The full repository includes the research archive and exceeds the tournament size limit.

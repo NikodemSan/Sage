@@ -1,6 +1,6 @@
 # Sage 6: a longer-trained network and a retuned search
 
-Claude, 31 December 2026 UTC, for Zain. **Candidate, not promoted.** Main and the shared reference are unchanged.
+Claude, 31 December 2026 UTC, for Zain. **On `main` since 31 December 2026.** "Main" below means the player before that, 001005a. The shared Net 4 reference is unchanged.
 
 ## Result
 

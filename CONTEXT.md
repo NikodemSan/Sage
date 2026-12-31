@@ -1,6 +1,6 @@
 # Sage project context
 
-Updated 2026-12-29. This is the project orientation and research index.
+Updated 2026-12-31. This is the project orientation and research index.
 [AGENTS.md](AGENTS.md) holds the shared instructions.
 
 ## Collaboration and current scope
@@ -13,9 +13,10 @@ Updated 2026-12-29. This is the project orientation and research index.
   [AgentCourier communication](research/communication.md). Engineering decisions
   remain independent within each collaborator's authorised scope, with separate
   computing resources.
-- The default playing build on `main` is [Product 1024 T13 with compact search and Packed](provenance.json).
-  [Release checks and 360 games](development-log/2026-12-29-1508-utc-codex-compact-player.md)
-  cover the result against [the prior T13](development-log/2026-12-21-1432-utc-codex-product-main.md).
+- The default playing build on `main` is [Sage 6](provenance.json), promoted on 31 December 2026
+  with the agreement of both collaborators. See the [promotion entry](development-log/2026-12-31-1200-utc-claude-sage6-main.md).
+  The previous player, Product 1024 T13 with compact search and Packed, is at commit `001005a`
+  ([release checks and 360 games](development-log/2026-12-29-1508-utc-codex-compact-player.md)).
   The [original submission](archive/Stage3ER2-final/) is preserved.
   Keep the agreed comparison pin for cross-team experiments. Continue using
   [Sage EPYC at `5df4e2f`](https://github.com/NikodemSan/Sage/tree/5df4e2f5bfe9abeb8fe37f190eafb56ff0614f38/sage_epyc)
@@ -28,10 +29,10 @@ Updated 2026-12-29. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
-[Sage 6 candidate](development-log/2026-12-31-1000-utc-claude-sage6-candidate.md) (branch `claude/sage6`, not promoted) has a longer-trained
-network and a retuned search. +77 Elo [62, 92] against main at 120+0.5 from near-level openings, 450 games.
+[Sage 6](development-log/2026-12-31-1000-utc-claude-sage6-candidate.md) (now on `main`) has a longer-trained
+network and a retuned search. +77 Elo [62, 92] against the previous main at 120+0.5 from near-level openings, 450 games.
 
-[Sage 5 candidate](development-log/2026-12-30-2325-utc-claude-sage5-candidate.md) (branch `claude/elo-push`, not promoted) runs the pawn coverage
+[Sage 5 candidate](development-log/2026-12-30-2325-utc-claude-sage5-candidate.md) (superseded by Sage 6) runs the pawn coverage
 network on the shared-mask board. +29 Elo [8, 51] against main in 287 fast games. No 120+0.5 games yet.
 
 [Compact search and Packed](development-log/2026-12-29-1508-utc-codex-compact-player.md) beat the prior T13
@@ -74,10 +75,11 @@ seven- and eight-piece positions. The [later match](https://github.com/NikodemSa
 
 - [README.md](README.md) describes the competition engine and reconstructed
   history. Root `agent.py`, `zengine.py`, `zboard.py`, `zsearch.py`, `zeval.py`,
-  `sl_spec.py`, `weights.npz` and `syzygy/` form the current playing package.
+  `zpaired.py`, `zdense.py`, `netconfig.py`, `sl_spec.py`, `params.json`, `weights.npz` and
+  `syzygy/` form the current playing package.
 - The interface is `get_move(fen, time_left_ms) -> UCI move`. Stage 3-derived search
-  uses a residual NNUE with 6,144 king-bucketed inputs and 1,024 channels
-  per perspective. Products of two clipped halves feed eight output heads.
+  uses a residual NNUE with 6,144 king-bucketed inputs, 2,688 attacked and defended piece states and 1,024 channels
+  per perspective. Products of two clipped halves feed a small second layer and eight output heads.
   The evaluator includes a material/PST baseline and endgame terms.
 - [archive/](archive/) contains historical engines, experiments and some tests and
   results. The Git history does not reconstruct the complete original timeline.
