@@ -6,15 +6,24 @@ No third-party engine source is included or translated.
 
 import numpy as np
 import os
-from zdense import output, pack, STRIDE
-from llvmlite import ir
-from numba import types
+import netconfig
+import zwide
+
+# The network files say which second layer they need. Older ones name no units: 8 and no third layer.
+# With AVX-512 the general head is the faster one for the older files too. The integers are the same.
+if zwide.PLAIN8 and not zwide.WIDE:
+    from zdense import output, pack, STRIDE
+else:
+    from zwide import output, pack, STRIDE
+from llvmlite import binding, ir
+from numba import config, types
 from numba.extending import intrinsic
 from numba import njit, int8, int16, int32, int64, float64, uint64
 from zboard import (
     fixed,
     MAX_PLY,
     lowest_set_bit,
+    _bit_count,
     COLOUR,
     TYPE,
     ST_OCCUPANCY,
@@ -65,6 +74,8 @@ for p in range(1, 13):
 
 from netconfig import H, N, VARIANT, BYTE, GATE, SUB, AROWS
 
+assert VARIANT == 3  # compare() reads the states of this layout only
+
 KING_REGION = np.array([2 * (sq >> 4) + ((sq & 7) >> 2) for sq in range(64)], np.int64)
 
 
@@ -80,7 +91,7 @@ def region(sq, nb):
 # those of the nearest evaluated ancestor. Nothing is recorded per move.
 STATE_BYTE = AROWS * H * 2
 WORDS = 16  # occupancy, attacks, pawn attacks, four optional state masks
-PAIR = np.empty(
+PAIR = np.zeros(
     (13, 64), np.int32
 )  # placement row seen by White | seen by Black << 15, no king region
 for _p in range(1, 13):
@@ -149,6 +160,66 @@ def reach(n, bq, rq, k, e):
     return a
 
 
+@intrinsic
+def _slides(ctx, diagonal, straight, empty):
+    """Squares reached by sliders, first blockers included: (diagonal, straight).
+    The same fills as up() and down() with one direction in each 64-bit lane. Rotation serves
+    both signs of a shift, so the masks also stop the wrap from the last rank to the first."""
+
+    def emit(context, b, signature, args):
+        i32, i64 = ir.IntType(32), ir.IntType(64)
+        vec, half = ir.VectorType(i64, 8), ir.VectorType(i64, 4)
+        steps = [9, 7, -9, -7, 8, 1, -8, -1]
+        a_file, h_file = 0x0101010101010101, 0x8080808080808080
+        first, last, full = 0xFF, 0xFF << 56, 2**64 - 1
+        edge = []
+        for d in steps:
+            stop = 0 if d == 1 or d == -1 else (first if d > 0 else last)
+            if d in (9, 1, -7):
+                stop |= a_file
+            if d in (7, -9, -1):
+                stop |= h_file
+            edge.append(full & ~stop)
+        edge = ir.Constant(vec, edge)
+        name = "llvm.fshl.v8i64"
+        rotate = b.module.globals.get(name) or ir.Function(
+            b.module, ir.FunctionType(vec, [vec] * 3), name=name
+        )
+
+        def turn(x, times):
+            by = ir.Constant(vec, [(d * times) % 64 for d in steps])
+            return b.call(rotate, [x, x, by])
+
+        none = ir.Constant(vec, ir.Undefined)
+        two = b.insert_element(none, args[0], i32(0))
+        two = b.insert_element(two, args[1], i32(1))
+        g = b.shuffle_vector(two, none, ir.Constant(vec_i32, [0] * 4 + [1] * 4))
+        e = b.insert_element(none, args[2], i32(0))
+        e = b.shuffle_vector(e, none, ir.Constant(vec_i32, [0] * 8))
+        e = b.and_(e, edge)
+        g = b.or_(g, b.and_(e, turn(g, 1)))
+        e = b.and_(e, turn(e, 1))
+        g = b.or_(g, b.and_(e, turn(g, 2)))
+        e = b.and_(e, turn(e, 2))
+        g = b.or_(g, b.and_(e, turn(g, 4)))
+        g = b.and_(turn(g, 1), edge)
+        name = "llvm.vector.reduce.or.v4i64"
+        reduce = b.module.globals.get(name) or ir.Function(
+            b.module, ir.FunctionType(i64, [half]), name=name
+        )
+        quarter = ir.VectorType(i32, 4)
+        parts = [
+            b.call(
+                reduce, [b.shuffle_vector(g, none, ir.Constant(quarter, list(range(k, k + 4))))]
+            )
+            for k in (0, 4)
+        ]
+        return context.make_tuple(b, signature.return_type, parts)
+
+    vec_i32 = ir.VectorType(ir.IntType(32), 8)
+    return types.UniTuple(uint64, 2)(uint64, uint64, uint64), emit
+
+
 @fixed((uint64[::1],))
 def fill_sets(w):
     """Occupancy is given. Add attack and variant-specific masks."""
@@ -159,6 +230,22 @@ def fill_sets(w):
     pb = w[2] & black
     w[10] = ((pw << U(7)) & NH) | ((pw << U(9)) & NA)
     w[11] = ((pb >> U(9)) & NH) | ((pb >> U(7)) & NA)
+    if VARIANT == 3:
+        for c in range(2):
+            own = w[c]
+            bishops, rooks = _slides(w[4] & own, w[5] & own, e)
+            queen1, queen2 = _slides(w[6] & own, w[6] & own, e)
+            w[12 + c] = bishops | reach(w[3] & own, U(0), U(0), U(0), e)
+            w[14 + c] = rooks
+            w[8 + c] = (
+                w[10 + c]
+                | w[12 + c]
+                | rooks
+                | queen1
+                | queen2
+                | reach(U(0), U(0), U(0), w[7] & own, e)
+            )
+        return
     bq = w[4] | w[6]
     rq = w[5] | w[6]
     w[8] = w[10] | reach(w[3] & white, bq & white, rq & white, w[7] & white, e)
@@ -178,11 +265,6 @@ def fill_sets(w):
         b |= b >> U(32)
         w[12] = pb & ~a
         w[13] = pw & ~b
-    if VARIANT == 3:
-        for c in range(2):
-            own = w[c]
-            w[12 + c] = reach(w[3] & own, w[4] & own, U(0), U(0), e)
-            w[14 + c] = reach(U(0), U(0), w[5] & own, U(0), e)
     if VARIANT == 5:
         for c in range(2):
             d = bq & w[c]
@@ -198,7 +280,7 @@ def sets(acc, node):
 
 
 # Channels fill H/2 int32 cells. The masks and delta scratch precede metadata at H.
-ACC_SETS = H // 2 + 8
+ACC_SETS = H // 2 + 16  # on a cache line
 CACHE = MAX_PLY + 2  # sixteen more accumulator nodes: side, king region
 ACC_LIST = (
     H // 2 + 48
@@ -243,29 +325,149 @@ def bit(w, sq):
 
 
 @njit(cache=False, inline="always")
-def state_at(w, sq, black):
-    """state_of without branches. Pawn attacks are part of the attack sets."""
-    if VARIANT == 3:
-        return int64(state_of(w, U(1) << U(sq), black))
-    a = 3 * (bit(w[8 + black], sq) + bit(w[10 + black], sq))
-    a += bit(w[9 - black], sq) + bit(w[11 - black], sq)
-    if VARIANT >= 4:
-        a += 9 * bit(w[13 - black], sq)
-    return a
+def state_planes(w):
+    """The states of all pieces of a VARIANT 3 node as bit planes: own defence (piece, pawn)
+    and enemy attack in binary. state_of gives the same number for a single piece."""
+    x = w[0]
+    y = w[1]
+    pawn = (w[11] & x) | (w[10] & y)
+    minor = (w[13] & x) | (w[12] & y)
+    rook = (w[15] & x) | (w[14] & y)
+    some = (w[9] & x) | (w[8] & y)
+    return (
+        (w[8] & x) | (w[9] & y),
+        (w[10] & x) | (w[11] & y),
+        pawn,
+        ~pawn & (minor | rook),
+        ~pawn & (minor | (some & ~rook)),
+    )
+
+
+@njit(cache=False, inline="always")
+def plane_state(p, sq):
+    return (
+        5 * (bit(p[0], sq) + bit(p[1], sq))
+        + 4 * bit(p[2], sq)
+        + 2 * bit(p[3], sq)
+        + bit(p[4], sq)
+    )
+
+
+def _has(feature):
+    # Only for the processor numba compiles for, and never when that is overridden.
+    if config.CPU_NAME is not None or config.CPU_FEATURES is not None:
+        return False
+    try:
+        return bool(binding.get_host_cpu_features().get(feature, False))
+    except RuntimeError:
+        return False
+
+
+PACKED = _has("avx512vbmi2") and _has("avx512bw") and os.environ.get("SAGE_PACKED") != "0"
+
+
+@intrinsic(prefer_literal=True)
+def _pack_rows(ctx, out, at, chosen, t0, t1, t2, black, own, own_pawn, e2, e1, e0):
+    """Row pairs of the chosen squares, in order, from out[at]. The masks give the piece type
+    and the state in binary. Without a state (own is the literal 0) the pair is the placement
+    row. AVX-512 VBMI2: one byte a square, squares packed together, then 16 rows at a time."""
+    n = types.uint64
+    plain = isinstance(own, types.Literal)
+    sig = types.void(out, types.int64, *[n] * 5, own if plain else n, *[n] * 4)
+
+    def emit(context, b, signature, args):
+        i1, i8, i32, i64 = (ir.IntType(k) for k in (1, 8, 32, 64))
+        bytes_, bits = ir.VectorType(i8, 64), ir.VectorType(i1, 64)
+        rows, few = ir.VectorType(i32, 16), ir.VectorType(i8, 16)
+        data = context.make_array(signature.args[0])(context, b, value=args[0]).data
+        data = b.gep(data, [args[1]])
+        zero = ir.Constant(bytes_, [0] * 64)
+
+        def call(name, result, values):
+            f = b.module.globals.get(name) or ir.Function(
+                b.module, ir.FunctionType(result, [v.type for v in values]), name=name
+            )
+            return b.call(f, values)
+
+        def number(pairs):
+            v = zero
+            for mask, weight in pairs:
+                m = b.bitcast(mask, bits)
+                v = b.select(m, b.add(v, ir.Constant(bytes_, [weight] * 64)), v)
+            return v
+
+        chosen = args[2]
+        want = b.bitcast(chosen, bits)
+        parts = [
+            ir.Constant(bytes_, list(range(64))),
+            number(zip(args[3:7], (1, 2, 4, 8))),
+        ]
+        if not plain:
+            parts.append(number(zip(args[7:12], (5, 5, 4, 2, 1))))
+        store = []
+        for v in parts:
+            v = call("llvm.x86.avx512.mask.compress.v64i8", bytes_, [v, zero, want])
+            with b.goto_entry_block():
+                slot = b.alloca(bytes_)
+                slot.align = 64
+            b.store(v, slot, align=64)
+            store.append(b.bitcast(slot, i8.as_pointer()))
+        count = call("llvm.ctpop.i64", i64, [chosen])
+
+        def look_up(table, v):
+            table = ir.Constant(rows, [x & 0xFFFFFFFF for x in table])
+            return call("llvm.x86.avx512.permvar.si.512", rows, [table, v])
+
+        piece = [0] * 16
+        for t in range(1, 7):
+            piece[t] = (t - 1) * 64 + (((t + 5) * 64) << 15)
+            piece[8 + t] = (t + 5) * 64 + (((t - 1) * 64) << 15)
+        state = [(t - 1) * 768 * 32769 for t in range(16)]
+        before = b.block
+        loop = b.append_basic_block("rows")
+        after = b.append_basic_block("packed")
+        b.cbranch(b.icmp_signed(">", count, i64(0)), loop, after)
+        b.position_at_end(loop)
+        k = b.phi(i64)
+        load = lambda j: b.zext(
+            b.load(b.bitcast(b.gep(store[j], [k]), few.as_pointer()), align=1), rows
+        )
+        sq = load(0)
+        flip = b.xor(sq, ir.Constant(rows, [56] * 16))
+        v = b.add(sq, b.shl(flip, ir.Constant(rows, [15] * 16)))
+        v = b.add(v, look_up(piece, load(1)))
+        if not plain:
+            v = b.add(v, look_up(state, load(2)))
+        b.store(v, b.bitcast(b.gep(data, [k]), rows.as_pointer()), align=4)
+        k2 = b.add(k, i64(16))
+        k.add_incoming(i64(0), before)
+        k.add_incoming(k2, loop)
+        b.cbranch(b.icmp_signed("<", k2, count), loop, after)
+        b.position_at_end(after)
+        return context.get_dummy_value()
+
+    return sig, emit
 
 
 @fixed((int32[:, :, ::1], int64, int64))
 def compare(acc, old, new):
-    """Row changes from node old to node new. Returns counts packed in bytes."""
+    """Row changes from node old to node new. Returns counts packed in bytes. Only pieces
+    whose state differs are visited."""
     a = sets(acc, old)
     b = sets(acc, new)
     L = acc[new, 0]
     d = U(0)
     for k in range(8):
         d |= a[k] ^ b[k]
-    s = U(0)
-    for k in range(8, WORDS):
-        s |= a[k] ^ b[k]
+    pa = state_planes(a)
+    pb = state_planes(b)
+    s = (
+        (pa[0] ^ pb[0])
+        | (pa[1] ^ pb[1])
+        | (pa[2] ^ pb[2])
+        | (pa[3] ^ pb[3])
+        | (pa[4] ^ pb[4])
+    )
     s &= (b[0] | b[1]) & ~d
     n0 = 0
     n1 = 0
@@ -280,48 +482,74 @@ def compare(acc, old, new):
     b0 = b[2] | b[4] | b[6]
     b1 = b[3] | b[4] | b[7]
     b2 = b[5] | b[6] | b[7]
+    if PACKED:
+        w = d & oa
+        x = d & ob
+        n0 = _bit_count(w)
+        n1 = _bit_count(x)
+        if n0 >= 30 or n1 >= 30:
+            return -1
+        # The first four planes are zero together exactly when the state is.
+        y = (d | s) & (pa[0] | pa[2] | pa[3] | pa[4])
+        z = (d | s) & (pb[0] | pb[2] | pb[3] | pb[4])
+        _pack_rows(L, ACC_LIST, w, a0, a1, a2, a[1], 0, U(0), U(0), U(0), U(0))
+        _pack_rows(L, ACC_LIST + 64, x, b0, b1, b2, b[1], 0, U(0), U(0), U(0), U(0))
+        _pack_rows(
+            L, ACC_LIST + 128, y, a0, a1, a2, a[1], pa[0], pa[1], pa[2], pa[3], pa[4]
+        )
+        _pack_rows(
+            L, ACC_LIST + 192, z, b0, b1, b2, b[1], pb[0], pb[1], pb[2], pb[3], pb[4]
+        )
+        return n0 | (n1 << 8) | (_bit_count(y) << 16) | (_bit_count(z) << 24)
+    # Entries are always written and only counted when needed: the choice is close to random.
+    # PAIR[0] is never counted.
     while d:
         sq = lowest_set_bit(d)
         d &= d - U(1)
-        if bit(oa, sq):
-            k = bit(a[1], sq)
-            p = bit(a0, sq) + 2 * bit(a1, sq) + 4 * bit(a2, sq) + 6 * k
-            L[ACC_LIST + n0] = PAIR[p, sq]
-            n0 += 1
-            t = state_at(a, sq, k)
-            L[ACC_LIST + 128 + n2] = PAIR[p, sq] + (t - 1) * 768 * 32769
-            n2 += int(t != 0)
-        if bit(ob, sq):
-            k = bit(b[1], sq)
-            p = bit(b0, sq) + 2 * bit(b1, sq) + 4 * bit(b2, sq) + 6 * k
-            L[ACC_LIST + 64 + n1] = PAIR[p, sq]
-            n1 += 1
-            t = state_at(b, sq, k)
-            L[ACC_LIST + 192 + n3] = PAIR[p, sq] + (t - 1) * 768 * 32769
-            n3 += int(t != 0)
+        here = bit(oa, sq)
+        q = PAIR[
+            bit(a0, sq) + 2 * bit(a1, sq) + 4 * bit(a2, sq) + 6 * bit(a[1], sq), sq
+        ]
+        t = plane_state(pa, sq)
+        L[ACC_LIST + n0] = q
+        n0 += here
+        L[ACC_LIST + 128 + n2] = q + (t - 1) * 768 * 32769
+        n2 += int(t != 0)
+        here = bit(ob, sq)
+        q = PAIR[
+            bit(b0, sq) + 2 * bit(b1, sq) + 4 * bit(b2, sq) + 6 * bit(b[1], sq), sq
+        ]
+        t = plane_state(pb, sq)
+        L[ACC_LIST + 64 + n1] = q
+        n1 += here
+        L[ACC_LIST + 192 + n3] = q + (t - 1) * 768 * 32769
+        n3 += int(t != 0)
         if n0 >= 30 or n1 >= 30:
             return -1
-    # Entries are always written and only counted when needed: the choice is close to random.
     while s:
         sq = lowest_set_bit(s)
         s &= s - U(1)
-        k = bit(b[1], sq)
-        p = bit(b0, sq) + 2 * bit(b1, sq) + 4 * bit(b2, sq) + 6 * k
-        t = state_at(a, sq, k)
-        u = state_at(b, sq, k)
-        L[ACC_LIST + 128 + n2] = PAIR[p, sq] + (t - 1) * 768 * 32769
-        n2 += int(t != u) & int(t != 0)
-        L[ACC_LIST + 192 + n3] = PAIR[p, sq] + (u - 1) * 768 * 32769
-        n3 += int(t != u) & int(u != 0)
+        q = PAIR[
+            bit(b0, sq) + 2 * bit(b1, sq) + 4 * bit(b2, sq) + 6 * bit(b[1], sq), sq
+        ]
+        t = plane_state(pa, sq)
+        u = plane_state(pb, sq)
+        L[ACC_LIST + 128 + n2] = q + (t - 1) * 768 * 32769
+        n2 += int(t != 0)
+        L[ACC_LIST + 192 + n3] = q + (u - 1) * 768 * 32769
+        n3 += int(u != 0)
     return n0 | (n1 << 8) | (n2 << 16) | (n3 << 24)
 
 
-AHEAD = int(os.environ.get("SAGE_AHEAD", "0"))  # blocks of 128 channels to fetch early
+# Channels held in registers at a time: 16 registers of 64 bytes, or 8 of 32 without AVX-512.
+LANES, REGS = (32, 16) if _has("avx512bw") else (16, 8)
+TILE = LANES * REGS
+AHEAD = int(os.environ.get("SAGE_AHEAD", "0"))  # blocks of TILE channels to fetch early
 
 
 @intrinsic(prefer_literal=True)
 def _block(ctx, dst, src, at, table, origin, stride, rows, nsub, nadd, narrow, extra, ssub, sadd):
-    """128 channels in registers: dst[at:] = src[at:] - rows[0:nsub] + rows[nsub:nsub+nadd],
+    """TILE channels in registers: dst[at:] = src[at:] - rows[0:nsub] + rows[nsub:nsub+nadd],
     then the same with the byte rows listed from rows[64], which start at byte `extra`."""
     n = types.int64
     sig = types.void(dst, src, n, table, n, n, rows, n, n, narrow, n, n, n)
@@ -331,7 +559,7 @@ def _block(ctx, dst, src, at, table, origin, stride, rows, nsub, nadd, narrow, e
 
     def emit(context, b, signature, arguments):
         i8, i16, i64 = ir.IntType(8), ir.IntType(16), ir.IntType(64)
-        words, bytes_ = ir.VectorType(i16, 16), ir.VectorType(i8, 16)
+        words, bytes_ = ir.VectorType(i16, LANES), ir.VectorType(i8, LANES)
         data = lambda k: (
             context.make_array(signature.args[k])(context, b, value=arguments[k]).data
         )
@@ -349,7 +577,7 @@ def _block(ctx, dst, src, at, table, origin, stride, rows, nsub, nadd, narrow, e
             b.call(f, [q, i32(0), i32(3), i32(1)])
 
         def row_part(x, j, narrow_row):
-            k = b.add(x, i64(16 * j))
+            k = b.add(x, i64(LANES * j))
             if not narrow_row:
                 return b.load(ptr(w, k), align=2)
             p = b.gep(b.bitcast(w, i8.as_pointer()), [k])
@@ -363,47 +591,117 @@ def _block(ctx, dst, src, at, table, origin, stride, rows, nsub, nadd, narrow, e
             b.cbranch(b.icmp_signed(">", count, i64(0)), loop, after)
             b.position_at_end(loop)
             i = b.phi(i64)
-            old = [b.phi(words) for _ in range(8)]
+            old = [b.phi(words) for _ in range(REGS)]
             row = b.zext(b.load(b.gep(r, [b.add(start, i)])), i64)
             x = b.add(base, b.mul(row, width))
-            new = [op(old[j], row_part(x, j, narrow_row)) for j in range(8)]
+            new = [op(old[j], row_part(x, j, narrow_row)) for j in range(REGS)]
             if AHEAD:
                 # The same row's part for a later block. Rows sit in outer caches or memory.
                 size = 1 if narrow_row else 2
                 base8 = b.gep(b.bitcast(w, i8.as_pointer()), [b.mul(x, i64(size))])
-                for k in range(0, 128 * size, 64):
-                    fetch(b.gep(base8, [i64(AHEAD * 128 * size + k)]))
+                for k in range(0, TILE * size, 64):
+                    fetch(b.gep(base8, [i64(AHEAD * TILE * size + k)]))
             k = b.add(i, i64(1))
             i.add_incoming(i64(0), before)
             i.add_incoming(k, loop)
-            for j in range(8):
+            for j in range(REGS):
                 old[j].add_incoming(v[j], before)
                 old[j].add_incoming(new[j], loop)
             b.cbranch(b.icmp_signed("<", k, count), loop, after)
             b.position_at_end(after)
-            result = [b.phi(words) for _ in range(8)]
-            for j in range(8):
+            result = [b.phi(words) for _ in range(REGS)]
+            for j in range(REGS):
                 result[j].add_incoming(v[j], before)
                 result[j].add_incoming(new[j], loop)
             return result
 
-        v = [b.load(ptr(s, b.add(at, i64(16 * j))), align=2) for j in range(8)]
+        v = [b.load(ptr(s, b.add(at, i64(LANES * j))), align=2) for j in range(REGS)]
         v = apply(v, b.sub, i64(0), nsub, origin, stride, small)
         v = apply(v, b.add, nsub, nadd, origin, stride, small)
         v = apply(v, b.sub, i64(64), ssub, extra, i64(SUB), True)
         v = apply(v, b.add, b.add(i64(64), ssub), sadd, extra, i64(SUB), True)
-        for j in range(8):
-            b.store(v[j], ptr(d, b.add(at, i64(16 * j))), align=2)
+        for j in range(REGS):
+            b.store(v[j], ptr(d, b.add(at, i64(LANES * j))), align=2)
         return context.get_dummy_value()
 
     return sig, emit
 
 
-@fixed((int16[::1], int16[::1], int16[:, ::1], int32[::1], int64, int64, int64, int64))
+# All channels fit in the 32 registers of AVX-512, so each placement row is read once from end to end.
+WHOLE = LANES == 32 and H == 32 * LANES and SUB == H // 2 and bool(GATE) and not BYTE
+
+
+@intrinsic
+def _node(ctx, dst, src, table, rows, nsub, nadd, ssub, sadd):
+    """dst = src - rows[0:nsub] + rows[nsub:nsub+nadd] in one pass over 32 registers, then the
+    byte rows listed from rows[64] on the second half, whose registers alone stay in use."""
+    n = types.int64
+
+    def emit(context, b, signature, arguments):
+        i8, i16, i64 = ir.IntType(8), ir.IntType(16), ir.IntType(64)
+        words, bytes_ = ir.VectorType(i16, LANES), ir.VectorType(i8, LANES)
+        d, s, w, r = [
+            context.make_array(t)(context, b, value=v).data
+            for t, v in zip(signature.args[:4], arguments[:4])
+        ]
+        nsub, nadd, ssub, sadd = arguments[4:]
+        ptr = lambda base, k: b.bitcast(b.gep(base, [k]), words.as_pointer())
+        w8 = b.bitcast(w, i8.as_pointer())
+
+        def placement(row, j):
+            return b.load(ptr(w, b.add(b.mul(row, i64(H)), i64(LANES * j))), align=2)
+
+        def state(row, j):
+            k = b.add(b.mul(row, i64(SUB)), i64(STATE_BYTE + LANES * j))
+            return b.sext(b.load(b.bitcast(b.gep(w8, [k]), bytes_.as_pointer()), align=1), words)
+
+        def apply(v, op, start, count, part):
+            """v = op(v, row) for rows[start : start + count]."""
+            before = b.block
+            loop = b.append_basic_block("rows")
+            after = b.append_basic_block("after")
+            b.cbranch(b.icmp_signed(">", count, i64(0)), loop, after)
+            b.position_at_end(loop)
+            i = b.phi(i64)
+            old = [b.phi(words) for _ in v]
+            row = b.zext(b.load(b.gep(r, [b.add(start, i)])), i64)
+            new = [op(x, part(row, j)) for j, x in enumerate(old)]
+            k = b.add(i, i64(1))
+            i.add_incoming(i64(0), before)
+            i.add_incoming(k, loop)
+            for x, a, c in zip(old, v, new):
+                x.add_incoming(a, before)
+                x.add_incoming(c, loop)
+            b.cbranch(b.icmp_signed("<", k, count), loop, after)
+            b.position_at_end(after)
+            result = [b.phi(words) for _ in v]
+            for x, a, c in zip(result, v, new):
+                x.add_incoming(a, before)
+                x.add_incoming(c, loop)
+            return result
+
+        v = [b.load(ptr(s, i64(LANES * j)), align=2) for j in range(32)]
+        v = apply(v, b.sub, i64(0), nsub, placement)
+        v = apply(v, b.add, nsub, nadd, placement)
+        for j in range(16):
+            b.store(v[j], ptr(d, i64(LANES * j)), align=2)
+        v = apply(v[16:], b.sub, i64(64), ssub, state)
+        v = apply(v, b.add, b.add(i64(64), ssub), sadd, state)
+        for j in range(16):
+            b.store(v[j], ptr(d, i64(LANES * (16 + j))), align=2)
+        return context.get_dummy_value()
+
+    return types.void(dst, src, table, rows, n, n, n, n), emit
+
+
+@njit(cache=False, inline="always")
 def tiles(dst, src, table, rows, nsub, nadd, ssub, sadd):
     """Placement rows start at rows[0], state rows at rows[64]. A block is loaded and stored once."""
+    if WHOLE:
+        _node(dst, src, table, rows, nsub, nadd, ssub, sadd)
+        return
     half = SUB if GATE else SUB // 2  # state channels in each factor that has them
-    for t in range(0, H, 128):
+    for t in range(0, H, TILE):
         k = t % (H // 2)
         if k < half and (t >= H // 2 or not GATE):
             if t >= H // 2 and not GATE:
@@ -418,6 +716,37 @@ def tiles(dst, src, table, rows, nsub, nadd, ssub, sadd):
             _block(dst, src, t, table, t, H, rows, nsub, nadd, 0, 0, 0, 0)
 
 
+@intrinsic
+def _one_side(ctx, out, at, pairs, start, shift, origin):
+    """out[at : at + 16] = origin + the half of pairs[start : start + 16] chosen by shift."""
+    if out != types.int32[::1] or pairs != types.int32[::1]:
+        raise TypeError("expected int32[::1]")
+    n = types.int64
+
+    def emit(context, b, signature, args):
+        i32 = ir.IntType(32)
+        vec = ir.VectorType(i32, 16)
+        data = lambda k: (
+            context.make_array(signature.args[k])(context, b, value=args[k]).data
+        )
+
+        def splat(x):
+            one = b.insert_element(
+                ir.Constant(vec, ir.Undefined), b.trunc(x, i32), i32(0)
+            )
+            return b.shuffle_vector(
+                one, ir.Constant(vec, ir.Undefined), ir.Constant(vec, [0] * 16)
+            )
+
+        q = b.bitcast(b.gep(data(2), [args[3]]), vec.as_pointer())
+        v = b.lshr(b.load(q, align=4), splat(args[4]))
+        v = b.add(b.and_(v, ir.Constant(vec, [32767] * 16)), splat(args[5]))
+        b.store(v, b.bitcast(b.gep(data(0), [args[1]]), vec.as_pointer()), align=4)
+        return context.get_dummy_value()
+
+    return types.void(out, n, pairs, n, n, n), emit
+
+
 @fixed((int32[:, :, ::1], int64, int64, int64, int64, int16[:, ::1]))
 def advance(acc, old, new, side, counts, w1):
     h = w1.shape[1]
@@ -430,14 +759,15 @@ def advance(acc, old, new, side, counts, w1):
     n3 = (counts >> 24) & 255
     # Removals first. State rows do not depend on the king region.
     M = acc[new, 1, ACC_LIST : ACC_LIST + 256]
-    for i in range(n0):
-        M[i] = off + ((L[ACC_LIST + i] >> shift) & 32767)
-    for i in range(n1):
-        M[n0 + i] = off + ((L[ACC_LIST + 64 + i] >> shift) & 32767)
-    for i in range(n2):
-        M[64 + i] = (L[ACC_LIST + 128 + i] >> shift) & 32767
-    for i in range(n3):
-        M[64 + n2 + i] = (L[ACC_LIST + 192 + i] >> shift) & 32767
+    # Whole groups of 16: what a list writes past its end is overwritten by the next one or unused.
+    for i in range(0, n0, 16):
+        _one_side(M, i, L, ACC_LIST + i, shift, off)
+    for i in range(0, n1, 16):
+        _one_side(M, n0 + i, L, ACC_LIST + 64 + i, shift, off)
+    for i in range(0, n2, 16):
+        _one_side(M, 64 + i, L, ACC_LIST + 128 + i, shift, 0)
+    for i in range(0, n3, 16):
+        _one_side(M, 64 + n2 + i, L, ACC_LIST + 192 + i, shift, 0)
     tiles(
         acc[new, side].view(np.int16),
         acc[old, side].view(np.int16),
@@ -659,7 +989,7 @@ def update(acc, node, w1):
         acc[slot, side, h] = 1
 
 
-@fixed((int32[::1], int32[:, :, ::1], int64, int16[:, ::1]))
+@njit(cache=False, inline="always")
 def ensure(st, acc, ply, w1):
     """Bring both perspectives of the current board (st) up to date."""
     h = w1.shape[1]

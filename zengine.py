@@ -6,6 +6,7 @@ import time
 
 import numpy as np
 
+import netconfig
 from netconfig import H, N, ROWS, CONTRACT
 import zboard as zb
 import zeval as ze
@@ -32,6 +33,22 @@ def _board_field(name):
     return property(get, set_field)
 
 
+def _aligned(shape, dtype, step=1 << 21):
+    """Zeroed array that starts on a multiple of step bytes. numpy starts large arrays 16 bytes
+    into a page, where every 64-byte load would touch two cache lines."""
+    dtype = np.dtype(dtype)
+    size = int(np.prod(shape)) * dtype.itemsize
+    raw = np.zeros(size + step, dtype=np.uint8)
+    skip = -raw.ctypes.data % step
+    return raw[skip : skip + size].view(dtype).reshape(shape)
+
+
+def _aligned_copy(a):
+    out = _aligned(a.shape, a.dtype)
+    out[...] = a
+    return out
+
+
 class Engine:
     bd = _board_field("bd")
     st = _board_field("st")
@@ -40,7 +57,10 @@ class Engine:
 
     def __init__(self, nnue_path: str | None = None, tt_bits: int = zs.TT_BITS) -> None:
         assert 1 << tt_bits == zs.TT_SIZE, "TT size is compiled into the search"
-        self._work = np.zeros(1, dtype=zs.WORK_DTYPE)
+        # The hash table starts on a cache line, so that no slot is spread over two.
+        kind = zs.WORK_DTYPE
+        lead = -kind.fields["tt"][1] % 64
+        self._work = _aligned((lead + kind.itemsize,), np.uint8)[lead:].view(kind)
         self._storage = self._work[0]
         self.bd, self.st, self.undo, self.hs = zb.new_state()
         self.contempt = 0
@@ -61,7 +81,7 @@ class Engine:
         self.mode = 0
         self.blend = 0
         self.w1, self.b1, self.w2, self.b2 = ze.dummy_nn()
-        self.acc = np.zeros((zb.MAX_PLY + 18, 2, self.w1.shape[1] + 32), dtype=np.int32)
+        self.acc = _aligned((zb.MAX_PLY + 18, 2, self.w1.shape[1] + 32), np.int32)
         if nnue_path:
             self.load_nnue(nnue_path)
         self.game_hashes: list[int] = []
@@ -75,7 +95,7 @@ class Engine:
 
     def load_nnue(self, path: str) -> None:
         z = np.load(path)
-        self.w1 = np.ascontiguousarray(z["w1"])
+        self.w1 = _aligned_copy(z["w1"])
         self.b1 = np.ascontiguousarray(z["b1"].astype(np.int16))
         self.w2 = np.ascontiguousarray(z["w2"])
         self.b2 = np.int32(int(z["b2"]))
@@ -86,8 +106,11 @@ class Engine:
             or self.b1.shape != (H,)
         ):
             raise ValueError("Weights and netconfig do not agree")
-        self.acc = np.zeros((zb.MAX_PLY + 18, 2, self.w1.shape[1] + 32), dtype=np.int32)
-        self.w2 = ze.pack(self.w1, self.w2, z["projection"], z["offset"], z["final"])
+        self.acc = _aligned((zb.MAX_PLY + 18, 2, self.w1.shape[1] + 32), np.int32)
+        layers = [z[k] for k in ("projection", "offset", "final")]
+        if getattr(netconfig, "DEEP", 0):
+            layers += [z[k] for k in ("deep", "deep_bias", "deep_out")]
+        self.w2 = _aligned_copy(ze.pack(self.w1, self.w2, *layers))
         self.mode = 1 if self.blend == 0 else 2
 
     def load_psqt(self, path: str) -> None:
@@ -185,6 +208,13 @@ class Engine:
                 t0 + hard_ms * zs.TM_FINISH_EXT / 100.0 / 1000.0 if extend else 0.0
             )
         self.killers[:] = 0
+        if zs.HISTAGE and not avoid_revisit:
+            self.history[:] = self.history * zs.HISTAGE // 100
+        if zs.ROOTORD:
+            self._storage["rootn"][:] = 0
+        if zs.TM_SCALE:
+            soft_ms = min(soft_ms * zs.TM_SCALE / 100.0, hard_ms)
+        self._storage["lowply"][:] = 0
         self.ss[:] = 0
         n = zb.gen_moves(self.bd, self.st, self.mvbuf[0], False)
         legal = []
@@ -212,6 +242,7 @@ class Engine:
         best_score = 0
         depth = 1
         prev_score = 0
+        average = None
         last_depth = 0
         iterations = []
         instability = 0.0
@@ -225,6 +256,10 @@ class Engine:
             window = zs.ASP_WINDOW if depth >= 5 else zs.INF
             alpha = max(-zs.INF, prev_score - window)
             beta = min(zs.INF, prev_score + window)
+            if zs.ASPNEW and depth >= 5:
+                window += min(30, average * average // 16000)
+                alpha = max(-zs.INF, average - window)
+                beta = min(zs.INF, average + window)
             fails = 0
             while True:
                 self.sinfo[zs.SI_ROOT_BEST] = 0
@@ -247,6 +282,21 @@ class Engine:
                 )
                 if self.sinfo[zs.SI_STOP]:
                     break
+                if zs.ASPNEW and (score <= alpha or score >= beta):
+                    if score <= alpha:
+                        beta = (alpha + beta) // 2
+                        alpha = max(-zs.INF, int(score) - window)
+                        fails = 0
+                    else:
+                        if zs.ASP_KEEP:
+                            rb = int(self.sinfo[zs.SI_ROOT_BEST])
+                            if rb != 0 and rb in legal:
+                                best_move = rb
+                                best_score = int(score)
+                        beta = min(zs.INF, int(score) + window)
+                        fails = min(3, fails + 1)
+                    window += window // 2
+                    continue
                 if score <= alpha:
                     if zs.ASP_MID:
                         beta = (alpha + beta) // 2
@@ -255,6 +305,13 @@ class Engine:
                     window = int(window * zs.ASP_MULT)
                     continue
                 if score >= beta:
+                    if zs.ASP_KEEP:
+                        # proven better than the last round's move, even if the re-search
+                        # with the wider window does not finish
+                        rb = int(self.sinfo[zs.SI_ROOT_BEST])
+                        if rb != 0 and rb in legal:
+                            best_move = rb
+                            best_score = int(score)
                     beta = min(zs.INF, beta + int(window * zs.ASP_MULT))
                     window = int(window * zs.ASP_MULT)
                     if zs.ASP_MID and fails < 3:
@@ -272,6 +329,7 @@ class Engine:
                 best_move = rb
                 best_score = int(score)
             prev_score = int(score)
+            average = prev_score if average is None else (average + prev_score) // 2
             last_depth = depth
             elapsed = (time.perf_counter() - t0) * 1000.0
             iterations.append(
@@ -332,6 +390,10 @@ class Engine:
                         [r - int(score) for r in refs if abs(r) < zs.MATE_BOUND] + [0]
                     )
                     factor *= min(1.6, 1.0 + max(0, fall - 10) / 100.0)
+                    if zs.TM_RISE and fall == 0:
+                        # better than every earlier score it is compared with
+                        rise = min(int(score) - r for r in refs)
+                        factor *= 1.0 - min(zs.TM_RISE, max(0, rise - 5)) / 100.0
             limit = soft_ms * factor
             if elapsed > limit:
                 break

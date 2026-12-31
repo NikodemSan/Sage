@@ -6,4 +6,6 @@ VARIANT = 3
 BYTE = False
 AROWS = 6144
 ROWS = 8833
-CONTRACT = '{"AROWS": 6144, "BYTE": false, "GATE": true, "H": 1024, "N": 8, "ROWS": 8833, "SUB": 512, "VARIANT": 3}'
+UNITS = 8
+DEEP = 0
+CONTRACT = '{"AROWS": 6144, "BYTE": false, "DEEP": 0, "GATE": true, "H": 1024, "N": 8, "ROWS": 8833, "SUB": 512, "UNITS": 8, "VARIANT": 3}'

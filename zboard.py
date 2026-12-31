@@ -47,8 +47,36 @@ try:
         _nrtdynmod._define_atomic_inc_dec = _plain_inc_dec
 except ImportError as exc:
     warnings.warn(f"Numba runtime has no optional refcount hook: {exc}")
+
+
+# numba tests every signed index and adds the length when it is negative. No compiled function
+# here uses a negative index (SAGE_CHECK_INDEX=1 traps on one), so the test is left out.
+def _plain_index(context, builder, idxty, idx, size):
+    kind = _nbtypes.intp if idxty.signed else _nbtypes.uintp
+    value = context.cast(builder, idx, idxty, kind)
+    if idxty.signed and os.environ.get("SAGE_CHECK_INDEX") == "1":
+        from llvmlite import ir
+
+        low = builder.icmp_signed("<", value, ir.Constant(value.type, 0))
+        high = builder.icmp_signed(">=", value, size)
+        with builder.if_then(builder.or_(low, high)):
+            kind = ir.FunctionType(ir.VoidType(), [])
+            builder.call(builder.module.declare_intrinsic("llvm.trap", (), kind), [])
+    return value
+
+
+try:
+    from numba import types as _nbtypes
+    from numba.np import arrayobj as _arrayobj
+
+    if os.environ.get("SAGE_WRAP_INDEX", "0") != "1" and hasattr(
+        _arrayobj, "fix_integer_index"
+    ):
+        _arrayobj.fix_integer_index = _plain_index
+except ImportError as exc:
+    warnings.warn(f"Numba has no index hook: {exc}")
 from llvmlite import ir  # noqa: E402
-from numba import uint64, boolean, int8, int16, int32, int64, float64, njit  # noqa: E402
+from numba import types, uint64, boolean, int8, int16, int32, int64, float64, njit  # noqa: E402
 from numba.extending import intrinsic  # noqa: E402
 
 
@@ -161,6 +189,22 @@ for _ix, _center in enumerate(SQ120):
             DIAG[_ix] |= _path
         else:
             ORTH[_ix] |= _path
+
+
+# The eight rays of a square in the order of B_OFF and R_OFF: their squares, whether these go
+# up in number, and their moves (from | to << 7) from the nearest square outwards.
+RAYS = np.zeros(64 * 8, dtype=np.uint64)
+RAY_UP = np.array([0, 0, 1, 1, 0, 0, 1, 1], dtype=np.uint8)
+RAY_MOVES = np.zeros(64 * 8 * 8, dtype=np.int32)
+for _ix, _center in enumerate(SQ120):
+    for _i, _step in enumerate((*B_OFF, *R_OFF)):
+        _sq = _center + _step
+        _k = 64 * _ix + 8 * _i
+        while BIT[_sq]:
+            RAYS[8 * _ix + _i] |= BIT[_sq]
+            RAY_MOVES[_k] = _center | (_sq << 7)
+            _k += 1
+            _sq += _step
 
 
 _rng = np.random.default_rng(20260904)
@@ -276,6 +320,76 @@ def lowest_set_bit(typing_context, mask):
     return signature, emit
 
 
+@intrinsic
+def _bit_count(ctx, mask):
+    def emit(context, b, signature, args):
+        kind = args[0].type
+        f = b.module.declare_intrinsic(
+            "llvm.ctpop", [kind], ir.FunctionType(kind, [kind])
+        )
+        return b.call(f, [args[0]])
+
+    return int64(uint64), emit
+
+
+@intrinsic
+def _leading_zeros(ctx, mask):
+    """For a mask that is not zero."""
+
+    def emit(context, b, signature, args):
+        kind = args[0].type
+        flag = ir.IntType(1)
+        f = b.module.declare_intrinsic(
+            "llvm.ctlz", [kind], ir.FunctionType(kind, [kind, flag])
+        )
+        return b.call(f, [args[0], flag(1)])
+
+    return uint64(uint64), emit
+
+
+@intrinsic
+def _put_ray(ctx, mv, n, table, at, last, flag):
+    """mv[n : n + 8] = table[at : at + 8], with flag added to entry `last`."""
+    if mv != int32[::1] or table.dtype != int32 or table.layout != "C":
+        raise TypeError("expected contiguous int32 arrays")
+
+    def emit(context, b, signature, args):
+        i32 = ir.IntType(32)
+        vec = ir.VectorType(i32, 8)
+        out = context.make_array(signature.args[0])(context, b, value=args[0]).data
+        src = context.make_array(signature.args[2])(context, b, value=args[2]).data
+
+        def splat(x):
+            one = b.insert_element(ir.Constant(vec, ir.Undefined), x, i32(0))
+            return b.shuffle_vector(
+                one, ir.Constant(vec, ir.Undefined), ir.Constant(vec, [0] * 8)
+            )
+
+        v = b.load(b.bitcast(b.gep(src, [args[3]]), vec.as_pointer()), align=4)
+        hit = b.icmp_signed(
+            "==", ir.Constant(vec, list(range(8))), splat(b.trunc(args[4], i32))
+        )
+        extra = b.select(hit, splat(b.trunc(args[5], i32)), ir.Constant(vec, [0] * 8))
+        b.store(
+            b.or_(v, extra),
+            b.bitcast(b.gep(out, [args[1]]), vec.as_pointer()),
+            align=4,
+        )
+        return context.get_dummy_value()
+
+    return types.void(mv, int64, table, int64, int64, int64), emit
+
+
+@njit(cache=False, inline="always")
+def ray_reach(ray, up, occupied):
+    """Squares of a ray up to and including its first occupied one."""
+    x = ray & occupied
+    if up:
+        return ray & (x ^ (x - np.uint64(1)))
+    top = np.uint64(63) - _leading_zeros(x | np.uint64(1))
+    return ray & (np.uint64(0xFFFFFFFFFFFFFFFF) << top)
+
+
 @fixed((int32[::1], int64, int64, uint64, uint64))
 def threatened(st, sq, by, enemy, occupied):
     # The colour mask may already exclude the victim of a proposed move.
@@ -373,9 +487,27 @@ def gen_moves(bd, st, mv, captures_only):
         rook = BR
     bb = st.view(np.uint64)
     pieces = bb[COLOUR + side]
+    own = pieces
     enemy = bb[COLOUR + (side ^ 1)]
     occupied = pieces | enemy
     targets = enemy if captures_only else ~pieces
+    if captures_only:
+        # Pass over the pawns that can neither capture nor promote.
+        aim = enemy | BIT[ep]
+        if side == WHITE:
+            useful = (
+                ((aim >> np.uint64(7)) & np.uint64(0xFEFEFEFEFEFEFEFE))
+                | ((aim >> np.uint64(9)) & np.uint64(0x7F7F7F7F7F7F7F7F))
+                | np.uint64(0x00FF000000000000)
+            )
+        else:
+            useful = (
+                ((aim << np.uint64(7)) & np.uint64(0x7F7F7F7F7F7F7F7F))
+                | ((aim << np.uint64(9)) & np.uint64(0xFEFEFEFEFEFEFEFE))
+                | np.uint64(0x000000000000FF00)
+            )
+        pieces &= ~bb[TYPE + WP] | useful
+    quiet = int64(not captures_only)
     while pieces != 0:
         sq = SQ120[lowest_set_bit(pieces)]
         pieces &= pieces - np.uint64(1)
@@ -383,31 +515,36 @@ def gen_moves(bd, st, mv, captures_only):
         if pt == 1:
             t = sq + fwd
             is_prom = sq >= prom_lo and sq <= prom_hi
-            if bd[t] == EMPTY:
-                if is_prom:
+            if is_prom:
+                if bd[t] == EMPTY:
                     for pr in range(5, 1, -1):
                         mv[n] = sq | (t << 7) | (pr << 14)
                         n += 1
-                elif not captures_only:
-                    mv[n] = sq | (t << 7)
-                    n += 1
-                    if sq >= dbl_lo and sq <= dbl_hi and bd[t + fwd] == EMPTY:
-                        mv[n] = sq | ((t + fwd) << 7) | F_DOUBLE
-                        n += 1
-            for k in range(2):
-                t = sq + fwd + (1 if k == 0 else -1)
-                q = bd[t]
-                if q >= elo and q <= ehi:
-                    if is_prom:
+                for k in range(2):
+                    t = sq + fwd + (1 if k == 0 else -1)
+                    q = bd[t]
+                    if q >= elo and q <= ehi:
                         for pr in range(5, 1, -1):
                             mv[n] = sq | (t << 7) | (pr << 14) | F_CAPTURE
                             n += 1
-                    else:
-                        mv[n] = sq | (t << 7) | F_CAPTURE
-                        n += 1
-                elif t == ep and ep != 0:
-                    mv[n] = sq | (t << 7) | F_CAPTURE | F_EP
-                    n += 1
+                continue
+            # Always write the move and count it only when it exists.
+            free = quiet & int64(bd[t] == EMPTY)
+            mv[n] = sq | (t << 7)
+            n += free
+            mv[n] = sq | ((t + fwd) << 7) | F_DOUBLE
+            n += (
+                free
+                & int64(sq >= dbl_lo)
+                & int64(sq <= dbl_hi)
+                & int64(bd[t + fwd] == EMPTY)
+            )
+            for k in range(2):
+                u = t + 1 - 2 * k
+                q = bd[u]
+                passing = int64(u == ep) & int64(q == EMPTY)
+                mv[n] = sq | (u << 7) | F_CAPTURE | (passing * F_EP)
+                n += (int64(q >= elo) & int64(q <= ehi)) | passing
         elif pt == 2 or pt == 6:
             s = SQ64[sq]
             moves = (JUMPS[s] if pt == 2 else STEPS[s]) & targets
@@ -464,21 +601,19 @@ def gen_moves(bd, st, mv, captures_only):
                     continue
             d0 = 0 if pt == 3 else (4 if pt == 4 else 0)
             d1 = 4 if pt == 3 else 8
+            s = SQ64[sq]
             for i in range(d0, d1):
-                d = B_OFF[i] if i < 4 else R_OFF[i - 4]
-                t = sq + d
-                while True:
-                    q = bd[t]
-                    if q == EMPTY:
-                        if not captures_only:
-                            mv[n] = sq | (t << 7)
-                            n += 1
-                    else:
-                        if q >= elo and q <= ehi:
-                            mv[n] = sq | (t << 7) | F_CAPTURE
-                            n += 1
-                        break
-                    t += d
+                line = ray_reach(RAYS[8 * s + i], RAY_UP[i], occupied)
+                last = _bit_count(line) - 1
+                hit = int64((line & enemy) != 0)
+                if captures_only:
+                    mv[n] = RAY_MOVES[64 * s + 8 * i + (last & 7)] | F_CAPTURE
+                    n += hit
+                else:
+                    _put_ray(
+                        mv, n, RAY_MOVES, 64 * s + 8 * i, last, hit * F_CAPTURE
+                    )
+                    n += last + 1 - int64((line & own) != 0)
     return n
 
 

@@ -1,21 +1,21 @@
 {
  "comparison": {
-  "clock": "120+0.5",
-  "descriptive_elo": 76.8,
-  "evidence": "research/experiments/claude/sage6-20261231",
-  "games": 450,
+  "clock": "20+0.2",
+  "descriptive_elo": 115.2,
+  "evidence": "research/experiments/claude/sage6.5-20261231",
+  "games": 600,
   "host": "Rented Intel server, 19 games on 20 virtual cores",
-  "note": "Stopped by hand at a set time, not by a stopping rule.",
-  "openings": "374 near-level positions",
-  "opponent": "main 001005a",
+  "note": "Fast clock and unbalanced openings. Not the contest figure.",
+  "openings": "UHO",
+  "opponent": "main 77ac17d (Sage 6)",
   "paired_95_elo": [
-   62.3,
-   91.5
+   101.2,
+   129.2
   ],
   "wdl": {
-   "draw": 348,
-   "loss": 2,
-   "win": 100
+   "draw": 298,
+   "loss": 55,
+   "win": 247
   }
  },
  "comparison_pin": {
@@ -26,8 +26,8 @@
  "date_utc": "2026-12-31",
  "file_sha256": {
   "agent.py": "5db9589f33fe51d6f10f4c415c9c43008a844a01fd2bcffbbb41f74127e2f658",
-  "netconfig.py": "7a8743f98aab1613489e191d30b892540b7cddb38addf2ba7b65cefc3a9ce296",
-  "params.json": "d0911dd69e7112fce36f6cc47b96ef71f9f0588539a40654648b283ea8de3c5d",
+  "netconfig.py": "82d6750db32c713692be20b3cb72e435d0a23dc77ba81cd9c457b84be648e86a",
+  "params.json": "55e26c042a807831238739212085832a04b99a24408d252d1b9a08060949ab56",
   "sl_spec.py": "cb0d4c4a2eedf02f23a343fc6d30094e73dcfe2e80a8a276af4082ea7da265c6",
   "syzygy/KBBvK.rtbw": "3afa74fcfd6100df851c3b18ca255acd9d68c31c7c74cb02b2d5236ffd610ed6",
   "syzygy/KBBvK.rtbz": "d3786ba13d73b1ed61b8be4fd301ceed56b9af5e7c4fbf4a252ef77d2ea3d3db",
@@ -99,15 +99,16 @@
   "syzygy/KRvKP.rtbz": "6d4b1389832854119df815ff89ed2cb0786e8887f000009f0db3484457f7f6ff",
   "syzygy/KRvKR.rtbw": "797081b5b3fbac20c4baa5453d68bdae1425b63895f5c9a5ac5c68ea63a97712",
   "syzygy/KRvKR.rtbz": "c23fa5a0209204b847232ed49e079c099cf603b43d6ace9e27257793b1839850",
-  "weights.npz": "13e3974f40ca377faca17aa7b86553e99ec90e3f78af5c9d7c1cf96a89c76759",
-  "zboard.py": "9ece41f9306dda711f0fad7141080b30ab489ff67832974bb8219ca274afdc80",
+  "weights.npz": "ae95185347ce0efaeaa2a2ae6211a1584d37c9219c04de5c8eaa7faf65b79e71",
+  "zboard.py": "420a8bb57f25d0785825d38ccdc84c76a69bf312f886c1ff4132bfe7bf578e26",
   "zdense.py": "078b7a68e5a19eb2bccfb68967ead8bbcf70c84eed92e112d51337db1f566d88",
-  "zengine.py": "68a045e16fc668a3af4c34fb57e82f59373f19be9c9586eb894b201f54fd5bd6",
-  "zeval.py": "b7ca38af426d296f1f966158202aca915c01399e05f2d7d6b4b41c746f3ecd99",
+  "zengine.py": "f22b169cb4359b722f6d55d78c295c99c583f6c89f1c2ca647a7d358d94ea3d7",
+  "zeval.py": "2e071da9cd67bbddba9c076a1d99f773dcbb431d3398414fccf74ed87da77718",
   "zpaired.py": "fee820529f369588d7485d6247874f94966834d42c25834c89512278ad4f4601",
-  "zsearch.py": "06ca66b6a5991d700df259377c794cb02ecdb49a496d64abdd2ba0fd5de3011f"
+  "zsearch.py": "382244b60821076bde132b4461dbe7ef88c43d0c190b607ed248e3c656bb7eee",
+  "zwide.py": "fd84c6cb82e6ac2664dc435f2919367b79e1e1fe669e7d02bc536543191a6646"
  },
- "previous_player": "001005a306affdb7a8cb5e812d93733856e4b15e",
+ "previous_player": "77ac17d",
  "runtime": {
   "build_label": "sage6-candidate-20261231",
   "entry": "agent.get_move(fen, time_left_ms)",
@@ -116,8 +117,8 @@
   "threads": 1,
   "tt_mib": 128
  },
- "source": "Sage 5 candidate at 04c1fa4, with a new network, second-layer VNNI code, time use, search ideas and tuned settings",
- "status": "Playing build on main since 31 December 2026. Not run on the competition processor.",
+ "source": "Sage 6 at 77ac17d, with a longer-trained network, faster evaluation, 18 search ideas and retuned settings",
+ "status": "Candidate on branch claude/sage6.5. Not on main. Not run on the competition processor.",
  "submission": {
   "commit": "79530967e5e7152586efc74832265972729a853c",
   "file_sha256": {
@@ -135,13 +136,12 @@
  "superseded_metadata_sha256": "7f42f493f574c84a15066cab4307e7aff2867e7a08e540f83d08bf471331dc63",
  "training": {
   "activation": "Product of two clipped 512-channel halves per perspective, then a small second layer",
-  "evidence": "research/experiments/claude/sage6-20261231",
+  "evidence": "research/experiments/claude/sage6.5-20261231",
   "inputs": "8,833 rows with attacked and defended piece states",
+  "note": "Same shape as Sage 6, trained for longer",
   "output_groups": 8,
-  "passes": 5,
-  "positions": 4497604608,
   "seed": 151226
  },
- "variant": "Sage 6: longer-trained attack and defence network with a retuned search",
- "weights_sha256": "13e3974f40ca377faca17aa7b86553e99ec90e3f78af5c9d7c1cf96a89c76759"
+ "variant": "Sage 6.5: Sage 6 network trained for longer, faster evaluation, new search ideas",
+ "weights_sha256": "ae95185347ce0efaeaa2a2ae6211a1584d37c9219c04de5c8eaa7faf65b79e71"
 }

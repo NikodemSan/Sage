@@ -69,6 +69,7 @@ from zboard import (
     PIECE_COLOR,
     SQ64,
     Z_PIECE,
+    Z_SIDE,
 )
 from zeval import evaluate_net, nn_commit, sets
 
@@ -161,6 +162,72 @@ PARAMS = dict(
     ASP_MULT=3.0,
     TT_WAY2=0,
     TT_BITS=23,
+    # --- Sage 7 switches; 0 = off = Sage 6 behaviour. Lines marked "value" only matter
+    # when the switch above them is on. "1024ths" are 1/1024 of a ply of reduction. ---
+    IIR_CUT=0,  # from this depth: one more ply off at expected-cut nodes without a hash move
+    IIR_PV=0,  # the same at PV nodes (not the root)
+    IIR_NOALL=0,  # 1: no internal reduction at expected-all nodes
+    EVALHIST=0,  # history points per cp the previous quiet move changed the evaluation
+    EVALHIST_OFF=15,  # value: cp added first (a move normally gains a little)
+    EVALHIST_CLAMP=100,  # value: largest change counted, cp
+    CUTCNT=0,  # 1024ths of extra reduction when the child ply had many fail-highs
+    CUTCNT_MIN=2,  # value: more fail-highs than this
+    CUT_NOTT=0,  # 1024ths of extra reduction at expected-cut nodes without a hash move
+    FH_MAIN=0,  # 1: pull a fail-high result towards beta, more at low depth
+    FH_QS=0,  # 1: the same (halfway) for the final quiescence result
+    CORR_LMR=0,  # 1024ths less reduction per cp of evaluation correction
+    CORR_MARGIN=0,  # percent of the correction added to reverse futility and futility margins
+    LOWPLY=0,  # weight of a from-to history kept for the first plies of this search only
+    CAPLMR_DIV=0,  # capture history points per ply of reduction, losing captures
+    CAPSEE_DIV=0,  # capture history points per cp of allowed loss in capture pruning
+    CAPORD=0,  # 1: losing captures keep their capture history in the ordering
+    LMR_GOODCAP=0,  # reduce good captures too from this move number on
+    PROBCUT=0,  # margin over beta, cp: cut when a capture holds it in a shallower search
+    PROBCUT_IMP=40,  # value: margin removed when improving
+    PROBCUT_DEPTH=5,  # value: from this depth
+    PROBCUT_RED=4,  # value: depth taken off for the confirming search
+    PROBCUT_TRIES=3,  # value: captures tried
+    QS_LIMIT=0,  # quiescence: after this many moves only recaptures and promotions
+    QS_EVHIST=0,  # 1: order quiet evasions in quiescence by history
+    QS_EVPRUNE=0,  # skip a later quiet evasion with history below minus this
+    ALPHARED=0,  # plies taken off the remaining moves once one raised alpha
+    ALPHARED_MAX=14,  # value: below this depth only
+    LMR_FINE=0,  # 1: add reductions up in 1024ths and round once
+    LMR_FINE_OFF=512,  # value: 1024ths added for quiet moves, keeps the average
+    THREATHIST=0,  # 1: from-to history split by whether the squares are attacked
+    POSTLMR=0,  # percent of the usual bonus, to continuation history after a re-search
+    TTCUTHIST=0,  # percent of the usual bonus, to a quiet hash move that cuts at once
+    RFP_STORE=0,  # 1: keep the evaluation in the table after a reverse futility cut
+    ASP_KEEP=0,  # 1: a root move that failed high is kept if time runs out in the re-search
+    CHECKQ=0,  # 1: quiet moves that check directly escape futility and history pruning
+    # --- second batch; 0 = off = merged7 behaviour ---
+    SEMC=0,  # 1: also cut when the singular test itself (without the hash move) reaches beta
+    SE_MORE=0,  # triple extension of a quiet hash move beyond this margin; doubles at PV nodes
+    SE_MORE_PV=60,  # value: extra margin for a double extension at a PV node
+    MALUS=0,  # 1: penalties have their own size and shrink with the number of moves tried
+    MALUS_MULT=400,  # value
+    MALUS_SUB=100,  # value
+    MALUS_MAX=1900,  # value
+    MALUS_STEP=20,  # value: less penalty per move tried
+    BONUSUP=0,  # cp over beta that count as one more ply of history bonus; also if eval <= alpha
+    HISTAGE=0,  # percent of the from-to history kept from one move of the game to the next
+    NMPCUT=0,  # 1: null move only at expected-cut nodes
+    IMPBETA=0,  # 1: an evaluation of at least beta counts as improving (after the null move)
+    RFPTT=0,  # 1: no reverse futility cut when the hash move is quiet
+    SEEHIST=0,  # history points per cp of allowed loss in SEE pruning of quiet moves
+    FUTHIST=0,  # history points per cp of futility margin, at most 80 cp either way
+    QSFUTSEE=0,  # 1: quiescence far below alpha: skip exchanges that win nothing
+    CORR_CONT4_W=0,  # weight of a correction by the last move and our move before the last one
+    ROOTORD=0,  # 1: order quiet root moves by the nodes spent on them in this search
+    TTCUTNODE=0,  # to this depth, table cutoffs only in the direction the node type expects
+    ASPNEW=0,  # 1: window around the average score, moved from the failed score, slower growth
+    NOCOUNTER=0,  # 1: countermoves are ordered by their history like other quiet moves
+    CHECKORD=0,  # history points for quiet direct checks from squares that are not attacked
+    CHKEXT=0,  # check extension only to this depth and at PV nodes
+    CYCLE=0,  # 1: a move back to an earlier position of this line makes the node worth a draw
+    TM_RISE=0,  # percent taken off the time target at most when the score rises
+    TM_SCALE=0,  # percent of the usual time target
+    CORRCOND=0,  # 1: corrections learn against the evaluation, not the table score
 )
 
 
@@ -187,7 +254,9 @@ TT_MASK = TT_SIZE - 1
 
 # Search stack columns (row = ply + SS_OFF so that ply-4 is still addressable)
 SS_OFF = 4
-SS_EVAL, SS_PT, SS_EXCL, SS_DEXT, SS_MOVE, SS_RED = 0, 1, 2, 3, 4, 5
+SS_EVAL, SS_PT, SS_EXCL, SS_DEXT, SS_MOVE, SS_RED, SS_CHECK = range(7)
+SS_THR, SS_CUT = 7, 8
+SS_COLS = 16 if CUTCNT else 8  # whole cache lines
 SS_ROWS = 128 + 2 + 2 * SS_OFF
 
 # History tables are indexed by piece*120 + to-square (mailbox) for continuation/capture
@@ -201,6 +270,15 @@ for _d in range(1, 64):
     for _m in range(1, 64):
         LMR[_d, _m] = int(LMR_BASE + math.log(_d) * math.log(_m) / LMR_DIV)
 
+LMR_UNIT = 1024 if LMR_FINE else 1
+if LMR_FINE:
+    for _d in range(1, 64):
+        for _m in range(1, 64):
+            LMR_F = LMR_BASE + math.log(_d) * math.log(_m) / LMR_DIV
+            LMR[_d, _m] = int(1024 * LMR_F)
+LMR_EXTRA = CUTCNT or CUT_NOTT or CORR_LMR or CAPLMR_DIV
+LOW_PLY = 5
+
 # Move ordering buckets
 SC_TT = 1 << 30
 SC_GOOD_CAP = 100_000_000
@@ -209,6 +287,7 @@ SC_KILLER2 = 89_000_000
 SC_COUNTER = 88_000_000
 SC_BAD_CAP = -50_000_000
 SC_UNDERPROMO = -60_000_000
+SC_LOSING = -10_000_000  # quiet moves score above this, losing captures below
 SC_TRIED = 1  # marks a move that was searched (after picking)
 SC_SKIPPED = 0  # marks a move that was pruned or illegal
 
@@ -254,6 +333,20 @@ def _fetch(ctx, tt, idx):
         return context.get_dummy_value()
 
     return void(tt, idx), emit
+
+
+@njit(cache=False, inline="always")
+def fetch_child(tt, bd, key, m):
+    """Start loading the entry of the position after m before m is made. Castling rights and
+    en passant are left out: the few keys they change are fetched after the move."""
+    fr = m & M_FROM
+    to = (m & M_TO) >> 7
+    p = bd[fr]
+    k = key ^ Z_SIDE ^ Z_PIECE[p, fr] ^ Z_PIECE[p, to]
+    cap = bd[to]
+    if cap:
+        k ^= Z_PIECE[cap, to]
+    _fetch(tt, 2 * (k & TT_MASK))
 
 
 @njit(cache=False, inline="always")
@@ -364,28 +457,63 @@ def see_ge(bd, m, threshold, st):
         return True
     side = PIECE_COLOR[att]
     bb = st.view(np.uint64)
-    occupied = (bb[COLOUR] | bb[COLOUR + 1]) ^ BIT[fr]
+    white = bb[COLOUR]
+    black = bb[COLOUR + 1]
+    occupied = (white | black) ^ BIT[fr]
     if m & F_EP:
         csq = to - 10 if side == WHITE else to + 10
         occupied ^= BIT[csq]
+    s = SQ64[to]
+    pawns = bb[TYPE + WP]
+    knights = JUMPS[s] & bb[TYPE + WN]
+    kings = STEPS[s] & bb[TYPE + WK]
+    queens = bb[TYPE + WQ]
+    bishops = bb[TYPE + WB]
+    lines = (DIAG[s] & (queens | bishops)) | (ORTH[s] & (queens | bb[TYPE + WR]))
     stm = side
     res = 1
     while True:
+        # The cheapest attacker of the side to move, in the order of least_attacker.
         stm ^= 1
-        s = least_attacker(st, to, stm, occupied)
-        if s == 0:
-            break
-        p = bd[s]
+        us = occupied & (black if stm else white)
+        x = us & pawns & PAWNS[stm, s]
+        if x:
+            first = x & FIRST_PAWN[stm, s]
+            taker = first if first else x
+            value = 100
+        elif us & knights:
+            x = us & knights
+            taker = x & (~x + np.uint64(1))
+            value = 320
+        else:
+            line = us & lines
+            taker = np.uint64(0)
+            value = 0
+            rank = 64
+            while line:
+                t = lowest_set_bit(line)
+                rest = line & (line - np.uint64(1))
+                if not (BETWEEN[s, t] & occupied):
+                    x = line ^ rest
+                    group = 2 if queens & x else (0 if bishops & x else 1)
+                    order = 8 * group + PRIORITY[s, t]
+                    if order < rank:
+                        taker, rank = x, order
+                        value = PIECE_VAL[3 + group]
+                line = rest
+            if not taker:
+                if us & kings:
+                    # the king may only capture when the other side has nothing left to
+                    # recapture with
+                    res ^= 1
+                    if least_attacker(st, to, stm ^ 1, occupied) != 0:
+                        res ^= 1
+                break
         res ^= 1
-        if PIECE_TYPE[p] == 6:
-            # the king may only capture when the other side has nothing left to recapture with
-            if least_attacker(st, to, stm ^ 1, occupied) != 0:
-                res ^= 1
-            break
-        swap = PIECE_VAL[p] - swap
+        swap = value - swap
         if swap < res:
             break
-        occupied ^= BIT[s]
+        occupied ^= taker
     return res == 1
 
 
@@ -473,7 +601,7 @@ CORR_LIM = 1024
 
 
 @njit(cache=False, inline="always")
-def corr_static(corr, corrnp, corrcont, st, side, pkey, p1, p2, raw):
+def corr_static(corr, corrnp, corrcont, st, side, pkey, p1, p2, p4, raw):
     if not CORR_MODE:
         return corrected(corr, side, pkey, raw)
     v = corr[side, pkey & (CORR_SIZE - 1)] * CORR_PAWN_W
@@ -486,12 +614,28 @@ def corr_static(corr, corrnp, corrcont, st, side, pkey, p1, p2, raw):
         v += np.int64(corrnp[2, side, piece_key(st, 2)]) * CORR_MINOR_W
     if CORR_CONT_W and p1 >= 0 and p2 >= 0:
         v += np.int64(corrcont[p2, p1]) * CORR_CONT_W
+    if CORR_CONT4_W and p1 >= 0 and p4 >= 0:
+        v += np.int64(corrcont[p4, p1]) * CORR_CONT4_W
     v = raw + v // CORR_LIM
     return min(MATE_BOUND - 1, max(-MATE_BOUND + 1, v))
 
 
-@njit(cache=False, inline="always")
-def corr_learn(corr, corrnp, corrcont, st, side, pkey, p1, p2, diff, depth):
+@fixed(
+    (
+        int32[:, ::1],
+        int16[:, :, ::1],
+        int16[:, ::1],
+        int32[::1],
+        int64,
+        int64,
+        int64,
+        int64,
+        int64,
+        int64,
+        int64,
+    )
+)
+def corr_learn(corr, corrnp, corrcont, st, side, pkey, p1, p2, p4, diff, depth):
     b = min(CORR_LIM // 4, max(-CORR_LIM // 4, diff * depth * CORR_RATE // 128))
     a = abs(b)
     i = pkey & (CORR_SIZE - 1)
@@ -505,6 +649,61 @@ def corr_learn(corr, corrnp, corrcont, st, side, pkey, p1, p2, diff, depth):
         corrnp[2, side, j] += b - np.int64(corrnp[2, side, j]) * a // CORR_LIM
     if CORR_CONT_W and p1 >= 0 and p2 >= 0:
         corrcont[p2, p1] += b - np.int64(corrcont[p2, p1]) * a // CORR_LIM
+    if CORR_CONT4_W and p1 >= 0 and p4 >= 0:
+        corrcont[p4, p1] += b - np.int64(corrcont[p4, p1]) * a // CORR_LIM
+
+
+if THREATHIST:
+    from zeval import NA, NH, U, reach
+
+    @fixed((int32[::1], int64))
+    def threat_map(st, side):
+        """Squares attacked by the opponent of `side`."""
+        bb = st.view(np.uint64)
+        enemy = bb[COLOUR + (side ^ 1)]
+        e = ~(bb[COLOUR] | bb[COLOUR + 1])
+        pawns = enemy & bb[TYPE + WP]
+        if side == WHITE:
+            a = ((pawns >> U(9)) & NH) | ((pawns >> U(7)) & NA)
+        else:
+            a = ((pawns << U(7)) & NH) | ((pawns << U(9)) & NA)
+        q = bb[TYPE + WQ]
+        a |= reach(
+            enemy & bb[TYPE + WN],
+            enemy & (bb[TYPE + WB] | q),
+            enemy & (bb[TYPE + WR] | q),
+            enemy & bb[TYPE + WK],
+            e,
+        )
+        return np.int64(a)
+
+
+@njit(cache=False, inline="always")
+def hist_row(side, thr, fr, to):
+    if THREATHIST:
+        return side + 2 * ((thr >> SQ64[fr]) & 1) + 4 * ((thr >> SQ64[to]) & 1)
+    return side
+
+
+@fixed((int32[::1], int64, int64, int64, int64))
+def direct_check(st, p, fr, to, side):
+    """Would piece p, moved from fr to to, attack the enemy king itself? (no discovered checks)"""
+    bb = st.view(np.uint64)
+    k = SQ64[st[ST_KSQ_W + (side ^ 1)]]
+    b = BIT[to]
+    typ = PIECE_TYPE[p]
+    if typ == 1:
+        return (PAWNS[side, k] & b) != 0
+    if typ == 2:
+        return (JUMPS[k] & b) != 0
+    line = np.uint64(0)
+    if typ == 3 or typ == 5:
+        line |= DIAG[k]
+    if typ == 4 or typ == 5:
+        line |= ORTH[k]
+    if not (line & b):
+        return False
+    return not (BETWEEN[k, SQ64[to]] & ((bb[COLOUR] | bb[COLOUR + 1]) ^ BIT[fr]))
 
 
 @fixed(
@@ -525,6 +724,9 @@ def corr_learn(corr, corrnp, corrcont, st, side, pkey, p1, p2, diff, depth):
         int64,
         int16[:, ::1],
         int64,
+        int64,
+        int16[:, ::1],
+        int32[::1],
     )
 )
 def score_moves(
@@ -544,14 +746,26 @@ def score_moves(
     prev4_pt,
     pawnhist,
     ph,
+    thr,
+    lowply,
+    st,
 ):
+    if n == 0:
+        return
     k1 = killers[ply, 0]
     k2 = killers[ply, 1]
+    # Row 0 belongs to no piece and stays zero: it stands in for a missing earlier move.
+    row1 = max(prev_pt, 0)
+    row2 = max(prev2_pt, 0)
+    row4 = max(prev4_pt, 0)
+    side = int(bd[mv[0] & M_FROM] > 6)
+    near = np.uint64(0)
+    if CHECKORD:
+        # squares in line or a knight's jump away from the enemy king that nobody guards
+        k = SQ64[st[ST_KSQ_W + (side ^ 1)]]
+        near = (DIAG[k] | ORTH[k] | JUMPS[k]) & ~np.uint64(thr)
     for i in range(n):
         m = mv[i]
-        if m == tt_move:
-            sc[i] = SC_TT
-            continue
         fr = m & M_FROM
         to = (m & M_TO) >> 7
         p = bd[fr]
@@ -563,28 +777,114 @@ def score_moves(
             s = SC_GOOD_CAP + PIECE_VAL[vic] * 100 + caphist[p * 120 + to, vic]
             if promo:
                 s += 80000 if promo == 5 else -SC_GOOD_CAP + SC_UNDERPROMO
-            sc[i] = s
         elif promo:
-            sc[i] = SC_GOOD_CAP + 80000 if promo == 5 else SC_UNDERPROMO
-        elif m == k1:
-            sc[i] = SC_KILLER1
-        elif m == k2:
-            sc[i] = SC_KILLER2
-        elif m == counter_move:
-            sc[i] = SC_COUNTER
+            s = SC_GOOD_CAP + 80000 if promo == 5 else SC_UNDERPROMO
         else:
-            side = 0 if p <= 6 else 1
             pt = p * 120 + to
-            s = history[side, fr * 120 + to]
-            if prev_pt >= 0:
-                s += cont[prev_pt, pt]
-            if prev2_pt >= 0:
-                s += cont[prev2_pt, pt]
-            if CONT4 and prev4_pt >= 0:
-                s += cont[prev4_pt, pt] // 2
+            s = history[hist_row(side, thr, fr, to), fr * 120 + to]
+            if LOWPLY and ply < LOW_PLY:
+                s += LOWPLY * np.int64(lowply[ply, fr * 120 + to]) // (1 + ply)
+            s += cont[row1, pt]
+            s += cont[row2, pt]
+            if CONT4:
+                s += cont[row4, pt] // 2
             if PAWNHIST:
                 s += pawnhist[ph, pt]
-            sc[i] = s
+            if CHECKORD and near & BIT[to] and direct_check(st, p, fr, to, side):
+                s += CHECKORD
+            if m == counter_move:
+                s = SC_COUNTER
+            if m == k2:
+                s = SC_KILLER2
+            if m == k1:
+                s = SC_KILLER1
+        if m == tt_move:
+            s = SC_TT
+        sc[i] = s
+
+
+@intrinsic
+def _top(ctx, sc, i, n):
+    """First index of the largest sc[i:n], n > i. Reads up to 15 entries past n, which
+    the 256-entry rows allow, and ignores them."""
+    if sc != int32[::1] or i != int64 or n != int64:
+        raise TypeError("expected int32[::1], int64, int64")
+
+    def emit(context, b, signature, args):
+        i32, i64 = ir.IntType(32), ir.IntType(64)
+        vec = ir.VectorType(i32, 16)
+        data = context.make_array(signature.args[0])(context, b, value=args[0]).data
+        base = b.gep(data, [args[1]])
+        count = b.trunc(b.sub(args[2], args[1]), i32)
+
+        def splat(x):
+            one = b.insert_element(ir.Constant(vec, ir.Undefined), x, i32(0))
+            return b.shuffle_vector(
+                one, ir.Constant(vec, ir.Undefined), ir.Constant(vec, [0] * 16)
+            )
+
+        def reduce(kind, v):
+            name = "llvm.vector.reduce.%s.v16i32" % kind
+            f = b.module.globals.get(name) or ir.Function(
+                b.module, ir.FunctionType(i32, [vec]), name=name
+            )
+            return b.call(f, [v])
+
+        low = ir.Constant(vec, [-(2**31)] * 16)
+        limit = splat(count)
+        before = b.block
+        loop = b.append_basic_block("chunk")
+        after = b.append_basic_block("found")
+        b.branch(loop)
+        b.position_at_end(loop)
+        k = b.phi(i32)
+        best = b.phi(vec)
+        where = b.phi(vec)
+        at = b.phi(vec)
+        v = b.load(
+            b.bitcast(b.gep(base, [b.sext(k, i64)]), vec.as_pointer()), align=4
+        )
+        v = b.select(b.icmp_signed("<", at, limit), v, low)
+        more = b.icmp_signed(">", v, best)
+        best2 = b.select(more, v, best)
+        where2 = b.select(more, at, where)
+        k2 = b.add(k, i32(16))
+        k.add_incoming(i32(0), before)
+        k.add_incoming(k2, loop)
+        best.add_incoming(low, before)
+        best.add_incoming(best2, loop)
+        where.add_incoming(ir.Constant(vec, [0] * 16), before)
+        where.add_incoming(where2, loop)
+        at.add_incoming(ir.Constant(vec, list(range(16))), before)
+        at.add_incoming(b.add(at, ir.Constant(vec, [16] * 16)), loop)
+        b.cbranch(b.icmp_signed("<", k2, count), loop, after)
+        b.position_at_end(after)
+        top = splat(reduce("smax", best2))
+        first = b.select(
+            b.icmp_signed("==", best2, top), where2, ir.Constant(vec, [2**31 - 1] * 16)
+        )
+        return b.add(args[1], b.sext(reduce("smin", first), i64))
+
+    return int64(sc, i, n), emit
+
+
+@fixed((int32[::1], int32[::1], int64, int64))
+def drop_quiets(mv, sc, i, n):
+    """Remove the quiet moves after index i once all of them are going to be pruned.
+    Returns the new n. Two equal scores among the others leave the list as it is: their
+    order depends on the swaps of the selection sort."""
+    for j in range(i + 1, n):
+        if sc[j] < SC_LOSING:
+            for k in range(j + 1, n):
+                if sc[k] == sc[j]:
+                    return n
+    k = i + 1
+    for j in range(i + 1, n):
+        if sc[j] < SC_LOSING:
+            sc[k] = sc[j]
+            mv[k] = mv[j]
+            k += 1
+    return k
 
 
 @fixed((int8[::1], int32[::1], int32[::1], int64, int64, int32[::1]))
@@ -592,12 +892,8 @@ def pick_next(bd, mv, sc, n, i, st):
     """Selection-sort step. Captures that look good by MVV but lose material by SEE are
     demoted below the quiet moves the first time they reach the front."""
     while True:
-        best = i
-        bs = sc[i]
-        for j in range(i + 1, n):
-            if sc[j] > bs:
-                bs = sc[j]
-                best = j
+        best = _top(sc, i, n)
+        bs = sc[best]
         if best != i:
             tm = mv[i]
             mv[i] = mv[best]
@@ -615,7 +911,10 @@ def pick_next(bd, mv, sc, n, i, st):
                 and PIECE_VAL[bd[fr]] > PIECE_VAL[vic]
                 and not see_ge(bd, m, 0, st)
             ):
-                sc[i] = SC_BAD_CAP + PIECE_VAL[vic] * 100
+                if CAPORD:
+                    sc[i] = bs - SC_GOOD_CAP + SC_BAD_CAP
+                else:
+                    sc[i] = SC_BAD_CAP + PIECE_VAL[vic] * 100
                 continue
         return m
 
@@ -656,19 +955,76 @@ def is_revisit(hs, hl, ply, half):
     return False
 
 
-@fixed((int8[::1], int64))
-def has_non_pawn(bd, side):
-    if side == WHITE:
-        for s in range(64):
-            p = bd[SQ120[s]]
-            if p >= 2 and p <= 5:
+def _cycle_table():
+    """Cuckoo table of the hash changes made by one reversible move on an empty board."""
+    keys = np.zeros(8192, dtype=np.int64)
+    moves = np.zeros(8192, dtype=np.int32)
+    if not CYCLE:
+        return keys, moves
+    side_key = int(np.int64(Z_SIDE))
+    for p in range(1, 13):
+        typ = int(PIECE_TYPE[p])
+        if typ == 1:
+            continue
+        for a in range(64):
+            reachable = 0
+            if typ == 2:
+                reachable = int(JUMPS[a])
+            elif typ == 6:
+                reachable = int(STEPS[a])
+            if typ in (3, 5):
+                reachable |= int(DIAG[a])
+            if typ in (4, 5):
+                reachable |= int(ORTH[a])
+            for b in range(a + 1, 64):
+                if not reachable >> b & 1:
+                    continue
+                sa, sb = int(SQ120[a]), int(SQ120[b])
+                k = int(Z_PIECE[p, sa]) ^ int(Z_PIECE[p, sb]) ^ side_key
+                m = sa | sb << 7
+                i = k & 8191
+                while True:
+                    ok, om = int(keys[i]), int(moves[i])
+                    keys[i], moves[i] = k, m
+                    if om == 0:
+                        break
+                    k, m = ok, om
+                    i ^= (k & 8191) ^ ((k >> 16) & 8191)
+    return keys, moves
+
+
+CYCLE_KEYS, CYCLE_MOVES = _cycle_table()
+
+
+@fixed((int8[::1], int32[::1], int64[::1], int64, int64, int64))
+def can_cycle(bd, st, hs, hl, ply, half):
+    """Can the side to move return to a position of this line after the root in one move?"""
+    cur = hs[hl + ply]
+    side = st[ST_SIDE]
+    lim = min(half, ply - 1)
+    d = 3
+    while d <= lim:
+        k = cur ^ hs[hl + ply - d]
+        i = k & 8191
+        if CYCLE_KEYS[i] != k:
+            i = (k >> 16) & 8191
+        if CYCLE_KEYS[i] == k:
+            a = CYCLE_MOVES[i] & 127
+            b = CYCLE_MOVES[i] >> 7
+            p = bd[a] if bd[a] != EMPTY else bd[b]
+            bb = st.view(np.uint64)
+            if p != EMPTY and PIECE_COLOR[p] == side and not (
+                BETWEEN[SQ64[a], SQ64[b]] & (bb[COLOUR] | bb[COLOUR + 1])
+            ):
                 return True
-    else:
-        for s in range(64):
-            p = bd[SQ120[s]]
-            if p >= 8 and p <= 11:
-                return True
+        d += 2
     return False
+
+
+@fixed((int32[::1], int64))
+def has_non_pawn(st, side):
+    bb = st.view(np.uint64)
+    return (bb[COLOUR + side] & ~(bb[TYPE + WP] | bb[TYPE + WK])) != 0
 
 
 @fixed((int64[::1], float64[::1]))
@@ -755,6 +1111,26 @@ def legal_checking_move(bd, st, undo, hs, m):
     return check
 
 
+@njit(cache=False, inline="always")
+def quiet_update(history, cont, pawnhist, row_h, ft, p1, p2, p4, ph, pt, bonus):
+    if ft >= 0:
+        hist_update(history, row_h, ft, bonus)
+    if p1 >= 0:
+        hist_update(cont, p1, pt, bonus)
+    if p2 >= 0:
+        hist_update(cont, p2, pt, bonus)
+    if CONT4 and p4 >= 0:
+        hist_update(cont, p4, pt, bonus // 2)
+    if PAWNHIST and ph >= 0:
+        hist_update(pawnhist, ph, pt, bonus)
+
+
+@fixed((int32[:, ::1], int16[:, ::1], int64, int64, int64, int64, int64, int64))
+def move_update(history, cont, row_h, ft, p1, p2, pt, bonus):
+    """One quiet move: from-to history (ft >= 0) and continuation history (p1, p2 >= 0)."""
+    quiet_update(history, cont, cont, row_h, ft, p1, p2, -1, -1, pt, bonus)
+
+
 # Work varies by engine, not by recursive call. Pass a single owner and
 # take short-lived typed views. Neural parameters can have different shapes.
 from numba import from_dtype
@@ -768,11 +1144,11 @@ WORK_DTYPE = np.dtype(
         ("hs", np.int64, (HIST,)),
         ("sinfo", np.int64, (SI_SIZE,)),
         ("tinfo", np.float64, (2,)),
-        ("ss", np.int64, (SS_ROWS, 6)),
+        ("ss", np.int64, (SS_ROWS, SS_COLS)),
         ("mvbuf", np.int32, (MAX_PLY + 2, 256)),
         ("scbuf", np.int32, (MAX_PLY + 2, 256)),
         ("killers", np.int32, (MAX_PLY + 2, 2)),
-        ("history", np.int32, (2, 120 * 120)),
+        ("history", np.int32, (8 if THREATHIST else 2, 120 * 120)),
         ("counter", np.int32, (PT_SIZE,)),
         ("caphist", np.int32, (PT_SIZE, 13)),
         ("cont", np.int16, (PT_SIZE, PT_SIZE)),
@@ -780,11 +1156,74 @@ WORK_DTYPE = np.dtype(
         ("corrnp", np.int16, (3, 2, CORR_SIZE)),
         ("corrcont", np.int16, (PT_SIZE, PT_SIZE) if CORR_MODE else (1, 1)),
         ("pawnhist", np.int16, (1024, PT_SIZE) if PAWNHIST else (1, 1)),
+        ("lowply", np.int16, (LOW_PLY, 120 * 120) if LOWPLY else (1, 1)),
         ("tt", np.int64, (2 * TT_SIZE,)),
+        ("rootn", np.int64, (120 * 120 if ROOTORD else 8,)),
     ],
     align=True,
 )
 WORK = from_dtype(WORK_DTYPE)
+
+
+@fixed(
+    (
+        WORK[::1],
+        int64,
+        int64,
+        int64,
+        int64,
+        int64,
+        int64,
+        int64,
+        int64,
+        int64,
+        int64,
+        int64,
+    )
+)
+def reward(work, ply, i, m, bonus, malus, side, thr, p1, p2, p4, ph):
+    """After a cutoff by m, move i of this ply: credit it, penalise the moves tried before it."""
+    state = work[0]
+    bd = state["bd"][:]
+    mv = state["mvbuf"][ply]
+    sc = state["scbuf"][ply]
+    killers = state["killers"][:]
+    history = state["history"][:]
+    caphist = state["caphist"][:]
+    cont = state["cont"][:]
+    pawnhist = state["pawnhist"][:]
+    lowply = state["lowply"][:]
+    is_quiet = (m & (F_CAPTURE | M_PROMO)) == 0
+    if is_quiet:
+        if killers[ply, 0] != m:
+            killers[ply, 1] = killers[ply, 0]
+            killers[ply, 0] = m
+        if p1 >= 0:
+            state["counter"][p1] = m
+    change = bonus
+    for j in range(-1, i):
+        # j = -1 stands for m itself
+        pm = np.int64(mv[max(j, 0)])
+        if j < 0:
+            pm = m
+        elif sc[j] != SC_TRIED:
+            continue
+        fr = pm & M_FROM
+        to = (pm & M_TO) >> 7
+        pt = bd[fr] * 120 + to
+        if (pm & F_CAPTURE) != 0 or (j < 0 and not is_quiet):
+            vic = bd[to]
+            if vic == EMPTY:
+                vic = WP
+            hist_update(caphist, pt, vic, change)
+        elif is_quiet and (pm & M_PROMO) == 0:
+            ft = fr * 120 + to
+            quiet_update(
+                history, cont, pawnhist, hist_row(side, thr, fr, to), ft, p1, p2, p4, ph, pt, change
+            )
+            if LOWPLY and ply < LOW_PLY:
+                hist_update(lowply, ply, ft, change)
+        change = -malus
 
 
 @fixed(
@@ -821,8 +1260,7 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
         return 0
     pv_node = beta - alpha > 1
     side = st[ST_SIDE]
-    ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
-    incheck = attacked(st, ksq, side ^ 1)
+    incheck = ss[ply + SS_OFF, SS_CHECK] != 0
 
     key = hs[st[ST_HISTLEN] + ply]
     idx = tt_find(tt, key)
@@ -869,6 +1307,7 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
             np.int64(st[ST_PAWN_KEY]),
             ss[qrow - 1, SS_PT] if ply >= 1 else -1,
             ss[qrow - 2, SS_PT] if ply >= 2 else -1,
+            ss[qrow - 4, SS_PT] if CORR_CONT4_W and ply >= 4 else -1,
             raw,
         )
         if tt_hit and (
@@ -886,6 +1325,11 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
         if stand > alpha:
             alpha = stand
         n = gen_moves(bd, st, mv, True)
+    qp1 = ss[ply + SS_OFF - 1, SS_PT] if ply >= 1 else -1
+    qp2 = ss[ply + SS_OFF - 2, SS_PT] if ply >= 2 else -1
+    thr = np.int64(0)
+    if THREATHIST and QS_EVHIST and incheck:
+        thr = threat_map(st, side)
     for i in range(n):
         m = mv[i]
         if m == tt_move:
@@ -901,10 +1345,28 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
             sc[i] = 900000 if ((m & M_PROMO) >> 14) == 5 else -2000000
         else:
             sc[i] = 0
+            if QS_EVHIST:
+                fr = m & M_FROM
+                to = (m & M_TO) >> 7
+                pt = bd[fr] * 120 + to
+                s = np.int64(state["history"][hist_row(side, thr, fr, to), fr * 120 + to])
+                if qp1 >= 0:
+                    s += state["cont"][qp1, pt]
+                if qp2 >= 0:
+                    s += state["cont"][qp2, pt]
+                sc[i] = s
     best = stand
     best_move = 0
     legal = 0
     fut_base = stand + QS_FUTILITY
+    # Without a pawn about to promote, the first capture that is too small to raise alpha
+    # and the first evasion left out are followed only by moves that would be left out too.
+    bb = st.view(np.uint64)
+    ordered = (
+        bb[TYPE + WP]
+        & bb[COLOUR + side]
+        & np.uint64(0x00FF000000000000 if side == WHITE else 0x000000000000FF00)
+    ) == 0
     for i in range(n):
         m = pick_next(bd, mv, sc, n, i, st)
         if not incheck:
@@ -917,8 +1379,22 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
                 if fut_base + gain <= alpha:
                     if fut_base + gain > best:
                         best = fut_base + gain
+                    if ordered and m != tt_move:
+                        break
                     continue
-            if not see_ge(bd, m, 0, st):
+            if (
+                QS_LIMIT
+                and legal >= QS_LIMIT
+                and promo == 0
+                and (qp1 < 0 or (m & M_TO) >> 7 != qp1 % 120)
+            ):
+                continue
+            fetch_child(tt, bd, key, m)
+            if QSFUTSEE and fut_base <= alpha:
+                if not see_ge(bd, m, 1, st):
+                    best = max(best, fut_base)
+                    continue
+            elif not see_ge(bd, m, 0, st):
                 continue
         elif (
             legal > 0
@@ -928,6 +1404,10 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
         ):
             # once an evasion is known, quiet evasions are rarely needed in qsearch
             if legal >= 2:
+                if ordered:
+                    break
+                continue
+            if QS_EVPRUNE and sc[i] < -QS_EVPRUNE:
                 continue
         p = bd[m & M_FROM]
         if not make_move(bd, st, undo, hs, m):
@@ -938,6 +1418,8 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
         legal += 1
         if CORR_MODE:
             ss[ply + SS_OFF, SS_PT] = p * 120 + ((m & M_TO) >> 7)
+        nksq = st[ST_KSQ_B] if side == WHITE else st[ST_KSQ_W]
+        ss[ply + 1 + SS_OFF, SS_CHECK] = attacked(st, nksq, side)
         score = -qsearch(work, -beta, -alpha, mode, acc, w1, w2)
         unmake_move(bd, st, undo, m)
         if sinfo[SI_STOP]:
@@ -952,6 +1434,8 @@ def qsearch(work, alpha, beta, mode, acc, w1, w2):
     if incheck and legal == 0:
         return -MATE + ply
     flag = TT_LOWER if best >= beta else TT_UPPER
+    if FH_QS and best > beta and best < MATE_BOUND and beta > -MATE_BOUND:
+        best = (best + beta) // 2
     tt_store(
         tt,
         key,
@@ -998,6 +1482,7 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
     caphist = state["caphist"][:]
     cont = state["cont"][:]
     pawnhist = state["pawnhist"][:]
+    lowply = state["lowply"][:]
     corr = state["corr"][:]
     corrnp = state["corrnp"][:]
     corrcont = state["corrcont"][:]
@@ -1022,6 +1507,16 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
             return 0
         if ply >= 120:
             return evaluate_net(bd, st, acc, ply, w1, w2)
+        if (
+            CYCLE
+            and alpha < 0
+            and st[ST_HALF] >= 3
+            and excluded == 0
+            and can_cycle(bd, st, hs, hl, ply, st[ST_HALF])
+        ):
+            alpha = np.int64(0)
+            if alpha >= beta:
+                return 0
         # mate distance pruning
         a = -MATE + ply
         if a > alpha:
@@ -1032,9 +1527,12 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
         if alpha >= beta:
             return alpha
 
-    ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
-    incheck = attacked(st, ksq, side ^ 1)
-    if incheck:
+    # The parent has tested each move for check. A null move never gives check.
+    if is_root:
+        ksq = st[ST_KSQ_W] if side == WHITE else st[ST_KSQ_B]
+        ss[row, SS_CHECK] = attacked(st, ksq, side ^ 1)
+    incheck = ss[row, SS_CHECK] != 0
+    if incheck and (not CHKEXT or depth <= CHKEXT or pv_node):
         depth += 1
     # Runtime booleans (not literals): numba would otherwise specialise the recursive call
     # on Literal[bool](True/False) and compile this function several times at import.
@@ -1076,13 +1574,56 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
             tt_score -= ply
         elif tt_score < -MATE_BOUND:
             tt_score += ply
-        if not pv_node and tt_depth >= depth:
+        if (
+            not pv_node
+            and tt_depth >= depth
+            and (not TTCUTNODE or depth > TTCUTNODE or cut_node == (tt_score >= beta))
+        ):
             if (
                 tt_flag == TT_EXACT
                 or (tt_flag == TT_LOWER and tt_score >= beta)
                 or (tt_flag == TT_UPPER and tt_score <= alpha)
             ):
+                if (
+                    TTCUTHIST
+                    and tt_score >= beta
+                    and tt_move != 0
+                    and (tt_move & (F_CAPTURE | M_PROMO)) == 0
+                    and PIECE_COLOR[bd[tt_move & M_FROM]] == side
+                ):
+                    fr = tt_move & M_FROM
+                    to = (tt_move & M_TO) >> 7
+                    bonus = (
+                        max(
+                            50,
+                            min(HIST_BONUS_MULT * depth - HIST_BONUS_SUB, HIST_BONUS_MAX),
+                        )
+                        * TTCUTHIST
+                        // 100
+                    )
+                    row_h = hist_row(
+                        side, threat_map(st, side) if THREATHIST else 0, fr, to
+                    )
+                    move_update(
+                        history,
+                        cont,
+                        row_h,
+                        fr * 120 + to,
+                        ss[row - 1, SS_PT] if ply >= 1 else -1,
+                        -1,
+                        bd[fr] * 120 + to,
+                        bonus,
+                    )
                 return tt_score
+
+    thr = np.int64(0)
+    if THREATHIST:
+        thr = threat_map(st, side)
+        ss[row, SS_THR] = thr
+    if CUTCNT:
+        if is_root:
+            ss[row + 1, SS_CUT] = 0
+        ss[row + 2, SS_CUT] = 0
 
     # static evaluation (raw net output kept on the stack for the improving heuristic)
     if incheck:
@@ -1104,6 +1645,7 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
             pkey,
             ss[row - 1, SS_PT] if ply >= 1 else -1,
             ss[row - 2, SS_PT] if ply >= 2 else -1,
+            ss[row - 4, SS_PT] if CORR_CONT4_W and ply >= 4 else -1,
             raw,
         )
         ss[row, SS_EVAL] = static_eval
@@ -1115,6 +1657,29 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
                 or tt_flag == TT_EXACT
             ):
                 static_eval = tt_score
+    corr_abs = np.int64(0)
+    if (CORR_LMR or CORR_MARGIN) and raw != EVAL_NONE:
+        corr_abs = abs(ss[row, SS_EVAL] - raw)
+    if (
+        EVALHIST
+        and not incheck
+        and excluded == 0
+        and ply >= 1
+        and ss[row - 1, SS_EVAL] != EVAL_NONE
+    ):
+        # the previous move is judged by how the evaluation changed for the side that played it
+        pm = ss[row - 1, SS_MOVE]
+        if pm != 0 and (pm & (F_CAPTURE | M_PROMO)) == 0:
+            gain = -(ss[row - 1, SS_EVAL] + ss[row, SS_EVAL])
+            gain = min(EVALHIST_CLAMP, max(-EVALHIST_CLAMP, gain)) + EVALHIST_OFF
+            fr = pm & M_FROM
+            to = (pm & M_TO) >> 7
+            hist_update(
+                history,
+                hist_row(side ^ 1, ss[row - 1, SS_THR], fr, to),
+                fr * 120 + to,
+                gain * EVALHIST,
+            )
     improving = False
     if not incheck and ply >= 2:
         prev = ss[row - 2, SS_EVAL]
@@ -1160,10 +1725,16 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
                 RFP_MARGIN * depth
                 - (RFP_IMPROVING if improving else 0)
                 - (OPPW if OPPW and opp_worse else 0)
+                + (corr_abs * CORR_MARGIN // 100 if CORR_MARGIN else 0)
             )
             >= beta
             and static_eval < MATE_BOUND
+            and (not RFPTT or tt_move == 0 or (tt_move & (F_CAPTURE | M_PROMO)) != 0)
         ):
+            if RFP_STORE and not tt_hit:
+                tt_store(
+                    tt, key, 0, static_eval, 0, TT_LOWER, ply, sinfo[SI_GEN], raw, 0
+                )
             if RFP_MID and beta > -MATE_BOUND:
                 return (static_eval + beta) // 2
             return static_eval
@@ -1172,12 +1743,24 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
             and depth >= 3
             and static_eval >= beta
             and ss[row, SS_EVAL] >= beta - 20 * depth + 180
-            and has_non_pawn(bd, side)
+            and has_non_pawn(st, side)
+            and (not NMPCUT or cut_node)
         )
+    if IMPBETA and not incheck and ss[row, SS_EVAL] >= beta:
+        improving = True
     null_depth = depth
 
     # internal iterative reduction: no hash move on a deep node -> reduce
-    if tt_move == 0 and depth >= IIR_DEPTH and excluded == 0:
+    if (
+        tt_move == 0
+        and depth >= IIR_DEPTH
+        and excluded == 0
+        and (not IIR_NOALL or pv_node or cut_node)
+    ):
+        if IIR_CUT and cut_node and depth >= IIR_CUT:
+            depth -= 1
+        if IIR_PV and pv_node and not is_root and depth >= IIR_PV:
+            depth -= 1
         depth -= 1
 
     if (
@@ -1207,7 +1790,26 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
     # every call site): 1 = null move, 2 = null-move verification at high depth,
     # 3 = singular extension test for the hash move.
     tt_ext = 0
-    aux = 1 if do_null else (3 if se_ok else 0)
+    after_null = 3 if se_ok else 0
+    pc_beta = 0
+    pc_i = 0
+    pc_n = -1
+    pc_tried = 0
+    pc_move = 0
+    pc_confirm = no
+    if PROBCUT:
+        pc_beta = beta + PROBCUT - (PROBCUT_IMP if improving else 0)
+        if (
+            not pv_node
+            and not incheck
+            and excluded == 0
+            and depth >= PROBCUT_DEPTH
+            and abs(beta) < MATE_BOUND
+            and not (tt_hit and tt_depth >= depth - 3 and tt_score < pc_beta)
+        ):
+            after_null = 4
+    a_null = no
+    aux = 1 if do_null else after_null
     r = 0
     null_score = 0
     se_beta = 0
@@ -1222,6 +1824,7 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
                 + null_depth // NMP_DEPTH_DIV
                 + min(3, (static_eval - beta) // NMP_EVAL_DIV)
             )
+            _fetch(tt, 2 * ((key ^ Z_SIDE) & TT_MASK))
             ss[row, SS_PT] = -1
             make_null(bd, st, undo, hs)
             if mode >= 1:
@@ -1240,6 +1843,7 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
                 acc[ply + 1, 1, h + 12] = acc[ply, 1, h + 12]
                 acc[ply + 1, 1, h + 13] = acc[ply, 1, h + 13]
             ss[row + 1, SS_DEXT] = ss[row, SS_DEXT]
+            ss[row + 1, SS_CHECK] = 0
             ss[row, SS_MOVE] = 0
             ss[row, SS_RED] = 0
             a_depth = null_depth - 1 - r
@@ -1250,6 +1854,54 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
             a_depth = null_depth - 1 - r
             a_alpha = beta - 1
             a_beta = beta
+        elif PROBCUT and aux == 4:
+            if not pc_confirm:
+                pmv = mvbuf[ply]
+                psc = scbuf[ply]
+                if pc_n < 0:
+                    pc_n = gen_moves(bd, st, pmv, True)
+                    for j in range(pc_n):
+                        pm = pmv[j]
+                        vic = bd[(pm & M_TO) >> 7]
+                        if vic == EMPTY:
+                            vic = WP
+                        psc[j] = 1000000 + PIECE_VAL[vic] * 100
+                        if pm & F_CAPTURE:
+                            psc[j] += caphist[
+                                bd[pm & M_FROM] * 120 + ((pm & M_TO) >> 7), vic
+                            ]
+                pc_move = 0
+                while pc_i < pc_n and pc_tried < PROBCUT_TRIES:
+                    pm = np.int64(pick_next(bd, pmv, psc, pc_n, pc_i, st))
+                    pc_i += 1
+                    promo = (pm & M_PROMO) >> 14
+                    if (promo != 0 and promo != 5) or not see_ge(
+                        bd, pm, pc_beta - ss[row, SS_EVAL], st
+                    ):
+                        continue
+                    p = bd[pm & M_FROM]
+                    if make_move(bd, st, undo, hs, pm):
+                        pc_move = pm
+                        break
+                if pc_move == 0:
+                    aux = 3 if se_ok else 0
+                    a_null = no
+                    continue
+                pc_tried += 1
+                if mode >= 1:
+                    nn_commit(st, p, undo[ply, 0], pc_move, acc, ply, w1, 1)
+                ss[row, SS_PT] = p * 120 + ((pc_move & M_TO) >> 7)
+                ss[row, SS_MOVE] = pc_move
+                ss[row, SS_RED] = 0
+                ss[row + 1, SS_DEXT] = ss[row, SS_DEXT]
+                nksq = st[ST_KSQ_B] if side == WHITE else st[ST_KSQ_W]
+                ss[row + 1, SS_CHECK] = attacked(st, nksq, side)
+            else:
+                a_depth = max(1, depth - PROBCUT_RED)
+            a_alpha = -pc_beta
+            a_beta = -pc_beta + 1
+            a_cut = not cut_node
+            a_null = yes
         else:
             se_beta = tt_score - SE_MARGIN * depth
             ss[row, SS_EXCL] = tt_move
@@ -1257,7 +1909,7 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
             a_alpha = se_beta - 1
             a_beta = se_beta
             a_cut = cut_node
-        v = negamax(work, a_depth, a_alpha, a_beta, mode, acc, w1, w2, no, a_cut)
+        v = negamax(work, a_depth, a_alpha, a_beta, mode, acc, w1, w2, a_null, a_cut)
         if aux == 1:
             unmake_null(st, undo)
             if sinfo[SI_STOP]:
@@ -1271,13 +1923,36 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
                 null_score = v
                 aux = 2
             else:
-                aux = 3 if se_ok else 0
+                aux = after_null
         elif aux == 2:
             if sinfo[SI_STOP]:
                 return 0
             if v >= beta:
                 return null_score
-            aux = 3 if se_ok else 0
+            aux = after_null
+        elif PROBCUT and aux == 4:
+            v = -v
+            if v >= pc_beta and not pc_confirm and not sinfo[SI_STOP]:
+                pc_confirm = yes  # the move stays made for the deeper look
+                continue
+            unmake_move(bd, st, undo, pc_move)
+            if sinfo[SI_STOP]:
+                return 0
+            pc_confirm = no
+            if v >= pc_beta:
+                tt_store(
+                    tt,
+                    key,
+                    pc_move,
+                    v,
+                    max(1, depth - PROBCUT_RED + 1),
+                    TT_LOWER,
+                    ply,
+                    sinfo[SI_GEN],
+                    raw,
+                    0,
+                )
+                return v if v >= MATE_BOUND else v - (pc_beta - beta)
         else:
             ss[row, SS_EXCL] = 0
             if sinfo[SI_STOP]:
@@ -1290,8 +1965,19 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
                     and ss[row, SS_DEXT] <= 6
                 ):
                     tt_ext = 2
+                if SE_MORE and ss[row, SS_DEXT] <= 6:
+                    if pv_node:
+                        if v < se_beta - SE_DOUBLE_MARGIN - SE_MORE_PV:
+                            tt_ext = 2
+                    elif (
+                        v < se_beta - SE_MORE
+                        and (tt_move & (F_CAPTURE | M_PROMO)) == 0
+                    ):
+                        tt_ext = 3
             elif se_beta >= beta:
                 return se_beta
+            elif SEMC and v >= beta and abs(v) < MATE_BOUND:
+                return (v + beta) // 2
             elif tt_score >= beta:
                 tt_ext = -2 if NEGEXT and not pv_node else -1
             elif NEGEXT and cut_node:
@@ -1300,7 +1986,7 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
 
     prev_pt = ss[row - 1, SS_PT] if ply >= 1 else -1
     prev2_pt = ss[row - 2, SS_PT] if ply >= 2 else -1
-    counter_move = counter[prev_pt] if prev_pt >= 0 else 0
+    counter_move = counter[prev_pt] if prev_pt >= 0 and not NOCOUNTER else 0
     prev4_pt = ss[row - 4, SS_PT] if ply >= 4 else -1
     ph = np.int64(st[ST_PAWN_KEY]) & 1023
     tt_noisy = tt_move != 0 and ((tt_move & F_CAPTURE) != 0 or (tt_move & M_PROMO) != 0)
@@ -1325,15 +2011,28 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
         prev4_pt,
         pawnhist,
         ph,
+        thr,
+        lowply,
+        st,
     )
+
+    if ROOTORD and is_root and depth >= 4:
+        rootn = state["rootn"][:]
+        for j in range(n):
+            pm = mv[j]
+            if (pm & (F_CAPTURE | M_PROMO)) == 0 and pm != tt_move:
+                sc[j] = min(80_000_000, rootn[(pm & M_FROM) * 120 + ((pm & M_TO) >> 7)])
 
     best = -INF
     best_move = 0
     alpha_orig = alpha
     legal = 0
     lmp_limit = (LMP_BASE + depth * depth) // (1 if improving else 2)
+    quiets_done = False
 
-    for i in range(n):
+    i = -1
+    while i + 1 < n:
+        i += 1
         m = pick_next(bd, mv, sc, n, i, st)
         move_score = sc[i]
         sc[i] = SC_SKIPPED
@@ -1346,34 +2045,67 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
         is_quiet = not is_capture and (m & M_PROMO) == 0
         pt = p * 120 + to
         hscore = 0
-        if is_quiet:
-            hscore = history[side, fr * 120 + to]
-            if prev_pt >= 0:
-                hscore += cont[prev_pt, pt]
-            if prev2_pt >= 0:
-                hscore += cont[prev2_pt, pt]
+        chist = np.int64(0)
+        if (CAPLMR_DIV or CAPSEE_DIV) and is_capture:
+            chist = np.int64(caphist[pt, bd[to] if bd[to] != EMPTY else WP])
+        prune = not is_root and legal > 0 and best > -MATE_BOUND
+        lmr_d = 0
+        if is_quiet and prune:
+            lmr_d = depth - 1 - LMR[min(depth, 63), min(legal + 1, 63)] // LMR_UNIT
+            if lmr_d < 0:
+                lmr_d = 0
+            late = depth <= 8 and legal >= lmp_limit
+            if late or (
+                not incheck
+                and lmr_d <= 8
+                and static_eval
+                + FUT_BASE
+                + FUT_MULT * lmr_d
+                + (corr_abs * CORR_MARGIN // 100 if CORR_MARGIN else 0)
+                # falls with the order of the moves, so later quiet moves fail too
+                + (min(80, max(-80, move_score // FUTHIST)) if FUTHIST else 0)
+                <= alpha
+                and not (CHECKQ and direct_check(st, p, fr, to, side))
+            ):
+                # Unless CHECKQ looks at the move, every later quiet move fails here too.
+                if (late or not CHECKQ) and not quiets_done:
+                    quiets_done = True
+                    n = drop_quiets(mv, sc, i, n)
+                continue
+        if is_quiet and legal > 0:
+            hscore = history[hist_row(side, thr, fr, to), fr * 120 + to]
+            hscore += cont[max(prev_pt, 0), pt]  # row 0 is zero
+            hscore += cont[max(prev2_pt, 0), pt]
             if CONT4 and prev4_pt >= 0:
                 hscore += cont[prev4_pt, pt] // 2
             if PAWNHIST:
                 hscore += pawnhist[ph, pt]
 
         # move-count, futility, history and SEE pruning
-        if not is_root and legal > 0 and best > -MATE_BOUND:
+        if prune:
             if is_quiet:
-                lmr_d = depth - 1 - LMR[min(depth, 63), min(legal + 1, 63)]
-                if lmr_d < 0:
-                    lmr_d = 0
-                if depth <= 8 and legal >= lmp_limit:
-                    continue
                 if (
-                    not incheck
-                    and lmr_d <= 8
-                    and static_eval + FUT_BASE + FUT_MULT * lmr_d <= alpha
+                    lmr_d <= 4
+                    and hscore < -HIST_PRUNE * depth
+                    and not (CHECKQ and direct_check(st, p, fr, to, side))
                 ):
                     continue
-                if lmr_d <= 4 and hscore < -HIST_PRUNE * depth:
-                    continue
-                if lmr_d <= 8 and not see_ge(bd, m, -SEE_QUIET * lmr_d * lmr_d, st):
+                if (
+                    lmr_d <= 8
+                    and not see_ge(
+                        bd,
+                        m,
+                        -max(0, SEE_QUIET * lmr_d * lmr_d + hscore // SEEHIST)
+                        if SEEHIST
+                        else -SEE_QUIET * lmr_d * lmr_d,
+                        st,
+                    )
+                    and not (
+                        CHECKQ
+                        and direct_check(st, p, fr, to, side)
+                        and see_ge(bd, m, -SEE_CAPTURE * depth, st)
+                    )
+                ):
                     continue
             elif (
                 CAPFUT
@@ -1387,10 +2119,16 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
             elif (
                 depth <= 8
                 and move_score < SC_GOOD_CAP
-                and not see_ge(bd, m, -SEE_CAPTURE * depth, st)
+                and not see_ge(
+                    bd,
+                    m,
+                    -SEE_CAPTURE * depth - (chist // CAPSEE_DIV if CAPSEE_DIV else 0),
+                    st,
+                )
             ):
                 continue
 
+        fetch_child(tt, bd, key, m)
         if not make_move(bd, st, undo, hs, m):
             continue
         _fetch(tt, 2 * (hs[st[ST_HISTLEN] + ply + 1] & TT_MASK))
@@ -1410,30 +2148,54 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
         ss[row, SS_MOVE] = m
         nksq = st[ST_KSQ_W] if st[ST_SIDE] == WHITE else st[ST_KSQ_B]
         gives_check = attacked(st, nksq, side)
+        ss[row + 1, SS_CHECK] = gives_check
         ext = tt_ext if m == tt_move else 0
         new_depth = depth - 1 + ext
         ss[row + 1, SS_DEXT] = ss[row, SS_DEXT] + (1 if ext >= 2 else 0)
         red = 0
-        if legal > 1 and depth >= 3 and (is_quiet or move_score < SC_GOOD_CAP):
+        if (
+            legal > 1
+            and depth >= 3
+            and (
+                is_quiet
+                or move_score < SC_GOOD_CAP
+                or (LMR_GOODCAP and legal >= LMR_GOODCAP)
+            )
+        ):
             red = LMR[min(depth, 63), min(legal, 63)]
             if is_quiet:
-                red -= hscore // LMR_HIST_DIV
+                red -= hscore * LMR_UNIT // LMR_HIST_DIV
                 if move_score >= SC_COUNTER:
-                    red -= 1
+                    red -= LMR_UNIT
+                if LMR_FINE:
+                    red += LMR_FINE_OFF
             else:
                 red = red // 2
             if pv_node:
-                red -= 1
+                red -= LMR_UNIT
             if not improving:
-                red += 1
+                red += LMR_UNIT
             if cut_node:
-                red += LMR_CUT
+                red += LMR_CUT * LMR_UNIT
             if TTPV and tt_pv and not pv_node:
-                red -= 1
+                red -= LMR_UNIT
             if gives_check:
-                red -= 1
+                red -= LMR_UNIT
             if tt_noisy:
-                red += 1
+                red += LMR_UNIT
+            if LMR_EXTRA:
+                extra = np.int64(0)
+                if CUTCNT and ss[row + 1, SS_CUT] > CUTCNT_MIN:
+                    extra += CUTCNT
+                if CUT_NOTT and cut_node and tt_move == 0:
+                    extra += CUT_NOTT
+                if CORR_LMR:
+                    extra -= corr_abs * CORR_LMR
+                if CAPLMR_DIV and is_capture:
+                    extra -= chist * 1024 // CAPLMR_DIV
+                red += extra if LMR_FINE else (extra + 512) >> 10
+            if LMR_FINE:
+                red >>= 10
             if red < 0:
                 red = 0
             if red > new_depth - 1:
@@ -1463,6 +2225,18 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
             score = -negamax(
                 work, c_depth, c_alpha, c_beta, mode, acc, w1, w2, yes, c_cut
             )
+            if POSTLMR and stage == 1 and red > 0 and is_quiet and not sinfo[SI_STOP]:
+                bonus = (
+                    max(
+                        50,
+                        min(HIST_BONUS_MULT * new_depth - HIST_BONUS_SUB, HIST_BONUS_MAX),
+                    )
+                    * POSTLMR
+                    // 100
+                )
+                if score <= alpha:
+                    bonus = -bonus
+                move_update(history, cont, 0, -1, prev_pt, prev2_pt, pt, bonus)
             if sinfo[SI_STOP] or score <= alpha:
                 break
             if stage == 0:
@@ -1484,6 +2258,8 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
         unmake_move(bd, st, undo, m)
         if sinfo[SI_STOP]:
             return 0
+        if ROOTORD and is_root:
+            state["rootn"][fr * 120 + to] += sinfo[SI_NODES] - root_n0
         if score > best:
             best = score
             if score > alpha:
@@ -1493,56 +2269,38 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
                     sinfo[SI_ROOT_BEST] = m
                     sinfo[SI_ROOT_SCORE] = score
                     sinfo[SI_BEST_NODES] = sinfo[SI_NODES] - root_n0
+                if (
+                    ALPHARED
+                    and alpha < beta
+                    and depth > 2
+                    and depth < ALPHARED_MAX
+                    and abs(score) < MATE_BOUND
+                ):
+                    depth = max(1, depth - ALPHARED)
                 if alpha >= beta:
+                    if CUTCNT:
+                        ss[row, SS_CUT] += 1
+                    b_depth = depth
+                    if BONUSUP:
+                        if best > beta + BONUSUP:
+                            b_depth += 1
+                        if not incheck and static_eval <= alpha_orig:
+                            b_depth += 1
                     bonus = min(
-                        HIST_BONUS_MULT * depth - HIST_BONUS_SUB, HIST_BONUS_MAX
+                        HIST_BONUS_MULT * b_depth - HIST_BONUS_SUB, HIST_BONUS_MAX
                     )
                     if bonus < 50:
                         bonus = 50
-                    if is_quiet:
-                        if killers[ply, 0] != m:
-                            killers[ply, 1] = killers[ply, 0]
-                            killers[ply, 0] = m
-                        if prev_pt >= 0:
-                            counter[prev_pt] = m
-                        hist_update(history, side, fr * 120 + to, bonus)
-                        if prev_pt >= 0:
-                            hist_update(cont, prev_pt, pt, bonus)
-                        if prev2_pt >= 0:
-                            hist_update(cont, prev2_pt, pt, bonus)
-                        if CONT4 and prev4_pt >= 0:
-                            hist_update(cont, prev4_pt, pt, bonus // 2)
-                        if PAWNHIST:
-                            hist_update(pawnhist, ph, pt, bonus)
-                    else:
-                        vic = bd[to]
-                        if vic == EMPTY:
-                            vic = WP
-                        hist_update(caphist, pt, vic, bonus)
-                    # penalise the moves searched before this one
-                    for j in range(i):
-                        if sc[j] != SC_TRIED:
-                            continue
-                        pm = mv[j]
-                        pfr = pm & M_FROM
-                        pto = (pm & M_TO) >> 7
-                        pp = bd[pfr]
-                        ppt = pp * 120 + pto
-                        if (pm & F_CAPTURE) != 0:
-                            pv_ = bd[pto]
-                            if pv_ == EMPTY:
-                                pv_ = WP
-                            hist_update(caphist, ppt, pv_, -bonus)
-                        elif is_quiet and (pm & M_PROMO) == 0:
-                            hist_update(history, side, pfr * 120 + pto, -bonus)
-                            if prev_pt >= 0:
-                                hist_update(cont, prev_pt, ppt, -bonus)
-                            if prev2_pt >= 0:
-                                hist_update(cont, prev2_pt, ppt, -bonus)
-                            if CONT4 and prev4_pt >= 0:
-                                hist_update(cont, prev4_pt, ppt, -bonus // 2)
-                            if PAWNHIST:
-                                hist_update(pawnhist, ph, ppt, -bonus)
+                    malus = bonus
+                    if MALUS:
+                        malus = max(
+                            50,
+                            min(MALUS_MULT * b_depth - MALUS_SUB, MALUS_MAX)
+                            - MALUS_STEP * legal,
+                        )
+                    reward(
+                        work, ply, i, m, bonus, malus, side, thr, prev_pt, prev2_pt, prev4_pt, ph
+                    )
                     break
 
     if legal == 0:
@@ -1568,11 +2326,27 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
                 * PRIOR_BONUS
                 // 100
             )
-            hist_update(
-                history, side ^ 1, (pm & M_FROM) * 120 + ((pm & M_TO) >> 7), bonus
+            move_update(
+                history,
+                cont,
+                hist_row(
+                    side ^ 1, ss[row - 1, SS_THR], pm & M_FROM, (pm & M_TO) >> 7
+                ),
+                (pm & M_FROM) * 120 + ((pm & M_TO) >> 7),
+                prev2_pt,
+                -1,
+                prev_pt,
+                bonus,
             )
-            if prev2_pt >= 0:
-                hist_update(cont, prev2_pt, prev_pt, bonus)
+
+    if (
+        FH_MAIN
+        and best > beta
+        and best < MATE_BOUND
+        and abs(beta) < MATE_BOUND
+        and not is_root
+    ):
+        best = (best * depth + beta) // (depth + 1)
 
     if excluded == 0:
         flag = (
@@ -1600,8 +2374,14 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
                 best_move == 0
                 or ((best_move & F_CAPTURE) == 0 and (best_move & M_PROMO) == 0)
             )
-            and not (flag == TT_LOWER and best <= static_eval)
-            and not (flag == TT_UPPER and best >= static_eval)
+            and not (
+                flag == TT_LOWER
+                and best <= (ss[row, SS_EVAL] if CORRCOND else static_eval)
+            )
+            and not (
+                flag == TT_UPPER
+                and best >= (ss[row, SS_EVAL] if CORRCOND else static_eval)
+            )
         ):
             if CORR_MODE:
                 corr_learn(
@@ -1613,6 +2393,7 @@ def negamax(work, depth, alpha, beta, mode, acc, w1, w2, can_null, cut_node):
                     pkey,
                     prev_pt,
                     prev2_pt,
+                    prev4_pt,
                     best - ss[row, SS_EVAL],
                     depth,
                 )
