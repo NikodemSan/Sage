@@ -8,6 +8,10 @@ Sage is a Python/Numba chess engine built for the AI Chessathon. This repository
 
 
 
+## Documentation
+
+[**docs/sage6/**](docs/sage6/README.md) explains the current engine: [how it thinks](docs/sage6/how-it-thinks.md) for chess players, then [architecture](docs/sage6/architecture.md), [search](docs/sage6/search.md), [evaluation](docs/sage6/evaluation.md), [settings](docs/sage6/settings.md), [testing](docs/sage6/testing.md), [results](docs/sage6/results.md) and [contributing](docs/sage6/contributing.md).
+
 ## Play the current version
 
 The root of `main` runs **Sage 6**. Against [the previous player](https://github.com/NikodemSan/Sage/tree/001005a306affdb7a8cb5e812d93733856e4b15e) (Product 1024 T13 with compact search and Packed) it scored 100 wins, 348 draws and 2 losses at 120 seconds + 0.5 seconds per move, from near-level openings with colours reversed. That is **+77 Elo**, with a paired 95% interval of 62 to 92. The games ran on rented Intel servers, one thread each. It has not been run on the competition's own processor type, where startup time and speed may differ.

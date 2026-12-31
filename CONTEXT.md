@@ -73,12 +73,14 @@ seven- and eight-piece positions. The [later match](https://github.com/NikodemSa
 
 ## Repository orientation
 
+- [Sage 6 documentation](docs/sage6/README.md): guide for players and engineers to the
+  current build, its settings, evidence and known traps.
 - [README.md](README.md) describes the competition engine and reconstructed
   history. Root `agent.py`, `zengine.py`, `zboard.py`, `zsearch.py`, `zeval.py`,
   `zpaired.py`, `zdense.py`, `netconfig.py`, `sl_spec.py`, `params.json`, `weights.npz` and
   `syzygy/` form the current playing package.
 - The interface is `get_move(fen, time_left_ms) -> UCI move`. Stage 3-derived search
-  uses a residual NNUE with 6,144 king-bucketed inputs, 2,688 attacked and defended piece states and 1,024 channels
+  uses a residual NNUE with 6,144 king-bucketed inputs, 10,752 attacked and defended piece states (stored in 2,688 rows) and 1,024 channels
   per perspective. Products of two clipped halves feed a small second layer and eight output heads.
   The evaluator includes a material/PST baseline and endgame terms.
 - [archive/](archive/) contains historical engines, experiments and some tests and
