@@ -8,45 +8,12 @@ Everything hot is jitted with numba. Layout:
 """
 
 import os
-import tempfile
-
 import numpy as np
+import warnings
 
 
-def _cache_dir() -> str | None:
-    """Pick a writable directory for numba's on-disk cache, or None to compile every start.
-
-    A cache only helps when the same filesystem serves several games; when it does, init
-    drops from a full compile to a load. Nothing here is required for correctness."""
-    if os.environ.get("SAGE_NUMBA_CACHE", "1") != "1":
-        return None
-    here = os.path.dirname(os.path.abspath(__file__))
-    candidates = [os.path.join(here, "__numba_cache__"), tempfile.gettempdir(), None]
-    if os.environ.get("NUMBA_CACHE_DIR"):
-        candidates.insert(0, os.environ["NUMBA_CACHE_DIR"])
-    for cand in candidates:
-        try:
-            if cand is None:
-                cand = tempfile.mkdtemp(prefix="sage_numba_")
-            elif cand == tempfile.gettempdir():
-                cand = os.path.join(cand, "sage_numba_cache")
-            os.makedirs(cand, exist_ok=True)
-            with tempfile.TemporaryFile(dir=cand):
-                pass
-            return cand
-        except Exception:
-            continue
-    return None
-
-
-NUMBA_CACHE = _cache_dir()
-if NUMBA_CACHE:
-    os.environ["NUMBA_CACHE_DIR"] = NUMBA_CACHE
-import numba  # noqa: E402  (after the cache directory is chosen)
-try:
-    numba.config.reload_config()
-except Exception:
-    pass
+# Architecture is frozen in another file. Compile afresh so changing weights
+# and netconfig cannot accidentally reuse code for another layout.
 # The engine is single-threaded, so numba's reference counts on array views do not need
 # atomic read-modify-write. On x86 every atomic RMW is a locked, fully serialising
 # instruction (cheap on Apple silicon, expensive on Zen 4), and the search increfs/decrefs
@@ -56,8 +23,13 @@ except Exception:
 # zero-count check in NRT_decref, so the helper is redefined here returning the new count.)
 def _plain_inc_dec(module, op, ordering):
     from llvmlite import ir
+
     word = _nrtdynmod._word_type
-    fn = ir.Function(module, ir.FunctionType(word, [word.as_pointer()]), name="nrt_atomic_{0}".format(op))
+    fn = ir.Function(
+        module,
+        ir.FunctionType(word, [word.as_pointer()]),
+        name="nrt_atomic_{0}".format(op),
+    )
     [ptr] = fn.args
     b = ir.IRBuilder(fn.append_basic_block())
     new = getattr(b, op)(b.load(ptr), ir.Constant(word, 1))
@@ -68,10 +40,13 @@ def _plain_inc_dec(module, op, ordering):
 
 try:
     from numba.core.runtime import nrtdynmod as _nrtdynmod
-    if os.environ.get("SAGE_ATOMIC_REFCOUNT", "0") != "1" and hasattr(_nrtdynmod, "_define_atomic_inc_dec"):
+
+    if os.environ.get("SAGE_ATOMIC_REFCOUNT", "0") != "1" and hasattr(
+        _nrtdynmod, "_define_atomic_inc_dec"
+    ):
         _nrtdynmod._define_atomic_inc_dec = _plain_inc_dec
-except Exception:
-    pass
+except ImportError as exc:
+    warnings.warn(f"Numba runtime has no optional refcount hook: {exc}")
 from llvmlite import ir  # noqa: E402
 from numba import uint64, boolean, int8, int16, int32, int64, float64, njit  # noqa: E402
 from numba.extending import intrinsic  # noqa: E402
@@ -82,25 +57,20 @@ def fixed(sig, **kw):
     specialisations, so literal or differently sized integer arguments are cast instead of
     triggering a second compile. This keeps import inside the 30 s init budget.
 
-    The on-disk cache is best effort: any failure to read or write it falls back to a plain
-    in-memory compile of the same function."""
+    Compile without the on-disk cache."""
+
     def deco(fn):
         # The engine only needs Python and nopython entry points.
         kw["no_cfunc_wrapper"] = True
         # Arrays are caller-owned. Keep NRT at the Python clock boundary.
         if fn.__name__ != "check_time":
             kw["_nrt"] = False
-        d = None
-        if NUMBA_CACHE:
-            try:
-                d = njit(sig, cache=True, nogil=True, error_model="numpy", **kw)(fn)
-            except Exception:
-                d = None
-        if d is None:
-            d = njit(sig, cache=False, nogil=True, error_model="numpy", **kw)(fn)
+        d = njit(sig, cache=False, nogil=True, error_model="numpy", **kw)(fn)
         d.disable_compile()
         return d
+
     return deco
+
 
 # --- constants -------------------------------------------------------------------------------
 EMPTY, OFF = 0, -1
@@ -108,7 +78,16 @@ WP, WN, WB, WR, WQ, WK = 1, 2, 3, 4, 5, 6
 BP, BN, BB, BR, BQ, BK = 7, 8, 9, 10, 11, 12
 WHITE, BLACK = 0, 1
 
-ST_SIDE, ST_EP, ST_CASTLE, ST_HALF, ST_KSQ_W, ST_KSQ_B, ST_PLY, ST_HISTLEN = 0, 1, 2, 3, 4, 5, 6, 7
+ST_SIDE, ST_EP, ST_CASTLE, ST_HALF, ST_KSQ_W, ST_KSQ_B, ST_PLY, ST_HISTLEN = (
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+)
 ST_PAWN_KEY = 8
 ST_OCCUPANCY = 10  # Aligned start of eight uint64 words.
 PAWN_KEY_MASK = (1 << 31) - 1
@@ -139,7 +118,9 @@ CASTLE_MASK[95] = 15 & ~(CASTLE_BK | CASTLE_BQ)  # e8
 CASTLE_MASK[91] = 15 & ~CASTLE_BQ  # a8
 CASTLE_MASK[98] = 15 & ~CASTLE_BK  # h8
 
-PIECE_VAL = np.array([0, 100, 320, 330, 500, 900, 20000, 100, 320, 330, 500, 900, 20000], dtype=np.int32)
+PIECE_VAL = np.array(
+    [0, 100, 320, 330, 500, 900, 20000, 100, 320, 330, 500, 900, 20000], dtype=np.int32
+)
 PIECE_TYPE = np.array([0, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6], dtype=np.int32)
 PIECE_COLOR = np.array([-1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1], dtype=np.int32)
 
@@ -199,8 +180,20 @@ def new_state() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     return bd, st, undo, hs
 
 
-CHAR_TO_PIECE = {"P": WP, "N": WN, "B": WB, "R": WR, "Q": WQ, "K": WK,
-                 "p": BP, "n": BN, "b": BB, "r": BR, "q": BQ, "k": BK}
+CHAR_TO_PIECE = {
+    "P": WP,
+    "N": WN,
+    "B": WB,
+    "R": WR,
+    "Q": WQ,
+    "K": WK,
+    "p": BP,
+    "n": BN,
+    "b": BB,
+    "r": BR,
+    "q": BQ,
+    "k": BK,
+}
 PIECE_TO_CHAR = ".PNBRQKpnbrqk"
 
 
@@ -253,7 +246,12 @@ def set_fen(bd: np.ndarray, st: np.ndarray, fen: str) -> None:
 def move_to_uci(m: int) -> str:
     fr = SQ64[m & M_FROM]
     to = SQ64[(m & M_TO) >> 7]
-    s = "abcdefgh"[fr & 7] + str((fr >> 3) + 1) + "abcdefgh"[to & 7] + str((to >> 3) + 1)
+    s = (
+        "abcdefgh"[fr & 7]
+        + str((fr >> 3) + 1)
+        + "abcdefgh"[to & 7]
+        + str((to >> 3) + 1)
+    )
     promo = (m & M_PROMO) >> 14
     if promo:
         s += "nbrq"[promo - 2]
@@ -269,7 +267,9 @@ def lowest_set_bit(typing_context, mask):
         (value,) = arguments
         flag = ir.IntType(1)
         function_type = ir.FunctionType(value.type, [value.type, flag])
-        intrinsic_fn = builder.module.declare_intrinsic("llvm.cttz", [value.type], fnty=function_type)
+        intrinsic_fn = builder.module.declare_intrinsic(
+            "llvm.cttz", [value.type], fnty=function_type
+        )
         count = builder.call(intrinsic_fn, [value, ir.Constant(flag, 1)])
         return builder.trunc(count, ir.IntType(32))
 
@@ -282,11 +282,17 @@ def threatened(st, sq, by, enemy, occupied):
     # Only enemy type bits can be read, so no board edits are needed.
     bb = st.view(np.uint64)
     s = SQ64[sq]
-    direct = (PAWNS[by, s] & bb[TYPE + WP]) | (JUMPS[s] & bb[TYPE + WN]) | (STEPS[s] & bb[TYPE + WK])
+    direct = (
+        (PAWNS[by, s] & bb[TYPE + WP])
+        | (JUMPS[s] & bb[TYPE + WN])
+        | (STEPS[s] & bb[TYPE + WK])
+    )
     if direct & enemy:
         return True
     queens = bb[TYPE + WQ]
-    line = enemy & ((DIAG[s] & (queens | bb[TYPE + WB])) | (ORTH[s] & (queens | bb[TYPE + WR])))
+    line = enemy & (
+        (DIAG[s] & (queens | bb[TYPE + WB])) | (ORTH[s] & (queens | bb[TYPE + WR]))
+    )
     while line:
         t = lowest_set_bit(line)
         if not (BETWEEN[s, t] & occupied):
@@ -413,12 +419,31 @@ def gen_moves(bd, st, mv, captures_only):
                 moves &= moves - np.uint64(1)
             if pt == 6 and not captures_only and sq == ksq0:
                 c = st[ST_CASTLE]
-                if (c & c1) and bd[sq + 1] == EMPTY and bd[sq + 2] == EMPTY and bd[sq + 3] == rook:
-                    if not attacked(st, sq, side ^ 1) and not attacked(st, sq + 1, side ^ 1) and not attacked(st, sq + 2, side ^ 1):
+                if (
+                    (c & c1)
+                    and bd[sq + 1] == EMPTY
+                    and bd[sq + 2] == EMPTY
+                    and bd[sq + 3] == rook
+                ):
+                    if (
+                        not attacked(st, sq, side ^ 1)
+                        and not attacked(st, sq + 1, side ^ 1)
+                        and not attacked(st, sq + 2, side ^ 1)
+                    ):
                         mv[n] = sq | ((sq + 2) << 7) | F_CASTLE
                         n += 1
-                if (c & c2) and bd[sq - 1] == EMPTY and bd[sq - 2] == EMPTY and bd[sq - 3] == EMPTY and bd[sq - 4] == rook:
-                    if not attacked(st, sq, side ^ 1) and not attacked(st, sq - 1, side ^ 1) and not attacked(st, sq - 2, side ^ 1):
+                if (
+                    (c & c2)
+                    and bd[sq - 1] == EMPTY
+                    and bd[sq - 2] == EMPTY
+                    and bd[sq - 3] == EMPTY
+                    and bd[sq - 4] == rook
+                ):
+                    if (
+                        not attacked(st, sq, side ^ 1)
+                        and not attacked(st, sq - 1, side ^ 1)
+                        and not attacked(st, sq - 2, side ^ 1)
+                    ):
                         mv[n] = sq | ((sq - 2) << 7) | F_CASTLE
                         n += 1
         else:
@@ -426,7 +451,9 @@ def gen_moves(bd, st, mv, captures_only):
                 # Most sliders have at most one opposing piece on their
                 # lines. Fall through for multiple targets to keep ray order.
                 s = SQ64[sq]
-                hits = enemy & (DIAG[s] if pt == 3 else (ORTH[s] if pt == 4 else DIAG[s] | ORTH[s]))
+                hits = enemy & (
+                    DIAG[s] if pt == 3 else (ORTH[s] if pt == 4 else DIAG[s] | ORTH[s])
+                )
                 if not hits:
                     continue
                 if not (hits & (hits - np.uint64(1))):

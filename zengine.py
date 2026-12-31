@@ -6,6 +6,7 @@ import time
 
 import numpy as np
 
+from netconfig import H, N, ROWS, CONTRACT
 import zboard as zb
 import zeval as ze
 import zsearch as zs
@@ -60,12 +61,13 @@ class Engine:
         self.mode = 0
         self.blend = 0
         self.w1, self.b1, self.w2, self.b2 = ze.dummy_nn()
-        self.acc = np.zeros((zb.MAX_PLY + 2, 2, self.w1.shape[1] + 32), dtype=np.int32)
-        if nnue_path and os.path.exists(nnue_path):
+        self.acc = np.zeros((zb.MAX_PLY + 18, 2, self.w1.shape[1] + 32), dtype=np.int32)
+        if nnue_path:
             self.load_nnue(nnue_path)
         self.game_hashes: list[int] = []
         self.last_fen = ""
         self.last_move = 0
+        self.prev_move_score = None
         self._ponder: threading.Thread | None = None
         self.pondering = False
         self.abort = False
@@ -77,10 +79,15 @@ class Engine:
         self.b1 = np.ascontiguousarray(z["b1"].astype(np.int16))
         self.w2 = np.ascontiguousarray(z["w2"])
         self.b2 = np.int32(int(z["b2"]))
-        if self.w1.shape!=(18433,1024) or self.w2.shape!=(8200,) or self.b1.shape!=(1024,):
-            raise ValueError("This engine requires the 1024 paired network and eight direct heads")
-        self.acc = np.zeros((zb.MAX_PLY + 2, 2, self.w1.shape[1] + 32), dtype=np.int32)
-        self.w2 = ze.pack(self.w1, self.w2)
+        if (
+            str(z["contract"]) != CONTRACT
+            or self.w1.shape != (ROWS, H)
+            or self.w2.shape != (N * (H + 1),)
+            or self.b1.shape != (H,)
+        ):
+            raise ValueError("Weights and netconfig do not agree")
+        self.acc = np.zeros((zb.MAX_PLY + 18, 2, self.w1.shape[1] + 32), dtype=np.int32)
+        self.w2 = ze.pack(self.w1, self.w2, z["projection"], z["offset"], z["final"])
         self.mode = 1 if self.blend == 0 else 2
 
     def load_psqt(self, path: str) -> None:
@@ -141,16 +148,27 @@ class Engine:
 
     def new_game(self) -> None:
         self.game_hashes = []
+        self.prev_move_score = None
         self.tt[:] = 0
         self.history[:] = 0
         self.cont[:] = 0
         self.caphist[:] = 0
         self.counter[:] = 0
         self.corr[:] = 0
+        for k in ("corrnp", "corrcont", "pawnhist"):
+            self._storage[k][:] = 0
 
     # --- search --------------------------------------------------------------------------------
-    def search(self, fen: str, soft_ms: float, hard_ms: float, max_depth: int = 64, verbose: bool = False,
-               avoid_revisit: bool = False, allow_rescue: bool = True) -> tuple[str, int, int]:
+    def search(
+        self,
+        fen: str,
+        soft_ms: float,
+        hard_ms: float,
+        max_depth: int = 64,
+        verbose: bool = False,
+        avoid_revisit: bool = False,
+        allow_rescue: bool = True,
+    ) -> tuple[str, int, int]:
         t0 = time.perf_counter()
         if self.abort:
             raise RuntimeError("aborted")
@@ -160,6 +178,12 @@ class Engine:
         self.sinfo[zs.SI_GEN] = generation
         self.sinfo[zs.SI_AVOID_REVISIT] = 1 if avoid_revisit else 0
         self.tinfo[0] = 0.0 if self.abort else t0 + hard_ms / 1000.0
+        if zs.TM_FINISH:
+            # not for the repetition rescue search, whose budget is already what is left over
+            extend = not (self.abort or avoid_revisit) and allow_rescue
+            self.tinfo[1] = (
+                t0 + hard_ms * zs.TM_FINISH_EXT / 100.0 / 1000.0 if extend else 0.0
+            )
         self.killers[:] = 0
         self.ss[:] = 0
         n = zb.gen_moves(self.bd, self.st, self.mvbuf[0], False)
@@ -173,8 +197,14 @@ class Engine:
             raise RuntimeError("no legal moves")
         if len(legal) == 1:
             self.last_move = legal[0]
-            self.last_info={'depth':0,'score_cp':None,'forced_move':True,'fallback':False,
-                            'iterations':[],'stats':{'nodes':int(self.sinfo[0]),'stop':0}}
+            self.last_info = {
+                "depth": 0,
+                "score_cp": None,
+                "forced_move": True,
+                "fallback": False,
+                "iterations": [],
+                "stats": {"nodes": int(self.sinfo[0]), "stop": 0},
+            }
             return zb.move_to_uci(legal[0]), 0, 1
         best_move = legal[0]
         prev_best = 0
@@ -183,28 +213,52 @@ class Engine:
         depth = 1
         prev_score = 0
         last_depth = 0
-        iterations=[]
+        iterations = []
+        instability = 0.0
+        scores = []
+        effort = {}
+        effort_total = 0
+        if zs.TM_FINISH:
+            self.sinfo[zs.SI_FINISH_AT] = max(1, -(-len(legal) * zs.TM_FINISH // 100))
         while depth <= max_depth and not self.abort:
             iter_prev = prev_score
             window = zs.ASP_WINDOW if depth >= 5 else zs.INF
             alpha = max(-zs.INF, prev_score - window)
             beta = min(zs.INF, prev_score + window)
+            fails = 0
             while True:
                 self.sinfo[zs.SI_ROOT_BEST] = 0
                 self.sinfo[zs.SI_BEST_NODES] = 0
                 self.st[zb.ST_PLY] = 0
                 search_n0 = int(self.sinfo[zs.SI_NODES])
-                score = zs.negamax(self._work, depth, alpha, beta, self.mode,
-                                   self.acc, self.w1, self.w2, True, False)
+                if zs.TM_FINISH:
+                    self.sinfo[zs.SI_ROOT_DEPTH] = 0
+                score = zs.negamax(
+                    self._work,
+                    max(1, depth - fails),
+                    alpha,
+                    beta,
+                    self.mode,
+                    self.acc,
+                    self.w1,
+                    self.w2,
+                    True,
+                    False,
+                )
                 if self.sinfo[zs.SI_STOP]:
                     break
                 if score <= alpha:
-                    alpha = max(-zs.INF, alpha - window * 3)
-                    window *= 3
+                    if zs.ASP_MID:
+                        beta = (alpha + beta) // 2
+                        fails = 0
+                    alpha = max(-zs.INF, alpha - int(window * zs.ASP_MULT))
+                    window = int(window * zs.ASP_MULT)
                     continue
                 if score >= beta:
-                    beta = min(zs.INF, beta + window * 3)
-                    window *= 3
+                    beta = min(zs.INF, beta + int(window * zs.ASP_MULT))
+                    window = int(window * zs.ASP_MULT)
+                    if zs.ASP_MID and fails < 3:
+                        fails += 1
                     continue
                 break
             rb = int(self.sinfo[zs.SI_ROOT_BEST])
@@ -220,11 +274,20 @@ class Engine:
             prev_score = int(score)
             last_depth = depth
             elapsed = (time.perf_counter() - t0) * 1000.0
-            iterations.append({'depth':depth,'move':zb.move_to_uci(best_move),'score_cp':best_score,
-                               'nodes':int(self.sinfo[0]),'ms':round(elapsed,3)})
+            iterations.append(
+                {
+                    "depth": depth,
+                    "move": zb.move_to_uci(best_move),
+                    "score_cp": best_score,
+                    "nodes": int(self.sinfo[0]),
+                    "ms": round(elapsed, 3),
+                }
+            )
             if verbose:
                 pv = zs.find_pv(self.bd, self.st, self.undo, self.hs, self.tt)
-                print(f"d{depth} s={score} n={int(self.sinfo[zs.SI_NODES])} t={elapsed:.0f}ms nps={int(self.sinfo[zs.SI_NODES]) / max(elapsed, 1) * 1000:.0f} pv={' '.join(pv)}")
+                print(
+                    f"d{depth} s={score} n={int(self.sinfo[zs.SI_NODES])} t={elapsed:.0f}ms nps={int(self.sinfo[zs.SI_NODES]) / max(elapsed, 1) * 1000:.0f} pv={' '.join(pv)}"
+                )
             if abs(score) > zs.MATE_BOUND and depth >= 4 and not self.pondering:
                 break
             changed = best_move != prev_best
@@ -233,19 +296,42 @@ class Engine:
             # Redistribute rather than spend more: a best move that just changed or a score that
             # fell sharply earns another iteration; a move stable for several iterations stops early.
             dropped = depth >= 6 and iter_prev - int(score) >= 50
-            if dropped:
+            if zs.TM_STABILITY:
+                instability = instability * 0.5 + (1.0 if changed else 0.0)
+            if dropped and not zs.TM_FALL:
                 factor = 1.2
+            elif zs.TM_STABILITY:
+                factor = min(1.35, 0.35 + 0.65 * instability)
             elif changed:
                 factor = 1.0
             else:
                 factor = 0.5 if stable < 3 else 0.4
+            if zs.TM_EFFORT and rb != 0:
+                # best-move nodes against all nodes of the successful searches of this move
+                effort[rb] = effort.get(rb, 0) + int(self.sinfo[zs.SI_BEST_NODES])
+                effort_total += int(self.sinfo[zs.SI_NODES]) - search_n0
             if depth >= TM_NODE_MIN_DEPTH:
                 # share of the last search spent under the best move: a dominant best move
                 # needs less confirmation, a contested root deserves more time
                 searched = int(self.sinfo[zs.SI_NODES]) - search_n0
                 if searched > 0:
                     frac = int(self.sinfo[zs.SI_BEST_NODES]) / searched
-                    factor *= min(TM_NODE_MAX, max(TM_NODE_MIN, (TM_NODE_BASE - frac) * TM_NODE_MULT))
+                    if zs.TM_EFFORT and effort_total > 0:
+                        frac = effort.get(best_move, 0) / effort_total
+                    factor *= min(
+                        TM_NODE_MAX,
+                        max(TM_NODE_MIN, (TM_NODE_BASE - frac) * TM_NODE_MULT),
+                    )
+            if zs.TM_FALL:
+                scores.append(int(score))
+                if depth >= 6 and abs(score) < zs.MATE_BOUND:
+                    refs = [iter_prev] + scores[-4:-3]
+                    if self.prev_move_score is not None:
+                        refs.append(self.prev_move_score)
+                    fall = max(
+                        [r - int(score) for r in refs if abs(r) < zs.MATE_BOUND] + [0]
+                    )
+                    factor *= min(1.6, 1.0 + max(0, fall - 10) / 100.0)
             limit = soft_ms * factor
             if elapsed > limit:
                 break
@@ -253,54 +339,90 @@ class Engine:
         self.st[zb.ST_PLY] = 0
         self.last_move = best_move
         normal_nodes = int(self.sinfo[zs.SI_NODES])
-        normal_info={'depth':last_depth,'score_cp':best_score,'forced_move':False,
-                     'fallback':last_depth==0,'iterations':iterations,
-                     'partial_iteration_used':bool(self.sinfo[zs.SI_STOP] and rb!=0 and rb in legal),
-                     'stats':{'nodes':normal_nodes,'stop':int(self.sinfo[zs.SI_STOP]),
-                              'seldepth':int(self.sinfo[zs.SI_SELDEPTH])}}
+        normal_info = {
+            "depth": last_depth,
+            "score_cp": best_score,
+            "forced_move": False,
+            "fallback": last_depth == 0,
+            "iterations": iterations,
+            "partial_iteration_used": bool(
+                self.sinfo[zs.SI_STOP] and rb != 0 and rb in legal
+            ),
+            "stats": {
+                "nodes": normal_nodes,
+                "stop": int(self.sinfo[zs.SI_STOP]),
+                "seldepth": int(self.sinfo[zs.SI_SELDEPTH]),
+            },
+        }
         self.last_info = normal_info
+        if zs.TM_FALL and not avoid_revisit and last_depth > 0:
+            self.prev_move_score = best_score
 
         # Normal path is untouched. Only spend extra work when the completed
         # search actually wants to revisit history while it believes we are
         # clearly ahead. Immediate third repetitions already score as draws in
         # negamax, so this targets the earlier (second-occurrence) cycle.
-        if (ANTI_REPEAT and allow_rescue and not avoid_revisit and
-                last_depth >= ANTI_REPEAT_MIN_DEPTH and best_score >= ANTI_REPEAT_MIN_SCORE and
-                int(self.st[zb.ST_HALF]) >= 4 and
-                self._move_revisits_history(best_move) and self._has_fresh_root_move(legal)):
+        if (
+            ANTI_REPEAT
+            and allow_rescue
+            and not avoid_revisit
+            and last_depth >= ANTI_REPEAT_MIN_DEPTH
+            and best_score >= ANTI_REPEAT_MIN_SCORE
+            and int(self.st[zb.ST_HALF]) >= 4
+            and self._move_revisits_history(best_move)
+            and self._has_fresh_root_move(legal)
+        ):
             remaining_ms = max(0.0, (self.tinfo[0] - time.perf_counter()) * 1000.0)
             rescue_hard = min(ANTI_REPEAT_MAX_MS, remaining_ms * 0.8)
             if rescue_hard >= 12.0:
                 rescue_soft = max(8.0, rescue_hard * 0.55)
                 rescue_depth = min(ANTI_REPEAT_MAX_DEPTH, last_depth)
-                normal_move, normal_score, normal_depth = best_move, best_score, last_depth
+                normal_move, normal_score, normal_depth = (
+                    best_move,
+                    best_score,
+                    last_depth,
+                )
                 rt0 = time.perf_counter()
                 rmove_uci, rscore, rdepth = self.search(
-                    fen, rescue_soft, rescue_hard, max_depth=rescue_depth,
-                    verbose=False, avoid_revisit=True, allow_rescue=False)
+                    fen,
+                    rescue_soft,
+                    rescue_hard,
+                    max_depth=rescue_depth,
+                    verbose=False,
+                    avoid_revisit=True,
+                    allow_rescue=False,
+                )
                 rescue_ms = (time.perf_counter() - rt0) * 1000.0
                 rescue_nodes = int(self.sinfo[zs.SI_NODES])
                 rmove = self.last_move
-                accepted = (rdepth >= ANTI_REPEAT_MIN_DEPTH and rscore >= ANTI_REPEAT_RESCUE_FLOOR)
+                accepted = (
+                    rdepth >= ANTI_REPEAT_MIN_DEPTH
+                    and rscore >= ANTI_REPEAT_RESCUE_FLOOR
+                )
                 selected_move = rmove if accepted else normal_move
                 selected_score = int(rscore) if accepted else int(normal_score)
                 selected_depth = int(rdepth) if accepted else int(normal_depth)
                 self.last_move = selected_move
                 self.sinfo[zs.SI_NODES] = normal_nodes + rescue_nodes
                 self.last_info = dict(normal_info)
-                self.last_info['anti_repeat']={
-                    'triggered':True,'accepted':bool(accepted),
-                    'normal_move':zb.move_to_uci(normal_move),'normal_score_cp':int(normal_score),
-                    'normal_depth':int(normal_depth),'rescue_move':rmove_uci,
-                    'rescue_score_cp':int(rscore),'rescue_depth':int(rdepth),
-                    'rescue_nodes':rescue_nodes,'rescue_ms':round(rescue_ms,3)}
-                self.last_info['stats']=dict(normal_info['stats'])
-                self.last_info['stats']['nodes']=normal_nodes + rescue_nodes
+                self.last_info["anti_repeat"] = {
+                    "triggered": True,
+                    "accepted": bool(accepted),
+                    "normal_move": zb.move_to_uci(normal_move),
+                    "normal_score_cp": int(normal_score),
+                    "normal_depth": int(normal_depth),
+                    "rescue_move": rmove_uci,
+                    "rescue_score_cp": int(rscore),
+                    "rescue_depth": int(rdepth),
+                    "rescue_nodes": rescue_nodes,
+                    "rescue_ms": round(rescue_ms, 3),
+                }
+                self.last_info["stats"] = dict(normal_info["stats"])
+                self.last_info["stats"]["nodes"] = normal_nodes + rescue_nodes
                 return zb.move_to_uci(selected_move), selected_score, selected_depth
 
-        self.last_info['anti_repeat']={'triggered':False,'accepted':False}
+        self.last_info["anti_repeat"] = {"triggered": False, "accepted": False}
         return zb.move_to_uci(best_move), best_score, last_depth
-
 
 
 # Time management: expected moves left shrinks with game ply, floored at TM_MOVES_MIN.
@@ -315,7 +437,9 @@ TM_NODE_MIN = 0.6
 TM_NODE_MAX = 1.6
 
 
-def budget(time_left_ms: int, increment_ms: int = 500, ply: int = 0) -> tuple[float, float]:
+def budget(
+    time_left_ms: int, increment_ms: int = 500, ply: int = 0
+) -> tuple[float, float]:
     """Soft/hard budgets in ms. Keeps a reserve so the clock never runs out."""
     tl = max(time_left_ms - 150, 50)
     moves_left = max(TM_MOVES_MIN, TM_MOVES_BASE - ply // 4)

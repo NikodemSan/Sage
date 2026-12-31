@@ -6,7 +6,8 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE = {"agent.py", "zboard.py", "zengine.py", "zeval.py", "zpaired.py", "zsearch.py", "sl_spec.py", "weights.npz"}
+ENGINE = {"agent.py", "zboard.py", "zengine.py", "zeval.py", "zpaired.py", "zsearch.py", "sl_spec.py", "zdense.py",
+          "netconfig.py", "params.json", "weights.npz"}
 
 
 def check(ok, message):

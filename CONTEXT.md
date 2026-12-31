@@ -28,6 +28,9 @@ Updated 2026-12-29. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+[Sage 6 candidate](development-log/2026-12-31-1000-utc-claude-sage6-candidate.md) (branch `claude/sage6`, not promoted) has a longer-trained
+network and a retuned search. +77 Elo [62, 92] against main at 120+0.5 from near-level openings, 450 games.
+
 [Sage 5 candidate](development-log/2026-12-30-2325-utc-claude-sage5-candidate.md) (branch `claude/elo-push`, not promoted) runs the pawn coverage
 network on the shared-mask board. +29 Elo [8, 51] against main in 287 fast games. No 120+0.5 games yet.
 

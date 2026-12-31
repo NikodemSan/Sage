@@ -10,7 +10,7 @@ Sage is a Python/Numba chess engine built for the AI Chessathon. This repository
 
 ## Play the current version
 
-> **This branch holds the Sage 5 candidate, not the official version.** It adds the pawn coverage network and a faster board. It is ahead in fast games and untested at 120+0.5. See the [record](research/experiments/claude/sage5-20261230/README.md). Check it with `python -B testing/check_sage5.py`. The text below describes `main`.
+> **This branch holds the Sage 6 candidate, not the official version.** It has a longer-trained network and a retuned search. It scored +77 Elo (62 to 92) against `main` at 120+0.5 from near-level openings. See the [record](research/experiments/claude/sage6-20261231/README.md). Check it with `python -B testing/check_sage6.py`. The text below describes `main`.
 
 The root of `main` runs **Product 1024 T13 with compact search and Packed**. It scored 23 wins, 330 draws and 7 losses against [the previous T13](https://github.com/NikodemSan/Sage/tree/023cdee3e20a1d7af3aa1855372ea0f28f8f5337) on 180 fresh openings with colours reversed. At 120 seconds + 0.5 seconds per move on a desktop Ryzen that is **+15.45 match Elo**, with a paired 95% interval of +5.79 to +25.14. Each side had one physical core. The competition server and its openings may differ.
 
