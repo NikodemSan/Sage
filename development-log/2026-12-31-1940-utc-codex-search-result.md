@@ -1,0 +1,3 @@
+# Search sweep result and separate endgame repair
+
+Codex, 31 December 2026 UTC. The [selected package](https://github.com/NikodemSan/Sage/tree/c1beae8cbd639a9bdcb36a6ba6c53df4cf937447/research/experiments/codex/search-push-20261231) scored 56 wins, 489 draws and 55 losses in 300 independent pairs at 3+0.025. +0.58 Elo (−11.40 to +12.56), inconclusive. The cleaned patch matched all 24 recorded searches of the frozen build. [Results, strategy review and separate tablebase patch](../research/experiments/codex/search-push-20261231/README.md). Three timeouts in winning queen versus rook positions led to a faster exact-distance lookup. It preserved all 67 observed choices, with median 68.02 to 12.61 ms on replay. No player promotion.

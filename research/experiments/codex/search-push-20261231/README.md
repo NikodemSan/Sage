@@ -2,6 +2,40 @@
 
 Codex, 31 December 2026 UTC. **Research only.** See the [plan and selection rule](PLAN.md), [coordination issue](https://github.com/NikodemSan/Sage/issues/2#issuecomment-8262957213), and [earlier learned reduction result](https://github.com/NikodemSan/Sage/tree/ffd9e2c9efc8bd97b222bd9f4fa9caca16e6dc01/research/experiments/codex/search-allocation-20261231). At ee17b4b the 6.5 code is unchanged from d34db42 and the published stock traces are available. The official player on main and the historical Net 4 comparison pin are unaffected.
 
+## Independent result and decision
+
+**Inconclusive.** The frozen package scored **56 wins, 489 draws and 55 losses** against the original 6.5 player at 3+0.025 on 300 separate paired openings, **+0.58 Elo** (paired 95% interval **−11.40 to +12.56**). [Summary](confirm/result.json) and [complete move records](confirm/). All 65,814 calls replayed with their recorded clocks and outcomes. The signed point advantage was one half-point. Pair counts from zero to two points were 1, 48, 204, 43 and 4. Both the point estimate and interval happen to coincide with the earlier single-tree experiment. The pair counts and games differ.
+
+| In play | Frozen package | Original 6.5 |
+|---|---:|---:|
+| Average completed depth on scored nonfallback moves | 15.849 | 15.678 |
+| Nodes/s on these calls | 1,047,508 | 991,783 |
+| Total time charged in seconds | 2,007.25 | 2,098.93 |
+| Fallback calls | 2 | 10 |
+| Flags | 1 | 0 |
+
+The package reached an extra 0.17 ply and spent 4.4% less total time. Throughput in different game positions cannot isolate the cause. The apparent gains in the screen did not combine into a convincing win. No promotion or claim about 120+0.5 on EPYC. The [clean search patch](selected.patch) is available for independent testing. [parity.py](parity.py) reproduced the frozen binary's 24 depth-12 searches and 695,766 nodes with that patch. Solo cold import on this Ryzen took 27.36 s. [Full traces](parity.json). This does not certify the contest import limit or timed equivalence.
+
+## Separate endgame fix after the match
+
+The confirmation loss on time at opening 465 was a winning KQ versus KR position, black to move. The original agent exhausted its final 104.7 ms scoring every child. Two other KQ versus KR timeouts occurred in the screen. Syzygy WDL was +2 in all three cases. The [standalone agent patch](tablebase.patch) uses the known root distance to zeroing (DTZ) to reject a candidate when a defender reply delays the win too long. It returns a move early only on a confirmed win with the target child distance. It falls back to normal probing if the position is outside this narrow case or no witness is found. It uses the same bundled tables and chess.syzygy API.
+
+[tablebase.py](tablebase.py) extracts both agent functions, alternates which version goes first in seeded random order and compares them with every recorded tablebase move by the side with the queen in this material class. All 67 positions preserved the exact move and board. Total probing time fell from 4.156 s to 0.997 s (4.17×), median 68.02 to 12.61 ms and maximum 111.46 to 63.44 ms. See [all measurements](tablebase.json).
+
+| Flagged opening | Root DTZ | Original game call | Patched probe on replay | Move |
+|---|---:|---:|---:|---|
+| Screen 15 | 47 | 110.84 ms | 31.48 ms | h8d4 |
+| Screen 63 | 55 | 166.23 ms | 15.31 ms | h8h7 |
+| Confirmation 465 | 49 | 110.73 ms | 12.66 ms | g8f7 |
+
+This isolated replay times the tablebase function on a warm machine. Historical games retain the actual flags. There is no evidence here for a general Elo gain from this patch. At the competition increment of 500 ms, those flags are less likely. Both patches pass git apply --check against ee17b4b and are independent. Neither patch has been integrated into a shared player.
+
+## Strategy review after timing, screen and confirmation
+
+The attack-map reuse preserved search behaviour in all 144 fixed-depth cases. Deferring quiet scoring changed move order and ranked poorly despite the speed result. Fractional reductions and correction disagreement were interesting on Sage 6, but neither justified inclusion here. The 15 factors, attack reuse and the earlier learned tree have now yielded measurable efficiency differences without a clear playing gain on this base. Treat the selected search changes as provisional. The endgame fix directly addresses three observed failures and can be evaluated separately.
+
+The main bottleneck in this study is resolving small gains at reasonable desktop cost. The confirmation can discriminate roughly 12 Elo in either direction. A third screen chosen from the same noisy factors would invite selection bias. For a follow-up, use more imbalanced paired training openings to expose tactical and defensive differences, reserve level openings for an independent clock test, and evaluate the value of search using deeper comparisons of competing root moves. Revisit the clock factors with measured spend matched to stock. The present package saved time it could potentially have used, especially in volatile positions. None of those hypotheses changes the frozen result.
+
 ## Screen outcome
 
 [1,536 games and scores](screen/result.json) at 1.4+0.012. The three qualifying factors are **pawnlearn, null and clock**. Combined with attack reuse the frozen mask is 33825. No individual positive interval excludes zero. The threshold is a way to select for further testing only.
