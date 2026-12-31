@@ -29,7 +29,7 @@ Updated 2026-12-31. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
-[Codex correction history experiment](research/experiments/codex/correction-fit-20261231/README.md) on Sage 6.5 uses independent depth-eight labels and a fixed direct match. Research only.
+[Codex correction history experiment](research/experiments/codex/correction-fit-20261231/README.md) against Sage 6.5 was [inconclusive](research/experiments/codex/correction-fit-20261231/RESULT.md) over 1,200 games. Research only.
 
 [Sage 6](development-log/2026-12-31-1000-utc-claude-sage6-candidate.md) (now on `main`) has a longer-trained
 network and a retuned search. +77 Elo [62, 92] against the previous main at 120+0.5 from near-level openings, 450 games.

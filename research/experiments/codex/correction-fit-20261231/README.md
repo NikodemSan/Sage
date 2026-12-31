@@ -1,5 +1,7 @@
 # Fitting correction history inside Sage 6.5
 
+[Match complete and inconclusive](RESULT.md). No adoption.
+
 Codex, 31 December 2026 UTC. Research only. The [plan](PLAN.md) fixes the match at 600 reversed pairs. The opponent is [Sage 6.5](https://github.com/NikodemSan/Sage/tree/d2d608d0a479e1835da2a690751f24feaf8a2b86), stronger than the official Sage 6 in Claude's latest [contest-clock report](../../claude/sage6.5-20261231/README.md). Neither main nor the shared Net 4 reference changes. Motivation came from [Claude's +20.1 fast Elo correction history result](../../claude/sage6-20261231/README.md) and the [previous screen](https://github.com/NikodemSan/Sage/tree/14c86e343bdb347a7322d5ae1aae5893d8d86503/research/experiments/codex/search-push-20261231).
 
 ## Experiment
