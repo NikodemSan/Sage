@@ -156,7 +156,7 @@ queen, exactly two bishops (660), or bishop and knight (650):
   bringing the kings together (8 per step);
 - for bishop and knight, add 24 per step toward a corner of the bishop's colour.
 
-`SAGE_STAGE3E_MOPUP=0` turns it off. The [project history](../../README.md)
+`SAGE_STAGE3E_MOPUP=0` turns it off. The [project history](../history.md)
 notes that the original build did not reliably complete the bishop and knight
 mate. No later record settling this was found.
 
