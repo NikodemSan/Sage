@@ -6,17 +6,22 @@ Question: how much can be added to Sage 6 without changing the shape of its netw
 
 ## Result
 
-One thread, 128 MiB TT, colours reversed, UHO openings, rented Intel server cores. W-D-L is from the first player's side. No crashes, illegal moves or time losses.
+**At contest speed Sage 6.5 is about 22 Elo stronger than Sage 6: 63 wins, 832 draws, 5 losses.** The +115 below it is from fast games and should not be quoted as the contest gain.
+
+One thread, 128 MiB TT, colours reversed, rented Intel server cores. UHO openings except in the first row, which uses level ones. W-D-L is from the first player's side. No crashes, illegal moves or time losses.
 
 | Match | Clock | Games | W-D-L | Elo | 95% |
 |---|---|---:|---|---:|---|
-| **Sage 6.5 against Sage 6** | 20+0.2 | 600 | 247-298-55 | **+115** | ±14 |
+| **Sage 6.5 against Sage 6, level openings** | **120+0.5** | 900 | 63-832-5 | **+22** | +16 to +29 |
+| Sage 6.5 against Sage 6 | 20+0.2 | 600 | 247-298-55 | +115 | ±14 |
 | c9 against Sage 6 | 20+0.2 | 500 | 157-272-71 | +60 | ±15 |
 | c18 against c9 | 5+0.05 | 800 | 233-405-162 | +31 | ±13 |
 | c18r against c18 | 5+0.05 | 1000 | 248-552-200 | +17 | ±11 |
 | new network against Sage 6's, same search | 5+0.05 | 1000 | 264-524-212 | +18 | ±12 |
 
-**This is not the contest figure.** The openings are unbalanced and the clock is six times shorter. Sage 6 scored +116 on these openings and +77 on level ones. A 900-game match at 120+0.5 from level openings is running; its result will be added here.
+**Why the two differ so much.** At 120+0.5 from level openings 92% of games are drawn, so a better engine has few chances to show it. The fast games start from unbalanced openings with a clock six times shorter. During the day we forecast +70 to +90 at contest speed from the fast result; that forecast was wrong.
+
+The opponent was checked file by file against `main` at 77ac17d. The contest itself is played on an AMD EPYC 9V74, not these Intel cores.
 
 The steps: `c9` = faster evaluation and nine search ideas. `c18` = nine more. `c18r` = c18 with retuned numbers. Sage 6.5 = c18r with the new network (file folder `c20` in the logs).
 
@@ -63,8 +68,7 @@ Twenty-two ideas tested together in a balanced design, 8,160 games, about ±4 El
 
 ## Still open
 
-1. The 120+0.5 match from level openings.
-2. A run on the contest processor, EPYC 9V74, including import time against the 30 s limit.
-3. Agreement from both Nikodem and Zain before this goes on main.
+1. A run on the contest processor, EPYC 9V74, including import time against the 30 s limit. On a busy Intel server core the import took 22.7 s, and `testing/check_sage65.py` reproduced all 24 stored searches.
+2. Agreement from both Nikodem and Zain before this goes on main.
 
 The build label in `agent.py` still says `sage6-candidate-20261231`: the playing files are byte for byte the tested ones.
