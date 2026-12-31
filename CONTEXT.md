@@ -75,7 +75,7 @@ seven- and eight-piece positions. The [later match](https://github.com/NikodemSa
 
 - [Sage 6 documentation](docs/sage6/README.md): guide for players and engineers to the
   current build, its settings, evidence and known traps.
-- [docs/history.md](docs/history.md) describes the competition engine and reconstructed
+- [README.md](README.md#how-sage-developed) describes the competition engine and reconstructed
   history. Root `agent.py`, `zengine.py`, `zboard.py`, `zsearch.py`, `zeval.py`,
   `zpaired.py`, `zdense.py`, `netconfig.py`, `sl_spec.py`, `params.json`, `weights.npz` and
   `syzygy/` form the current playing package.
@@ -98,7 +98,7 @@ For ongoing desktop research see the [research branch log](https://github.com/Ni
 
 | Work | Location and status |
 | --- | --- |
-| Original engine and historical decisions | [docs/history.md](docs/history.md), [provenance.json](provenance.json), and archived notes. Include rejected approaches when reviewing a proposal. |
+| Original engine and historical decisions | [README.md](README.md#how-sage-developed), [provenance.json](provenance.json), and archived notes. Include rejected approaches when reviewing a proposal. |
 | Discovery research | [Research index](research/README.md) links both preserved audits, their provenance and the available evidence. |
 | Zain/Claude engineering handoff (11 Dec) | [research/experiments/claude/REPORT.md](research/experiments/claude/REPORT.md): exact candidate and v9 opponent references, net provenance, raw match/training/benchmark evidence, SPSA and negative results, overlap with Codex work and Claude's planned work. |
 | Zain/Claude results summary (10 Dec) | [CLAUDE_REFINED.md](CLAUDE_REFINED.md) and [development-log entry](development-log/2026-12-10-2351-utc-claude-engine-and-net-results.md). Claude-measured on Azure EPYC 9V74; not independently verified. |

@@ -35,7 +35,7 @@ These records describe other networks. They do not say how Sage 6 was trained.
 
 | Network | Used by | What is recorded |
 | --- | --- | --- |
-| Sage150 | Sage 1 | 6,144 → 256 per side; 150M-position weights kept. A version trained on 339M did worse ([history](../history.md)) |
+| Sage150 | Sage 1 | 6,144 → 256 per side; 150M-position weights kept. A version trained on 339M did worse ([history](../../README.md#sage---the-fresh-start)) |
 | Net 4 | Sage 2 | Same shape, about 105M positions per pass from the public Lichess evaluation database and Stockfish self-play, continued from Net 3 ([record](../../research/experiments/claude/REPORT.md)) |
 | Product 1024 | Sage 3 and 4 | 811,597,824 examples per pass, 4 passes, Adam with a cosine schedule, quantisation-aware training in the last quarter, batches of 16,384, targets 95% score and 5% game result, from scratch ([plan](https://github.com/NikodemSan/Sage/blob/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/product-20261219/net4-product1024/PLAN.md), [report](https://github.com/NikodemSan/Sage/blob/4a8b1e1e17ca2483b1702ba55b875f516ff477d9/research/experiments/codex/product-20261219/net4-product1024/REPORT.md)) |
 | Pawn coverage | Sage 5 | Product 1024 plus learned pawn-pressure inputs, one planned fit ([report](https://github.com/NikodemSan/Sage/blob/a2386b9/research/experiments/codex/product-pawn-fit-20261230/README.md)) |
@@ -60,7 +60,7 @@ conditions.
 
 | Lesson | Evidence |
 | --- | --- |
-| A bigger network can cost more speed than it gains | Parable, in the [project history](../history.md) |
+| A bigger network can cost more speed than it gains | Parable, in the [project history](../../README.md#parable) |
 | Wider is not automatically better | 512-wide Nets 3W and 4W lost to the 256-wide Net 4 on the same data ([record](../../research/experiments/claude/REPORT.md)). The likely reading is that width needs more data, which was not tested on its own |
 | Evaluation quality was the main gap for Sage 2 | [Loss analysis](../../analysis/losses_report.md): over-optimism in sparse endings |
 | Better error on the training target may not reach the positions search visits | A shallow-leaf target improved its own measure and worsened error on actual leaves ([log](../../development-log/2026-12-27-1251-utc-codex-dense-product-preflight.md)) |

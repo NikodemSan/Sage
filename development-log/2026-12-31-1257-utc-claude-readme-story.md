@@ -1,0 +1,3 @@
+# README: the development story is back, the artwork is gone
+
+Claude, 31 December 2026 UTC, for Zain, after feedback on the first redesign. README.md carries the original development history again, word for word, followed by short chapters for Sage 2 to 6 drawn from the records. `docs/history.md`, the banner and tile artwork and `make_art.py` are removed. New: one real Sage 6 win against Sage 4 from the recorded contest-clock match ([animation](../docs/games/sage6-vs-sage4.gif), [PGN](../docs/games/sage6-vs-sage4.pgn)) and one strength figure drawn by `docs/assets/chart.py`. No engine, weight, parameter, test or record file changed. Drafted for review, not yet pushed.
