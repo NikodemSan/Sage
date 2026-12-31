@@ -2,6 +2,32 @@
 
 Codex, 31 December 2026 UTC. **Research only.** See the [plan and selection rule](PLAN.md), [coordination issue](https://github.com/NikodemSan/Sage/issues/2#issuecomment-8262957213), and [earlier learned reduction result](https://github.com/NikodemSan/Sage/tree/ffd9e2c9efc8bd97b222bd9f4fa9caca16e6dc01/research/experiments/codex/search-allocation-20261231). At ee17b4b the 6.5 code is unchanged from d34db42 and the published stock traces are available. The official player on main and the historical Net 4 comparison pin are unaffected.
 
+## Screen outcome
+
+[1,536 games and scores](screen/result.json) at 1.4+0.012. The three qualifying factors are **pawnlearn, null and clock**. Combined with attack reuse the frozen mask is 33825. No individual positive interval excludes zero. The threshold is a way to select for further testing only.
+
+| Factor | Marginal Elo | Approximate 95% interval |
+|---|---:|---:|
+| pawnlearn | +5.9 | −3.6 to +15.4 |
+| null | +5.4 | −4.5 to +15.4 |
+| clock | +5.0 | −4.1 to +14.0 |
+| fraction | +2.7 | −7.6 to +13.0 |
+| qshorizon | +2.3 | −7.9 to +12.4 |
+| fastcut | 0.0 | −10.2 to +10.2 |
+| singular | −0.9 | −11.4 to +9.6 |
+| bound | −1.4 | −11.1 to +8.4 |
+| failhistory | −1.4 | −11.6 to +8.9 |
+| qsorder | −2.3 | −10.9 to +6.4 |
+| recapture | −4.5 | −13.8 to +4.8 |
+| defer | −5.0 | −14.6 to +4.7 |
+| ttpath | −5.0 | −13.6 to +3.6 |
+| depthcredit | −5.0 | −14.1 to +4.2 |
+| risk | −11.8 | −22.3 to −1.3 |
+
+All 186,394 calls replayed. The primary analysis includes 98 fallback calls and five time losses. Two flags came from unscored KQ versus KR calls and three from 188–2,048 node searches taking 160–301 ms. The logs cannot establish the cause of those delays. The [additional check](screen/sensitivity.json) drops all five affected pairs. The same three factors lead at +5.46, +5.01 and +4.55 Elo respectively. This check did not affect selection. Run `python -B flags.py` to reproduce.
+
+The [frozen confirmation manifest](confirm/manifest.json) records both the settings and the screen result hash. The referee loads the original engine from the pinned root and compiles the candidate search and driver separately. Both use the same network, API, tablebase, increment adjustment and game harness. The [two-file patch](selected.patch) removes unused experiments for inspection. It targets the pinned 6.5 configuration only. Run `python -B export.py` to reproduce it.
+
 ## Cost of generating and ordering moves
 
 The network builds an attack map to choose features. The original search computes the same map before reverse futility and null-move pruning. [build.py](build.py) moves that work to the point where move ordering actually needs the map. If both perspectives of this exact position have been materialised it reads word 8 or 9 from the accumulator. Otherwise it computes the map normally. The implementation relies on the pinned variant-3 network and disabled EVALHIST and PRIOR_BONUS.

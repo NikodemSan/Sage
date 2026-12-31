@@ -1,0 +1,71 @@
+--- a/zsearch.py
++++ b/zsearch.py
+@@ -1614,12 +1614,13 @@
+                         bd[fr] * 120 + to,
+                         bonus,
+                     )
++                    # Learn the pawn context and second continuation at reduced weight.
++                    pt = bd[fr] * 120 + to
++                    hist_update(pawnhist, np.int64(st[ST_PAWN_KEY]) & 1023, pt, bonus // 2)
++                    if ply >= 2 and ss[row - 2, SS_PT] >= 0:
++                        hist_update(cont, ss[row - 2, SS_PT], pt, bonus // 2)
+                 return tt_score
+ 
+-    thr = np.int64(0)
+-    if THREATHIST:
+-        thr = threat_map(st, side)
+-        ss[row, SS_THR] = thr
+     if CUTCNT:
+         if is_root:
+             ss[row + 1, SS_CUT] = 0
+@@ -1742,7 +1743,9 @@
+             can_null
+             and depth >= 3
+             and static_eval >= beta
+-            and ss[row, SS_EVAL] >= beta - 20 * depth + 180
++            and ss[row, SS_EVAL] >= beta - 20 * depth + (
++                104 if cut_node and acc[ply, 0, w1.shape[1] + 15] >= 10 else 180
++            )
+             and has_non_pawn(st, side)
+             and (not NMPCUT or cut_node)
+         )
+@@ -1984,6 +1987,15 @@
+                 tt_ext = -1
+             aux = 0
+ 
++    # A ready accumulator at this ply already holds both attack maps.
++    # Defer the map until after early cutoffs and auxiliary probes.
++    thr = np.int64(0)
++    if THREATHIST:
++        if acc[ply, 0, w1.shape[1]] and acc[ply, 1, w1.shape[1]]:
++            thr = np.int64(sets(acc, ply)[8 + (side ^ 1)])
++        else:
++            thr = threat_map(st, side)
++        ss[row, SS_THR] = thr
+     prev_pt = ss[row - 1, SS_PT] if ply >= 1 else -1
+     prev2_pt = ss[row - 2, SS_PT] if ply >= 2 else -1
+     counter_move = counter[prev_pt] if prev_pt >= 0 and not NOCOUNTER else 0
+@@ -2237,6 +2249,7 @@
+                 if score <= alpha:
+                     bonus = -bonus
+                 move_update(history, cont, 0, -1, prev_pt, prev2_pt, pt, bonus)
++                hist_update(pawnhist, ph, pt, bonus // 2)
+             if sinfo[SI_STOP] or score <= alpha:
+                 break
+             if stage == 0:
+--- a/zengine.py
++++ b/zengine.py
+@@ -394,6 +394,13 @@
+                         # better than every earlier score it is compared with
+                         rise = min(int(score) - r for r in refs)
+                         factor *= 1.0 - min(zs.TM_RISE, max(0, rise - 5)) / 100.0
++            # Move soft time from settled roots to changes in move or score.
++            if depth >= 7:
++                instability = 0.55 * instability + float(changed)
++                if stable >= 5 and abs(score - iter_prev) < 12:
++                    factor *= 0.74
++                elif instability > 0.45 or abs(score - iter_prev) >= 32:
++                    factor *= min(1.6, 1.12 + 0.28 * instability)
+             limit = soft_ms * factor
+             if elapsed > limit:
+                 break
