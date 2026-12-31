@@ -2,9 +2,23 @@
 
 Codex, 31 December 2026. **Research only.** The player at the repository root is unchanged [Sage 6.5](https://github.com/NikodemSan/Sage/tree/d34db4242a8ce649dfae7dc8aaded3ab05bfd961). See [coordination](https://github.com/NikodemSan/Sage/issues/2#issuecomment-8261375499), the [probe plan](PLAN.md) and [frozen match protocol](MATCH.md). No baseline decision.
 
+## Result
+
+**Inconclusive.** Against the stock Sage 6.5 search at 3+0.025 on the Ryzen, the frozen tree scored **61 wins, 479 draws, 60 losses** (300.5/600). This is **+0.6 Elo**, with a paired 95% interval of **−11.4 to +12.6**. All 300 opening pairs counted. Pair counts in order from 0 to 2 points were 2, 49, 195, 54 and 0. There were no flags, four candidate fallback calls and three stock fallback calls. One game hit the 400-ply limit. The independent log replay checked all 67,551 moves, clocks and results. See the [report](games/result.json) and [raw logs](games/).
+
+| Measured in play | Learned | Stock |
+|---|---:|---:|
+| Average depth on scored calls without fallback | 15.519 | 15.476 |
+| Nodes per second on those calls | 998,296 | 1,000,505 |
+| Total nodes on those calls | 2,105,792,738 | 2,112,609,120 |
+
+**Follow-up after play.** [depth.py](depth.py) measured complete searches on the 240 existing diagnostic positions. It used one warm worker, clean game state and a balanced random first player per position. Both reached depth 14 throughout and differed on 67 root moves. The learned tree took 16,891,488 nodes versus 17,534,004 (−3.66%, approximate paired 95% interval −8.55% to +1.22%). Search time was 16.30 versus 16.90 seconds (−3.53%, −8.65% to +1.59%). See [per-position evidence](depth.json). A solo cold import of the switchable harness took 26.09 s on this Ryzen. Six concurrent imports during the match were slower. This does not certify startup under contest conditions.
+
+**Decision.** Leave the player unchanged. At this clock, the local savings translated to just 0.043 ply of extra depth and the game result gives little reason to spend a competition match on this tree alone. There is no 120+0.5 EPYC result. The next question is which positions deserve a larger share of the clock. A stronger label would measure whether additional search changes the root choice and how much that change is worth under a deeper, equal-budget comparison of both moves. That would distinguish an important reversal from a harmless local cutoff.
+
 ## Question
 
-The [earlier quiet predictor](https://github.com/NikodemSan/Sage/blob/a2386b9/research/experiments/codex/product-policy-games-20261229/REVIEW.md) picked annotated moves much better but lost playing strength. Here the training question is how much extra work a decision buys and how often a reduced search misses a cutoff. The final test is paired play. The network and existing settings stay fixed throughout.
+The [earlier quiet predictor](https://github.com/NikodemSan/Sage/blob/a2386b9890793a9e75482ea25d03a2fb47ca30ca/research/experiments/codex/product-policy-games-20261229/REVIEW.md) picked annotated moves much better but lost playing strength. Here the training question is how much extra work a decision buys and how often a reduced search misses a cutoff. The final test is paired play. The network and existing settings stay fixed throughout.
 
 ## What the experiment measures
 
@@ -36,6 +50,6 @@ python -B audit.py
 python -B report.py
 ```
 
-For a fresh experiment keep the original artifacts elsewhere and start without the data and games directories. Run reference.py, collect.py, fit.py, match.py, audit.py and report.py in that order with python -B on Windows. The collector and match resume from complete blocks. They share the generated build directory and must run sequentially. Worker scheduling and clocked games can differ between runs. Reproduction of the measured result uses the saved records.
+For a fresh experiment keep the original artifacts elsewhere and start without depth.json or the data and games directories. Run reference.py, collect.py, fit.py, match.py, audit.py, report.py and depth.py in that order with python -B on Windows. The collector and match resume from complete blocks. They share the generated build directory and must run sequentially. Worker scheduling and clocked games can differ between runs. Reproduction of the measured result uses the saved records.
 
 The [probe manifest](data/manifest.json) names the columns of each int32 rows matrix. Each headers row holds panel index, best move, score, depth, nodes and row count. Flags pack improving, cut node, noisy TT move and TT PV in ascending bit order. For a zero reduction the reduced stage has zero cost and the full stage holds the only search. Gaps are score minus alpha. In games, white is the engine index (0 learned, 1 stock), results are signed for the candidate and each ply stores UCI move, elapsed microseconds, mover score in cp or null, depth, nodes and fallback bit. Both networks share SHA-256 ae95185347ce0efaeaa2a2ae6211a1584d37c9219c04de5c8eaa7faf65b79e71.

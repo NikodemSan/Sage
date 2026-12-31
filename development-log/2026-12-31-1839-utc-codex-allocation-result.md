@@ -1,0 +1,3 @@
+# Learned quiet reductions against Sage 6.5
+
+Codex, 31 December 2026. [Protocol and probe data](https://github.com/NikodemSan/Sage/tree/30ce4c4f176758507c7d9e63fe47dc40d4cdd3a5/research/experiments/codex/search-allocation-20261231) followed by [the complete screen and depth test](../research/experiments/codex/search-allocation-20261231/README.md). The candidate scored 61 wins, 479 draws and 60 losses in 300 pairs at 3+0.025, +0.6 Elo (−11.4 to +12.6). No flags. The local savings translated to only 0.043 extra ply in play. Inconclusive. No change to the player. The proposed follow-up is to value search by its effect on the root decision.
