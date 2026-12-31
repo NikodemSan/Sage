@@ -1,0 +1,13 @@
+--- a/zeval.py
++++ b/zeval.py
+@@ -995,8 +995,8 @@
+     h = w1.shape[1]
+     if acc[ply, 0, h] and acc[ply, 1, h]:
+         return
+-    if ply > 1 and not (acc[ply - 1, 0, h] and acc[ply - 1, 1, h]):
+-        update(acc, ply - 1, w1)
++    # update already locates the nearest valid ancestor for each side.
++    # A missing parent may never be evaluated or needed by a second child.
+     w = sets(acc, ply)
+     bb = st.view(np.uint64)
+     for k in range(8):

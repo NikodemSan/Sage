@@ -1,0 +1,66 @@
+--- a/zsearch.py
++++ b/zsearch.py
+@@ -46,6 +46,7 @@
+     PIECE_TYPE,
+     PIECE_VAL,
+     SQ120,
++    ST_EP,
+     ST_HALF,
+     ST_HISTLEN,
+     ST_KSQ_B,
+@@ -1324,7 +1325,17 @@
+             return stand
+         if stand > alpha:
+             alpha = stand
+-        n = gen_moves(bd, st, mv, True)
++        # Updated accumulators include every attacked square. En passant and
++        # quiet promotions need separate treatment even when no enemy is hit.
++        need_moves = True
++        if acc[ply, 0, w1.shape[1]] and acc[ply, 1, w1.shape[1]] and not st[ST_EP]:
++            planes = sets(acc, ply)
++            penultimate = np.uint64(0x00FF000000000000 if side == WHITE else 0x000000000000FF00)
++            if not (planes[8 + side] & planes[side ^ 1]) and not (
++                planes[2] & planes[side] & penultimate
++            ):
++                need_moves = False
++        n = gen_moves(bd, st, mv, True) if need_moves else 0
+     qp1 = ss[ply + SS_OFF - 1, SS_PT] if ply >= 1 else -1
+     qp2 = ss[ply + SS_OFF - 2, SS_PT] if ply >= 2 else -1
+     thr = np.int64(0)
+@@ -1617,9 +1628,7 @@
+                 return tt_score
+ 
+     thr = np.int64(0)
+-    if THREATHIST:
+-        thr = threat_map(st, side)
+-        ss[row, SS_THR] = thr
++
+     if CUTCNT:
+         if is_root:
+             ss[row + 1, SS_CUT] = 0
+@@ -1984,6 +1993,12 @@
+                 tt_ext = -1
+             aux = 0
+ 
++    if THREATHIST:
++        if acc[ply, 0, w1.shape[1]] and acc[ply, 1, w1.shape[1]]:
++            thr = np.int64(sets(acc, ply)[8 + (side ^ 1)])
++        else:
++            thr = threat_map(st, side)
++        ss[row, SS_THR] = thr
+     prev_pt = ss[row - 1, SS_PT] if ply >= 1 else -1
+     prev2_pt = ss[row - 2, SS_PT] if ply >= 2 else -1
+     counter_move = counter[prev_pt] if prev_pt >= 0 and not NOCOUNTER else 0
+--- a/zeval.py
++++ b/zeval.py
+@@ -995,8 +995,8 @@
+     h = w1.shape[1]
+     if acc[ply, 0, h] and acc[ply, 1, h]:
+         return
+-    if ply > 1 and not (acc[ply - 1, 0, h] and acc[ply - 1, 1, h]):
+-        update(acc, ply - 1, w1)
++    # update already locates the nearest valid ancestor for each side.
++    # A missing parent may never be evaluated or needed by a second child.
+     w = sets(acc, ply)
+     bb = st.view(np.uint64)
+     for k in range(8):

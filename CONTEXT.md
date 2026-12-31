@@ -29,6 +29,8 @@ Updated 2026-12-31. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+[Root tablebase acceleration](research/experiments/codex/exact-speed-20261231/README.md) preserved 5,395 choices and cut total replay time 59%. Research patch only.
+
 [Codex correction history experiment](research/experiments/codex/correction-fit-20261231/README.md) against Sage 6.5 was [inconclusive](research/experiments/codex/correction-fit-20261231/RESULT.md) over 1,200 games. Research only.
 
 [Sage 6](development-log/2026-12-31-1000-utc-claude-sage6-candidate.md) (now on `main`) has a longer-trained
