@@ -1,0 +1,84 @@
+--- a/zsearch.py
++++ b/zsearch.py
+@@ -134,6 +134,7 @@
+     ASP_WINDOW=25,
+     # --- switches for ideas under test; 0 = off = previous behaviour ---
+     CORR_MODE=0,
++    CORR_FIT=1,  # set to zero to restore the stock correction model
+     CORR_RATE=40,
+     CORR_PAWN_W=32,
+     CORR_NP_W=32,
+@@ -604,18 +605,36 @@
+ def corr_static(corr, corrnp, corrcont, st, side, pkey, p1, p2, p4, raw):
+     if not CORR_MODE:
+         return corrected(corr, side, pkey, raw)
+-    v = corr[side, pkey & (CORR_SIZE - 1)] * CORR_PAWN_W
+-    if CORR_NP_W:
+-        v += (
+-            np.int64(corrnp[0, side, piece_key(st, 0)])
+-            + corrnp[1, side, piece_key(st, 1)]
+-        ) * CORR_NP_W
+-    if CORR_MINOR_W:
+-        v += np.int64(corrnp[2, side, piece_key(st, 2)]) * CORR_MINOR_W
+-    if CORR_CONT_W and p1 >= 0 and p2 >= 0:
+-        v += np.int64(corrcont[p2, p1]) * CORR_CONT_W
+-    if CORR_CONT4_W and p1 >= 0 and p4 >= 0:
+-        v += np.int64(corrcont[p4, p1]) * CORR_CONT4_W
++    if CORR_FIT:
++        # Weights fitted to quiet, fresh depth-eight searches. The indices are
++        # relative to the side to move. The histories themselves stay colour-specific.
++        i = pkey & (CORR_SIZE - 1)
++        us = piece_key(st, side)
++        them = piece_key(st, side ^ 1)
++        v = np.int64(0)
++        v += np.int64(corr[side, i]) * 32
++        v += np.int64(corrnp[side, side, us]) * 56
++        v += np.int64(corrnp[side ^ 1, side, them]) * 28
++        v += np.int64(corrnp[side ^ 1, side ^ 1, them]) * 14
++        v += np.int64(corrnp[2, side, piece_key(st, 2)]) * 14
++        v += np.int64(corrnp[3, side, max(0, p1)]) * 14
++        if p1 >= 0 and p2 >= 0:
++            v += np.int64(corrcont[p2, p1]) * 40
++        if p1 >= 0 and p4 >= 0:
++            v += np.int64(corrcont[p4, p1]) * 40
++    else:
++        v = corr[side, pkey & (CORR_SIZE - 1)] * CORR_PAWN_W
++        if CORR_NP_W:
++            v += (
++                np.int64(corrnp[0, side, piece_key(st, 0)])
++                + corrnp[1, side, piece_key(st, 1)]
++            ) * CORR_NP_W
++        if CORR_MINOR_W:
++            v += np.int64(corrnp[2, side, piece_key(st, 2)]) * CORR_MINOR_W
++        if CORR_CONT_W and p1 >= 0 and p2 >= 0:
++            v += np.int64(corrcont[p2, p1]) * CORR_CONT_W
++        if CORR_CONT4_W and p1 >= 0 and p4 >= 0:
++            v += np.int64(corrcont[p4, p1]) * CORR_CONT4_W
+     v = raw + v // CORR_LIM
+     return min(MATE_BOUND - 1, max(-MATE_BOUND + 1, v))
+ 
+@@ -640,11 +659,14 @@
+     a = abs(b)
+     i = pkey & (CORR_SIZE - 1)
+     corr[side, i] += b - np.int64(corr[side, i]) * a // CORR_LIM
++    if CORR_FIT:
++        j = max(0, p1)
++        corrnp[3, side, j] += b - np.int64(corrnp[3, side, j]) * a // CORR_LIM
+     if CORR_NP_W:
+         for c in range(2):
+             j = piece_key(st, c)
+             corrnp[c, side, j] += b - np.int64(corrnp[c, side, j]) * a // CORR_LIM
+-    if CORR_MINOR_W:
++    if CORR_FIT or CORR_MINOR_W:
+         j = piece_key(st, 2)
+         corrnp[2, side, j] += b - np.int64(corrnp[2, side, j]) * a // CORR_LIM
+     if CORR_CONT_W and p1 >= 0 and p2 >= 0:
+@@ -1153,7 +1175,7 @@
+         ("caphist", np.int32, (PT_SIZE, 13)),
+         ("cont", np.int16, (PT_SIZE, PT_SIZE)),
+         ("corr", np.int32, (2, CORR_SIZE)),
+-        ("corrnp", np.int16, (3, 2, CORR_SIZE)),
++        ("corrnp", np.int16, (4, 2, CORR_SIZE)),
+         ("corrcont", np.int16, (PT_SIZE, PT_SIZE) if CORR_MODE else (1, 1)),
+         ("pawnhist", np.int16, (1024, PT_SIZE) if PAWNHIST else (1, 1)),
+         ("lowply", np.int16, (LOW_PLY, 120 * 120) if LOWPLY else (1, 1)),

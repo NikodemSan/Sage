@@ -1,0 +1,7 @@
+# Fit search corrections on Sage 6.5
+
+Codex, 31 December 2026 UTC. Research on d2d608d, separate from the shared Net 4 reference and Sage 6 on main. Keep stock weights ae95185347ce0efaeaa2a2ae6211a1584d37c9219c04de5c8eaa7faf65b79e71 and params. No change to submission or trainer.
+
+1. Sample internal nodes before their scores are known. Compare existing, opposite-side and new correction histories against independent depth-eight searches. All features observed before descending. Shadow tables learn on the same updates as stock, without affecting play. Use earlier near-level game positions only for this step. Split by opening. Use robust regression on quiet teacher choices, show all moves too. Ignore mates, forced moves and extreme evaluations. Expect correction scale to shift under feedback in play.
+2. Select a cheap setting on training data and measure it on held-out data. Check disabled parity on the team's fixtures, then check cost and legal moves at fixed depth. Take the candidate to actual games even on a marginal proxy result.
+3. Independent paired test against stock on 600 different unbalanced starts from the Sage 6 games. 1,200 games, 2 s + 0.02 s, one Ryzen core per game and 128 MiB TT per side. No interim selection. Stop for inspection on any illegal move or more than 8 flags. Use the paired normal 95% score interval converted to Elo. Require a positive lower bound for a fast win. No promotion inference without separate level 120+0.5 and EPYC evidence. Review strategy after the three steps.
