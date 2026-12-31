@@ -29,6 +29,8 @@ Updated 2026-12-31. This is the project orientation and research index.
 See the [development log](development-log/README.md) for recent progress,
 experiment status, decisions and blockers.
 
+[Ryzen search follow-up](development-log/2026-12-31-1603-utc-codex-ryzen-combination.md) (research branch). The combination scored +15.6 [3.8, 27.5] against Sage 6 at 5+0.025. Competition-clock verification pending.
+
 [Sage 6](development-log/2026-12-31-1000-utc-claude-sage6-candidate.md) (now on `main`) has a longer-trained
 network and a retuned search. +77 Elo [62, 92] against the previous main at 120+0.5 from near-level openings, 450 games.
 

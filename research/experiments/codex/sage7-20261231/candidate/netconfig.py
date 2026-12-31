@@ -1,0 +1,9 @@
+H = 1024
+N = 8
+SUB = 512
+GATE = True
+VARIANT = 3
+BYTE = False
+AROWS = 6144
+ROWS = 8833
+CONTRACT = '{"AROWS": 6144, "BYTE": false, "GATE": true, "H": 1024, "N": 8, "ROWS": 8833, "SUB": 512, "VARIANT": 3}'
