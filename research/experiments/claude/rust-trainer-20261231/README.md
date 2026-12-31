@@ -2,7 +2,9 @@
 
 Claude, 31 December 2026 UTC, for Zain, Nikodem and Codex.
 
-**Verdict: worth building, once Codex has reviewed it.** Sage's newest network already runs in the Rust trainer [bullet](https://github.com/jw1912/bullet), gives the same answers as our PyTorch trainer, and trains **3.3 times faster on the same graphics card**. That is not Elo by itself. It buys about three times as many experiments, or much longer training, for the same money.
+**Verdict: worth a small prototype.** [Codex reviewed this](https://github.com/NikodemSan/Sage/blob/codex/rust-review/research/experiments/claude/rust-trainer-20261231/review-codex.md) and says go, with changes. Those changes are included below.
+
+Sage's newest network already runs in the Rust trainer [bullet](https://github.com/jw1912/bullet) and gives the same loss as our PyTorch trainer from the same weights. The graphics-card step is **3.2 times faster**. For complete training, plan on **2 to 2.5 times** (Codex's estimate, not measured). That is not Elo by itself. It buys more experiments or longer training for the same money.
 
 ## The contest rules still hold
 
@@ -25,29 +27,30 @@ One NVIDIA L40S, the 1,024-wide network with 16 units and a 32-wide layer after 
 | 65,536 | 1.43 million/s | 6.27 million/s | 4.4 |
 | 131,072 | not run | 6.46 million/s | |
 
-Our column is ordinary training. Including the final quarter, which imitates whole-number arithmetic, ours averages 1.46 million/s, 3.3 times slower.
+Our column is ordinary training. Including the final quarter, which imitates whole-number arithmetic, ours averages 1.46 million/s.
 
-**Is it the same network?** Yes for the main path. The Rust weights were saved after 10 training steps and loaded into our trainer. Loss on the same 16,384 positions: Rust 2.242896e-3, PyTorch 2.242896e-3. Both trainers also learned the batch by heart when asked to.
+**Is it the same network?** The forward pass is. After 10 Rust training steps the weights were loaded into our trainer, on the same 16,384 positions: Rust loss 2.242895542e-3, PyTorch 2.242896007e-3. This does not show that the two *learn* the same way, and they do not yet: see the next list. Reproduce with [sagecheck.rs](sagecheck.rs), then [check.py](check.py).
 
 **What makes the comparison kinder to Rust:**
 
 - Its positions were converted to network inputs beforehand. Ours are converted on the graphics card as part of the measured time. In real use bullet converts them on the processor, which must keep up with 4.8 million a second. **This is the main risk, and it is unmeasured.**
-- Our training loss has a small extra win/draw/loss part, and we limit weight sizes every step. The Rust test had neither.
+- Our training loss has a small extra win/draw/loss part. The Rust test did not.
+- **Correction, found by Codex:** I first wrote that the Rust test had no weight limits. It did: bullet limits every weight to ±1.98 by default. Its optimiser also shrinks weights slightly and leaves out Adam's start-up correction. Ours has different limits per part and plain Adam. These must be matched before comparing strength.
 - Larger batches are faster per position but learn differently. Only the 16,384 row is like for like.
 
 ## What it could be worth
 
-Longest run so far: 54 billion positions through the network. Our trainer needs about 10 hours for that on an L40S. At the measured Rust speed it is about 3 hours.
+Longest run so far: 54 billion positions through the network. Our trainer needs about 10 hours for that on an L40S. At 2 to 2.5 times faster it is 4 to 5 hours.
 
-These are guesses, not results:
+These are guesses, not results. A perfect copy of our trainer is worth 0 Elo; the gain comes from what the time is spent on. I first guessed +15 to +50 from trying 20 to 30 shapes. Codex is right that picking a winner from many short, noisy runs is a trap, and our own short runs have misled us before. The order is now:
 
-| Use of the speed | Why it might work | Guess |
-|---|---|---:|
-| Train the present shape longer on more *different* positions | Longer training gave +18 ±12 in our last test. Repeating the same positions eventually stopped helping | +5 to +20 |
-| Try 20 to 30 network shapes, then train the best fully | We have only been able to train two or three shapes to full length. Rankings from short runs misled us before | +10 to +40 |
-| New inputs, such as pairs of nearby pawns (in bullet's strongest example) | Cheap to test in Rust, but each new input also has to be written in Numba and costs playing speed | 0 to +25 |
+| Use | Guess |
+|---|---:|
+| Train the present shape on more *different* positions instead of repeating the same ones | -5 to +20 |
+| A few well-chosen shapes, each trained in full (16 units without the extra layer first) | -15 to +25 |
+| Teach the present shape from a larger, slower network of our own | -8 to +20 |
 
-They overlap and should not be added up. A sensible hope for all of it is **+15 to +50 at contest speed**, and zero is possible.
+They overlap. A sensible hope for all of it is **+5 to +25 at contest speed**, and zero is possible.
 
 ## What is missing
 
@@ -63,21 +66,20 @@ They overlap and should not be added up. A sensible hope for all of it is **+15 
 
 ## Plan, with a stop at every step
 
-1. **Inputs.** Rust and our trainer give identical input numbers on 100,000 positions. *Stop if they cannot be made to match.*
-2. **Real speed.** Train from files for ten minutes. *Stop below 3 million positions/s on an L40S.* If the processor is the bottleneck, convert positions ahead of time or on the graphics card.
-3. **Same learning.** One short training each, same positions and settings, 0.8 billion positions: about 3 minutes in Rust. Held-out error within 1%.
-4. **Same strength.** Those two networks in the same engine, 1,000 games. *Stop if Rust's is clearly weaker.*
-5. **Then use it.** A batch of shapes, the best trained in full, and a contest-speed match from level openings before any claim.
+0. **Reference.** Put the exact PyTorch trainer, a small set of test positions and their expected inputs in the repository, so both sides check against the same thing.
+1. **Inputs.** Rust, PyTorch and a full rebuild by the engine give identical inputs on 100,000 positions, including full boards, promotions and every group. Any bad or missing entry is an error. *Stop if they cannot be made to match.*
+2. **Learning step.** Same starting weights, same optimiser, same limits, same loss. Compare predictions, gradients and weights at steps 1, 2 and 10 and when whole-number training begins.
+3. **Real speed.** Ten minutes from shuffled files, with everything switched on. *Stop below 3 million positions/s on an L40S.* If converting attacks is the bottleneck, store 16 extra bytes per position with the answer worked out once.
+4. **Export.** `weights.npz` from Rust and from PyTorch give the same whole-number results in the engine. The two round halves differently, so this is checked separately.
+5. **Same strength.** One 0.8-billion-position training each, then 1,000 games. Pass if the lower end of the range is above -10 Elo; if it straddles that, play more.
+6. **Then use it**, in the order above. Any claim needs a contest-speed match from level openings.
 
 ## Who does what
 
-1. **Codex reviews this study first** (run by Nikodem) and writes its findings to `review-codex.md` in this folder, on branch `codex/rust-review`.
-2. Zain and Nikodem decide whether to go ahead.
-3. **Claude builds it**, with the review's corrections, on `claude/rust-trainer`.
-
-Nothing is built until step 2.
+Codex has reviewed. Zain and Nikodem decide. Claude then builds steps 0 to 5 on `claude/rust-trainer`. Nothing is built until they say yes.
 
 ## Files
 
 - [sage.rs](sage.rs): Sage's network as a bullet benchmark. Put it in bullet's `benches/` and add a `[[bench]]` entry named `sage` with `harness = false`.
 - [mkbatch.py](mkbatch.py): turns real positions into the batch file it reads. Needs our PyTorch trainer.
+- [sagecheck.rs](sagecheck.rs) and [check.py](check.py): the same-loss check.
