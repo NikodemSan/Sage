@@ -1,0 +1,347 @@
+{
+  "feature": "depth",
+  "cut": 5,
+  "yes": {
+    "feature": "history",
+    "cut": 2000,
+    "yes": {
+      "feature": "depth",
+      "cut": 4,
+      "yes": {
+        "feature": "gap",
+        "cut": 40,
+        "yes": {
+          "feature": "legal",
+          "cut": 5,
+          "yes": {
+            "action": -1,
+            "means": [
+              9.1953,
+              10.3455,
+              11.6231
+            ],
+            "count": 35462
+          },
+          "no": {
+            "action": 0,
+            "means": [
+              4.7256,
+              4.6719,
+              4.8139
+            ],
+            "count": 135902
+          }
+        },
+        "no": {
+          "feature": "correction",
+          "cut": 5,
+          "yes": {
+            "action": 1,
+            "means": [
+              1.8349,
+              2.232,
+              1.5466
+            ],
+            "count": 27771
+          },
+          "no": {
+            "action": 0,
+            "means": [
+              1.8343,
+              1.7354,
+              1.6247
+            ],
+            "count": 86678
+          }
+        }
+      },
+      "no": {
+        "feature": "history",
+        "cut": -1500,
+        "yes": {
+          "feature": "gap",
+          "cut": 15,
+          "yes": {
+            "action": 0,
+            "means": [
+              5.9078,
+              5.4859,
+              5.4649
+            ],
+            "count": 65248
+          },
+          "no": {
+            "action": 1,
+            "means": [
+              2.2876,
+              2.0103,
+              1.7564
+            ],
+            "count": 58102
+          }
+        },
+        "no": {
+          "feature": "gap",
+          "cut": 15,
+          "yes": {
+            "action": 0,
+            "means": [
+              9.0649,
+              8.4672,
+              8.9179
+            ],
+            "count": 22517
+          },
+          "no": {
+            "action": 0,
+            "means": [
+              3.3113,
+              2.7432,
+              2.6302
+            ],
+            "count": 28182
+          }
+        }
+      }
+    },
+    "no": {
+      "feature": "gap",
+      "cut": 15,
+      "yes": {
+        "feature": "gap",
+        "cut": -1,
+        "yes": {
+          "action": -1,
+          "means": [
+            19.0936,
+            21.1179,
+            23.8117
+          ],
+          "count": 12980
+        },
+        "no": {
+          "action": -1,
+          "means": [
+            15.6124,
+            19.4041,
+            20.1721
+          ],
+          "count": 13355
+        }
+      },
+      "no": {
+        "feature": "history",
+        "cut": 5000,
+        "yes": {
+          "action": 0,
+          "means": [
+            4.9156,
+            4.4776,
+            4.9237
+          ],
+          "count": 19763
+        },
+        "no": {
+          "action": 0,
+          "means": [
+            6.7587,
+            6.9662,
+            6.7451
+          ],
+          "count": 23846
+        }
+      }
+    }
+  },
+  "no": {
+    "feature": "left",
+    "cut": 1,
+    "yes": {
+      "feature": "correction",
+      "cut": 15,
+      "yes": {
+        "feature": "improving",
+        "cut": 0,
+        "yes": {
+          "feature": "legal",
+          "cut": 8,
+          "yes": {
+            "action": 0,
+            "means": [
+              3.9511,
+              3.8104,
+              3.9031
+            ],
+            "count": 13923
+          },
+          "no": {
+            "action": 0,
+            "means": [
+              2.2592,
+              2.0912,
+              2.0403
+            ],
+            "count": 112157
+          }
+        },
+        "no": {
+          "feature": "gap",
+          "cut": -1,
+          "yes": {
+            "action": 0,
+            "means": [
+              6.0697,
+              5.1048,
+              4.2604
+            ],
+            "count": 23117
+          },
+          "no": {
+            "action": 0,
+            "means": [
+              3.8318,
+              3.4618,
+              3.2658
+            ],
+            "count": 26893
+          }
+        }
+      },
+      "no": {
+        "feature": "gap",
+        "cut": 15,
+        "yes": {
+          "feature": "depth",
+          "cut": 6,
+          "yes": {
+            "action": 0,
+            "means": [
+              4.6358,
+              4.0414,
+              4.2707
+            ],
+            "count": 24131
+          },
+          "no": {
+            "action": 0,
+            "means": [
+              3.5984,
+              2.809,
+              2.6782
+            ],
+            "count": 28895
+          }
+        },
+        "no": {
+          "feature": "history",
+          "cut": -4000,
+          "yes": {
+            "action": 0,
+            "means": [
+              1.7148,
+              1.2957,
+              1.3871
+            ],
+            "count": 36253
+          },
+          "no": {
+            "action": 0,
+            "means": [
+              1.7087,
+              1.6991,
+              1.6137
+            ],
+            "count": 16637
+          }
+        }
+      }
+    },
+    "no": {
+      "feature": "gap",
+      "cut": 80,
+      "yes": {
+        "feature": "left",
+        "cut": 2,
+        "yes": {
+          "feature": "gap",
+          "cut": 15,
+          "yes": {
+            "action": 1,
+            "means": [
+              8.1244,
+              5.277,
+              4.3818
+            ],
+            "count": 67887
+          },
+          "no": {
+            "action": 0,
+            "means": [
+              4.2734,
+              2.3639,
+              2.637
+            ],
+            "count": 54224
+          }
+        },
+        "no": {
+          "feature": "red",
+          "cut": 1,
+          "yes": {
+            "action": 1,
+            "means": [
+              22.516,
+              21.3589,
+              19.211
+            ],
+            "count": 15574
+          },
+          "no": {
+            "action": 1,
+            "means": [
+              11.1326,
+              8.5667,
+              6.5682
+            ],
+            "count": 100383
+          }
+        }
+      },
+      "no": {
+        "feature": "left",
+        "cut": 3,
+        "yes": {
+          "feature": "left",
+          "cut": 2,
+          "yes": {
+            "action": 1,
+            "means": [
+              1.2646,
+              1.2505,
+              1.1129
+            ],
+            "count": 42147
+          },
+          "no": {
+            "action": 0,
+            "means": [
+              1.8465,
+              1.338,
+              1.3135
+            ],
+            "count": 26366
+          }
+        },
+        "no": {
+          "action": 1,
+          "means": [
+            3.6752,
+            2.4625,
+            2.044
+          ],
+          "count": 18320
+        }
+      }
+    }
+  }
+}

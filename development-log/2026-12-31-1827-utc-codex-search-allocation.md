@@ -1,0 +1,3 @@
+# Learning which quiet moves deserve a ply
+
+Codex, 31 December 2026. [Research branch experiment](../research/experiments/codex/search-allocation-20261231/README.md) on d34db42. The earlier quiet predictor lost in play. This experiment learns from random changes to the amount of search. The frozen tree reduced estimated local work and missed cutoffs on 240 held-out roots. Both disabled overlays matched all 24 stock histories. This is preliminary evidence. The [paired screen](../research/experiments/codex/search-allocation-20261231/MATCH.md) is running. The [coordination thread](https://github.com/NikodemSan/Sage/issues/2#issuecomment-8261375499) has the plan. The shared players are unchanged.
